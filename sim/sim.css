@@ -90,7 +90,7 @@
 .ctrl:last-child{margin-bottom:0}
 .ctrl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
 .ctrl-head label{font-weight:700;font-size:.95rem}
-.ctrl-head .val{font-weight:800;font-size:1.16rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctrl-head .val{font-weight:800;font-size:1.16rem;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ctrl-head .hint{font-size:.8rem;color:var(--muted);font-weight:500}
 
 input[type=range].sim-range{
@@ -279,6 +279,9 @@ input[type=range].sim-range:focus-visible{outline:3px solid rgba(18,138,125,.35)
   .sim-hero{padding:40px 0 92px}
 }
 @media (max-width:520px){
+  .ctrl-head{flex-wrap:wrap;row-gap:2px}
+  .ctrl-head .hint{flex:1 0 100%}
+  .ctrl-head .val{font-size:1.05rem}
   .trophies{grid-template-columns:1fr 1fr;gap:10px}
   .trophy{padding:12px}
   .trophy .t-name{font-size:.84rem}
