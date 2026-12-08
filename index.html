@@ -243,6 +243,8 @@ td strong{color:var(--navy)}
 .life .card{padding:22px}
 .life .card h3{font-size:15.5px;display:flex;align-items:center;gap:8px}
 .life .card h3 span{font-size:11px;font-weight:600;color:var(--gold);background:#fbf3e3;padding:2px 7px;border-radius:5px}
+a.guide-card{transition:transform .18s, box-shadow .18s, border-color .18s}
+a.guide-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(13,43,62,.10);border-color:#cfdce2}
 
 /* faq */
 details.faq{
@@ -306,7 +308,7 @@ form.enq button.btn[disabled]{opacity:.65;cursor:progress;transform:none}
 
 /* footer */
 footer.site{background:#0a2233;color:#93a9b7;padding:48px 0 40px;font-size:13px}
-footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
 footer.site h4{color:#fff;font-size:13.5px;margin-bottom:12px;letter-spacing:.02em}
 footer.site a{color:#c3d3dd;text-decoration:none}
 footer.site a:hover{color:#fff;text-decoration:underline}
@@ -373,6 +375,7 @@ footer.site .disc b{color:#a9bfcc}
       <a href="#housing">주거</a>
       <a href="#company">법인</a>
       <a href="#onsite">현지 실사</a>
+      <a href="#guides">상세 가이드</a>
     </nav>
     <a class="nav-cta" href="#apply">무료 연결 신청</a>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" onclick="toggleNav(this)">☰</button>
@@ -904,6 +907,37 @@ footer.site .disc b{color:#a9bfcc}
   </div>
 </section>
 
+<!-- GUIDES -->
+<section id="guides" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">In-depth guides</p>
+      <h2>주제별 상세 가이드</h2>
+      <p>이 페이지에 요약한 내용을 주제별로 풀어 쓴 상세 가이드입니다. 수수료·요건·체크리스트를 표로 정리했고, 2026년 12월 기준 공개 자료를 근거로 달았습니다.</p>
+    </div>
+    <div class="grid g3">
+      <a class="card guide-card" href="guide-visa.html" style="text-decoration:none;display:block">
+        <div class="ico">01</div>
+        <h3>가족비자·한국 서류 인증</h3>
+        <p>소득 요건(AED 4,000 / 3,000+주거), 외교부 영사확인→UAE 대사관→MOFA 인증 순서와 수수료, 실제로 걸리는 지점 6가지, 체류자격 변경 확인 방법.</p>
+        <span class="more" style="display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--teal)">자세히 읽기 →</span>
+      </a>
+      <a class="card guide-card" href="guide-business.html" style="text-decoration:none;display:block">
+        <div class="ico">02</div>
+        <h3>프리존 법인·세금·계좌</h3>
+        <p>Meydan·IFZA·DMCC·ADGM 공개 가격, 라이선스 뒤에 붙는 이민·비자·사무실 비용, 법인세 0%가 성립하는 QFZP 요건과 은행 계좌 관문.</p>
+        <span class="more" style="display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--teal)">자세히 읽기 →</span>
+      </a>
+      <a class="card guide-card" href="guide-biz-support.html" style="text-decoration:none;display:block">
+        <div class="ico">03</div>
+        <h3>현지 실사·전시회 대행</h3>
+        <p>ADIPEC·GITEX 대리 방문과 자료 수거, 거래처·바이어 실존 확인, 부동산 매물 실사. 진행 4단계와 하지 않는 일까지 미리 밝혔습니다.</p>
+        <span class="more" style="display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--teal)">자세히 읽기 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq">
   <div class="wrap">
@@ -1040,6 +1074,15 @@ footer.site .disc b{color:#a9bfcc}
           <li><a href="#housing">주거</a></li>
           <li><a href="#company">프리존 법인</a></li>
           <li><a href="#onsite">현지 실사·대행</a></li>
+          <li><a href="#guides">상세 가이드</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>상세 가이드</h4>
+        <ul>
+          <li><a href="guide-visa.html">가족비자·서류 인증</a></li>
+          <li><a href="guide-business.html">프리존 법인·세금</a></li>
+          <li><a href="guide-biz-support.html">현지 실사·대행</a></li>
         </ul>
       </div>
       <div>
