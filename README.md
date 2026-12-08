@@ -8,12 +8,14 @@
 
 ## 문의 폼
 
-`index.html`의 `#enquiryForm`은 [SilentForms](https://silentforms.com)의 `https://silentforms.com/api/submit`
-엔드포인트로 JSON POST를 보냅니다. HTML에는 `accessKey`(해시 문자열)만 들어가고 수신 이메일 주소는
-노출되지 않습니다. 접수된 문의는 키를 발급할 때 확인한 메일함으로 전달됩니다.
+`index.html`의 `#enquiryForm`은 [FlowForm](https://flowform.to)의 `https://flowform.to/e/WwWLJA27862rVqa2`
+엔드포인트로 JSON POST를 보냅니다. 이 주소는 이메일 주소를 감춘 알리아스 엔드포인트로, HTML 소스에는 수신
+이메일 주소가 드러나지 않습니다. 접수된 문의는 알리아스를 인증한 메일함으로 전달됩니다.
 
-- 키 재발급/교체: https://silentforms.com 에서 같은 메일로 새 키 발급 → `index.html`의 `accessKey` 값 교체
-- 스팸 방지: 오프스크린 허니팟 필드 `sf_extra` (값이 채워지면 스팸 처리)
+- 전달 확인: 알리아스 인증 메일은 `forms@flowform.to`에서 오며, 처음 몇 통은 스팸함으로 분류될 수 있습니다.
+- 스팸 방지: 숨김 허니팟 필드 `_gotcha` (값이 채워지면 접수되지 않음)
+- 제목: `_subject` 필드로 `[UAE 가이드 문의] 이름 · 관심분야` 형태로 전달
+- 엔드포인트 재발급: https://flowform.to/alias 에서 같은 메일로 새 알리아스 생성 → `ENDPOINT` 상수 교체
 
 ## 수정할 때
 

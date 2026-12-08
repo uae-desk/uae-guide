@@ -973,28 +973,26 @@ footer.site .disc b{color:#a9bfcc}
       </div>
 
       <form class="enq" id="enquiryForm" novalidate>
-        <input type="hidden" name="accessKey" value="cf0dd90c69bb96c7ba4c8014cedb9ae7b0cbd6cadf9fb034678994ab2a182294">
-        <input type="hidden" name="from_name" value="UAE 정착 가이드 문의폼">
-        <div style="position:absolute;left:-9999px" aria-hidden="true">
-          <input type="text" name="sf_extra" tabindex="-1" autocomplete="off">
+        <div style="display:none" aria-hidden="true">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
         </div>
         <div class="field">
           <label for="name">이름<span class="req">*</span></label>
-          <input type="text" id="name" name="name" placeholder="홍길동" autocomplete="name" required>
+          <input type="text" id="name" name="이름" placeholder="홍길동" autocomplete="name" required>
         </div>
         <div class="field-row">
           <div class="field">
             <label for="contact">연락처<span class="req">*</span></label>
-            <input type="text" id="contact" name="contact" placeholder="이메일 또는 카카오톡 ID" autocomplete="email" required>
+            <input type="text" id="contact" name="연락처" placeholder="이메일 또는 카카오톡 ID" autocomplete="email" required>
           </div>
           <div class="field">
             <label for="phone">전화·WhatsApp</label>
-            <input type="tel" id="phone" name="phone" placeholder="+82 10-0000-0000" autocomplete="tel">
+            <input type="tel" id="phone" name="전화" placeholder="+82 10-0000-0000" autocomplete="tel">
           </div>
         </div>
         <div class="field">
           <label for="interest">관심 분야<span class="req">*</span></label>
-          <select id="interest" name="interest" required>
+          <select id="interest" name="관심분야" required>
             <option value="" selected disabled>선택해 주세요</option>
             <option>가족비자 · 거주</option>
             <option>골든비자</option>
@@ -1007,10 +1005,10 @@ footer.site .disc b{color:#a9bfcc}
         </div>
         <div class="field">
           <label for="message">상황·질문</label>
-          <textarea id="message" name="message" placeholder="예: 3월 중 아부다비 발령 예정, 아이 둘 학교와 4베드 빌라 예산을 함께 보고 싶습니다."></textarea>
+          <textarea id="message" name="상황·질문" placeholder="예: 3월 중 아부다비 발령 예정, 아이 둘 학교와 4베드 빌라 예산을 함께 보고 싶습니다."></textarea>
         </div>
         <label class="consent" for="agree">
-          <input type="checkbox" id="agree" name="agree" required>
+          <input type="checkbox" id="agree" name="개인정보동의" value="동의함" required>
           <span>[필수] 개인정보 수집·이용에 동의합니다. (항목: 이름·연락처·관심 분야 / 목적: 상담 및 파트너 연결 / 보유: 상담 종료 후 6개월)</span>
         </label>
         <button class="btn btn-primary" type="submit">무료 연결 신청하기</button>
@@ -1058,7 +1056,7 @@ footer.site .disc b{color:#a9bfcc}
     <div class="disc">
       <p><b>정보 이용 안내.</b> 이 페이지의 내용은 2026년 12월 기준 공개된 자료를 정리한 것으로, 법률·세무·투자 자문이 아닙니다. 비자 요건, 수수료, 프리존 가격, 임대 시세는 예고 없이 변경되며, 개인 상황에 따라 적용이 달라질 수 있습니다. 계약·신청 전 반드시 해당 기관(ICP·GDRFA·MOFA·ADEK·프리존 당국) 또는 자격을 갖춘 전문가의 최신 안내를 확인하세요.</p>
       <p><b>제휴 고지.</b> 이 페이지를 통해 법인설립·부동산·현지 서비스 상담이 성사될 경우, 운영자는 해당 서비스 제공자로부터 소개 수수료를 받을 수 있습니다. 이용자에게 추가되는 비용은 없으며, 계약 조건은 이용자와 서비스 제공자 간에 직접 결정됩니다.</p>
-      <p><b>개인정보.</b> 문의 폼은 상담 연결 목적으로만 사용하며, 이름·연락처·관심 분야 외의 정보는 수집하지 않습니다. 접수된 내용은 상담 종료 후 6개월 이내 파기합니다. 문의 폼의 전송·보관은 폼 처리 서비스(SilentForms)를 통해 이루어지며, 해당 내용은 운영자의 이메일로만 전달됩니다.</p>
+      <p><b>개인정보.</b> 문의 폼은 상담 연결 목적으로만 사용하며, 이름·연락처·관심 분야 외의 정보는 수집하지 않습니다. 접수된 내용은 상담 종료 후 6개월 이내 파기합니다. 문의 폼의 전송은 폼 전달 서비스(FlowForm)를 거치며, 접수 내용은 운영자의 이메일로만 전달되고 해당 서비스에 별도로 저장되지 않습니다.</p>
       <p style="margin-top:14px;color:#6b8494">© 2026 UAE 정착 가이드 · 이 페이지는 특정 업체의 공식 페이지가 아닙니다.</p>
     </div>
   </div>
@@ -1084,7 +1082,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
   var err=document.getElementById('formErr');
   if(!form) return;
   var btn=form.querySelector('button[type="submit"]');
-  var ENDPOINT='https://silentforms.com/api/submit';
+  var ENDPOINT='https://flowform.to/e/WwWLJA27862rVqa2';
   var LABEL=btn ? btn.textContent : '무료 연결 신청하기';
 
   function setBusy(busy){
@@ -1117,7 +1115,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
 
     var data={};
     new FormData(form).forEach(function(v,k){ data[k]=v; });
-    data.subject = '[UAE 가이드 문의] ' + (data.name||'') + ' · ' + (data.interest||'');
+    data._subject = '[UAE 가이드 문의] ' + (data['이름']||'') + ' · ' + (data['관심분야']||'');
 
     setBusy(true);
     fetch(ENDPOINT, {
@@ -1127,7 +1125,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
     }).then(function(res){
       return res.json().catch(function(){ return {status:'error',message:'서버 응답을 읽지 못했습니다.'}; });
     }).then(function(result){
-      if(result && (result.status==='success' || result.success===true)){
+      if(result && (result.success===true || result.status==='success' || result.ok===true)){
         form.reset();
         setBusy(false);
         ok.classList.add('show');
