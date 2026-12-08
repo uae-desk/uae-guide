@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator — Rate to Salary and Back | World Pay Desk</title>
+<meta name="description" content="Turn an hourly or day rate into a real annual income, or work out the rate you must charge to take home a target salary. Billable hours, unbillable time, expenses and tax included.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="World Pay Desk">
+<meta property="og:title" content="Freelance Hourly Rate Calculator">
+<meta property="og:description" content="Rate to income, income to rate — with the unbillable hours and costs most rate calculators leave out.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance Hourly Rate Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Converts hourly and day rates into annual take-home income and back, including billable hours, expenses and tax.","inLanguage":"en"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">WP</span><span>World Pay Desk<small>Pay, tax &amp; wealth tools</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="salary-calculator.html">Take-home pay</a>
+      <a href="fire-calculator.html">Compound &amp; FIRE</a>
+      <a href="freelancer-rate-calculator.html" aria-current="page">Freelance rate</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">World Pay Desk</a><span>/</span>Freelance rate calculator</div>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Rate ⇄ salary · billable hours · expenses · tax</span>
+    <h1>What your hourly rate really earns</h1>
+    <p>A rate is not a salary. Between the two sit unbillable hours, holiday weeks, software, insurance and tax. This calculator converts in both directions and shows the hours behind the number.</p>
+    <div class="updated"><span>Works in any currency</span><span>Nothing uploaded</span></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-panel" id="rateForm" autocomplete="off">
+        <h2>Your numbers</h2>
+
+        <div class="field">
+          <label>What do you want to work out?</label>
+          <div class="segmented" role="group" aria-label="Calculation direction">
+            <button type="button" data-mode="rate" aria-pressed="true">Rate → income</button>
+            <button type="button" data-mode="income" aria-pressed="false">Income → rate</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="USD">USD — US dollar</option>
+            <option value="GBP">GBP — pound sterling</option>
+            <option value="EUR">EUR — euro</option>
+            <option value="AED">AED — UAE dirham</option>
+            <option value="CAD">CAD — Canadian dollar</option>
+            <option value="AUD">AUD — Australian dollar</option>
+            <option value="SGD">SGD — Singapore dollar</option>
+          </select>
+        </div>
+
+        <div class="field" id="rateField">
+          <label for="hourly">Your hourly rate</label>
+          <input type="number" id="hourly" value="60" min="0" step="5" inputmode="decimal">
+        </div>
+
+        <div class="field" id="targetField" hidden>
+          <label for="targetNet">Take-home you want a year</label>
+          <input type="number" id="targetNet" value="60000" min="0" step="1000" inputmode="decimal">
+          <span class="hint">After business costs and tax, in your pocket.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="hoursPerDay">Billable hours a day</label>
+            <input type="number" id="hoursPerDay" value="6" min="0" max="16" step="0.5" inputmode="decimal">
+            <span class="hint">Not the hours you sit at the desk.</span>
+          </div>
+          <div class="field">
+            <label for="daysPerWeek">Days a week</label>
+            <input type="number" id="daysPerWeek" value="5" min="0" max="7" step="1" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="weeksOff">Weeks off a year</label>
+          <input type="number" id="weeksOff" value="6" min="0" max="51" step="1" inputmode="numeric">
+          <span class="hint">Holidays, sick days and quiet weeks. A salaried job gives 4-6 weeks; freelancing should not give less.</span>
+        </div>
+
+        <details class="advanced" open>
+          <summary>Costs and tax</summary>
+          <div class="inner">
+            <div class="field">
+              <label for="expenses">Business costs a year</label>
+              <input type="number" id="expenses" value="6000" min="0" step="500" inputmode="decimal">
+              <span class="hint">Software, equipment, insurance, accounting, coworking, professional bodies, payment fees.</span>
+            </div>
+            <div class="field">
+              <label for="taxRate">Average tax on profit (%)</label>
+              <input type="number" id="taxRate" value="25" min="0" max="70" step="1" inputmode="decimal">
+              <span class="hint">Income tax plus self-employed social contributions, as a single average rate. Use the <a href="salary-calculator.html">take-home calculator</a> to find that rate for your country.</span>
+            </div>
+          </div>
+        </details>
+
+        <p class="disclaimer" style="margin-top:18px">Calculated in your browser. No accounts, no upload, no tracking.</p>
+      </form>
+
+      <div aria-live="polite">
+        <div class="stat-card">
+          <div class="label" id="headlineLabel">Take-home from this rate</div>
+          <div class="big" id="headline">—</div>
+          <div class="sub" id="headlineSub"></div>
+        </div>
+        <div class="figures" style="margin-top:14px">
+          <div class="fig"><span>Billable hours a year</span><strong id="figHours">—</strong><em id="figHoursNote"></em></div>
+          <div class="fig"><span>Revenue from clients</span><strong id="figRevenue">—</strong><em id="figRevenueNote"></em></div>
+          <div class="fig"><span>Business costs</span><strong id="figExpenses">—</strong><em id="figExpensesNote"></em></div>
+          <div class="fig"><span>Tax on profit</span><strong id="figTax">—</strong><em id="figTaxNote"></em></div>
+          <div class="fig"><span>Day rate</span><strong id="figDay">—</strong><em id="figDayNote"></em></div>
+          <div class="fig"><span>Net per billable hour</span><strong id="figIdle">—</strong><em id="figIdleNote"></em></div>
+        </div>
+        <p class="field-note" id="utilisation" style="margin-top:10px"></p>
+      </div>
+    </div>
+    <p class="callout teal" id="netLine" style="margin-top:22px"></p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="kicker">Rate ladder</p>
+      <h2>The same hours at different rates</h2>
+      <p>Your row is highlighted. This is why a rate that sounds high can still leave a thin year.</p>
+    </div>
+    <div class="table-wrap tight">
+      <table>
+        <thead>
+          <tr><th class="num">Hourly</th><th class="num">Day rate</th><th class="num">Annual revenue</th><th class="num">Take-home</th><th class="num">Monthly</th></tr>
+        </thead>
+        <tbody id="ladderRows"></tbody>
+      </table>
+    </div>
+    <p class="field-note">Take-home here is after business costs and your average tax rate, before any pension or savings you choose to make.</p>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap prose">
+    <h2>The two mistakes behind most bad rates</h2>
+    <p><strong>Mistake one: dividing a salary by 2,080 hours.</strong> A salaried employee is paid for 52 weeks of availability, including paid holiday and sick leave, and the employer pays for software, equipment, insurance and half the social security. Billing 2,080 hours a year is impossible: nobody sells 40 hours a week, every week, for a year. A realistic freelance year is 1,200-1,500 billable hours once you subtract holiday, sickness, sales, admin, learning and the gaps between projects.</p>
+    <p><strong>Mistake two: forgetting that the rate pays the business, not the person.</strong> Revenue covers costs first, then tax, and what is left is your income. On a 60 an hour rate with 1,380 billable hours, revenue is 82,800; after 6,000 of costs and 25% tax, you keep about 57,600 — an effective 41.74 for every hour actually billed, and less for every hour worked.</p>
+    <div class="formula">billable hours   = hours a day × days a week × (52 − weeks off)
+revenue          = hourly rate × billable hours
+profit           = revenue − business costs
+take-home        = profit − (profit × tax rate)
+required rate    = (target take-home ÷ (1 − tax rate) + costs) ÷ billable hours</div>
+
+    <h3>What a salaried job has to pay to match</h3>
+    <p>To compare an offer with freelancing, gross up the freelance take-home for the things an employer adds: paid leave, employer social contributions (7.65% in the US, 15% in the UK above the threshold, about 21% in Germany), pension contributions and equipment. A rough rule for most rich countries is that a job's total cost is 1.2-1.35 times the salary, and the salary itself has to cover the holiday and benefits you now fund yourself. If freelancing nets 57,600 with no pension and no paid leave, a salaried package of 75,000-85,000 is often the better economic deal — and the worse one for autonomy.</p>
+
+    <h3>Rates by market, roughly</h3>
+    <p>Benchmarks are noisy, but the ordering is stable. US and Swiss clients pay most: 75-150 an hour for mid-level software, design and marketing. UK, Canadian, Australian and Singapore clients cluster at 45-100. Gulf markets pay well for specialist work but compress for generalist services; Indian, Philippine and Eastern European markets clear at 15-45 for the same output sold locally. The arbitrage that matters is not where you live but where your client is — and whether you can charge the client's market rate rather than your own.</p>
+
+    <h2>Questions people ask</h2>
+    <div class="faq">
+      <details>
+        <summary>How many billable hours should I assume?</summary>
+        <div class="answer"><p>For full-time freelancing, 1,200-1,500 a year is realistic and 1,500 is already ambitious. That is 5-6 billable hours on 230 working days. If you are building a business, doing your own marketing or learning a new skill, 900-1,100 is honest. Setting the number too high is the single most common reason freelancers underprice.</p></div>
+      </details>
+      <details>
+        <summary>Should the hourly rate include tax?</summary>
+        <div class="answer"><p>Yes, mechanically: the client pays the rate, you keep what is left after costs and tax. Some freelancers quote "rate plus VAT" or "plus GST", which is separate — sales tax is collected on behalf of the state and is not income. This calculator works on pre-sales-tax revenue.</p></div>
+      </details>
+      <details>
+        <summary>What about pension and insurance?</summary>
+        <div class="answer"><p>They are part of the gap between revenue and take-home, so either add them to business costs or treat the take-home figure as money you must still divide between living and saving. A common rule: put 15-20% of profit aside for retirement before you spend anything.</p></div>
+      </details>
+      <details>
+        <summary>Is a day rate just the hourly rate times eight?</summary>
+        <div class="answer"><p>Only if you bill eight productive hours, which most days do not contain. This calculator uses your billable hours a day (default six). Day rates are also a pricing device: clients accept a day rate more readily than an hourly one, and it protects you when a task takes less time than expected.</p></div>
+      </details>
+      <details>
+        <summary>How do I go from a salary to a rate?</summary>
+        <div class="answer"><p>Take the salary, add the employer's contributions and the value of benefits, add your business costs, divide by realistic billable hours, and gross up for tax. On 70,000 a year with 25% average tax, 1,380 billable hours and 6,000 of costs, the rate is about 74 an hour. That is the number to hold in a negotiation, not the 34 an hour that 70,000 ÷ 2,080 produces.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><span class="brand-mark">WP</span>World Pay Desk</div>
+      <p class="footer-note">Free calculators for pay, tax and long-term money, built from published 2026 rate tables. No sign-up, no tracking, no data leaves your browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="salary-calculator.html">Take-home pay comparison</a></li>
+        <li><a href="fire-calculator.html">Compound interest &amp; FIRE</a></li>
+        <li><a href="freelancer-rate-calculator.html">Freelance rate calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About &amp; method</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://uae-desk.github.io/uae-tools/">UAE Tools Desk</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span data-year>2026</span> World Pay Desk. Estimates only — not tax, legal or investment advice.</span>
+    <span>Rates: tax year 2026 · FX: 2026-12-08</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/freelance-engine.js"></script>
+<script src="assets/freelance-ui.js"></script>
+</body>
+</html>

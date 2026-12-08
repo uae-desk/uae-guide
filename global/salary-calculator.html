@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take-Home Pay Calculator 2026 — Compare Net Salary in 7 Countries | World Pay Desk</title>
+<meta name="description" content="Enter one salary and see what you actually keep in the United States, United Kingdom, Canada, Australia, Singapore, Germany and the UAE. 2026 tax rates, social contributions and effective rates, calculated in your browser.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/global/salary-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="World Pay Desk">
+<meta property="og:title" content="Take-Home Pay Calculator 2026 — 7 countries, one salary">
+<meta property="og:description" content="What a salary is really worth in the US, UK, Canada, Australia, Singapore, Germany and the UAE, on 2026 rates.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/global/salary-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Take-Home Pay Calculator 2026","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://uae-desk.github.io/uae-guide/global/salary-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compares net salary in seven countries on 2026 tax rates.","inLanguage":"en"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is take-home pay calculated?","acceptedAnswer":{"@type":"Answer","text":"Gross salary minus income tax and employee social contributions (National Insurance, FICA, CPP and EI, CPF, German social insurance). Each country's 2026 rate table is applied band by band, with standard allowances and credits, then the net is converted at reference exchange rates for comparison."}},
+{"@type":"Question","name":"Which country has the highest take-home pay?","acceptedAnswer":{"@type":"Answer","text":"For the same gross salary the UAE keeps the most because it levies no personal income tax on salaries. Singapore and the United States are usually next, depending on income and filing status; Germany, Belgium-style western European systems and Canada's Ontario combination take the largest share."}},
+{"@type":"Question","name":"Does the calculator include state or provincial tax?","acceptedAnswer":{"@type":"Answer","text":"Canada is calculated for Ontario including the provincial tax, surtax and health premium. The United States figure is federal only: state income tax ranges from 0% to about 13.3% and is not included."}},
+{"@type":"Question","name":"Are the exchange rates live?","acceptedAnswer":{"@type":"Answer","text":"No. The comparison uses reference rates dated 2026-12-08, shown under the inputs, so that a page can be cached and audited. Your bank's rate will differ by a fraction of a percent."}},
+{"@type":"Question","name":"Is this tax advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate built from published 2026 rate tables for a single person in straightforward employment. Deductions, reliefs, benefits and local rules can change the result; confirm with the revenue authority or an accountant before acting."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">WP</span><span>World Pay Desk<small>Pay, tax &amp; wealth tools</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="salary-calculator.html" aria-current="page">Take-home pay</a>
+      <a href="fire-calculator.html">Compound &amp; FIRE</a>
+      <a href="freelancer-rate-calculator.html">Freelance rate</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">World Pay Desk</a><span>/</span>Take-home pay calculator</div>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">2026 rates · 7 countries · nothing uploaded</span>
+    <h1>What a salary is actually worth, country by country</h1>
+    <p>One gross salary in, seven take-home figures out. Every band, allowance and contribution comes from the 2026 statute or the revenue authority's own table, and the sources are printed under each country.</p>
+    <div class="updated"><span>Rates: tax year 2026 (Australia FY 2026-27, UK 2026-27)</span><span>FX: reference rates of 2026-12-08</span><span>Calculated in your browser</span></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-panel" id="salaryForm" autocomplete="off">
+        <h2>Your salary</h2>
+
+        <div class="field">
+          <label for="salary">Gross annual salary</label>
+          <input type="number" id="salary" name="salary" value="100000" min="0" step="1000" inputmode="decimal">
+          <div class="chips">
+            <button type="button" class="chip" data-quick="40000">40k</button>
+            <button type="button" class="chip" data-quick="60000">60k</button>
+            <button type="button" class="chip" data-quick="80000">80k</button>
+            <button type="button" class="chip" data-quick="100000">100k</button>
+            <button type="button" class="chip" data-quick="150000">150k</button>
+            <button type="button" class="chip" data-quick="250000">250k</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency" name="currency">
+            <option value="USD">USD — US dollar</option>
+            <option value="GBP">GBP — pound sterling</option>
+            <option value="EUR">EUR — euro</option>
+            <option value="AED">AED — UAE dirham</option>
+            <option value="CAD">CAD — Canadian dollar</option>
+            <option value="AUD">AUD — Australian dollar</option>
+            <option value="SGD">SGD — Singapore dollar</option>
+          </select>
+          <span class="hint">The salary is converted into each country's own currency, taxed there, then converted back so the seven figures are comparable.</span>
+        </div>
+
+        <details class="advanced">
+          <summary>Household and residence options</summary>
+          <div class="inner">
+            <div class="field">
+              <label for="usStatus">United States — filing status</label>
+              <select id="usStatus">
+                <option value="single">Single</option>
+                <option value="mfj">Married filing jointly</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="us401k">United States — pre-tax 401(k) contribution (% of salary)</label>
+              <input type="number" id="us401k" value="0" min="0" max="100" step="1" inputmode="numeric">
+              <span class="hint">Lowers federal income tax, not FICA. The money stays yours and is counted apart from take-home pay.</span>
+            </div>
+            <div class="field">
+              <label for="ukRegion">United Kingdom — where you pay tax</label>
+              <select id="ukRegion">
+                <option value="ewni">England, Wales &amp; Northern Ireland</option>
+                <option value="scotland">Scotland (five-band scale)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sgStatus">Singapore — residency</label>
+              <select id="sgStatus">
+                <option value="resident">Citizen or PR (CPF applies)</option>
+                <option value="foreigner">Foreign employee (no CPF)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="deChildren">Germany — children</label>
+              <select id="deChildren">
+                <option value="no">No children (long-term care 2.4%)</option>
+                <option value="yes">With children (long-term care 1.8%)</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <p class="disclaimer" style="margin-top:18px">Your numbers never leave this page: the calculation runs in your browser and nothing is sent or stored.</p>
+      </form>
+
+      <div aria-live="polite">
+        <div class="stat-card">
+          <div class="label">Highest take-home</div>
+          <div class="big" id="bestNet">—</div>
+          <div class="sub"><span id="bestCountry"></span> — <span id="bestSub"></span></div>
+        </div>
+        <div class="stat-card lite" style="margin-top:12px">
+          <div class="label">Gap between the best and the worst</div>
+          <div class="big" id="spread">—</div>
+          <div class="sub" id="spreadSub"></div>
+        </div>
+        <p class="src" id="grossLine"></p>
+        <p class="field-note">The same gross salary, taxed under each country's own rules. Family status, deductions and local taxes not shown can move these figures by several thousand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="kicker">Where the money goes</p>
+      <h2>Take-home, income tax and social contributions at a glance</h2>
+      <p>Each bar is the same gross salary. The green part is what lands in your account.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="legend">
+      <span><i class="seg net" style="background:#128a7d"></i>Take-home</span>
+      <span><i class="seg tax" style="background:#c99445"></i>Income tax</span>
+      <span><i class="seg soc" style="background:#8a6a9c"></i>Social contributions</span>
+      <span><i class="seg ret" style="background:#b9c4c9"></i>Retirement contribution</span>
+    </div>
+    <p class="callout teal" id="takeaway" style="margin-top:22px"></p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="kicker">The numbers</p>
+      <h2>Full comparison</h2>
+      <p>Sorted by take-home pay in your chosen currency. Sorting by local currency would tell you something different: salaries and living costs are local.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Country</th><th class="num">Gross</th><th class="num">Income tax</th>
+            <th class="num">Social</th><th class="num">Take-home</th><th class="num">In <span id="baseLabel">USD</span></th><th class="num">Effective</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <p class="field-note">Effective rate = (income tax + employee social contributions) ÷ gross salary. The marginal rate in each country card is what the next 1,000 of salary costs.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="kicker">Country by country</p>
+      <h2>The working behind each figure</h2>
+      <p>Open a country to see every deduction, the employer's side, the assumptions and the source of the rate table.</p>
+    </div>
+    <div id="cards"></div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap prose">
+    <h2>How one salary becomes seven numbers</h2>
+    <p>The comparison is deliberately mechanical. Your salary is converted into each country's currency at a reference rate, the country's own rate table is applied band by band, standard allowances and credits are subtracted, and the result is converted back. Three things make the difference between countries:</p>
+    <ul>
+      <li><strong>The rate scale.</strong> The United States, the United Kingdom, Australia and Singapore climb in steps that leave the first slice of income at zero or close to it. Germany's scale is a smooth curve with no steps at all, standing at 14% at the bottom and 42% from about €69,900.</li>
+      <li><strong>What counts as a social contribution.</strong> The UK takes 8% of the band between £12,570 and £50,270 as National Insurance. Canada takes 5.95% of pensionable earnings plus a second tier, and 1.63% for Employment Insurance. Germany takes 20.1% of salary between insurance ceilings for pension, health, care and unemployment. Australia takes nothing directly but charges a 2% Medicare levy. Singapore takes 20% — into your own CPF account, which is savings rather than tax, but it is not cash this month.</li>
+      <li><strong>The top of the scale.</strong> Germany's 42% starts at €69,879 and 45% at €277,826. The UK's 45% starts at £125,140 with the personal allowance already gone. The United States reaches 37% only above $640,600 for a single filer, which is why a $100,000 salary there is taxed far more lightly than the top rate suggests.</li>
+    </ul>
+
+    <h3>Where the comparison is exact, and where it is an estimate</h3>
+    <p>Income tax and employee contributions are computed from the published tables, so they match a payslip to the pound or dollar for a straightforward employee. What is not modelled, and what it is worth:</p>
+    <ul>
+      <li><strong>United States:</strong> state and city income tax (0% to 13.3%), itemised deductions, 401(k) limits, health insurance premiums. Add roughly 5% for a mid-tax state.</li>
+      <li><strong>United Kingdom:</strong> pension contributions, student loan repayments, the marriage allowance, company benefits. Salary sacrifice can save 8-12 percentage points at the margin.</li>
+      <li><strong>Canada:</strong> provinces other than Ontario, the Canada Employment Amount, union dues, RRSP deductions. Quebec adds QPP and QPIP and reduces the federal tax by an abatement.</li>
+      <li><strong>Australia:</strong> HELP/HECS repayments, the Medicare levy surcharge without private cover, salary sacrificing into super.</li>
+      <li><strong>Singapore:</strong> personal reliefs (earned income, spouse, child, parent) can cut the tax by a few thousand, and CPF rates fall with age above 55.</li>
+      <li><strong>Germany:</strong> church tax (8-9% of income tax), the actual top-up rate of your health fund, and the precise deductibility of insurance premiums.</li>
+      <li><strong>UAE:</strong> nothing to deduct, but gratuity is deferred money and free-zone schemes differ.</li>
+    </ul>
+
+    <h2>Reading the result properly</h2>
+    <p>A higher take-home figure is not automatically a higher standard of living. The comparison answers one narrow question — how much of a gross salary survives tax and social insurance — and it is the question people ask first when they consider a move. Three corrections are worth making before you decide anything:</p>
+    <ol>
+      <li><strong>Cost of living.</strong> A salary that keeps 78% in Dubai and 65% in Toronto buys different amounts of housing, schooling and groceries. Compare rent for the same size home in the same kind of neighbourhood.</li>
+      <li><strong>What the contributions buy.</strong> German social insurance pays for health care that would cost a US family $15,000-$25,000 a year in premiums. UK National Insurance funds a state pension. Singapore's CPF is your own savings, including for housing. The lowest deduction is not always the best deal.</li>
+      <li><strong>Deferred pay.</strong> Australian superannuation at 12%, UAE gratuity, and US employer 401(k) matches are real money that does not appear in take-home pay. Each country card shows the employer's side for that reason.</li>
+    </ol>
+
+    <h2>Questions people ask</h2>
+    <div class="faq">
+      <details>
+        <summary>Why is the UAE so far ahead?</summary>
+        <div class="answer"><p>Because there is no personal income tax on salaries in the UAE, and expatriate employees pay no social insurance. A salary of AED 300,000 is AED 300,000 before any voluntary deductions. The trade-off is that nothing is contributed to a state pension or unemployment scheme on your behalf: end-of-service gratuity (21 days of basic pay a year for the first five years) is the only statutory provision, and it is paid when you leave.</p></div>
+      </details>
+      <details>
+        <summary>Is Singapore really that low?</summary>
+        <div class="answer"><p>Singapore's income tax is low — a S$120,000 salary pays about S$7,950 — but the 20% CPF contribution is withheld from pay. For a citizen or PR that money is not lost: it funds retirement, housing and healthcare in your own accounts. For a foreign employee on an Employment Pass there is no CPF at all, which is why the residency switch changes the figure by about S$19,000.</p></div>
+      </details>
+      <details>
+        <summary>What about the 60% marginal rate in the UK?</summary>
+        <div class="answer"><p>Between £100,000 and £125,140 the personal allowance is withdrawn at £1 for every £2 earned, which adds 20 percentage points on top of the 40% higher rate. Add 2% National Insurance and the marginal rate is 62%. A pension contribution in that band is unusually valuable.</p></div>
+      </details>
+      <details>
+        <summary>Why does the United States look better at $100,000 than at $300,000?</summary>
+        <div class="answer"><p>Because the federal scale is wide: 22% runs to $105,700 of taxable income and 24% to $201,775. The headline 37% only appears above $640,600 for a single filer. The US figures also exclude state tax, which is where high earners in California or New York feel the difference.</p></div>
+      </details>
+      <details>
+        <summary>Can I compare two salaries in different countries?</summary>
+        <div class="answer"><p>Yes — the cleanest way is to enter each salary separately and note the take-home in a common currency both times. The gap between them is the amount a move has to justify in living costs. Keep the two runs' FX date in mind: the conversion uses the reference rates dated at the top of the page.</p></div>
+      </details>
+      <details>
+        <summary>Why is Germany's tax not a simple percentage?</summary>
+        <div class="answer"><p>Germany's §32a tariff is a formula, not a table: two curved progression zones run from 14% to 42%, then flat 42% to €277,825 and 45% above. On a €60,000 salary the income tax is about €9,100 after social contributions are deducted from taxable income — an average rate of 15%, not 42%.</p></div>
+      </details>
+      <details>
+        <summary>Do these figures include employer contributions?</summary>
+        <div class="answer"><p>They are shown separately in each country card, because they are part of what a job costs and sometimes part of what you get. UK employer National Insurance is 15% above £5,000, US employer FICA is 7.65%, Australian superannuation is 12%, and German employers pay roughly the same social insurance as the employee.</p></div>
+      </details>
+      <details>
+        <summary>How current are the rates?</summary>
+        <div class="answer"><p>They are the rates in force for the 2026 tax year: US IRS Rev. Proc. 2025-32, UK 2026-27 thresholds published by HMRC, CRA and Ontario 2026 tables, ATO 2026-27 resident rates, IRAS YA 2026, and the German 2026 tariff and social insurance figures. Each card links to the source so you can check the one that matters to you.</p></div>
+      </details>
+    </div>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>United States — IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction); IRS Publication 15 (2026) for FICA and the $184,500 wage base.</li>
+      <li>United Kingdom — GOV.UK, Rates and thresholds for employers 2026 to 2027; personal allowance and basic rate limit fixed to 2027-28.</li>
+      <li>Canada — Canada Revenue Agency, current year tax rates 2026; T4032-ON payroll tables for Ontario, CPP, CPP2 and EI.</li>
+      <li>Australia — ATO, tax rates for Australian residents 2026-27; Medicare levy and low income tax offset.</li>
+      <li>Singapore — IRAS, individual income tax rates from YA 2024; CPF Board contribution rates from 1 January 2026.</li>
+      <li>Germany — §32a EStG tariff 2026; Sozialversicherungsrechengrößen-Verordnung 2026.</li>
+      <li>United Arab Emirates — Federal Decree-Law No. 33 of 2021 (end-of-service gratuity); no personal income tax on salaries.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><span class="brand-mark">WP</span>World Pay Desk</div>
+      <p class="footer-note">Free calculators for pay, tax and long-term money, built from published 2026 rate tables. No sign-up, no tracking, no data leaves your browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="salary-calculator.html">Take-home pay comparison</a></li>
+        <li><a href="fire-calculator.html">Compound interest &amp; FIRE</a></li>
+        <li><a href="freelancer-rate-calculator.html">Freelance rate calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About &amp; method</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://uae-desk.github.io/uae-tools/">UAE Tools Desk</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span data-year>2026</span> World Pay Desk. Estimates only — not tax, legal or investment advice.</span>
+    <span>Rates: tax year 2026 · FX: 2026-12-08</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/tax-engine.js"></script>
+<script src="assets/tax-ui.js"></script>
+</body>
+</html>

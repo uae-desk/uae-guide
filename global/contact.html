@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Report a Rate or a Calculation | World Pay Desk</title>
+<meta name="description" content="Report an out-of-date rate, a broken page or a calculation that looks wrong, or suggest a calculator for World Pay Desk. Reports are tracked publicly so corrections are visible.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/global/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="World Pay Desk">
+<meta property="og:title" content="Contact — World Pay Desk">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/global/contact.html">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">WP</span><span>World Pay Desk<small>Pay, tax &amp; wealth tools</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="salary-calculator.html">Take-home pay</a>
+      <a href="fire-calculator.html">Compound &amp; FIRE</a>
+      <a href="freelancer-rate-calculator.html">Freelance rate</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">World Pay Desk</a><span>/</span>Contact</div>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>Report a rate, a bug or an idea</h1>
+    <p>The most useful message you can send is a correction: a rate that changed, a threshold that moved, a calculation that gives a figure you know is wrong. Include the source you are relying on and it will be fixed.</p>
+    <div class="updated"><span>No account needed to read reports</span><span>Corrections are made in public</span></div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-panel" id="contact-form">
+        <h2>Send a message</h2>
+
+        <div class="field">
+          <label for="topic">What is it about?</label>
+          <select id="topic" name="topic">
+            <option value="rate">A rate or threshold is out of date</option>
+            <option value="calc">A calculation looks wrong</option>
+            <option value="tool">Suggestion for a new calculator</option>
+            <option value="broken">A page or link is broken</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="page">Page (optional)</label>
+          <input type="text" id="page" name="page" placeholder="e.g. salary-calculator.html">
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" placeholder="What did you see, and what should it say instead? If you have a source — a link to the authority's page — include it."></textarea>
+          <span class="hint">Please do not include personal details such as your name, salary, ID number, employer or documents. They are not needed to fix a rate.</span>
+        </div>
+
+        <p class="disclaimer" style="margin-bottom:14px">Your message opens as a public request on the site's tracker. It needs a free GitHub account to submit, and it will be visible to anyone.</p>
+
+        <button class="btn btn-primary" type="submit" style="width:100%">Continue on GitHub</button>
+        <p class="disclaimer" id="form-status" aria-live="polite" style="margin-top:12px"></p>
+      </form>
+
+      <div>
+        <div class="calc-panel">
+          <h3>Why a public tracker instead of an email address</h3>
+          <p style="color:var(--ink-2);font-size:.95rem">A published email address on a small site is harvested by spam within weeks, and a message that lands in an inbox nobody checks is worse than no route at all. A tracker keeps every report, its date and its fix in one place — which also means the next person who needs that correction can see it.</p>
+          <p style="color:var(--ink-2);font-size:.95rem;margin-top:12px">If a report needs a private reply, say so in the message without including the sensitive part; a way to continue privately will be arranged.</p>
+        </div>
+        <div class="calc-panel" style="margin-top:16px">
+          <h3>Where to go instead, for an actual tax question</h3>
+          <ul class="checks">
+            <li><span class="mark na">1</span><span><strong>United States:</strong> IRS.gov, or a licensed CPA or enrolled agent.</span></li>
+            <li><span class="mark na">2</span><span><strong>United Kingdom:</strong> GOV.UK, or a chartered accountant; HMRC for a personal tax account.</span></li>
+            <li><span class="mark na">3</span><span><strong>Canada:</strong> Canada Revenue Agency, or a CPA.</span></li>
+            <li><span class="mark na">4</span><span><strong>Australia:</strong> ATO, or a registered tax agent.</span></li>
+            <li><span class="mark na">5</span><span><strong>Singapore:</strong> IRAS; <strong>Germany:</strong> a Steuerberater; <strong>UAE:</strong> the Ministry of Finance or MOHRE for employment matters.</span></li>
+          </ul>
+          <p class="disclaimer" style="margin-top:12px">This site cannot act on your behalf with an employer or an authority, and does not offer tax filing, representation or consultancy services.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><span class="brand-mark">WP</span>World Pay Desk</div>
+      <p class="footer-note">Free calculators for pay, tax and long-term money, built from published 2026 rate tables. No sign-up, no tracking, no data leaves your browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="salary-calculator.html">Take-home pay comparison</a></li>
+        <li><a href="fire-calculator.html">Compound interest &amp; FIRE</a></li>
+        <li><a href="freelancer-rate-calculator.html">Freelance rate calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About &amp; method</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://uae-desk.github.io/uae-tools/">UAE Tools Desk</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span data-year>2026</span> World Pay Desk. Estimates only — not tax, legal or investment advice.</span>
+    <span>Rates: tax year 2026 · FX: 2026-12-08</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/contact.js"></script>
+</body>
+</html>

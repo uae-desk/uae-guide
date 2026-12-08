@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest &amp; FIRE Calculator — Dividends Reinvested, Inflation Adjusted | World Pay Desk</title>
+<meta name="description" content="Project an index-fund portfolio year by year: contributions, reinvested S&amp;P 500 dividends, real inflation-adjusted value, your FIRE number and the age it arrives. Free, in your browser.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/global/fire-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="World Pay Desk">
+<meta property="og:title" content="Compound Interest &amp; FIRE Calculator">
+<meta property="og:description" content="Contributions, reinvested dividends, inflation and a 4% withdrawal rate — one year-by-year projection.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/global/fire-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest and FIRE Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://uae-desk.github.io/uae-guide/global/fire-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Year-by-year compound growth with dividend reinvestment, inflation and a financial-independence target.","inLanguage":"en"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">WP</span><span>World Pay Desk<small>Pay, tax &amp; wealth tools</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="salary-calculator.html">Take-home pay</a>
+      <a href="fire-calculator.html" aria-current="page">Compound &amp; FIRE</a>
+      <a href="freelancer-rate-calculator.html">Freelance rate</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">World Pay Desk</a><span>/</span>Compound &amp; FIRE calculator</div>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Dividends reinvested · inflation adjusted · year by year</span>
+    <h1>What your monthly saving becomes</h1>
+    <p>One projection, three questions answered: how much the portfolio holds in twenty years, what that is worth in today's money, and when it can pay your living costs at a sustainable withdrawal rate.</p>
+    <div class="updated"><span>Defaults: 8% nominal return, 1.3% dividend yield, 2.5% inflation, 4% withdrawal</span><span>Calculated in your browser</span></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-panel" id="fireForm" autocomplete="off">
+        <h2>Your assumptions</h2>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="USD">USD — US dollar</option>
+            <option value="EUR">EUR — euro</option>
+            <option value="GBP">GBP — pound sterling</option>
+            <option value="AED">AED — UAE dirham</option>
+            <option value="CAD">CAD — Canadian dollar</option>
+            <option value="AUD">AUD — Australian dollar</option>
+            <option value="SGD">SGD — Singapore dollar</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="initial">Already invested</label>
+            <input type="number" id="initial" value="10000" min="0" step="1000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="monthly">Added each month</label>
+            <input type="number" id="monthly" value="500" min="0" step="50" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="years">Years to project</label>
+          <input type="number" id="years" value="20" min="1" max="60" step="1" inputmode="numeric">
+          <div class="chips">
+            <button type="button" class="chip" data-years="10">10 years</button>
+            <button type="button" class="chip" data-years="20">20 years</button>
+            <button type="button" class="chip" data-years="30">30 years</button>
+            <button type="button" class="chip" data-years="40">40 years</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="returnRate">Annual total return (%)</label>
+            <input type="number" id="returnRate" value="8" min="0" max="20" step="0.1" inputmode="decimal">
+            <span class="hint">Price growth plus dividends, before inflation.</span>
+          </div>
+          <div class="field">
+            <label for="inflation">Inflation (%)</label>
+            <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.1" inputmode="decimal">
+          </div>
+        </div>
+
+        <details class="advanced">
+          <summary>Dividends, pay rises and the FIRE target</summary>
+          <div class="inner">
+            <div class="field">
+              <label for="dividendYield">Dividend yield, part of the return (%)</label>
+              <input type="number" id="dividendYield" value="1.3" min="0" max="10" step="0.1" inputmode="decimal">
+              <span class="hint">The S&amp;P 500 yields about 1.3%. It is not extra return — it is the slice of the total return paid as cash and reinvested here.</span>
+            </div>
+            <div class="field">
+              <label for="contributionGrowth">Annual pay rise applied to the monthly amount (%)</label>
+              <input type="number" id="contributionGrowth" value="2" min="0" max="20" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="annualSpend">Spending you want covered, today's money</label>
+                <input type="number" id="annualSpend" value="40000" min="0" step="1000" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="withdrawalRate">Withdrawal rate (%)</label>
+                <input type="number" id="withdrawalRate" value="4" min="1" max="12" step="0.1" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="currentAge">Your age now</label>
+              <input type="number" id="currentAge" value="35" min="0" max="99" step="1" inputmode="numeric">
+            </div>
+          </div>
+        </details>
+
+        <p class="disclaimer" style="margin-top:18px">Nothing you type leaves the page. Returns are assumptions, not promises.</p>
+      </form>
+
+      <div aria-live="polite">
+        <div class="stat-card">
+          <div class="label">Projected balance</div>
+          <div class="big" id="fvNominal">—</div>
+          <div class="sub"><span id="fvReal"></span> · <span id="fvSub"></span></div>
+        </div>
+        <div class="stat-card lite" style="margin-top:12px">
+          <div class="label">Financial independence</div>
+          <div class="big" id="fireAge">—</div>
+          <div class="sub" id="fireSub"></div>
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+          <p class="field-note" id="progressText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="kicker">The path</p>
+      <h2>Balance, real value and money paid in</h2>
+      <p>The gap between the grey line and the navy one is compounding. The teal line is what the same balance buys in today's money.</p>
+    </div>
+    <div class="chart-box" id="chart"></div>
+    <div class="figures">
+      <div class="fig"><span>You pay in</span><strong id="figContributed">—</strong><em id="figContributedNote"></em></div>
+      <div class="fig"><span>Investment growth</span><strong id="figGrowth">—</strong><em id="figGrowthNote"></em></div>
+      <div class="fig"><span>FIRE number</span><strong id="figTarget">—</strong><em id="figTargetNote"></em></div>
+      <div class="fig"><span>Sustainable income</span><strong id="figIncome">—</strong><em id="figIncomeNote"></em></div>
+    </div>
+    <p class="field-note" id="splitNote" style="margin-top:14px"></p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="kicker">Year by year</p>
+      <h2>Every year of the projection</h2>
+      <p>Read the last column as the monthly income the balance could pay at your withdrawal rate, before tax.</p>
+    </div>
+    <div class="table-wrap tight scroll-y">
+      <table>
+        <thead>
+          <tr><th class="num">Year</th><th class="num">Paid in</th><th class="num">Growth</th><th class="num">Balance</th><th class="num">In today's money</th><th class="num">Monthly income</th></tr>
+        </thead>
+        <tbody id="yearRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap prose">
+    <h2>How the projection is built</h2>
+    <p>Each month the balance grows by one month of the annual return, then the contribution is added. Contributions rise once a year by your pay-rise figure, because savers usually earn more as they get older. At the end of each year the nominal balance is divided by cumulative inflation to give a figure in today's money — the number that matters for a spending decision.</p>
+    <div class="formula">monthly rate      = (1 + annual return)^(1/12) − 1
+each month        = balance × (1 + monthly rate) + contribution
+real balance      = nominal balance ÷ (1 + inflation)^years
+FIRE number       = annual spending ÷ withdrawal rate
+income it pays    = balance × withdrawal rate</div>
+
+    <h3>Why dividends are counted inside the return</h3>
+    <p>A stock market return quoted as "10% a year" already includes dividends. The S&amp;P 500 has returned roughly 10% a year in nominal terms since 1926, of which about 4 percentage points historically came from dividends and the rest from price growth; today's yield is nearer 1.3%. Entering 8% total return and 1.3% dividend yield means the projection assumes 6.7% price growth and 1.3% cash that is immediately reinvested. Setting the dividend yield higher does not make you richer in this model — it changes the split, not the total. If you spend the dividends instead of reinvesting, subtract the yield from the return.</p>
+
+    <h3>The 4% rule, and what it does not promise</h3>
+    <p>The 4% rule comes from the Trinity study and later updates: a portfolio of US stocks and bonds, withdrawn at 4% of its starting value and adjusted for inflation, survived 30 years in the great majority of historical start dates. It is a planning heuristic, not a guarantee. It assumes a 30-year horizon, US markets, and a flexible human being. For a 40- or 50-year retirement, 3.25-3.5% is the more common recommendation; for a portfolio concentrated in one country or one currency, lower still.</p>
+    <p>The failure mode that matters is <strong>sequence risk</strong>: a bad first decade hurts far more than a bad one at the end, because you are selling units to live on while prices are down. This calculator shows a smooth average return; real markets do not deliver one. A projection like this is a reason to save more, not a reason to stop checking.</p>
+
+    <h2>What moves the answer most</h2>
+    <table>
+      <thead><tr><th>Change</th><th>Effect on a 20-year projection</th></tr></thead>
+      <tbody>
+        <tr><td>+200 a month</td><td>Adds the contributions plus roughly 20 years of compounding on each — usually the largest single lever available to you</td></tr>
+        <tr><td>1 percentage point more return</td><td>Several tens of thousands on a six-figure balance by year 20; on a small balance early on, the monthly amount matters more</td></tr>
+        <tr><td>1 percentage point more inflation</td><td>Lowers the real balance by about 18% over 20 years, and raises the future cost of the same lifestyle</td></tr>
+        <tr><td>Withdrawal rate 4% → 3.5%</td><td>Raises the FIRE number by about 14% and pushes independence years later</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Questions people ask</h2>
+    <div class="faq">
+      <details>
+        <summary>Should I use 8%, 7% or 10% as the return?</summary>
+        <div class="answer"><p>The S&amp;P 500 has averaged about 10% a year nominal since 1926 and about 6.5-7% after inflation. Many planners use 7% nominal for US equities and 5% for a global portfolio with bonds. Using a lower number makes the plan conservative; using 10% makes it optimistic. If the plan only works at 10%, it does not work.</p></div>
+      </details>
+      <details>
+        <summary>Does this include tax on the growth?</summary>
+        <div class="answer"><p>No. It projects a pre-tax portfolio. Capital gains tax, dividend withholding tax and account fees all reduce the real outcome: a 0.5% annual fee is roughly a tenth of a 5% real return. Tax treatment varies enormously — US 401(k) and IRA, UK ISA and SIPP, Canadian RRSP and TFSA, Australian super, Singapore CPF and SRS — so apply your own rate to the income column rather than trusting a single default.</p></div>
+      </details>
+      <details>
+        <summary>What is the difference between nominal and today's money?</summary>
+        <div class="answer"><p>Nominal is the number printed on the statement in 2046. Today's money is what that number would buy at today's prices. At 2.5% inflation over 20 years, one unit of currency buys about 61% of what it does now, so a nominal million is worth roughly 610,000 in today's terms. Plan spending in today's money and let the portfolio grow nominally.</p></div>
+      </details>
+      <details>
+        <summary>Where does the FIRE number come from?</summary>
+        <div class="answer"><p>Annual spending divided by the withdrawal rate. Want 40,000 a year and accept 4%? You need 1,000,000. This is the portfolio that pays your living costs without a salary. It ignores state pensions, rental income and any part-time work, all of which lower the number you actually need.</p></div>
+      </details>
+      <details>
+        <summary>Why does the projection assume my contribution rises each year?</summary>
+        <div class="answer"><p>Because most people's pay rises faster than inflation, and saving a constant nominal amount for 30 years is unusual. The default is 2% a year. Set it to 0 to model a flat contribution, or higher if you expect a steep salary curve — the effect on a 30-year projection is large.</p></div>
+      </details>
+      <details>
+        <summary>Can I use this for a pension or a property?</summary>
+        <div class="answer"><p>The arithmetic works for any balance that compounds: a pension pot, an index fund, a rental property's net equity if you feed in a realistic net return. What it cannot model is concentration risk, illiquidity, or a single asset's bad decade. Treat the output as a shape, not a forecast.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><span class="brand-mark">WP</span>World Pay Desk</div>
+      <p class="footer-note">Free calculators for pay, tax and long-term money, built from published 2026 rate tables. No sign-up, no tracking, no data leaves your browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="salary-calculator.html">Take-home pay comparison</a></li>
+        <li><a href="fire-calculator.html">Compound interest &amp; FIRE</a></li>
+        <li><a href="freelancer-rate-calculator.html">Freelance rate calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About &amp; method</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://uae-desk.github.io/uae-tools/">UAE Tools Desk</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span data-year>2026</span> World Pay Desk. Estimates only — not tax, legal or investment advice.</span>
+    <span>Rates: tax year 2026 · FX: 2026-12-08</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/fire-engine.js"></script>
+<script src="assets/fire-ui.js"></script>
+</body>
+</html>
