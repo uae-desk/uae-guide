@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Moonwake</title>
+<meta name="description" content="Moonwake processes your birth details entirely in your browser. No accounts, no database, no analytics, no cookies set by us. What is stored, where, and how to delete it.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/astro/privacy.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Privacy — Moonwake">
+<meta property="og:description" content="Your birth data is processed in your browser and never sent to a server.">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/astro/assets/og-image.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">MW</span><span>Moonwake<small>Charts &amp; readings</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="reading.html">Free reading</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="birth-chart.html">Birth charts</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary btn-sm" href="reading.html">Start free</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="section">
+  <div class="wrap-narrow prose">
+    <p class="kicker">Privacy</p>
+    <h1>Your birth data stays on your device</h1>
+    <p class="muted" style="font-size:.85rem">Last updated: 9 December 2026</p>
+
+    <h2>What we collect</h2>
+    <p><strong>Nothing.</strong> There is no account, no server-side database, no analytics package, no advertising pixel and no email list. The birth date, time, city and optional name you type are used in your browser to compute the chart, and then stored in your browser's local storage so the page can restore your reading when you come back.</p>
+
+    <h2>Where it is stored</h2>
+    <p>Three entries in your browser's local storage for this site:</p>
+    <ul>
+      <li><code>moonwake.profile</code> — the birth details you entered, so the report can be rebuilt without retyping.</li>
+      <li><code>moonwake.unlocked</code> — a note that this browser has unlocked the full report, with a timestamp.</li>
+      <li><code>moonwake.pending</code> — a short-lived copy used while you are being sent to checkout.</li>
+    </ul>
+    <p>These never leave your device. They are not readable by us. To delete them, clear site data for this domain in your browser settings, or use a private window — closing it removes them.</p>
+
+    <h2>Payments</h2>
+    <p>When you buy the full report, checkout is handled by our payment provider, <strong>Polar</strong>, which acts as merchant of record. At that point you leave this site: the email address and card details you give are processed by Polar under its own privacy policy, and we receive an order confirmation rather than your card number. That email address is used for the receipt, refunds and support — not for marketing, because we don't do marketing.</p>
+
+    <h2>Hosting</h2>
+    <p>The site is served as static files by GitHub Pages. Like any web server, GitHub receives the technical request data (IP address, user agent, page requested) needed to deliver the page, and handles it under its own privacy statement. We do not receive, store or analyse those logs.</p>
+
+    <h2>Cookies</h2>
+    <p>We set none. The payment provider may set cookies during checkout on its own domain.</p>
+
+    <h2>Fonts and third parties</h2>
+    <p>Everything the page needs — fonts, scripts, styles, the ephemeris library — is served from this domain. There are no embedded trackers, no social buttons that phone home, and no third-level domains loaded in the background.</p>
+
+    <h2>Your rights</h2>
+    <p>Because we hold no personal data about you, there is nothing for us to export, correct or erase on request — the copy you control is in your own browser. For purchase records (invoices, refunds), the data controller is the payment provider; you can exercise access or deletion rights through it, or contact us via the <a href="support.html">support page</a> and we will pass the request on.</p>
+
+    <h2>Children</h2>
+    <p>The service is not directed at children under 16, and we do not knowingly process their data.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes materially — for example if a feature is added that requires a server — the change will be dated here before it takes effect.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">MW</span><span>Moonwake<small>Charts &amp; readings</small></span></a>
+        <p>Birth chart, soulmate and yearly readings calculated from real ephemeris data and written for one person at a time.</p></div>
+      <div class="footer-links">
+        <div><strong>Read</strong><a href="reading.html">Free reading</a><a href="reading.html?sample=1">Sample report</a><a href="birth-chart.html">Birth chart guide</a><a href="soulmate-reading.html">Soulmate reading</a></div>
+        <div><strong>Info</strong><a href="how-it-works.html">How it works</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></div>
+        <div><strong>Legal</strong><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="support.html">Support</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="yr">2026</span> Moonwake. All rights reserved.</span><span>Entertainment and self-reflection. Not medical, legal or financial advice.</span></div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

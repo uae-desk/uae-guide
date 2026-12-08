@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Free Birth Chart Reading — Moonwake</title>
+<meta name="description" content="Calculate your birth chart free: Sun, Moon and rising with exact degrees, a drawn chart wheel and a real preview of your reading. Full report $4.99, one time.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/astro/reading.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moonwake">
+<meta property="og:title" content="Your free birth chart reading — Moonwake">
+<meta property="og:description" content="Sun, Moon, rising, houses and 2026 transits from your real birth data. Free preview, full report $4.99.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/astro/reading.html">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/astro/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/cormorant-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.nojs{display:block}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">MW</span><span>Moonwake<small>Charts &amp; readings</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="reading.html">Free reading</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="birth-chart.html">Birth charts</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary btn-sm" href="#intake">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="section" id="intake">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Free preview</p>
+      <h1 style="font-size:clamp(2rem,4.6vw,3.2rem)">Let's calculate your chart.</h1>
+      <p>Your date gives the Sun and planets. Your city gives the rising sign and the houses. Your time, if you know it, sharpens everything. Nothing is sent anywhere — the maths happens on this page.</p>
+    </div>
+
+    <form class="form-card" id="birthForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="fName">Name or nickname <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input id="fName" type="text" autocomplete="nickname" placeholder="What should the reading call you?" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="fDate">Birth date</label>
+          <input id="fDate" type="date" min="1900-01-01" max="2026-12-31" required>
+        </div>
+        <div class="field">
+          <label for="fTime">Birth time</label>
+          <input id="fTime" type="time" value="">
+          <span class="hint">Find it on your birth certificate — it changes your rising sign.</span>
+        </div>
+        <div class="field">
+          <label for="fPlace">Birth city</label>
+          <select id="fPlace" required></select>
+        </div>
+        <div class="full">
+          <label class="check"><input type="checkbox" id="fNoTime"> I don't know my birth time</label>
+        </div>
+      </div>
+
+      <div id="customPlace" class="form-grid hidden" style="margin-top:.8rem">
+        <div class="field"><label for="fLat">Latitude</label><input id="fLat" type="number" step="0.01" min="-89" max="89" placeholder="40.71"></div>
+        <div class="field"><label for="fLon">Longitude</label><input id="fLon" type="number" step="0.01" min="-180" max="180" placeholder="-74.01"></div>
+        <div class="field full"><label for="fTz">Time zone of the birthplace</label><select id="fTz"></select></div>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit" id="calcBtn" style="margin-top:1.3rem">Calculate my chart — free</button>
+      <p class="form-note"><span aria-hidden="true">🔒</span><span>Your birth data never leaves this device. No account, no email, no server — close the tab and it's gone.</span></p>
+      <p class="err" id="formErr" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section class="section hidden" id="result">
+  <div class="wrap">
+    <div id="sampleBanner" class="note-box hidden" style="margin-bottom:1.4rem">
+      <b>This is a sample chart</b> — a demo birth date, not yours, so you can see exactly what the report looks like before you enter anything. <a href="reading.html#intake">Calculate mine instead</a>.
+    </div>
+
+    <div class="result-head">
+      <div>
+        <p class="kicker" id="resKicker">Chart calculated</p>
+        <h2 id="resTitle">—</h2>
+        <p class="stamp" id="resMeta"></p>
+      </div>
+      <div class="no-print">
+        <button class="btn btn-ghost btn-sm" id="editBtn" type="button">Edit details</button>
+      </div>
+    </div>
+
+    <div class="big3" id="big3"></div>
+    <div class="chips" id="chips"></div>
+    <p class="lead" id="summary" style="margin-top:1.4rem"></p>
+
+    <div class="chart-panel" style="margin-top:1.8rem">
+      <div id="wheelBox"></div>
+      <div>
+        <h3 style="margin-bottom:.2rem">Your chart, drawn to scale</h3>
+        <p class="muted" style="font-size:.9rem">Twelve signs, ten bodies, the ascendant on the left. The coloured lines are the aspects — the conversations between your planets.</p>
+        <div class="legend" id="legend"></div>
+        <h3 style="margin-top:1.4rem;margin-bottom:.4rem">Element balance</h3>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+
+    <div id="lockedZone" style="margin-top:2.2rem">
+      <h3 style="font-size:1.35rem">What's behind the lock</h3>
+      <p class="muted" style="font-size:.93rem;max-width:38rem">Real excerpts from your own reading, blurred. Everything below is already calculated — it's written, it's yours, it just needs unlocking.</p>
+      <div id="teasers" style="margin-top:1.2rem"></div>
+    </div>
+
+    <div class="paywall" id="paywall">
+      <div class="paywall-inner">
+        <div class="grid grid-2" style="gap:1.6rem;align-items:start">
+          <div>
+            <h3>The Full Reading</h3>
+            <div class="price-row"><span class="price" id="priceLabel">$4.99</span><span class="price-note" id="priceNote">one-time · lifetime access</span></div>
+            <p class="muted" style="font-size:.92rem" id="payBlurb">Nine sections, written for your exact chart: the person you're looking for and when you'll meet them, where the money is in 2026, your dated transit windows, your four pillars, your cards, and a ninety-day plan. Print it, keep it, come back to it.</p>
+            <div class="pay-meta"><span>Secure checkout by Polar</span><span>7-day refund</span><span>No account</span></div>
+          </div>
+          <div>
+            <ul class="includes">
+              <li>Soulmate profile &amp; meeting windows</li>
+              <li>Career, money &amp; 2026 openings</li>
+              <li>Full-year transit timeline with dates</li>
+              <li>Eastern four-pillar balance</li>
+              <li>Tarot spread for this cycle</li>
+              <li>Printable / save as PDF</li>
+            </ul>
+            <button class="btn btn-primary btn-block" id="unlockBtn" type="button">Unlock my full report — <span id="priceLabel2">$4.99</span></button>
+            <p class="unlock-note">Card, Apple&nbsp;Pay or Google&nbsp;Pay. You'll come straight back to your unlocked report.</p>
+            <p class="unlock-note"><a class="plain" href="#" id="alreadyLink">Already paid? Restore my report</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hidden" id="fullSection">
+  <div class="wrap">
+    <div class="note-box no-print" id="unlockedBanner" style="margin-bottom:1.6rem"></div>
+    <div class="report" id="reportBody"></div>
+    <div class="share-row no-print" id="shareRow" style="margin-top:2.4rem"></div>
+    <div class="pay-meta no-print" style="margin-top:1rem"><span>Keep this page bookmarked — it restores your report on this device.</span></div>
+  </div>
+</section>
+
+<section class="section no-print" id="trustSection">
+  <div class="wrap-narrow">
+    <div class="grid grid-3">
+      <div class="card"><h3 style="font-size:1.05rem">Calculated, not generated</h3><p>Planetary positions come from an ephemeris accurate to a fraction of a degree. Houses follow your rising sign; aspects are measured, not estimated.</p></div>
+      <div class="card"><h3 style="font-size:1.05rem">Private by design</h3><p>No account and no database. Your birth data is processed in this tab only, and the saved copy lives in your own browser.</p></div>
+      <div class="card"><h3 style="font-size:1.05rem">Refundable</h3><p>If the report doesn't land, ask within seven days and it's refunded. No forms, no arguing.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="brand-mark">MW</span><span>Moonwake<small>Charts &amp; readings</small></span></a>
+        <p>Birth chart, soulmate and yearly readings calculated from real ephemeris data and written for one person at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div><strong>Read</strong><a href="reading.html">Free reading</a><a href="reading.html?sample=1">Sample report</a><a href="birth-chart.html">Birth chart guide</a><a href="soulmate-reading.html">Soulmate reading</a></div>
+        <div><strong>Info</strong><a href="how-it-works.html">How it works</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></div>
+        <div><strong>Legal</strong><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="support.html">Support</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr">2026</span> Moonwake. All rights reserved.</span>
+      <span>Entertainment and self-reflection. Not medical, legal or financial advice.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box" style="position:relative">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <h3 id="modalTitle">Checkout</h3>
+    <div id="modalBody"><p></p></div>
+    <button class="btn btn-ghost btn-block" id="modalOk" type="button" style="margin-top:1rem">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/astronomy.js"></script>
+<script src="assets/cities.js"></script>
+<script src="assets/copy.js"></script>
+<script src="assets/engine-core.js"></script>
+<script src="assets/engine-report.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
