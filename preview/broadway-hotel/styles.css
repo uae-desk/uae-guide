@@ -71,7 +71,7 @@ p{margin:0 0 1rem}
   background:linear-gradient(100deg,rgba(9,9,12,.92) 0%,rgba(9,9,12,.72) 42%,rgba(9,9,12,.34) 75%,rgba(9,9,12,.5) 100%),
              linear-gradient(to top,rgba(9,9,12,.85),rgba(9,9,12,0) 45%);
 }
-.hero-inner{position:relative;padding-bottom:clamp(7rem,12vw,9rem)}
+.hero-inner{position:relative;padding-bottom:clamp(8rem,13vw,10rem)}
 .eyebrow{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 1.1rem}
 .lede{color:var(--cream-dim);max-width:44ch;font-size:clamp(1rem,1.25vw,1.1rem);margin-top:1.4rem}
 
@@ -94,7 +94,7 @@ p{margin:0 0 1rem}
 .bb-field input::-webkit-calendar-picker-indicator{filter:invert(.75)}
 .bb-submit{border-radius:0;padding:.85rem 1.6rem}
 .bb-note{
-  position:absolute;left:50%;transform:translateX(-50%);bottom:-96px;
+  position:absolute;left:50%;transform:translateX(-50%);bottom:-104px;
   font-size:.72rem;color:rgba(247,242,232,.5);letter-spacing:.05em;
   width:calc(100% - 2.4rem);max-width:var(--max);text-align:right;
 }
