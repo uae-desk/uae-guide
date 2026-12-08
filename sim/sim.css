@@ -175,7 +175,20 @@ input[type=range].sim-range:focus-visible{outline:3px solid rgba(18,138,125,.35)
 .trophy{
   border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;
   display:flex;flex-direction:column;gap:6px;transition:transform .18s,box-shadow .18s,border-color .18s;
+  font:inherit;text-align:left;cursor:pointer;color:inherit;width:100%;
 }
+.trophy:focus-visible{outline:3px solid rgba(15,110,100,.35);outline-offset:2px}
+.trophy.is-goal{border-color:var(--teal);box-shadow:0 0 0 2px rgba(15,110,100,.16),0 10px 24px rgba(12,44,61,.10)}
+.trophy.is-goal .t-years b{color:#8a6220}
+.goal-panel{
+  background:linear-gradient(160deg,#eef7f4,#e4f2ee);border:1px solid #cfe3dd;border-radius:14px;
+  padding:16px 18px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;
+}
+.goal-panel .gp-k{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.goal-panel .gp-name{font-weight:700;font-size:1.02rem;color:var(--ink)}
+.goal-panel .gp-big{font-weight:800;font-size:1.5rem;letter-spacing:-.03em;color:var(--teal);font-variant-numeric:tabular-nums}
+.goal-panel .gp-s{font-size:.88rem;color:var(--ink-2)}
+.goal-hint{font-size:.82rem;color:var(--muted);margin:0 0 12px}
 .trophy:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfe0e6}
 .trophy .t-ico{font-size:1.5rem;line-height:1}
 .trophy .t-name{font-size:.92rem;font-weight:700;color:var(--ink);line-height:1.3}

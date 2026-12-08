@@ -35,6 +35,23 @@ python3 build-feed.py
 `index.html`, `tools/index.html`, `global/index.html`의 `<head>`에 `<link rel="alternate"
 type="application/rss+xml">` 한 줄씩을 넣어 뉴스 리더·봇이 피드를 자동으로 찾게 했습니다.
 
+
+## Dubai wealth simulator (`/sim/`)
+
+A single-page interactive piece built for social sharing rather than for search:
+<https://uae-desk.github.io/uae-guide/sim/>. One salary is converted into tax-free
+take-home pay in Dubai and compared with six other countries, then priced against cars,
+property, yachts and aircraft. All maths comes from `global/assets/tax-engine.js`, so the
+figures match the calculators.
+
+- Files: `sim/index.html`, `sim/sim.css`, `sim/sim.js`, `sim/og.png` (1200x630 social image).
+- Nothing is sent anywhere: no analytics, no third-party script; the share card is drawn on a canvas.
+- **Toolkit CTA placeholder**: the `$19` card's button (`#btnToolkit`) opens the Polar checkout
+  only when the button carries a `data-checkout` URL. Once the store clears payment verification,
+  add the URL there: `<button id="btnToolkit" data-checkout="https://buy.polar.sh/polar_cl_...">`.
+  Until then it explains that checkout is not open yet.
+- Ad slot: the `.ad-slot` block near the CTA is an empty placeholder for the AdSense unit.
+
 ## 수정할 때
 
 `main` 브랜치가 원본입니다. **사이트는 `gh-pages` 브랜치에서 서빙되므로, 내용을 고친 뒤에는
