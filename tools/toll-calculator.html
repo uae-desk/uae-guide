@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salik &amp; Darb Toll Calculator 2026 — Monthly UAE Commute Cost</title>
+<meta name="description" content="Work out what Dubai Salik and Abu Dhabi Darb toll gates cost your commute. Peak AED 6, off-peak AED 4 in Dubai, AED 4 per Darb crossing in Abu Dhabi — enter your gates, trips and days for daily, monthly and yearly totals.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/tools/toll-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Tools Desk">
+<meta property="og:title" content="Salik &amp; Darb Toll Calculator — UAE commute cost">
+<meta property="og:description" content="Daily, monthly and yearly toll costs for Dubai Salik and Abu Dhabi Darb, with current peak and off-peak rates.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/tools/toll-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Salik and Darb Toll Calculator","url":"https://uae-desk.github.io/uae-guide/tools/toll-calculator.html","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"Calculates daily, monthly and yearly UAE road toll costs for Dubai Salik and Abu Dhabi Darb gates."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much is a Salik crossing in 2026?","acceptedAnswer":{"@type":"Answer","text":"AED 6 per gate during peak hours (Monday to Saturday, 6-10am and 4-8pm), AED 4 outside those hours, and free between 1am and 6am. On Sundays and public holidays the rate is a flat AED 4."}},
+{"@type":"Question","name":"Is there a daily or monthly cap on Salik?","acceptedAnswer":{"@type":"Answer","text":"No. Salik has no daily or monthly cap, so every gate you pass is charged. Abu Dhabi's Darb removed its daily cap of AED 16 and its monthly caps of AED 200, 150 and 100 per vehicle from 1 September 2025."}},
+{"@type":"Question","name":"When is Darb charged in Abu Dhabi?","acceptedAnswer":{"@type":"Answer","text":"Darb charges AED 4 per crossing on Monday to Saturday from 7am to 9am and 3pm to 7pm. Passage is free outside those windows, on Sundays and on official public holidays. The Al Qurm and Ghantout gates are listed as operating around the clock."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">UT</span><span>UAE Tools Desk<small>Calculators &amp; guides</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="gratuity-calculator.html">Gratuity</a>
+      <a href="golden-visa-checker.html">Golden Visa</a>
+      <a href="toll-calculator.html" aria-current="page">Salik &amp; Darb</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">Home</a><span>/</span>Toll calculator</div>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>Salik &amp; Darb Toll Calculator</h1>
+    <p>Dubai charges AED 6 per Salik gate at peak times and AED 4 off-peak; Abu Dhabi charges a flat AED 4 per Darb crossing in the morning and evening peaks. Enter how many gates you pass and how often, and see what the commute really costs each month.</p>
+    <div class="updated"><span>Rates checked: 9 December 2026</span><span>Salik variable pricing since 31 January 2025</span><span>Darb evening peak extended 1 September 2025</span></div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <!-- FORM -->
+      <form class="calc-panel" id="toll-form" novalidate>
+        <h2>Your commute</h2>
+
+        <div class="field">
+          <label>Toll system</label>
+          <div class="radios" role="radiogroup" aria-label="Toll system">
+            <label><input type="radio" name="system" value="salik" checked> Dubai — Salik</label>
+            <label><input type="radio" name="system" value="darb"> Abu Dhabi — Darb</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="gates">Toll gates passed on one trip</label>
+          <input type="number" id="gates" name="gates" value="2" min="0" max="20" step="1" inputmode="numeric">
+          <span class="hint">Count every gate on the route in one direction — a trip along Sheikh Zayed Road through Al Safa and Al Barsha passes two.</span>
+        </div>
+
+        <div class="field">
+          <label>Trips per commuting day</label>
+          <div class="radios" role="radiogroup" aria-label="Trips per day">
+            <label><input type="radio" name="trips" value="2" checked> Both ways</label>
+            <label><input type="radio" name="trips" value="1"> One way only</label>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="morning">Outbound time</label>
+            <select id="morning" name="morning"></select>
+          </div>
+          <div class="field">
+            <label for="evening">Return time</label>
+            <select id="evening" name="evening"></select>
+          </div>
+        </div>
+
+        <div class="field" id="darb-extra" hidden>
+          <label style="display:flex;gap:9px;align-items:flex-start;font-weight:500">
+            <input type="checkbox" id="outer" style="width:18px;height:18px;margin-top:3px;accent-color:var(--teal)">
+            <span>My route passes the Al Qurm or Ghantout gates<span class="hint">These two outer gates are listed as operating around the clock, so they charge outside peak hours too.</span></span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="days">Commuting days per month</label>
+          <input type="number" id="days" name="days" value="22" min="0" max="31" step="1" inputmode="numeric">
+          <span class="hint">22 working days covers a five-day week. Abu Dhabi charges Monday to Saturday; Dubai charges every day except the free hours.</span>
+        </div>
+
+        <p class="disclaimer" style="margin-top:18px">Estimates only — your Salik or Darb statement is the final word.</p>
+      </form>
+
+      <!-- RESULT -->
+      <div>
+        <div class="result-card" id="result" aria-live="polite">
+          <div class="label">Monthly toll cost</div>
+          <div class="result-amount" id="amount">AED 0.00</div>
+          <div class="result-sub" id="result-sub">—</div>
+          <div class="detail-list" id="details"></div>
+          <p class="result-note" id="result-note"></p>
+        </div>
+        <div class="verdict warn" id="flag" style="margin-top:16px" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>The current toll rates</h2>
+    <p>Both emirates changed their toll rules recently, so older figures you may find online are out of date. In Dubai, variable pricing replaced the old flat AED 4 charge on 31 January 2025. In Abu Dhabi, the evening Darb window was extended and the daily and monthly caps were abolished on 1 September 2025.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dubai — Salik</th><th>Charged hours</th><th class="num">Per gate</th></tr></thead>
+        <tbody>
+          <tr><td>Peak, Monday to Saturday</td><td>06:00–10:00 and 16:00–20:00</td><td class="num">AED 6</td></tr>
+          <tr><td>Off-peak</td><td>10:00–16:00 and 20:00–01:00</td><td class="num">AED 4</td></tr>
+          <tr><td>Free window</td><td>01:00–06:00 daily</td><td class="num">AED 0</td></tr>
+          <tr><td>Sundays and public holidays</td><td>All charged hours</td><td class="num">AED 4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Abu Dhabi — Darb</th><th>Charged hours</th><th class="num">Per gate</th></tr></thead>
+        <tbody>
+          <tr><td>Morning peak, Monday to Saturday</td><td>07:00–09:00</td><td class="num">AED 4</td></tr>
+          <tr><td>Evening window, Monday to Saturday</td><td>15:00–19:00 (17:00–19:00 before 1 September 2025)</td><td class="num">AED 4</td></tr>
+          <tr><td>Outside the windows, Sundays, public holidays</td><td>—</td><td class="num">AED 0</td></tr>
+          <tr><td>Al Qurm and Ghantout gates</td><td>Around the clock, except Sundays and holidays</td><td class="num">AED 4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Dubai: what changed, and what it means for you</h2>
+    <p>The old flat rate of AED 4 per crossing is gone. RTA's variable schedule was designed to push discretionary trips out of the two rush windows: a commuter crossing two gates each way at peak now pays 2 gates × AED 6 × 2 trips = <strong>AED 24 a day</strong>, where the same route at 10:30 and 15:00 costs AED 16. Nothing caps that daily total — Salik has no daily or monthly ceiling, so heavy users pay per crossing.</p>
+    <p>Dubai's network reached ten gates after the Business Bay Crossing and Al Safa South gates were activated in November 2024. A car needs a Salik tag fitted to the windscreen and a positive balance; passing a gate without a working tag or with insufficient credit attracts a fine of AED 100 for a first offence, AED 200 for a second and AED 400 thereafter, plus the unpaid tolls.</p>
+    <div class="callout">
+      <p><strong>Ramadan timings.</strong> During Ramadan the peak window shifts: 09:00–17:00 is charged at the peak rate, 07:00–09:00 and 17:00–02:00 at the off-peak rate, and gates are free between 02:00 and 07:00. Shift your commute by an hour in Ramadan and the table above will overstate the cost.</p>
+    </div>
+
+    <h2>Abu Dhabi: Darb in practice</h2>
+    <p>Darb's six gates — Sas Al Nakhl, Al Maqta', Rabdan, Al Saadiyat, Al Qurm and Ghantout — sit on the main crossings between the island and the mainland, so a commute from Khalifa City, Yas or Saadiyat usually passes one or two of them. Charging runs Monday to Saturday in the two windows; passage outside them, and all day Sunday or on a public holiday, is free.</p>
+    <p>Until August 2025 there was a daily ceiling of AED 16 and a monthly ceiling of AED 200 for a first vehicle, AED 150 for a second and AED 100 for each one after that. Those caps were removed for private vehicles from 1 September 2025, together with the two-hour extension of the evening window. For a driver doing a single round trip a day through one gate, nothing changes: 22 days × AED 8 is AED 176, still inside the old monthly cap. For anyone making several trips through the gates, the bill is now uncapped.</p>
+    <p>Exemptions remain for people of determination, low-income families, senior citizens and retirees, one vehicle per household, by application through the Integrated Transport Centre. Public transport buses, school buses, taxis, motorcycles, ambulances, police and military vehicles are exempt automatically.</p>
+
+    <h2>Five ways to cut the bill</h2>
+    <ul>
+      <li><strong>Shift the shoulder trip.</strong> Leaving at 09:50 instead of 08:30 turns two Dubai crossings from AED 12 to AED 8 each way.</li>
+      <li><strong>Use the free window</strong> — 01:00 to 06:00 in Dubai — for airport runs, early gym sessions or freight.</li>
+      <li><strong>Pick a route with fewer gates.</strong> Two gates each way at peak costs AED 24 a day; one gate costs AED 12.</li>
+      <li><strong>Compare the cost of a second car</strong> against its tolls, insurance and parking. A second vehicle that only adds peak crossings can cost more in tolls than a taxi allowance.</li>
+      <li><strong>Keep the Salik balance topped up.</strong> A fine for insufficient credit costs far more than the tolls it relates to.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How is the Salik charge calculated if I pass the same gate twice in a minute?</summary>
+        <div class="answer"><p>Each passage is a separate transaction. Turning around after a gate and passing it again is charged again, at the rate that applies at that moment.</p></div>
+      </details>
+      <details>
+        <summary>Does a rental car's Salik or Darb balance come out of my pocket?</summary>
+        <div class="answer"><p>Usually yes, indirectly. Rental companies register tolls against the vehicle and bill the renter at the end of the rental, often with an administration fee per crossing. Check the rental agreement before you plan a toll-heavy route.</p></div>
+      </details>
+      <details>
+        <summary>Are tolls charged on Fridays in Dubai?</summary>
+        <div class="answer"><p>Yes. Weekdays for Salik purposes are Monday to Saturday; Sunday is the reduced flat-rate day, and public holidays can be announced as charged at the Sunday rate. Friday's peak windows are the normal 06:00–10:00 and 16:00–20:00.</p></div>
+      </details>
+      <details>
+        <summary>Is the toll added to my fuel bill or billed separately?</summary>
+        <div class="answer"><p>Separately. Salik and Darb are charged to the vehicle's toll account — a Salik tag linked to a prepaid balance in Dubai, an ANPR-registered plate in Abu Dhabi — not to fuel. In Abu Dhabi the plate is read automatically and the charge appears on the Darb account or is collected with vehicle registration renewal.</p></div>
+      </details>
+      <details>
+        <summary>Do motorcycle riders pay Salik?</summary>
+        <div class="answer"><p>Yes in Dubai — motorcycles need a Salik tag and pay per crossing. In Abu Dhabi motorcycles are among the automatically exempt categories for Darb.</p></div>
+      </details>
+    </div>
+
+    <div class="callout">
+      <p><strong>Sources and limits.</strong> Salik tariffs follow RTA's variable pricing schedule (Executive Council Resolution No. 1 of 2025, in force 31 January 2025) as published by Salik and dubai.ae. Darb timings and the removal of caps follow the Integrated Transport Centre's amendments of 15 August 2025, effective 1 September 2025, and Q Mobility's Darb policy page. Rates and windows change — check the operator before relying on a figure for a budget.</p>
+    </div>
+
+    <h2>Related tools</h2>
+    <div class="grid grid-2" style="margin-top:18px">
+      <a class="card tool-card" href="gratuity-calculator.html" style="text-decoration:none">
+        <span class="icon">E</span>
+        <h3>UAE gratuity calculator</h3>
+        <p>What your end-of-service benefit is worth when you change jobs.</p>
+        <div class="meta"><span class="pill teal">Employment</span><span>2 min →</span></div>
+      </a>
+      <a class="card tool-card" href="golden-visa-checker.html" style="text-decoration:none">
+        <span class="icon">10</span>
+        <h3>Golden Visa eligibility &amp; fee checker</h3>
+        <p>Salary route and property route, with the current government fees.</p>
+        <div class="meta"><span class="pill teal">Residency</span><span>2 min →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">UT</span> UAE Tools Desk</div>
+        <p class="footer-note">Free, independent calculators for people living and working in the UAE. Every tool runs in your browser — nothing you type is sent to us or stored.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gratuity-calculator.html">End-of-service gratuity</a></li>
+          <li><a href="golden-visa-checker.html">Golden Visa checker</a></li>
+          <li><a href="toll-calculator.html">Salik &amp; Darb tolls</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> UAE Tools Desk. All rights reserved.</span>
+      <span>General information only — not legal, tax or financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/tolls.js" defer></script>
+</body>
+</html>

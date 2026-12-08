@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE Gratuity Calculator 2026 — End-of-Service Benefit (Federal Decree-Law 33/2021)</title>
+<meta name="description" content="Free UAE end-of-service gratuity calculator. Enter your basic salary and service dates to get the exact gratuity due under Federal Decree-Law No. 33 of 2021: 21 days' basic pay per year for the first five years, 30 days thereafter, capped at two years' wage.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Tools Desk">
+<meta property="og:title" content="UAE Gratuity Calculator — End-of-Service Benefit">
+<meta property="og:description" content="Work out your UAE end-of-service gratuity from your basic salary and service dates, using the rules in Federal Decree-Law No. 33 of 2021.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UAE Gratuity Calculator","url":"https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"Calculates UAE end-of-service gratuity from basic salary and length of service under Federal Decree-Law No. 33 of 2021."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is UAE gratuity calculated?","acceptedAnswer":{"@type":"Answer","text":"Gratuity is calculated on your basic salary only (not allowances). You receive 21 days' basic pay for each of the first five years of service and 30 days' basic pay for each year after that, with part-years pro-rated. Total gratuity is capped at two years' wage."}},
+{"@type":"Question","name":"Does resigning reduce my gratuity in the UAE?","acceptedAnswer":{"@type":"Answer","text":"No. Since Federal Decree-Law No. 33 of 2021 came into force on 2 February 2022, the old one-third and two-thirds reductions for resigning from an unlimited contract no longer apply. An employee with at least one year of continuous service receives the full gratuity whether they resign or are terminated."}},
+{"@type":"Question","name":"Do I get gratuity if I worked less than one year?","acceptedAnswer":{"@type":"Answer","text":"No. Article 51(2) of the UAE Labour Law requires the completion of one or more years of continuous service before gratuity is payable. Part-years beyond the first full year are paid in proportion."}},
+{"@type":"Question","name":"Are allowances included in the gratuity calculation?","acceptedAnswer":{"@type":"Answer","text":"No. Article 51(5) refers to the last basic wage. Housing, transport, phone, furniture and similar allowances are excluded, so a package of AED 15,000 built on AED 10,000 basic is calculated on AED 10,000."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">UT</span><span>UAE Tools Desk<small>Calculators &amp; guides</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="gratuity-calculator.html" aria-current="page">Gratuity</a>
+      <a href="golden-visa-checker.html">Golden Visa</a>
+      <a href="toll-calculator.html">Salik &amp; Darb</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">Home</a><span>/</span>Gratuity calculator</div>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>UAE End-of-Service Gratuity Calculator</h1>
+    <p>Enter your last basic salary and your service dates. The calculator applies Article 51 of Federal Decree-Law No. 33 of 2021: 21 days' basic pay for each of the first five years, 30 days for every year after, part-years pro-rated, and a total capped at two years' wage.</p>
+    <div class="updated"><span>Rules updated: 9 December 2026</span><span>Applies to foreign workers in the UAE private sector</span><span>Runs offline in your browser</span></div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <!-- FORM -->
+      <form class="calc-panel" id="gratuity-form" novalidate>
+        <h2>Your details</h2>
+
+        <div class="field">
+          <label for="basic">Last basic salary, per month (AED)</label>
+          <input type="number" id="basic" name="basic" value="10000" min="0" step="100" inputmode="decimal">
+          <span class="hint">Basic salary only — not your total package. You will find it on your offer letter or payslip.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="start">Start date</label>
+            <input type="date" id="start" name="start" value="2021-03-01">
+          </div>
+          <div class="field">
+            <label for="end">Last working day</label>
+            <input type="date" id="end" name="end">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="unpaid">Unpaid leave in the whole period (days) — optional</label>
+          <input type="number" id="unpaid" name="unpaid" value="0" min="0" step="1" inputmode="numeric">
+          <span class="hint">Days of absence without pay are excluded from the service period (Article 51(4)). Leave the value at 0 if you are not sure.</span>
+        </div>
+
+        <div class="field">
+          <label>How is the employment ending?</label>
+          <div class="radios" role="radiogroup" aria-label="Reason for leaving">
+            <label><input type="radio" name="exit" value="resign" checked> I am resigning</label>
+            <label><input type="radio" name="exit" value="employer"> Employer terminated</label>
+            <label><input type="radio" name="exit" value="end"> Contract expired</label>
+          </div>
+          <span class="hint">Since February 2022 the reason for leaving does not change the calculation — resignation is no longer reduced.</span>
+        </div>
+
+        <p class="disclaimer" style="margin-top:18px">Your figures stay in this browser. Nothing is uploaded or stored.</p>
+      </form>
+
+      <!-- RESULT -->
+      <div>
+        <div class="result-card" id="result" aria-live="polite">
+          <div class="label">Gratuity payable</div>
+          <div class="result-amount" id="amount">AED 0.00</div>
+          <div class="result-sub" id="result-sub">—</div>
+          <div class="detail-list" id="details"></div>
+          <p class="result-note" id="result-note"></p>
+        </div>
+        <div class="verdict warn" id="flag" style="margin-top:16px" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>How the calculation works</h2>
+    <p>The UAE Labour Law (Federal Decree-Law No. 33 of 2021) sets a single formula for end-of-service gratuity for expatriate workers in the private sector. It is built from three pieces: the <strong>basic wage</strong>, the <strong>length of continuous service</strong>, and a <strong>statutory ceiling</strong>.</p>
+    <div class="formula">daily basic wage   = monthly basic ÷ 30
+first five years   = 21 days × daily wage × years served (max 5)
+years after five   = 30 days × daily wage × years served (above 5)
+gratuity           = first five years + years after five
+ceiling            = 24 × monthly basic   (two years' wage)</div>
+    <p>Two details are easy to get wrong. The daily rate is the monthly basic divided by <strong>30</strong>, not by the number of working days in a month, because Article 67 of the law treats a month as 30 days and a year as 365 days. And the figure used is the <strong>last</strong> basic salary, so if your basic was raised during your service, you calculate on the raised amount for the whole period.</p>
+
+    <h3>Worked example</h3>
+    <p>An employee on AED 10,000 basic who completes 7 years and 6 months of service:</p>
+    <div class="formula">daily wage      = 10,000 ÷ 30 = AED 333.33
+first 5 years   = 21 × 333.33 × 5  = AED 35,000.00
+next 2.5 years  = 30 × 333.33 × 2.5 = AED 25,000.00
+gratuity        = AED 60,000.00
+ceiling         = 24 × 10,000 = AED 240,000 — not reached</div>
+    <p>In practice the ceiling only matters for very long service. At a steady basic salary, 21 days a year for the first five years and 30 days a year afterwards reach 24 monthly salaries after roughly <strong>25 years</strong>, so most employees never touch the cap.</p>
+
+    <h2>What counts and what does not</h2>
+    <ul>
+      <li><strong>Basic salary only.</strong> Housing, transport, mobile, education, furniture and similar allowances are excluded by Article 51(5).</li>
+      <li><strong>Continuous service of one year or more.</strong> Below 12 months of continuous service, no gratuity is due.</li>
+      <li><strong>Part-years are paid in proportion.</strong> Article 51(3) covers incomplete years once the first full year is complete.</li>
+      <li><strong>Unpaid leave is deducted.</strong> Days of absence without pay do not count towards the service period.</li>
+      <li><strong>Overtime, bonuses and commissions</strong> do not form part of the basic wage and are not included.</li>
+    </ul>
+
+    <h2>Resignation, dismissal and contract expiry</h2>
+    <p>Before February 2022, an employee who resigned from an <em>unlimited</em> contract could lose part of their gratuity: one-third was forfeited between one and three years of service, two-thirds between three and five years, and the full amount was paid only after five years. That mechanism was repealed.</p>
+    <p>All private-sector contracts are now fixed-term, and the formula applies whatever the reason for leaving — resignation, employer termination or expiry of the contract. The exception worth knowing is <strong>Article 44</strong> (disciplinary dismissal for serious misconduct): the law no longer provides a blanket forfeiture, but whether gratuity is payable in a specific Article 44 case is decided by the competent court or the Ministry of Human Resources and Emiratisation. If your situation involves dismissal with cause, treat this calculator as an estimate and take advice.</p>
+
+    <h2>When you should be paid</h2>
+    <p>Article 51 of the law sits alongside a duty to settle all end-of-service entitlements promptly: employers must pay outstanding wages, accrued leave and gratuity within <strong>14 days</strong> of the end of the contract. If payment is late, an employee can file a complaint with MOHRE through its call centre (800 60) or the MOHRE app; disputes then go to the labour court. Employers may deduct amounts owed to them by law or by a court judgment (Article 51(7)), but not arbitrary penalties.</p>
+
+    <div class="callout warn">
+      <p><strong>Note for free-zone employees.</strong> Free zones such as DIFC and ADGM have their own employment rules. DIFC employees, for example, may be covered by the DIFC Employee Workplace Savings (DEWS) plan instead of statutory gratuity. If your contract is registered with a free-zone authority rather than MOHRE, check the scheme that applies to you.</p>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is gratuity calculated on basic salary or total salary?</summary>
+        <div class="answer"><p>Basic salary only. Article 51(5) refers to the last basic wage, and the law's definition of "basic wage" excludes allowances and benefits in kind. If your contract lists AED 10,000 basic plus AED 5,000 allowances, the calculation uses AED 10,000.</p></div>
+      </details>
+      <details>
+        <summary>Do I get gratuity if I resign after two years?</summary>
+        <div class="answer"><p>Yes, in full. Since Federal Decree-Law No. 33 of 2021 came into force on 2 February 2022, resignation does not reduce gratuity. Two years on a basic salary of AED 10,000 gives 21 × 333.33 × 2 = AED 14,000.</p></div>
+      </details>
+      <details>
+        <summary>What happens if my basic salary changed during my service?</summary>
+        <div class="answer"><p>The law uses the last basic wage you were entitled to. Some employers and courts split the calculation across salary periods, but the statutory wording is the final basic salary, which is what this calculator applies. Where a large increase occurred shortly before exit, expect the employer's HR to look at it closely.</p></div>
+      </details>
+      <details>
+        <summary>Does my notice period count towards service?</summary>
+        <div class="answer"><p>Yes, if you work through it or are paid in lieu and remain employed until the last working day. Enter the last working day recorded in your end-of-service settlement, not the date you stopped going to the office.</p></div>
+      </details>
+      <details>
+        <summary>Is gratuity paid for part-time work?</summary>
+        <div class="answer"><p>Yes. For part-time or job-share employees the full-time gratuity is first calculated with the formula above, then multiplied by the ratio of your contracted annual hours to full-time annual hours. This calculator assumes a full-time contract.</p></div>
+      </details>
+      <details>
+        <summary>Can my employer deduct from my gratuity?</summary>
+        <div class="answer"><p>Only amounts due by law or under a court judgment, for example an unpaid loan the employer can prove, or a court-ordered amount. Deductions for resigning without notice or for "damages" without a judgment are frequently disputed and can be challenged at MOHRE.</p></div>
+      </details>
+    </div>
+
+    <div class="callout">
+      <p><strong>Sources.</strong> Federal Decree-Law No. 33 of 2021 Regulating Labour Relations (Articles 51 and 67), in force from 2 February 2022; the UAE Government portal's end-of-service benefits page; DMCC's end-of-service calculation guidance. This page is general information, not legal advice.</p>
+    </div>
+
+    <h2>Related tools</h2>
+    <div class="grid grid-2" style="margin-top:18px">
+      <a class="card tool-card" href="golden-visa-checker.html" style="text-decoration:none">
+        <span class="icon">10</span>
+        <h3>Golden Visa eligibility &amp; fee checker</h3>
+        <p>Check the AED 30,000 skilled-professional route and the AED 2 million property route, with current government fees.</p>
+        <div class="meta"><span class="pill teal">Residency</span><span>2 min →</span></div>
+      </a>
+      <a class="card tool-card" href="toll-calculator.html" style="text-decoration:none">
+        <span class="icon">S&amp;D</span>
+        <h3>Salik &amp; Darb toll calculator</h3>
+        <p>Work out the monthly cost of your commute through Dubai and Abu Dhabi toll gates, peak and off-peak.</p>
+        <div class="meta"><span class="pill teal">Driving</span><span>2 min →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">UT</span> UAE Tools Desk</div>
+        <p class="footer-note">Free, independent calculators for people living and working in the UAE. Every tool runs in your browser — nothing you type is sent to us or stored.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gratuity-calculator.html">End-of-service gratuity</a></li>
+          <li><a href="golden-visa-checker.html">Golden Visa checker</a></li>
+          <li><a href="toll-calculator.html">Salik &amp; Darb tolls</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> UAE Tools Desk. All rights reserved.</span>
+      <span>General information only — not legal, tax or financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/gratuity.js" defer></script>
+</body>
+</html>
