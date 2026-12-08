@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE Corporate Tax Calculator 2026 — 9% Rate, AED 375,000 Threshold</title>
+<meta name="description" content="Free UAE corporate tax calculator. Work out 9% on taxable income above AED 375,000, check Small Business Relief (revenue up to AED 3m, extended to tax periods ending 31 December 2029 by Ministerial Decision No. 131 of 2026), and see how a free zone Qualifying Free Zone Person is taxed at 0% and 9%.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Tools Desk">
+<meta property="og:title" content="UAE Corporate Tax Calculator — 9%, AED 375,000 and Small Business Relief">
+<meta property="og:description" content="Enter revenue and taxable income to get the 9% corporate tax due, the Small Business Relief test and the free zone 0%/9% split.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UAE Corporate Tax Calculator","url":"https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"Calculates UAE corporate tax at 9% above AED 375,000 of taxable income, tests Small Business Relief at the AED 3 million revenue threshold, and splits free zone qualifying and non-qualifying income."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I pay 9% on all my profit once I pass AED 375,000?","acceptedAnswer":{"@type":"Answer","text":"No. The first AED 375,000 of taxable income is charged at 0% and only the amount above it at 9%. A company with AED 500,000 of taxable income pays 9% of AED 125,000, which is AED 11,250, not 9% of the whole profit."}},
+{"@type":"Question","name":"Is Small Business Relief still available after 2026?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ministerial Decision No. 131 of 2026, issued on 29 July 2026, extends Small Business Relief to tax periods ending on or before 31 December 2029. The AED 3 million revenue threshold and the other conditions are unchanged, and the relief must still be elected in each tax return."}},
+{"@type":"Question","name":"Is a free zone company always taxed at 0%?","acceptedAnswer":{"@type":"Answer","text":"No. Only a Qualifying Free Zone Person earns 0% on its Qualifying Income. Its non-qualifying income is taxed at 9% with no AED 375,000 band, and if non-qualifying revenue exceeds the lower of AED 5 million or 5% of total revenue the company loses QFZP status for that period and the four following."}},
+{"@type":"Question","name":"When is the UAE corporate tax return due?","acceptedAnswer":{"@type":"Answer","text":"Within nine months of the end of the tax period, and the tax is paid on the same day. There are no advance or provisional payments. A 31 December year end is due on 30 September of the following year."}},
+{"@type":"Question","name":"Does a freelancer or sole trader pay corporate tax?","acceptedAnswer":{"@type":"Answer","text":"A natural person carrying on a business in the UAE is taxable only if turnover exceeds AED 1 million in a calendar year. Salary and wages, dividends, interest and personal real estate income are not subject to corporate tax."}},
+{"@type":"Question","name":"Can I claim Small Business Relief and still carry forward my losses?","acceptedAnswer":{"@type":"Answer","text":"No. Electing the relief treats taxable income as nil for that period, but no tax losses arise or are used, net interest expenditure cannot be deducted or carried forward, and transfer pricing documentation is not required. A loss-making year can therefore be worth more without the election."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">UT</span><span>UAE Tools Desk<small>Calculators &amp; guides</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="gratuity-calculator.html">Gratuity</a>
+      <a href="golden-visa-checker.html">Golden Visa</a>
+      <a href="toll-calculator.html">Salik &amp; Darb</a>
+      <a href="corporate-tax-uae.html" aria-current="page">Corporate tax</a>
+      <a href="uae-fines-calculator.html">Overstay &amp; EID</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">Home</a><span>/</span>Corporate tax calculator</div>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>UAE Corporate Tax Calculator</h1>
+    <p>Enter your revenue and taxable income. The calculator applies the federal rates — 0% on the first AED 375,000 of taxable income and 9% above it — then tests Small Business Relief at the AED 3 million revenue threshold and, for a free zone company, separates Qualifying Income at 0% from everything else at 9%.</p>
+    <div class="updated"><span>Rules updated: 9 December 2026</span><span>Small Business Relief extended to 31 December 2029</span><span>Runs offline in your browser</span></div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-panel" id="ct-form" novalidate>
+        <h2>Your business</h2>
+
+        <div class="field">
+          <label>How is the business taxed?</label>
+          <div class="radios" role="radiogroup" aria-label="Entity type">
+            <label><input type="radio" name="entity" value="standard" checked> Standard taxable person</label>
+            <label><input type="radio" name="entity" value="qfzp"> Free zone QFZP</label>
+          </div>
+          <span class="hint">A mainland company, or a free zone company that is not a Qualifying Free Zone Person, pays 0% on the first AED 375,000 and 9% above it. A QFZP pays 0% on Qualifying Income and 9% on the rest.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="revenue">Annual revenue (AED)</label>
+            <input type="number" id="revenue" name="revenue" value="1200000" min="0" step="1000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="taxable">Taxable income (AED)</label>
+            <input type="number" id="taxable" name="taxable" value="600000" min="0" step="1000" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field" style="margin-top:-4px">
+          <span class="hint">Revenue is gross income, not profit: it decides Small Business Relief (the AED 3 million test) and the free zone de minimis test (lower of AED 5 million or 5% of revenue). Taxable income is accounting profit adjusted for corporate tax — add back non-deductible expenses, remove exempt income. For a QFZP, the two income figures below should add up to it.</span>
+        </div>
+
+        <div class="field">
+          <label for="periodEnd">Tax period end date</label>
+          <input type="date" id="periodEnd" name="periodEnd" value="2026-12-31">
+          <span class="hint">Small Business Relief applies to tax periods ending on or before 31 December 2029.</span>
+        </div>
+
+        <div class="field" id="sbr-field">
+          <label>Small Business Relief</label>
+          <div class="radios">
+            <label><input type="checkbox" id="claimSBR" name="claimSBR"> Elect the relief if I qualify</label>
+          </div>
+          <span class="hint">Not elected by default, so you see the standard 9% first. Available where revenue is AED 3 million or less, the business is a UAE resident person, it is not a QFZP, and it is not part of a multinational group with consolidated revenue above AED 3.15 billion.</span>
+        </div>
+
+        <div id="qfzp-fields" hidden>
+          <div class="field-row">
+            <div class="field">
+              <label for="qualifying">Qualifying Income (AED)</label>
+              <input type="number" id="qualifying" name="qualifying" value="0" min="0" step="1000" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="nonQualifying">Non-qualifying income (AED)</label>
+              <input type="number" id="nonQualifying" name="nonQualifying" value="600000" min="0" step="1000" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field" style="margin-top:-4px">
+            <span class="hint">Qualifying Income is taxed at 0%: trading with other free zone persons and the qualifying activities listed below, while the Article 18 conditions hold. Everything else is taxed at 9% on the whole amount — a QFZP gets no AED 375,000 band on it.</span>
+          </div>
+          <div class="field">
+            <label for="nqRevenue">Revenue from non-qualifying activities (AED) — optional</label>
+            <input type="number" id="nqRevenue" name="nqRevenue" value="" min="0" step="1000" inputmode="decimal" placeholder="Same as non-qualifying income">
+            <span class="hint">Used for the de minimis test. Leave blank to use the non-qualifying income figure.</span>
+          </div>
+        </div>
+
+        <p class="disclaimer" style="margin-top:18px">Your figures stay in this browser. Nothing is uploaded or stored.</p>
+      </form>
+
+      <div>
+        <div class="result-card" id="result" aria-live="polite">
+          <div class="label">Corporate tax due</div>
+          <div class="result-amount" id="ct-amount">AED 0</div>
+          <div class="result-sub" id="ct-sub">—</div>
+          <div class="detail-list" id="ct-details"></div>
+          <p class="result-note" id="ct-note"></p>
+        </div>
+        <div class="verdict ok" id="ct-flag" style="margin-top:16px" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>How the 9% is charged</h2>
+    <p>Federal Decree-Law No. 47 of 2022 sets two rates in Article 3: 0% on taxable income up to the amount set by the Cabinet, and 9% on the excess. Cabinet Decision No. 116 of 2022 fixed that amount at <strong>AED 375,000</strong>. The threshold is a band, not a cliff — crossing it does not make the whole profit taxable.</p>
+    <div class="formula">first AED 375,000 of taxable income   × 0%  = AED 0
+every dirham above AED 375,000        × 9%
+
+tax = 9% × (taxable income − 375,000)</div>
+    <p>Taxable income starts from the accounting net profit and is adjusted to the law: non-deductible expenses and provisions are added back, exempt income and some participation returns come out. Salaries and wages paid to employees are deductible; the owner's drawings are not. The rate has not changed since the regime started and no later Cabinet decision has moved the threshold.</p>
+
+    <h3>Worked example</h3>
+    <p>A mainland trading company with revenue of AED 5,000,000 and taxable income of AED 600,000:</p>
+    <div class="formula">taxable income                   AED 600,000
+band at 0%                       AED 375,000
+amount taxed at 9%              AED 225,000
+corporate tax  9% × 225,000      AED 20,250
+effective rate on profit              3.375%</div>
+    <p>The same company with AED 480,000 of revenue and AED 480,000 of taxable income instead pays nothing, because Small Business Relief treats its taxable income as nil for the period. That is the subject of the next section.</p>
+
+    <h2>Small Business Relief, and the 2029 extension</h2>
+    <p>Small Business Relief lets a small UAE business ignore its taxable income for a tax period, subject to conditions. It was introduced by Ministerial Decision No. 73 of 2023 with an end date of 31 December 2026. <strong>Ministerial Decision No. 131 of 2026</strong>, issued on 29 July 2026 and announced by the Ministry of Finance on 7 August 2026, replaces that end date: the relief now applies to tax periods ending on or before <strong>31 December 2029</strong>. The AED 3 million threshold and every other condition are unchanged.</p>
+    <p>To qualify for a period, the business must:</p>
+    <ul>
+      <li>be a resident person for corporate tax purposes;</li>
+      <li>have revenue of <strong>AED 3,000,000 or less</strong> in that period, measured on an arm's-length basis;</li>
+      <li>not be a Qualifying Free Zone Person;</li>
+      <li>not be part of a multinational group with consolidated group revenue above AED 3.15 billion; and</li>
+      <li>not have been split artificially to stay under the threshold.</li>
+    </ul>
+    <p>The test is on revenue, not profit, and it is one-way: once revenue exceeds AED 3 million in a tax period, the relief is not available for that period or any later one, even if turnover falls back. A single large asset sale can close the door, so time disposals with the threshold in view.</p>
+    <p>The relief is never automatic. It is elected in the corporate tax return for each period, and a return filed without the election cannot be reopened to add it. Electing also switches several things off for that year: no tax losses are created or used, net interest expenditure is neither deducted nor carried forward, and transfer pricing documentation is not required. If the year is a loss year, or if large brought-forward losses would otherwise be absorbed, run the numbers both ways — not electing can be worth more than the 0% rate.</p>
+    <div class="callout warn">
+      <p><strong>Watch the sunset date, not the FTA guide.</strong> The FTA's Small Business Relief guide, dated August 2023, still shows 31 December 2026 because it predates the amendment. For a period ending after 31 December 2029 — or for a period the business stops qualifying for — the standard 9% calculation applies, which is what this calculator does when the period end date is entered beyond that point.</p>
+    </div>
+
+    <h2>Free zones: 0% on Qualifying Income, 9% on the rest</h2>
+    <p>A free zone company is not automatically exempt. It earns 0% only while it is a <strong>Qualifying Free Zone Person (QFZP)</strong> and only on its <strong>Qualifying Income</strong>. Article 3(2) of the law charges 9% on the taxable income that is not Qualifying Income, and the AED 375,000 band does not apply to that portion — the whole amount is taxed.</p>
+    <p>To stay a QFZP, the company must keep adequate substance in the UAE, derive Qualifying Income, avoid electing into the standard regime, deal with related parties at arm's length, keep transfer pricing documentation and audited financial statements, and keep non-qualifying revenue within the de minimis limit: the <strong>lower of AED 5 million or 5% of total revenue</strong>. Break a condition and the company stops being a QFZP from the beginning of that tax period <em>and for the four following periods</em>.</p>
+    <p>Qualifying Income broadly covers transactions with other free zone persons who are the beneficial recipient (excluding excluded activities), the qualifying activities themselves — manufacturing, processing, trading in qualifying commodities, holding shares, ship management, reinsurance, fund and wealth management, headquarter and treasury services to related parties, aircraft financing and leasing, distribution from a Designated Zone and logistics — plus qualifying intellectual property and any other income within the de minimis limit.</p>
+    <p>Excluded activities are outside the 0% even between free zone persons: transactions with natural persons (apart from the listed exceptions), banking, insurance other than reinsurance, finance and leasing, income from immovable property other than commercial property in a free zone, and income from intellectual property that is not Qualifying Intellectual Property.</p>
+
+    <h2>Who pays, and when</h2>
+    <p>Corporate tax falls on juridical persons — LLCs, free zone companies, branches and other legal entities — and on natural persons who carry on a business in the UAE with turnover above <strong>AED 1 million</strong> in a calendar year. An employee's salary, an individual's dividends and interest, and personal real estate income are outside the tax.</p>
+    <p>The return is filed, and the tax paid, within <strong>nine months</strong> of the end of the tax period; a 31 December year end is due on 30 September of the following year. There are no advance or provisional payments — the whole liability falls due with the return. Missing the date costs AED 500 per month (AED 1,000 from the thirteenth month), unpaid tax carries a late-payment penalty of 14% a year charged monthly, and failing to register at all draws a flat AED 10,000.</p>
+    <div class="callout">
+      <p><strong>Not covered here.</strong> Large multinational groups with consolidated revenue of at least EUR 750 million face the 15% domestic minimum top-up tax on top of these rules. This calculator covers the federal 0%/9% regime and Small Business Relief only.</p>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I pay 9% on all my profit once I pass AED 375,000?</summary>
+        <div class="answer"><p>No. The first AED 375,000 of taxable income is charged at 0% and only the amount above it at 9%. A company with AED 500,000 of taxable income pays 9% of AED 125,000, which is AED 11,250. Treating AED 375,000 as a cliff would overstate the bill by AED 33,750.</p></div>
+      </details>
+      <details>
+        <summary>Is Small Business Relief still available after 2026?</summary>
+        <div class="answer"><p>Yes. Ministerial Decision No. 131 of 2026, issued on 29 July 2026, extends the relief to tax periods ending on or before 31 December 2029. The AED 3 million revenue threshold, the exclusion of Qualifying Free Zone Persons and the other conditions are unchanged, and the relief must still be elected in each return.</p></div>
+      </details>
+      <details>
+        <summary>Is a free zone company always taxed at 0%?</summary>
+        <div class="answer"><p>No. Only a Qualifying Free Zone Person earns 0%, and only on Qualifying Income. Non-qualifying income is taxed at 9% with no AED 375,000 band, and breaching the de minimis limit (lower of AED 5 million or 5% of total revenue) costs the status for that period and the four following. A free zone company that is not a QFZP is taxed like a mainland company: 0% to AED 375,000, 9% above.</p></div>
+      </details>
+      <details>
+        <summary>When is the UAE corporate tax return due?</summary>
+        <div class="answer"><p>Within nine months of the end of the tax period, with payment on the same day. A 31 December 2026 year end is due on 30 September 2027. Late filing costs AED 500 per month for the first twelve months and AED 1,000 a month after that; late payment adds 14% a year.</p></div>
+      </details>
+      <details>
+        <summary>Does a freelancer or sole trader pay corporate tax?</summary>
+        <div class="answer"><p>A natural person carrying on a business in the UAE is within the tax only if turnover exceeds AED 1 million in a calendar year. Below that, the business income is not taxable. Salary and wages, dividends, interest and personal real estate income are not subject to corporate tax at all. A freelance permit held by a company is taxed through that company instead.</p></div>
+      </details>
+      <details>
+        <summary>Can I claim Small Business Relief and still carry forward my losses?</summary>
+        <div class="answer"><p>No. Electing the relief treats taxable income as nil for the period, but no tax losses arise or are used and net interest expenditure cannot be deducted or carried forward. In a loss year, or a year with large brought-forward losses, not electing can leave the business better off — the election is a decision, not a formality.</p></div>
+      </details>
+    </div>
+
+    <div class="callout">
+      <p><strong>Sources.</strong> This page is general information, not tax advice. The instruments behind it:</p>
+      <ul style="margin:8px 0 0;padding-left:20px">
+        <li><a href="https://tax.gov.ae/datafolder/Files/Legislation/Corporate%20Tax/CT%20law%20final/Federal-Decree-Law-No.47-24-10-2025.pdf">Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses</a> — Article 3 (rates) and Article 18 (Qualifying Free Zone Person), consolidated text published by the FTA.</li>
+        <li><a href="https://mof.gov.ae/en/public-finance/tax/corporate-tax-in-the-uae/">Ministry of Finance — Corporate tax in the UAE</a>, with the AED 375,000 threshold set by Cabinet Decision No. 116 of 2022.</li>
+        <li><a href="https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/">Ministry of Finance — Small Business Relief extended to 31 December 2029</a> (7 August 2026).</li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/08/Ministerial-Decision-No.-131-of-2026-Amending-Certain-Provisions-of-Ministerial-Decision-No.-73-of-2023-on-Small-Business-Relief-for-the-Purposes-of-Federal-Decree-Law-No.-47-of-2022-EN.pdf">Ministerial Decision No. 131 of 2026</a> — the text that replaced the end date in Ministerial Decision No. 73 of 2023.</li>
+        <li><a href="https://tax.gov.ae/datafolder/Files/Pdf/2024/CT%20Bulletin/Basic%20Tax%20Information%20bulletin-%20Free%20Zone%20Person-English.pdf">FTA — Basic Tax Information Bulletin: Free Zone Person</a>, for the Qualifying Income, qualifying activities, excluded activities and de minimis rules.</li>
+        <li><a href="https://tax.gov.ae/Datafolder/Files/Legislation/Cabinet%20Decision%20No.%2075%20of%202023%20and%20amendments%20-%20For%20Publishing.pdf">Cabinet Decision No. 75 of 2023 as amended</a>, for the late filing, late payment and late registration penalties.</li>
+      </ul>
+    </div>
+
+    <h2>Related tools</h2>
+    <div class="grid grid-2" style="margin-top:18px">
+      <a class="card tool-card" href="uae-fines-calculator.html" style="text-decoration:none">
+        <span class="icon">AED</span>
+        <h3>Overstay &amp; Emirates ID fines</h3>
+        <p>AED 50 a day after your visa grace period ends, and AED 20 a day for a late Emirates ID renewal, capped at AED 1,000.</p>
+        <div class="meta"><span class="pill teal">Immigration</span><span>2 min →</span></div>
+      </a>
+      <a class="card tool-card" href="gratuity-calculator.html" style="text-decoration:none">
+        <span class="icon">EOS</span>
+        <h3>End-of-service gratuity</h3>
+        <p>What a leaving employee is owed on basic salary and service length under the Labour Law.</p>
+        <div class="meta"><span class="pill teal">Employment</span><span>2 min →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">UT</span> UAE Tools Desk</div>
+        <p class="footer-note">Free, independent calculators for people living and working in the UAE. Every tool runs in your browser — nothing you type is sent to us or stored.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gratuity-calculator.html">End-of-service gratuity</a></li>
+          <li><a href="golden-visa-checker.html">Golden Visa checker</a></li>
+          <li><a href="toll-calculator.html">Salik &amp; Darb tolls</a></li>
+          <li><a href="corporate-tax-uae.html">Corporate tax 9%</a></li>
+          <li><a href="uae-fines-calculator.html">Overstay &amp; Emirates ID fines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="../global/">World Pay Desk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> UAE Tools Desk. All rights reserved.</span>
+      <span>General information only — not legal, tax or financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/corporate-tax.js" defer></script>
+<script src="assets/corporate-tax-ui.js" defer></script>
+</body>
+</html>

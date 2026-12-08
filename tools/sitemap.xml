@@ -25,6 +25,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://uae-desk.github.io/uae-guide/tools/about.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>

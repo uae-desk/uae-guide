@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE Overstay &amp; Emirates ID Fine Calculator 2026 — AED 50 a Day</title>
+<meta name="description" content="Free UAE overstay and Emirates ID fine calculator. AED 50 per day for staying after your visa grace period (Cabinet Resolution No. 89 of 2022) and AED 20 per day for a late Emirates ID renewal, capped at AED 1,000. Enter your own grace days for any permit type.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Tools Desk">
+<meta property="og:title" content="UAE Overstay &amp; Emirates ID Fine Calculator">
+<meta property="og:description" content="Work out an overstay fine at AED 50 a day after your grace period, and an Emirates ID late renewal fine at AED 20 a day up to AED 1,000.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UAE Overstay and Emirates ID Fine Calculator","url":"https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"Calculates the UAE overstay fine at AED 50 per day after the applicable grace period, and the Emirates ID late renewal fine at AED 20 per day capped at AED 1,000."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much is the UAE overstay fine in 2026?","acceptedAnswer":{"@type":"Answer","text":"AED 50 for every day you stay after the period allowed, under Cabinet Resolution No. 89 of 2022. The rate is the same for visit, tourist and residence visas, and there is no maximum. Paying online through ICP adds a AED 100 smart services fee."}},
+{"@type":"Question","name":"How long is the grace period after my residence visa is cancelled?","acceptedAnswer":{"@type":"Answer","text":"It depends on the category. ICP publishes 180 days for Golden, Green and Blue residence holders and their families, students after study, and widows or divorcees of residents; 90 days for skilled workers at levels 1 to 3 and property owners; 60 days for residence issued with a sponsor or host; and 30 days for all other categories. Visit and tourist visas have no grace period."}},
+{"@type":"Question","name":"Do I have to pay the overstay fine before I can leave the UAE?","acceptedAnswer":{"@type":"Answer","text":"Yes. A regular exit permit requires all outstanding fines to be paid first. ICP charges AED 200 plus a AED 100 smart services fee for a departure permit and GDRFA Dubai charges AED 241; the permit is valid for seven days, and each day you stay beyond it costs another AED 50."}},
+{"@type":"Question","name":"What is the fine for renewing my Emirates ID late?","acceptedAnswer":{"@type":"Answer","text":"AED 20 for each day of delay after a 30-day grace period from expiry, capped at AED 1,000, so the maximum is reached 50 days after expiry. The fine is in item 2 of the annex to Cabinet Resolution No. 89 of 2022 and is repeated on ICP's FAQ."}},
+{"@type":"Question","name":"Is there a fine for not updating my Emirates ID details?","acceptedAnswer":{"@type":"Answer","text":"Yes. Failing to report a change in personal or civil data within 30 days carries the same AED 20 per day, capped at AED 1,000. It runs independently of the card's expiry date, so a valid card can still be accruing a fine."}},
+{"@type":"Question","name":"Can the overstay fine be waived?","acceptedAnswer":{"@type":"Answer","text":"Only in the cases listed in Article 4 of Cabinet Resolution No. 89 of 2022, or at the discretion of the ICP Chairman on humanitarian grounds. No general amnesty is in force, so a fine that is showing on your file should be treated as payable."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">UT</span><span>UAE Tools Desk<small>Calculators &amp; guides</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="gratuity-calculator.html">Gratuity</a>
+      <a href="golden-visa-checker.html">Golden Visa</a>
+      <a href="toll-calculator.html">Salik &amp; Darb</a>
+      <a href="corporate-tax-uae.html">Corporate tax</a>
+      <a href="uae-fines-calculator.html" aria-current="page">Overstay &amp; EID</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">Home</a><span>/</span>Overstay &amp; Emirates ID fines</div>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>UAE Overstay &amp; Emirates ID Fine Calculator</h1>
+    <p>Two fines, two clocks. An overstay costs <strong>AED 50 a day</strong> once the grace period for your permit ends, with no ceiling. A late Emirates ID renewal costs <strong>AED 20 a day</strong> after a 30-day grace, capped at AED 1,000. Enter your dates — or your own grace days, if your file gives a different period.</p>
+    <div class="updated"><span>Rules updated: 9 December 2026</span><span>Cabinet Resolution No. 89 of 2022</span><span>Runs offline in your browser</span></div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-panel" id="ov-form" novalidate>
+        <h2>1. Visa or residence overstay</h2>
+
+        <div class="field">
+          <label for="permit">What kind of permit ran out?</label>
+          <select id="permit" name="permit">
+            <option value="0">Visit or tourist visa — no grace period</option>
+            <option value="30" selected>Residence — all other categories (30 days)</option>
+            <option value="60">Residence issued with a sponsor or host (60 days)</option>
+            <option value="90">Residence — skilled level 1–3, or property owner (90 days)</option>
+            <option value="180">Golden, Green or Blue residence, student, widow or divorcee (180 days)</option>
+            <option value="custom">Other — I will enter the grace days myself</option>
+          </select>
+          <span class="hint">ICP sets the grace period by category, so two people whose visas were cancelled on the same day can have different deadlines. Most standard employment visas fall in the 30-day row; the skill level printed on the permit decides between 30 and 90.</span>
+        </div>
+
+        <div class="field">
+          <label for="ov-grace">Grace days after expiry or cancellation</label>
+          <input type="number" id="ov-grace" name="ov-grace" value="30" min="0" max="180" step="1" inputmode="numeric">
+          <span class="hint">Filled from the permit type above. Overwrite it with the number on your own file — from 0 for a visitor to 180 for a Golden Visa holder.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ov-expiry">Permit expired or was cancelled on</label>
+            <input type="date" id="ov-expiry" name="ov-expiry" value="2026-10-01">
+          </div>
+          <div class="field">
+            <label for="ov-asof">Leave or fix status on</label>
+            <input type="date" id="ov-asof" name="ov-asof">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ov-fee">Include the online payment fee</label>
+          <div class="radios">
+            <label><input type="checkbox" id="ov-fee" name="ov-fee" checked> Add the AED 100 ICP smart services fee</label>
+          </div>
+          <span class="hint">ICP's online fine payment carries a AED 100 processing fee on top of the fine. Paying at a counter or through GDRFA Dubai is priced differently.</span>
+        </div>
+
+        <p class="disclaimer" style="margin-top:18px">Your figures stay in this browser. Nothing is uploaded or stored.</p>
+      </form>
+
+      <div>
+        <div class="result-card" id="ov-result" aria-live="polite">
+          <div class="label">Overstay fine</div>
+          <div class="result-amount" id="ov-amount">AED 0.00</div>
+          <div class="result-sub" id="ov-sub">—</div>
+          <div class="detail-list" id="ov-details"></div>
+          <p class="result-note" id="ov-note"></p>
+        </div>
+        <div class="verdict warn" id="ov-flag" style="margin-top:16px" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-panel" id="eid-form" novalidate>
+        <h2>2. Emirates ID late renewal</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="eid-expiry">Emirates ID expired on</label>
+            <input type="date" id="eid-expiry" name="eid-expiry" value="2026-10-01">
+          </div>
+          <div class="field">
+            <label for="eid-renewal">Renewed or renew on</label>
+            <input type="date" id="eid-renewal" name="eid-renewal">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="eid-kind">What was late?</label>
+          <div class="radios" role="radiogroup" aria-label="Type of delay">
+            <label><input type="radio" name="eid-kind" value="renew" checked> Renewing the card</label>
+            <label><input type="radio" name="eid-kind" value="change"> Reporting a change of details</label>
+          </div>
+          <span class="hint">Both delays carry AED 20 a day after 30 days, capped at AED 1,000. A birth in the UAE is counted from four months after the birth.</span>
+        </div>
+
+        <p class="disclaimer" style="margin-top:18px">Renewal opens six months before expiry for residents, so the cheap fix is to renew early.</p>
+      </form>
+
+      <div>
+        <div class="result-card" id="eid-result" aria-live="polite">
+          <div class="label">Emirates ID fine</div>
+          <div class="result-amount" id="eid-amount">AED 0.00</div>
+          <div class="result-sub" id="eid-sub">—</div>
+          <div class="detail-list" id="eid-details"></div>
+          <p class="result-note" id="eid-note"></p>
+        </div>
+        <div class="verdict ok" id="eid-flag" style="margin-top:16px" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>How the overstay fine works</h2>
+    <p>Cabinet Resolution No. 89 of 2022 replaced the old mix of per-category charges with one line in its annex: <strong>AED 50 for each day</strong> a foreigner remains in the UAE after the period allowed, following the expiry or cancellation of an entry visa, residence permit or exit permit. The rate is the same for visitors and residents, in every emirate, and the annex sets no maximum — the meter runs until the person leaves or regularises their status.</p>
+    <p>The grace period is the only variable. Cabinet Resolution No. 65 of 2022 leaves the length to a decision by category and caps the total at six months from cancellation or expiry. ICP publishes four tiers:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th class="num">Grace</th><th>First day fined</th></tr></thead>
+        <tbody>
+          <tr><td>Golden, Green or Blue residence holders and their families; students after finishing study; widows and divorcees of residents; foreign-passport relatives of citizens</td><td class="num">180 days</td><td>Day 181</td></tr>
+          <tr><td>Skilled occupations at levels 1 to 3; property owners</td><td class="num">90 days</td><td>Day 91</td></tr>
+          <tr><td>Residence issued with a sponsor or host</td><td class="num">60 days</td><td>Day 61</td></tr>
+          <tr><td>All other categories, including most standard employment visas</td><td class="num">30 days</td><td>Day 31</td></tr>
+          <tr><td>Visit and tourist visas</td><td class="num">None</td><td>Day after the last permitted day</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The clock starts from the cancellation or expiry of the <strong>residence permit</strong>, not from an earlier MOHRE work-permit cancellation, so check the immigration cancellation date on your file. And the formula is simple arithmetic: AED 50 × (days since expiry − grace days), never below zero.</p>
+    <div class="formula">overstay fine = AED 50 × max(0, days after expiry or cancellation − grace days)</div>
+
+    <h3>Worked example</h3>
+    <p>A standard employment residence, cancelled on 1 October 2026, with the person still in the country on 30 December 2026:</p>
+    <div class="formula">days since cancellation            90
+grace period (30-day category)     30
+chargeable days                   60
+fine  50 × 60                    AED 3,000
+plus ICP online service fee        AED 100
+payable                          AED 3,100</div>
+
+    <h2>Leaving the country: the exit permit</h2>
+    <p>Paying the fine clears the balance, not necessarily the exit. Where the status has lapsed, an exit permit — the "out pass" — is needed before departure. A regular exit permit requires <strong>all outstanding fines to be paid first</strong>, a passport, a photo and a travel ticket dated within seven days; ICP charges AED 200 plus a AED 100 smart services fee, GDRFA Dubai charges AED 241, and the permit is valid for seven days. Stay beyond it and the AED 50 daily fine starts again.</p>
+    <p>Settle matters at least 48 hours before your flight rather than at the airport. ICP lists two days to complete the fine payment service, airport counters have long queues before peak departures, and a file with an absconding report or a mismatched record can send you to the authority's headquarters instead of the gate.</p>
+
+    <h2>How the Emirates ID fine works</h2>
+    <p>Item 2 of the same annex charges <strong>AED 20 for each day of delay, with a maximum of AED 1,000</strong>. ICP's own FAQ is explicit on the start date: the fine begins after <strong>30 days</strong> from the card's expiry, and a 30-day grace period is granted to complete the renewal. At AED 20 a day the cap is reached 50 days after expiry, so the worst case is AED 1,000, not an open-ended bill.</p>
+    <p>The same line covers a second, less known fine: failing to report a change in personal or civil data within 30 days. Moving house, changing a job title, a new marital status or a corrected name all feed the record, and that fine runs whatever the card's expiry date is. A valid card can be accruing a fine because the details on it are out of date.</p>
+    <div class="callout">
+      <p><strong>Exemptions.</strong> Article 4 of Cabinet Resolution No. 89 of 2022 exempts people who left the UAE more than three months before the card expired, people whose card expired after deportation or while a passport was held in a case, and children before citizenship. ICP also runs a service to request exemption from delay fees in approved cases, which is applied automatically before payment where the category qualifies.</p>
+    </div>
+
+    <h2>Checking and paying</h2>
+    <p>For visas issued outside Dubai, the ICP service <em>Payment of visa or residence violation fine</em> shows the balance and takes payment; it needs a UAE Pass login and runs 24 hours a day, with the call centre on 600 522222. For Dubai-issued visas, use the GDRFA Dubai fine inquiry service or an Amer centre, or call 800 5111. Paying does not close the file on its own: ICP's conditions require you to adjust your status or leave the country afterwards, or the next AED 50 lands the following day.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How much is the UAE overstay fine in 2026?</summary>
+        <div class="answer"><p>AED 50 for every day you stay after the period allowed, under item 1 of the annex to Cabinet Resolution No. 89 of 2022. The rate is the same for visit, tourist and residence visas and applies in all seven emirates. There is no maximum, and paying online through ICP adds a AED 100 smart services fee.</p></div>
+      </details>
+      <details>
+        <summary>How long is the grace period after my residence visa is cancelled?</summary>
+        <div class="answer"><p>It depends on the category: 180 days for Golden, Green and Blue residence holders and their families, students after study, and widows or divorcees of residents; 90 days for skilled workers at levels 1 to 3 and property owners; 60 days for residence issued with a sponsor or host; 30 days for everything else. Visit and tourist visas have no grace period at all. If your file does not match a row, enter your own number in the calculator.</p></div>
+      </details>
+      <details>
+        <summary>Do I have to pay the overstay fine before I can leave the UAE?</summary>
+        <div class="answer"><p>Yes. A regular exit permit requires all outstanding fines to be paid first. ICP charges AED 200 plus a AED 100 smart services fee for a departure permit and GDRFA Dubai charges AED 241; it is valid for seven days, and each day beyond it costs another AED 50. Settle the balance at least 48 hours before your flight rather than at the airport.</p></div>
+      </details>
+      <details>
+        <summary>What is the fine for renewing my Emirates ID late?</summary>
+        <div class="answer"><p>AED 20 for each day of delay after a 30-day grace period from expiry, capped at AED 1,000 — the maximum is reached 50 days after expiry. Renewal opens six months before expiry for residents, so renewing early avoids the fine entirely.</p></div>
+      </details>
+      <details>
+        <summary>Is there a fine for not updating my Emirates ID details?</summary>
+        <div class="answer"><p>Yes, the same AED 20 a day with the same AED 1,000 cap, if a change in personal or civil data is not reported within 30 days. It is charged independently of the card's expiry date, so a valid card can still be accruing a fine after a move or a job change.</p></div>
+      </details>
+      <details>
+        <summary>Can the overstay fine be waived?</summary>
+        <div class="answer"><p>Only in the cases listed in Article 4 of Cabinet Resolution No. 89 of 2022 — people who left the country more than three months before their card expired, people whose card expired after deportation or while a passport was held in a case, and children before citizenship — or at the discretion of the ICP Chairman on humanitarian grounds. No general amnesty is in force, so a balance showing on your file should be treated as payable.</p></div>
+      </details>
+    </div>
+
+    <div class="callout">
+      <p><strong>Sources.</strong> This page is general information, not immigration advice. The instruments behind it:</p>
+      <ul style="margin:8px 0 0;padding-left:20px">
+        <li><a href="https://uaelegislation.gov.ae/en/legislations/1810">Cabinet Resolution No. 89 of 2022</a> on administrative fines for ICP services — Annex item 1 (AED 50 a day overstay) and item 2 (AED 20 a day, capped at AED 1,000), plus the exemptions in Article 4.</li>
+        <li><a href="https://icp.gov.ae/en/services-details/?serviceid=68e73faf5ae59b00117389f1">ICP — Payment of visa or residence violation fine</a>, with the AED 50 daily fine, the AED 100 smart services fee and the UAE Pass requirement.</li>
+        <li><a href="https://icp.gov.ae/en/services-details/?serviceid=64afe3c1035448005bd52e68">ICP — Cancellation of residence permits</a>, which carries the grace periods by category.</li>
+        <li><a href="https://icp.gov.ae/en/faq/">ICP — FAQ</a>, for the Emirates ID late renewal fine and the 30-day grace.</li>
+        <li><a href="https://gdrfad.gov.ae/en/services/a39eb497-5ba5-11ea-0320-0050569629e8">GDRFA Dubai — Issuance of a departure permit</a>, for the exit permit conditions and fee.</li>
+        <li><a href="https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/visa-fees">UAE Government portal — Visa fees and fines</a>.</li>
+      </ul>
+    </div>
+
+    <h2>Related tools</h2>
+    <div class="grid grid-2" style="margin-top:18px">
+      <a class="card tool-card" href="corporate-tax-uae.html" style="text-decoration:none">
+        <span class="icon">9%</span>
+        <h3>UAE corporate tax calculator</h3>
+        <p>The 0%/9% bands above AED 375,000, Small Business Relief to 2029, and the free zone split.</p>
+        <div class="meta"><span class="pill teal">Tax</span><span>2 min →</span></div>
+      </a>
+      <a class="card tool-card" href="golden-visa-checker.html" style="text-decoration:none">
+        <span class="icon">10</span>
+        <h3>Golden Visa eligibility &amp; fee checker</h3>
+        <p>The AED 30,000 salary route and the AED 2 million property route, with current fees — and 180 days of grace instead of 30.</p>
+        <div class="meta"><span class="pill teal">Residency</span><span>2 min →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">UT</span> UAE Tools Desk</div>
+        <p class="footer-note">Free, independent calculators for people living and working in the UAE. Every tool runs in your browser — nothing you type is sent to us or stored.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="gratuity-calculator.html">End-of-service gratuity</a></li>
+          <li><a href="golden-visa-checker.html">Golden Visa checker</a></li>
+          <li><a href="toll-calculator.html">Salik &amp; Darb tolls</a></li>
+          <li><a href="corporate-tax-uae.html">Corporate tax 9%</a></li>
+          <li><a href="uae-fines-calculator.html">Overstay &amp; Emirates ID fines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="../global/">World Pay Desk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> UAE Tools Desk. All rights reserved.</span>
+      <span>General information only — not legal, tax or financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/fines.js" defer></script>
+<script src="assets/fines-ui.js" defer></script>
+</body>
+</html>
