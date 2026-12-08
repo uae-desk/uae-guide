@@ -859,6 +859,57 @@ footer.site .disc b{color:#a9bfcc}
       </div>
     </div>
 
+    <div style="margin-top:36px">
+      <h3 style="font-size:21px;color:var(--navy)">서비스 가격표</h3>
+      <p style="margin-top:8px;color:#4d5f69;font-size:14.8px">직접 오시는 비용(항공·숙박)과 비교해 보시라고 기준 가격을 먼저 공개합니다. 표에 없는 조합(두 도시·여러 날·추가 매장)은 범위를 확정한 뒤 서면 견적으로 안내합니다.</p>
+    </div>
+    <div class="table-wrap" style="margin-top:14px">
+      <table>
+        <caption>2026년 12월 기준 · AED 환산은 1 AED ≈ 380원, 결제 시점 환율에 따라 달라질 수 있습니다.</caption>
+        <thead><tr><th>상품</th><th>가격</th><th>AED 환산</th><th>포함 범위</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>매장·유통 실사 리포트</strong><br><span class="tag">3곳 기준</span></td>
+            <td class="num-cell">50만 원</td>
+            <td class="num-cell">약 1,320 AED</td>
+            <td>야스몰·아부다비몰·두바이몰 등 3곳 방문. 가격·진열·경쟁사·유통 채널 사진 리포트</td>
+          </tr>
+          <tr>
+            <td><strong>전시회 대리참관</strong><br><span class="tag">1일 기준</span></td>
+            <td class="num-cell">50만 원</td>
+            <td class="num-cell">약 1,320 AED</td>
+            <td>부스 방문·담당자 접선·사진/영상·명함·카탈로그 수거·요약 리포트(당일 속보, 48시간 내 정리). 입장료 실비 별도</td>
+          </tr>
+          <tr>
+            <td><strong>샘플 수령·전달</strong><br><span class="tag">1건 기준</span></td>
+            <td class="num-cell">20만 원</td>
+            <td class="num-cell">약 530 AED</td>
+            <td>현지 수령·검수·전달, 사진 보고. 두바이·아부다비</td>
+          </tr>
+          <tr>
+            <td><strong>부스 통역·현장 인력 알선</strong></td>
+            <td class="num-cell">통역사 일당 25만 원부터</td>
+            <td class="num-cell">약 660 AED부터</td>
+            <td>현지 거주 한국어 인력 섭외, 이력서·면접 조율, 현장 관리. 알선 수수료 포함</td>
+          </tr>
+          <tr>
+            <td><strong>차량 검수 리포트(PPI·한국어)</strong></td>
+            <td class="num-cell">900 AED</td>
+            <td class="num-cell">약 34만 원</td>
+            <td>3자 검수(외주) + 검수 결과 한국어 설명·딜러 협상 동행</td>
+          </tr>
+          <tr>
+            <td><strong>차량 구매 대행</strong></td>
+            <td class="num-cell">3,000 AED</td>
+            <td class="num-cell">약 114만 원</td>
+            <td>매물 탐색·검수 의뢰·가격 협상·이전등록 동행</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin-top:10px">입장료·주차·교통 등 실비는 별도이며, 진행 전에 금액을 알려드리고 동의 없이 청구하지 않습니다. 리포트는 확인한 사실과 확인하지 못한 것을 구분해 작성합니다.</p>
+    <p style="margin-top:12px"><a href="guide-biz-support.html#price" style="color:var(--teal);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px">가격 기준과 포함 범위 자세히 보기 →</a></p>
+
     <div class="grid g4" style="margin-top:22px">
       <div class="card" style="padding:20px">
         <h4>① 요청 접수</h4>
@@ -1002,7 +1053,7 @@ footer.site .disc b{color:#a9bfcc}
           <li>법인설립·프리존 — 실제 견적과 포함 범위 비교</li>
           <li>부동산 — 매물·지역·임대 조건 확인</li>
           <li>가족비자·골든비자 — 서류 순서와 일정 점검</li>
-          <li>현지 실사·전시회 — 방문 범위와 비용 사전 확정</li>
+          <li>현지 실사·전시회 — 가격표 기준, 방문 범위와 비용 사전 확정</li>
         </ul>
         <p class="fineprint">연결은 무료이며, 파트너사와의 계약·비용은 이용자가 직접 결정합니다. 이 페이지는 특정 업체의 공식 페이지가 아닙니다.</p>
       </div>
@@ -1029,11 +1080,19 @@ footer.site .disc b{color:#a9bfcc}
           <label for="interest">관심 분야<span class="req">*</span></label>
           <select id="interest" name="관심분야" required>
             <option value="" selected disabled>선택해 주세요</option>
+            <optgroup label="현지 실사 · 대행">
+              <option>매장·유통 실사 (50만 원)</option>
+              <option>전시회 대리참관 (50만 원·1일)</option>
+              <option>샘플 수령·전달 (20만 원·1건)</option>
+              <option>부스 통역·현장 인력 알선</option>
+              <option>차량 검수·구매대행</option>
+              <option>거래처·바이어 실존 확인</option>
+              <option>부동산 매물·현장 실사</option>
+            </optgroup>
             <option>가족비자 · 거주</option>
             <option>골든비자</option>
             <option>주거 · 렌트 · 매매</option>
             <option>법인설립 · 프리존</option>
-            <option>현지 실사 · 전시회 대행</option>
             <option>여러 가지 / 아직 정리 중</option>
           </select>
           <p class="hint">복수 선택이 필요하면 메시지에 함께 적어 주세요.</p>
