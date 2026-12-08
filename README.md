@@ -3,7 +3,7 @@
 한국에서 아부다비·두바이로 이주·창업을 준비하는 분을 위한 실무 정리(비자·주거·프리존 법인)를
 한 페이지로 담은 정적 사이트입니다.
 
-- 공개 주소: https://sonjunghyun1217-crypto.github.io/uae-guide/
+- 공개 주소: https://uae-desk.github.io/uae-guide/
 - 배포 방식: GitHub Pages (branch `gh-pages`, path `/`)
 
 ## 문의 폼
