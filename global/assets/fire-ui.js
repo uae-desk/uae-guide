@@ -76,7 +76,7 @@
 
     $('fvNominal').textContent = money(r.balance, cur);
     $('fvReal').textContent = money(r.balanceReal, cur) + ' in today\'s money';
-    $('fvSub').textContent = 'after ' + pctNum(p.years, 0) + ' years, at age ' + Math.round(r.ageAtEnd);
+    $('fvSub').textContent = 'after ' + Math.round(p.years) + ' years, at age ' + Math.round(r.ageAtEnd);
 
     if (r.fire && r.fire.years !== null) {
       $('fireAge').textContent = 'age ' + Math.round(r.fire.age);

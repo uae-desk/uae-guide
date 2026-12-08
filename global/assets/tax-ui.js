@@ -43,7 +43,7 @@
     /* headline */
     $('bestCountry').innerHTML = cc(best.code, best.name);
     $('bestNet').textContent = money(best.netBase, base);
-    $('bestSub').textContent = 'a year · ' + money(best.netBase / 12, base) + ' a month · you keep ' + pct(best.takeHomeRate);
+    $('bestSub').textContent = 'a year · ' + money(best.netBase / 12, base) + ' a month · you keep ' + pct(best.takeHomeRate, 0);
     $('spread').textContent = money(spread, base);
     $('spreadSub').innerHTML = 'more than in ' + cc(worst.code, worst.name) + ' at the same gross salary';
     $('grossLine').textContent = money(gross, base) + ' gross · compared in ' + base;
