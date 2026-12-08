@@ -64,14 +64,14 @@ p{margin:0 0 1rem}
 .btn-block{width:100%;padding:1rem}
 
 /* hero */
-.hero{position:relative;min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(3rem,8vw,7rem)}
+.hero{position:relative;min-height:min(84vh,740px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(2rem,4.5vw,4rem)}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
 .hero-veil{
   position:absolute;inset:0;
   background:linear-gradient(100deg,rgba(9,9,12,.92) 0%,rgba(9,9,12,.72) 42%,rgba(9,9,12,.34) 75%,rgba(9,9,12,.5) 100%),
              linear-gradient(to top,rgba(9,9,12,.85),rgba(9,9,12,0) 45%);
 }
-.hero-inner{position:relative;padding-bottom:clamp(8rem,13vw,10rem)}
+.hero-inner{position:relative;padding-bottom:clamp(7rem,9.5vw,8.5rem)}
 .eyebrow{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 1.1rem}
 .lede{color:var(--cream-dim);max-width:44ch;font-size:clamp(1rem,1.25vw,1.1rem);margin-top:1.4rem}
 
