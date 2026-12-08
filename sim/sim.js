@@ -24,6 +24,7 @@
     home: 'GB',
     spendLocal: 0,
     spendTouched: false,
+    goal: null,
     calc: null
   };
 
@@ -175,11 +176,13 @@
     var host = $('trophies');
     if (!host) { return; }
     var html = '';
-    TROPHIES.forEach(function (t) {
+    TROPHIES.forEach(function (t, i) {
       var m = monthsToAfford(t.usd, c.saveMonthlyUSD);
       var lab = yearsLabel(m);
       var priceLocal = moneyLocal(fromUSD(t.usd));
-      html += '<div class="trophy' + (lab ? '' : ' never') + '">' +
+      var on = state.goal === i;
+      html += '<button type="button" class="trophy' + (lab ? '' : ' never') + (on ? ' is-goal' : '') +
+        '" data-goal="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
         '<span class="t-ico" aria-hidden="true">' + t.ico + '</span>' +
         '<span class="t-name">' + t.name + '</span>' +
         '<span class="t-price">' + t.priceLabel + (state.currency === t.cur ? '' : ' · ' + priceLocal) + '</span>' +
@@ -187,9 +190,32 @@
           (lab
             ? '<b>' + lab.big + '</b><span>' + lab.small + '</span>'
             : '<b>Out of reach</b><span>at this spending — nothing left over</span>') +
-        '</span></div>';
+        '</span></button>';
     });
     host.innerHTML = html;
+  }
+
+  function renderGoal(c) {
+    var panel = $('goalPanel');
+    var hint = $('goalHint');
+    if (!panel) { return; }
+    if (state.goal === null) {
+      panel.hidden = true;
+      if (hint) { hint.hidden = false; }
+      return;
+    }
+    var t = TROPHIES[state.goal];
+    var m = monthsToAfford(t.usd, c.saveMonthlyUSD);
+    var lab = yearsLabel(m);
+    panel.hidden = false;
+    if (hint) { hint.hidden = true; }
+    panel.innerHTML =
+      '<span class="gp-k">Your goal</span>' +
+      '<span class="gp-name">' + t.name + '</span>' +
+      '<span class="gp-big">' + (lab ? lab.big : 'out of reach') + '</span>' +
+      '<span class="gp-s">' + (lab
+        ? 'saving ' + moneyLocal(fromUSD(c.saveMonthlyUSD)) + ' a month at 6%'
+        : 'nothing left over at this spending') + '</span>';
   }
 
   function renderBars(c) {
@@ -289,6 +315,7 @@
     renderBars(c);
     renderTaxDay(c);
     renderTrophies(c);
+    renderGoal(c);
 
     /* score */
     $('scoreNum').innerHTML = c.score + '<small>/100</small>';
@@ -313,7 +340,11 @@
     return 'Same salary, different country: ' + moneyLocal(state.salaryLocal) + ' a year leaves ' +
       moneyLocal(fromUSD(c.dubaiNetUSD)) + ' in Dubai and ' + moneyLocal(c.homeNetLocal, c.homeCurrency) + ' in ' + shortName(c.home) + '. ' +
       (c.gapUSD >= 0 ? 'That is ' + moneyLocal(fromUSD(c.gapUSD)) + ' more a year' : 'The gap goes the other way') +
-      '. My Dubai wealth score: ' + c.score + '/100 (' + titleFor(c.score) + '). Run yours: ' + SHARE_URL;
+      '. My Dubai wealth score: ' + c.score + '/100 (' + titleFor(c.score) + ')' +
+      (state.goal !== null
+        ? ', and ' + TROPHIES[state.goal].name + ' in ' + (yearsLabel(monthsToAfford(TROPHIES[state.goal].usd, c.saveMonthlyUSD)) || { big: 'never' }).big
+        : '') +
+      '. Run yours: ' + SHARE_URL;
   }
 
   function updateShareLinks(c) {
@@ -466,11 +497,18 @@
     ctx.fillStyle = 'rgba(234,242,244,.5)';
     ctx.font = label;
     if ('letterSpacing' in ctx) { ctx.letterSpacing = (2 * nb) + 'px'; }
-    ctx.fillText('AT THIS SAVING RATE', P, y);
+    ctx.fillText(state.goal !== null ? 'YOUR GOAL, AT THIS SAVING RATE' : 'AT THIS SAVING RATE', P, y);
     if ('letterSpacing' in ctx) { ctx.letterSpacing = '0px'; }
     y += 44 * nb;
 
-    var picks = [TROPHIES[0], TROPHIES[2], TROPHIES[6]];
+    var picks;
+    if (state.goal !== null) {
+      picks = [TROPHIES[state.goal]].concat([TROPHIES[0], TROPHIES[2], TROPHIES[6]].filter(function (t, i) {
+        return TROPHIES.indexOf(t) !== state.goal;
+      })).slice(0, 3);
+    } else {
+      picks = [TROPHIES[0], TROPHIES[2], TROPHIES[6]];
+    }
     picks.forEach(function (t) {
       var lab = yearsLabel(monthsToAfford(t.usd, c.saveMonthlyUSD));
       ctx.fillStyle = 'rgba(234,242,244,.72)';
@@ -716,6 +754,14 @@
       } else {
         fallback();
       }
+    });
+
+    $('trophies').addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-goal]') : null;
+      if (!btn) { return; }
+      var i = +btn.getAttribute('data-goal');
+      state.goal = state.goal === i ? null : i;
+      render();
     });
 
     $('btnDownload').addEventListener('click', function () { downloadCard(state.calc, false); });
