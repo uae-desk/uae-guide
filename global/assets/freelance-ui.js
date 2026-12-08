@@ -61,9 +61,10 @@
     $('figIdle').textContent = money(r.effectiveHourly, cur, 2);
     $('figIdleNote').textContent = 'net income per billable hour';
 
+    var hoursTxt = Math.round(hours).toLocaleString('en-US');
     $('netLine').textContent = mode === 'rate'
-      ? 'At ' + money(rate, cur) + ' an hour with ' + Math.round(hours) + ' billable hours you earn ' + money(r.revenue, cur) + ' of revenue, pay ' + money(r.expenses, cur) + ' of costs, and keep ' + money(r.net, cur) + ' after ' + r.input.taxRate + '% tax.'
-      : 'To keep ' + money(r.input.targetNet, cur) + ' a year you need ' + money(r.revenue, cur) + ' of revenue: ' + money(r.profit, cur) + ' of profit plus ' + money(r.expenses, cur) + ' of costs. Across ' + Math.round(hours) + ' billable hours that is ' + money(r.requiredHourly, cur, 2) + ' an hour, or ' + money(r.requiredDayRate, cur) + ' a day.';
+      ? 'At ' + money(rate, cur) + ' an hour with ' + hoursTxt + ' billable hours you earn ' + money(r.revenue, cur) + ' of revenue, pay ' + money(r.expenses, cur) + ' of costs, and keep ' + money(r.net, cur) + ' after ' + r.input.taxRate + '% tax.'
+      : 'To keep ' + money(r.input.targetNet, cur) + ' a year you need ' + money(r.revenue, cur) + ' of revenue: ' + money(r.profit, cur) + ' of profit plus ' + money(r.expenses, cur) + ' of costs. Across ' + hoursTxt + ' billable hours that is ' + money(r.requiredHourly, cur, 2) + ' an hour, or ' + money(r.requiredDayRate, cur) + ' a day.';
 
     /* rate ladder */
     var ladder = [20, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300];
