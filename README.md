@@ -17,6 +17,24 @@
 - 제목: `_subject` 필드로 `[UAE 가이드 문의] 이름 · 관심분야` 형태로 전달
 - 엔드포인트 재발급: https://flowform.to/alias 에서 같은 메일로 새 알리아스 생성 → `ENDPOINT` 상수 교체
 
+## RSS 피드
+
+| 피드 | 주소 | 내용 |
+| --- | --- | --- |
+| 사이트 전체 | https://uae-desk.github.io/uae-guide/feed.xml | 계산기 8개 + 한국어 가이드 6개 (14 items) |
+| UAE Tools Desk | https://uae-desk.github.io/uae-guide/tools/feed.xml | 영문 UAE 계산기 5개 |
+| World Pay Desk | https://uae-desk.github.io/uae-guide/global/feed.xml | 글로벌 계산기 3개 |
+
+`build-feed.py`가 RSS 2.0 XML을 생성합니다. 새 페이지를 추가하면 스크립트의 `TOOLS_ITEMS` /
+`GLOBAL_ITEMS` / `GUIDE_ITEMS`에 항목을 넣고 `BUILD` 날짜를 올린 뒤 다시 실행하세요.
+
+```
+python3 build-feed.py
+```
+
+`index.html`, `tools/index.html`, `global/index.html`의 `<head>`에 `<link rel="alternate"
+type="application/rss+xml">` 한 줄씩을 넣어 뉴스 리더·봇이 피드를 자동으로 찾게 했습니다.
+
 ## 수정할 때
 
 `main` 브랜치가 원본입니다. **사이트는 `gh-pages` 브랜치에서 서빙되므로, 내용을 고친 뒤에는

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>World Pay Desk — pay, tax and wealth calculators</title>
+    <link>https://uae-desk.github.io/uae-guide/global/</link>
+    <description>Free calculators for what a salary is worth in seven countries, what monthly investing becomes over decades, and what an hourly rate really earns once the unbillable hours are counted. 2026 rate tables, sources named, everything runs in your browser.</description>
+    <language>en</language>
+    <copyright>Copyright 2026 UAE Desk</copyright>
+    <lastBuildDate>Wed, 09 Dec 2026 02:50:00 +0400</lastBuildDate>
+    <generator>uae-desk static feed builder</generator>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <ttl>720</ttl>
+    <atom:link href="https://uae-desk.github.io/uae-guide/global/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>$100,000 Salary in 7 Countries: Why the UAE Keeps $40,371 More Than Germany</title>
+      <link>https://uae-desk.github.io/uae-guide/global/salary-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/salary-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 02:00:00 +0400</pubDate>
+      <category>Pay</category>
+      <category>Tax</category>
+      <category>Relocation</category>
+      <description>&lt;p&gt;One gross salary, seven take-home figures on 2026 rate tables: the UAE $100,000, the US $79,180, Singapore $77,923, Australia $73,465, the UK $71,719, Canada $69,604 and Germany $59,629. Every band, allowance and contribution is shown country by country, with the source named.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Compound Interest and FIRE Calculator: What Monthly Investing Becomes</title>
+      <link>https://uae-desk.github.io/uae-guide/global/fire-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/fire-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:55:00 +0400</pubDate>
+      <category>Investing</category>
+      <category>FIRE</category>
+      <description>&lt;p&gt;Project a portfolio year by year with reinvested S&amp;amp;P 500 dividends, inflation-adjusted value, and the FIRE number and age your savings rate actually reaches. Assumptions and historical return series are printed beside the result.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Freelance Hourly Rate Calculator: Rate to Salary and Back</title>
+      <link>https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:50:00 +0400</pubDate>
+      <category>Freelancing</category>
+      <category>Pay</category>
+      <description>&lt;p&gt;Turn an hourly or day rate into a real annual income, or work out what you must charge to take home a target salary once unbillable hours, expenses and leave are counted. Both directions, with the working shown.&lt;/p&gt;</description>
+    </item>
+
+  </channel>
+</rss>

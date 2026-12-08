@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>UAE Desk — UAE guides and calculators</title>
+    <link>https://uae-desk.github.io/uae-guide/</link>
+    <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai.</description>
+    <language>en</language>
+    <copyright>Copyright 2026 UAE Desk</copyright>
+    <lastBuildDate>Wed, 09 Dec 2026 02:50:00 +0400</lastBuildDate>
+    <generator>uae-desk static feed builder</generator>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <ttl>720</ttl>
+    <atom:link href="https://uae-desk.github.io/uae-guide/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>UAE Corporate Tax in 2026: 9% Above AED 375,000, and Small Business Relief Extended to 2029</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html</guid>
+      <pubDate>Wed, 09 Dec 2026 02:20:00 +0400</pubDate>
+      <category>Tax</category>
+      <category>Small business</category>
+      <category>Free zones</category>
+      <description>&lt;p&gt;0% on the first AED 375,000 of taxable income, 9% above it, and Small Business Relief now runs to tax periods ending on or before 31 December 2029 under Ministerial Decision No. 131 of 2026. Free zone companies split Qualifying Income at 0% from everything else at 9%. Work out the bill, the effective rate and the de minimis test.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Overstay and Emirates ID Fines in 2026: AED 50 a Day, and How the Grace Period Works</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 02:15:00 +0400</pubDate>
+      <category>Immigration</category>
+      <category>Fines</category>
+      <category>Residency</category>
+      <description>&lt;p&gt;Overstaying costs AED 50 for every day after your permit's grace period ends, with no ceiling; a late Emirates ID renewal costs AED 20 a day after 30 days, capped at AED 1,000. Grace runs 0 to 180 days depending on the permit category. Enter your dates and see the exact balance.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Gratuity Calculator: 21 Days, Then 30, Capped at Two Years</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:40:00 +0400</pubDate>
+      <category>Employment</category>
+      <category>Gratuity</category>
+      <description>&lt;p&gt;End-of-service gratuity under Federal Decree-Law No. 33 of 2021: 21 days of basic pay for each of the first five years, 30 days after that, capped at two years' wages, and nothing under one year of service. Enter basic salary and dates for the exact figure.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Golden Visa Checker 2026: AED 30,000 Basic Salary or AED 2 Million Property</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:38:00 +0400</pubDate>
+      <category>Residency</category>
+      <category>Golden Visa</category>
+      <description>&lt;p&gt;The two routes that cover most applicants, the fees that follow (about AED 2,856.75 for the ten-year permit), and the points where a file fails — basic pay rather than package, six months of bank statements, a share that must itself reach AED 2 million in Dubai.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Salik and Darb Toll Cost 2026: What a Dubai or Abu Dhabi Commute Really Costs</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/toll-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/toll-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:36:00 +0400</pubDate>
+      <category>Motoring</category>
+      <category>Cost of living</category>
+      <description>&lt;p&gt;Dubai's Salik charges AED 6 at peak and AED 4 off-peak per gate, with a daily cap; Abu Dhabi's Darb charges AED 4 per crossing in the 07:00-09:00 and 15:00-19:00 windows and nothing outside them. Enter your gates and days for the monthly and yearly number.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>$100,000 Salary in 7 Countries: Why the UAE Keeps $40,371 More Than Germany</title>
+      <link>https://uae-desk.github.io/uae-guide/global/salary-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/salary-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 02:00:00 +0400</pubDate>
+      <category>Pay</category>
+      <category>Tax</category>
+      <category>Relocation</category>
+      <description>&lt;p&gt;One gross salary, seven take-home figures on 2026 rate tables: the UAE $100,000, the US $79,180, Singapore $77,923, Australia $73,465, the UK $71,719, Canada $69,604 and Germany $59,629. Every band, allowance and contribution is shown country by country, with the source named.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Compound Interest and FIRE Calculator: What Monthly Investing Becomes</title>
+      <link>https://uae-desk.github.io/uae-guide/global/fire-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/fire-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:55:00 +0400</pubDate>
+      <category>Investing</category>
+      <category>FIRE</category>
+      <description>&lt;p&gt;Project a portfolio year by year with reinvested S&amp;amp;P 500 dividends, inflation-adjusted value, and the FIRE number and age your savings rate actually reaches. Assumptions and historical return series are printed beside the result.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Freelance Hourly Rate Calculator: Rate to Salary and Back</title>
+      <link>https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:50:00 +0400</pubDate>
+      <category>Freelancing</category>
+      <category>Pay</category>
+      <description>&lt;p&gt;Turn an hourly or day rate into a real annual income, or work out what you must charge to take home a target salary once unbillable hours, expenses and leave are counted. Both directions, with the working shown.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>아부다비 가족비자 2026: 한국 서류 MOFA 인증과 체류자격 변경</title>
+      <link>https://uae-desk.github.io/uae-guide/guide-visa.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-visa.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:25:00 +0400</pubDate>
+      <category>비자</category>
+      <category>가족</category>
+      <category>한국어</category>
+      <description>&lt;p&gt;AED 4,000 기본급 요건(주거 제공 시 3,000), 외교부 영사확인 → 주한 UAE 대사관 → MOFA로 이어지는 4단계 인증과 수수료, 실제로 반려되는 지점 6가지, 관광·방문비자에서 체류자격 변경이 되는 경우와 안 되는 경우를 2026년 12월 기준으로 정리했습니다.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>두바이 프리존 법인설립 2026: 실제 비용과 법인세 0%의 조건</title>
+      <link>https://uae-desk.github.io/uae-guide/guide-business.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-business.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:22:00 +0400</pubDate>
+      <category>법인설립</category>
+      <category>프리존</category>
+      <category>한국어</category>
+      <description>&lt;p&gt;"AED 12,500부터"에 비자가 포함되지 않는 이유, Meydan·IFZA·DMCC·ADGM의 공개 가격, 라이선스 뒤에 붙는 이민·사무실 비용, 그리고 0%가 성립하는 QFZP 요건과 제외 활동, 계좌 개설에서 걸리는 지점까지.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>아부다비 가족 정착 첫 90일: 빌라 렌트·국제학교·운전기사</title>
+      <link>https://uae-desk.github.io/uae-guide/guide-living.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-living.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:18:00 +0400</pubDate>
+      <category>생활</category>
+      <category>주거</category>
+      <category>한국어</category>
+      <description>&lt;p&gt;Tawtheeq, 수표, 관리비, chiller, AMC까지 임대차 계약 전 체크리스트, 국제학교 입학 준비 순서, Tadbeer를 통한 운전기사·가사도우미 채용 구조와 비용, 방문 튜터 구인 시 확인할 것.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE 중고차 침수·사고차 피하는 법: 사고이력 조회와 검수</title>
+      <link>https://uae-desk.github.io/uae-guide/guide-car.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-car.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:15:00 +0400</pubDate>
+      <category>차량</category>
+      <category>구매</category>
+      <category>한국어</category>
+      <description>&lt;p&gt;RTA 기술 상태 리포트, MOI·경찰 사고 조회, EVG 조회의 범위, 3자 검수(PPI), 그리고 한국어 검수 리포트 900 AED와 구매 대행 3,000 AED의 진행 방식.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>아부다비·두바이 현지 실사·대행: 전시회 참관부터 매장 유통 조사까지</title>
+      <link>https://uae-desk.github.io/uae-guide/guide-biz-support.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-biz-support.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:12:00 +0400</pubDate>
+      <category>실사</category>
+      <category>B2B</category>
+      <category>한국어</category>
+      <description>&lt;p&gt;ADIPEC·GITEX 등 전시회 대리 참관과 자료 수거, 한국 브랜드 매장·유통 실사, 바이어 실존 확인, 차량 검수, 부동산 현장 실사의 범위와 4단계 진행 방식, 공개 가격표.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>한국 브랜드 UAE 진출 패키지: 바이어 리스트와 매장 실사</title>
+      <link>https://uae-desk.github.io/uae-guide/guide-buyer.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-buyer.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:10:00 +0400</pubDate>
+      <category>B2B</category>
+      <category>유통</category>
+      <category>한국어</category>
+      <description>&lt;p&gt;매장 매대 실사(가격·진열·경쟁사), 현지 유통사·바이어 후보 리스트, 영문 1차 컨택, 샘플 전달까지 묶은 B2B 패키지의 범위와 가격.&lt;/p&gt;</description>
+    </item>
+
+  </channel>
+</rss>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>UAE Tools Desk — UAE tax, fines, visa and pay calculators</title>
+    <link>https://uae-desk.github.io/uae-guide/tools/</link>
+    <description>Free English calculators for the UAE, each with the law or tariff behind it and the date it was checked: 9% corporate tax and Small Business Relief, overstay and Emirates ID fines, end-of-service gratuity, Golden Visa eligibility and fees, and Salik and Darb toll costs.</description>
+    <language>en</language>
+    <copyright>Copyright 2026 UAE Desk</copyright>
+    <lastBuildDate>Wed, 09 Dec 2026 02:50:00 +0400</lastBuildDate>
+    <generator>uae-desk static feed builder</generator>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <ttl>720</ttl>
+    <atom:link href="https://uae-desk.github.io/uae-guide/tools/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>UAE Corporate Tax in 2026: 9% Above AED 375,000, and Small Business Relief Extended to 2029</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html</guid>
+      <pubDate>Wed, 09 Dec 2026 02:20:00 +0400</pubDate>
+      <category>Tax</category>
+      <category>Small business</category>
+      <category>Free zones</category>
+      <description>&lt;p&gt;0% on the first AED 375,000 of taxable income, 9% above it, and Small Business Relief now runs to tax periods ending on or before 31 December 2029 under Ministerial Decision No. 131 of 2026. Free zone companies split Qualifying Income at 0% from everything else at 9%. Work out the bill, the effective rate and the de minimis test.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Overstay and Emirates ID Fines in 2026: AED 50 a Day, and How the Grace Period Works</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 02:15:00 +0400</pubDate>
+      <category>Immigration</category>
+      <category>Fines</category>
+      <category>Residency</category>
+      <description>&lt;p&gt;Overstaying costs AED 50 for every day after your permit's grace period ends, with no ceiling; a late Emirates ID renewal costs AED 20 a day after 30 days, capped at AED 1,000. Grace runs 0 to 180 days depending on the permit category. Enter your dates and see the exact balance.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Gratuity Calculator: 21 Days, Then 30, Capped at Two Years</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:40:00 +0400</pubDate>
+      <category>Employment</category>
+      <category>Gratuity</category>
+      <description>&lt;p&gt;End-of-service gratuity under Federal Decree-Law No. 33 of 2021: 21 days of basic pay for each of the first five years, 30 days after that, capped at two years' wages, and nothing under one year of service. Enter basic salary and dates for the exact figure.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Golden Visa Checker 2026: AED 30,000 Basic Salary or AED 2 Million Property</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:38:00 +0400</pubDate>
+      <category>Residency</category>
+      <category>Golden Visa</category>
+      <description>&lt;p&gt;The two routes that cover most applicants, the fees that follow (about AED 2,856.75 for the ten-year permit), and the points where a file fails — basic pay rather than package, six months of bank statements, a share that must itself reach AED 2 million in Dubai.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Salik and Darb Toll Cost 2026: What a Dubai or Abu Dhabi Commute Really Costs</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/toll-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/toll-calculator.html</guid>
+      <pubDate>Wed, 09 Dec 2026 01:36:00 +0400</pubDate>
+      <category>Motoring</category>
+      <category>Cost of living</category>
+      <description>&lt;p&gt;Dubai's Salik charges AED 6 at peak and AED 4 off-peak per gate, with a daily cap; Abu Dhabi's Darb charges AED 4 per crossing in the 07:00-09:00 and 15:00-19:00 windows and nothing outside them. Enter your gates and days for the monthly and yearly number.&lt;/p&gt;</description>
+    </item>
+
+  </channel>
+</rss>
