@@ -306,7 +306,7 @@ footer a:hover{color:var(--ink)}
           </tbody>
         </table>
       </div>
-      <p class="note" style="text-align:left">Showing the top rows of the scan run at <span id="scanTime2">09 Dec 2026, 03:48 GST</span>. Every row links to the lot; if a link says the auction has ended, it ended — that is the job.</p>
+      <p class="note" style="text-align:left" id="sampleNote">Showing the top rows of the scan run at <span id="scanTime2">09 Dec 2026, 03:48 GST</span>. Every row links to the lot; if a link says the auction has ended, it ended — that is the job.</p>
     </div>
   </section>
 
@@ -510,6 +510,14 @@ footer a:hover{color:var(--ink)}
       $("statUplift").textContent = "+" + s.median_all_in_uplift_pct + "%";
     }
     var label = d.scanned_at || "";
+    if (d.scanned_at_iso){
+      var ageH = (Date.now() - new Date(d.scanned_at_iso).getTime()) / 36e5;
+      if (ageH > 48 && $("sampleNote")){
+        $("sampleNote").insertAdjacentHTML("afterbegin",
+          '<b style="color:#ff8f6b">This sample is ' + Math.round(ageH/24) +
+          ' days old — the lots below have closed. </b>');
+      }
+    }
     ["scanTime","scanTime2","scanTime3"].forEach(function(id){
       if ($(id)) $(id).textContent = label + " GST";
     });
