@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai Salary Simulator — What Your Salary Is Worth Tax-Free | UAE Desk</title>
+<meta name="description" content="Put in your salary and watch it change: what you keep in Dubai against six other countries, the years to a G-Wagon, a Palm villa or a private jet, and your Dubai wealth score. 2026 tax rates, no sign-up, nothing leaves your browser.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/sim/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Desk">
+<meta property="og:title" content="Same salary. No income tax. See what you'd keep in Dubai.">
+<meta property="og:description" content="A 20-second simulator: your take-home pay in Dubai versus your home country, the years to the car, the apartment and the jet, and your Dubai wealth score.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/sim/">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/sim/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Same salary. No income tax. See what you'd keep in Dubai.">
+<meta name="twitter:description" content="Your take-home in Dubai versus home, the years to a G-Wagon or a Palm villa, and your Dubai wealth score.">
+<meta name="twitter:image" content="https://uae-desk.github.io/uae-guide/sim/og.png">
+<meta name="theme-color" content="#081d29">
+<link rel="preload" href="../global/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../global/assets/style.css">
+<link rel="stylesheet" href="sim.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dubai Wealth Simulator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://uae-desk.github.io/uae-guide/sim/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"An interactive simulator that converts one salary into tax-free take-home pay in Dubai and compares it with six other countries, then prices the cars, apartments and aircraft that difference buys.","inLanguage":"en"}
+</script>
+</head>
+<body class="sim-body">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../"><span class="brand-mark">UAE</span><span>UAE Desk<small>Money, visas &amp; the move</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="../global/salary-calculator.html">Take-home pay</a>
+      <a href="../tools/">UAE tools</a>
+      <a href="../">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="sim-hero">
+  <div class="wrap">
+    <p class="eyebrow">Dubai wealth simulator · 2026 tax rates · nothing you type leaves this page</p>
+    <h1>Same salary.<br><span class="gold">No income tax.</span></h1>
+    <p class="lead" id="heroLive">Enter your salary below and the page prices it three ways: what lands in your account in Dubai, what the same number leaves you at home, and how many years the difference takes to turn into the things people move here for.</p>
+    <div class="hero-facts">
+      <span>🇦🇪 0% personal income tax in the UAE</span>
+      <span>7 countries compared</span>
+      <span>Works on a phone, offline, no account</span>
+    </div>
+  </div>
+</section>
+
+<div class="result-strip">
+  <div class="wrap">
+    <div class="strip-inner" aria-live="polite">
+      <div class="strip-cell accent">
+        <div class="k">You keep in Dubai</div>
+        <div class="v" id="outKeepDubai">—</div>
+        <div class="s" id="outKeepDubaiSub">per year, after tax</div>
+      </div>
+      <div class="strip-cell">
+        <div class="k" id="outHomeLabel">At home</div>
+        <div class="v" id="outKeepHome">—</div>
+        <div class="s" id="outKeepHomeSub">per year, after tax and social contributions</div>
+      </div>
+      <div class="strip-cell gap" id="outGapCell">
+        <div class="k">The difference</div>
+        <div class="v" id="outGap">—</div>
+        <div class="s" id="outGapSub">every year, for the same salary</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="sim-grid">
+      <div class="sim-card">
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="salaryRange">Your gross salary</label>
+            <span class="val" id="salaryEcho">$120,000</span>
+          </div>
+          <div class="money-in">
+            <input type="number" id="salaryInput" inputmode="numeric" min="0" step="1000" value="120000" aria-label="Gross annual salary">
+            <select id="currencySelect" aria-label="Currency">
+              <option value="USD" selected>USD $</option>
+              <option value="AED">AED د.إ</option>
+              <option value="EUR">EUR €</option>
+              <option value="GBP">GBP £</option>
+              <option value="CAD">CAD C$</option>
+              <option value="AUD">AUD A$</option>
+              <option value="SGD">SGD S$</option>
+            </select>
+          </div>
+          <input type="range" class="sim-range" id="salaryRange" min="12000" max="500000" step="2000" value="120000" aria-label="Gross annual salary slider">
+          <div class="range-scale"><span id="rangeMin">$12,000</span><span id="rangeMax">$500,000</span></div>
+          <div class="presets" role="group" aria-label="Salary presets">
+            <button type="button" data-preset="60000">60k</button>
+            <button type="button" data-preset="120000">120k</button>
+            <button type="button" data-preset="250000">250k</button>
+            <button type="button" data-preset="500000">500k</button>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="homeSelect">Where you earn it now</label>
+            <span class="hint">same gross salary, converted at 8 Dec 2026 rates</span>
+          </div>
+          <select class="flag-select" id="homeSelect" aria-label="Home country">
+            <option value="US">🇺🇸 United States (federal)</option>
+            <option value="GB" selected>🇬🇧 United Kingdom</option>
+            <option value="CA">🇨🇦 Canada (Ontario)</option>
+            <option value="AU">🇦🇺 Australia</option>
+            <option value="SG">🇸🇬 Singapore</option>
+            <option value="DE">🇩🇪 Germany</option>
+            <option value="AE">🇦🇪 United Arab Emirates (already here)</option>
+          </select>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="spendRange">What you'd spend a month in Dubai</label>
+            <span class="val" id="spendEcho">—</span>
+          </div>
+          <input type="range" class="sim-range" id="spendRange" min="0" max="30000" step="250" value="9000" aria-label="Monthly spending in Dubai">
+          <div class="money-in" style="margin-top:8px">
+            <input type="number" id="spendInput" inputmode="numeric" min="0" step="100" value="0" aria-label="Monthly spending in Dubai, exact amount">
+            <span style="align-self:center;font-size:.85rem;color:var(--muted);white-space:nowrap">a month</span>
+          </div>
+          <p class="hint" style="font-size:.8rem;color:var(--muted);margin-top:6px">Rent, school, car, food — the honest number, not the brochure one. Everything left over is what the trophy shelf below is bought with.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="save-box">
+          <div class="k">Left to save or spend on the big stuff</div>
+          <div class="big" id="saveYear">—</div>
+          <div class="s" id="saveMonth">—</div>
+          <div class="save-warn" id="saveWarn" hidden>At this spending there is nothing left to save. Drag the spending slider down.</div>
+        </div>
+        <div class="sim-card" style="margin-top:16px">
+          <div class="ctrl-head" style="margin-bottom:6px"><label>Your gap over time</label></div>
+          <div style="display:grid;gap:10px;margin-top:8px">
+            <div>
+              <div class="s" style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700">Tax you never pay, 10 years</div>
+              <div style="font-size:1.32rem;font-weight:800;letter-spacing:-.03em" id="gapTen">—</div>
+            </div>
+            <div>
+              <div class="s" style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700">Savings pot in 10 years, invested at 6%</div>
+              <div style="font-size:1.32rem;font-weight:800;letter-spacing:-.03em;color:var(--teal)" id="potTen">—</div>
+            </div>
+            <div>
+              <div class="s" style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700">The same pot in 20 years</div>
+              <div style="font-size:1.32rem;font-weight:800;letter-spacing:-.03em;color:var(--teal)" id="potTwenty">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The same number, seven tax systems</p>
+      <h2>Where your salary actually lands</h2>
+      <p>One gross salary, converted into each currency at the 8 December 2026 reference rate, run through that country's 2026 rules: income tax, social contributions and the allowances that go with them. The UAE bar is the whole salary because there is no personal income tax.</p>
+    </div>
+    <div class="sim-card">
+      <div class="bars-live" id="barsLive" aria-live="polite"></div>
+      <div class="taxday" style="margin-top:22px">
+        <div class="td-head">
+          <strong id="taxDayTitle">The part of the year you work for the tax office</strong>
+          <span class="hint" id="taxDayRate" style="font-size:.85rem;color:var(--muted)"></span>
+        </div>
+        <div class="td-track" role="img" aria-labelledby="taxDayTitle">
+          <div class="td-tax" id="tdTax"></div>
+          <div class="td-you" id="tdYou"></div>
+          <div class="td-mark" id="tdMark" style="left:0"></div>
+        </div>
+        <div class="td-legend">
+          <span><i style="background:#e19b8f"></i><span id="tdLegendTax">Tax and social contributions</span></span>
+          <span><i style="background:#2ca895"></i><span id="tdLegendYou">Yours</span></span>
+        </div>
+        <p class="src" id="taxDayNote" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The trophy shelf</p>
+      <h2>How long the difference takes to become something</h2>
+      <p>Every card is priced at a 2026 retail figure and bought with what you have left each month, invested at 6% a year. It is not a promise about markets or prices — it is the arithmetic of the gap, made visible.</p>
+    </div>
+    <div class="trophies" id="trophies">
+      <div class="trophy"><span class="t-ico">⌚</span><span class="t-name">Rolex Submariner Date</span><span class="t-price">$11,350</span></div>
+      <div class="trophy"><span class="t-ico">🚙</span><span class="t-name">Mercedes-AMG G 63</span><span class="t-price">AED 1,049,900</span></div>
+      <div class="trophy"><span class="t-ico">🏎️</span><span class="t-name">Lamborghini Urus S</span><span class="t-price">AED 900,000</span></div>
+      <div class="trophy"><span class="t-ico">🏠</span><span class="t-name">Dubai Marina 1-bedroom</span><span class="t-price">from $300,000</span></div>
+      <div class="trophy"><span class="t-ico">🌇</span><span class="t-name">Burj Khalifa residence</span><span class="t-price">from $2,200,000</span></div>
+      <div class="trophy"><span class="t-ico">🏝️</span><span class="t-name">Palm Jumeirah villa</span><span class="t-price">from $6,000,000</span></div>
+      <div class="trophy"><span class="t-ico">🛥️</span><span class="t-name">30-metre yacht</span><span class="t-price">from $9,000,000</span></div>
+      <div class="trophy"><span class="t-ico">✈️</span><span class="t-name">Gulfstream G700</span><span class="t-price">$79,000,000</span></div>
+      <div class="trophy"><span class="t-ico">🥇</span><span class="t-name">1 kg gold bar</span><span class="t-price">$135,000</span></div>
+    </div>
+    <p class="src" style="margin-top:14px">Prices are indicative 2026 retail or asking figures, not quotes: Rolex US retail, UAE dealer list prices for the cars, and typical asking prices for property, yachts and aircraft (list price for the G700). Property is the price of a home, not the deposit — mortgages exist, and so does the 4% Dubai Land Department fee. Ignoring investment returns entirely, divide the price by your yearly savings instead.</p>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Your score</p>
+      <h2>How far does this salary reach?</h2>
+      <p>Two numbers decide it: the share of your Dubai take-home you keep after spending, and how far that take-home itself reaches. Same salary with different spending is a different score — which is the point.</p>
+    </div>
+    <div class="score-row">
+      <div class="score-card">
+        <div class="score-top">
+          <div class="score-num" id="scoreNum">—<small>/100</small></div>
+          <div class="score-label">
+            <div class="score-kicker">Dubai wealth score</div>
+            <div class="score-title" id="scoreTitle">—</div>
+          </div>
+        </div>
+        <div class="score-meter"><i id="scoreMeter"></i></div>
+        <p class="score-sub" id="scoreSub">The score weighs how much of your Dubai take-home you keep and how far that salary reaches. It is a bit of fun with a real number underneath it.</p>
+      </div>
+      <div class="score-copy">
+        <h3>What goes into it</h3>
+        <ul>
+          <li><strong>55 points</strong> for the share you keep — full marks at a 55% saving rate.</li>
+          <li><strong>45 points</strong> for reach — full marks at $200,000 a year of take-home (AED 734,500).</li>
+          <li>0–22 Studio in Karama · 23–37 Marina High-Riser · 38–53 JLT Contender · 54–69 Downtown Player · 70–84 Palm Jumeirah Resident · 85+ Burj Royalty.</li>
+        </ul>
+        <p class="muted" style="font-size:.86rem">The score is a toy with a real calculation behind it, not a financial plan, and it says nothing about what you should do with the money.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Share it</p>
+      <h2>The card is the whole argument</h2>
+      <p>A 9:16 story card for Instagram, WhatsApp and TikTok, and a 16:9 card for X, Reddit and LinkedIn. Both carry only the numbers on this page — your salary, what you keep, the gap and your score.</p>
+    </div>
+    <div class="share-grid">
+      <div><canvas id="shareCanvas" class="card-preview" width="1080" height="1350" aria-label="Preview of the shareable result card"></canvas></div>
+      <div class="share-actions">
+        <div class="share-btns">
+          <button class="btn btn-primary" type="button" id="btnShare">Share…</button>
+          <button class="btn btn-ghost" type="button" id="btnDownload">Save story card</button>
+          <button class="btn btn-ghost" type="button" id="btnDownloadWide">Save wide card</button>
+          <button class="btn btn-ghost" type="button" id="btnCopy">Copy link</button>
+          <a class="btn btn-ghost" id="btnX" href="#" target="_blank" rel="noopener">Post on X</a>
+          <a class="btn btn-ghost" id="btnReddit" href="#" target="_blank" rel="noopener">Reddit</a>
+          <a class="btn btn-ghost" id="btnWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        <p class="share-note">Nothing is uploaded: the card is drawn in your browser and the file is saved straight to your device. The share text is prefilled with your numbers — read it before you post it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">If the gap is real for you</p>
+      <h2>Two places to take it further</h2>
+    </div>
+    <div class="cta-grid">
+      <div class="cta-card">
+        <h3>Check the number, country by country</h3>
+        <p>The full take-home calculator behind this page: every bracket, allowance and social contribution named, with the 2026 source for each, and the gross you would need elsewhere to keep the same money.</p>
+        <a class="btn btn-primary btn-sm" href="../global/salary-calculator.html?utm_source=sim&amp;utm_medium=cta&amp;utm_campaign=dubai_simulator">Open the take-home calculator →</a>
+      </div>
+      <div class="cta-card gold">
+        <div class="soon">Launching · $19 · one-time</div>
+        <h3>UAE &amp; Global Expat Master Toolkit (2026)</h3>
+        <p class="price">$19</p>
+        <ul>
+          <li>35-page playbook: the 5% housing fee, gratuity instead of a pension, Golden Visa 2026, schools, the first 90 days</li>
+          <li>Live Excel planner: seven-country take-home, gratuity by date, Golden Visa routes, relocation budget</li>
+          <li>Instant download, no subscription</li>
+        </ul>
+        <p style="font-size:.84rem;color:#7c5616">Checkout opens as soon as the store's payment verification clears — the playbook and planner are finished and waiting.</p>
+        <button class="btn btn-primary btn-sm" type="button" id="btnToolkit" data-checkout="">Tell me when it opens</button>
+      </div>
+    </div>
+    <!-- AdSense slot: replace this block with the ad unit once the account is approved. -->
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap prose">
+    <h2>What this simulator does not show</h2>
+    <p>A tax-free salary is not a free salary, and anyone who tells you otherwise is selling something. Three costs sit on the other side of the ledger, and they matter more than the tax rate for some people.</p>
+    <p><strong>Living costs are not lower.</strong> Rent in Dubai is paid a year in advance, a housing fee of 5% of the annual rent is added to your DEWA bill, and international schools run from about AED 35,000 to AED 90,000 a year per child. A family on a $120,000 package can spend the tax saving on school fees alone.</p>
+    <p><strong>There is no pension.</strong> Employees accrue end-of-service gratuity instead: 21 days of basic pay per year for the first five years and 30 days after that, capped at two years' wages, paid only when you leave. The monthly saving is a substitute for a retirement contribution, not pure surplus.</p>
+    <p><strong>The visa is tied to the job.</strong> Losing the position means a short grace period to find another sponsor or change status — a different risk profile from a country where your right to stay does not depend on an employer.</p>
+    <p>The calculator handles the pay side honestly: published 2026 rates, named sources, the same salary converted at one reference rate. Use it to frame the decision, then check the cost side with numbers of your own. It is an estimate, not tax, legal or investment advice.</p>
+
+    <h2 style="margin-top:34px">Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is the Dubai figure really 100% of the salary?</summary>
+        <div class="answer"><p>For an expatriate employee, yes: the UAE levies no personal income tax, and expatriates pay no social insurance. UAE nationals pay 5% GPSSA on the first AED 600,000, which this page does not apply. The 9% corporate tax applies to business profits, not to a salary.</p></div>
+      </details>
+      <details>
+        <summary>Why does the comparison use the same gross salary?</summary>
+        <div class="answer"><p>Because that is the decision most people are actually making: the same role, the same number on the contract, in a different place. Converting at one dated rate keeps the comparison honest. If you want the reverse question — what you would need to earn at home to take home the same money — the <a href="../global/salary-calculator.html">full calculator</a> solves it in both directions.</p></div>
+      </details>
+      <details>
+        <summary>Where do the tax rates come from?</summary>
+        <div class="answer"><p>United States: IRS Rev. Proc. 2025-32 and Publication 15 for 2026 (federal only — state tax is extra). United Kingdom: GOV.UK rates and thresholds 2026-27. Canada: CRA and Ontario 2026 (T4032-ON). Australia: ATO resident rates 2026-27 and the Medicare levy. Singapore: IRAS resident rates YA 2026. Germany: §32a EStG 2026 and the 2026 social insurance regulation. UAE: no personal income tax; gratuity under Federal Decree-Law 33/2021.</p></div>
+      </details>
+      <details>
+        <summary>Does anything I type get sent anywhere?</summary>
+        <div class="answer"><p>No. There is no server, no analytics and no third-party script on this page: the picture is calculated and drawn in your browser, and disappears when you close the tab. The share buttons only open the service you choose, with the text you can read before posting.</p></div>
+      </details>
+      <details>
+        <summary>How is the score calculated?</summary>
+        <div class="answer"><p>55 points for the share of your Dubai take-home you keep after spending, and 45 points for how far the take-home itself reaches — full marks at a 55% saving rate and $200,000 a year. It is a toy with a real calculation behind it, not a financial plan.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><span class="brand-mark">UAE</span>UAE Desk</div>
+      <p class="footer-note">Guides and calculators for moving to the UAE, built on published 2026 rules. This page is a simulator: estimates only, no advice, and nothing you type leaves your browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="../global/salary-calculator.html">Take-home pay, 7 countries</a></li>
+        <li><a href="../tools/gratuity-calculator.html">End-of-service gratuity</a></li>
+        <li><a href="../tools/golden-visa-checker.html">Golden Visa checker</a></li>
+        <li><a href="../tools/">All UAE tools</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="../">Guides</a></li>
+        <li><a href="../global/about.html">About &amp; method</a></li>
+        <li><a href="../global/privacy.html">Privacy</a></li>
+        <li><a href="../global/terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span data-year>2026</span> UAE Desk. Estimates only — not tax, legal or investment advice.</span>
+    <span>Tax year 2026 · FX 2026-12-08</span>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding:20px 20px 40px">
+    <p style="background:#fbf1e4;border:1px solid #eadcbf;border-radius:10px;padding:14px 16px;color:#7c5616">
+      The simulator needs JavaScript to calculate your figures. With it off you can still read the method below, or use the
+      <a href="../global/salary-calculator.html">take-home pay calculator</a>.
+    </p>
+  </div>
+</noscript>
+
+<script src="../global/assets/tax-engine.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>
