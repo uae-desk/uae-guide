@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Moonwake Calculates Your Chart — Method &amp; Limits</title>
+<meta name="description" content="Exactly how Moonwake computes your birth chart: ephemeris positions, the ascendant formula, whole-sign houses, aspect orbs, transit scanning, four pillars and numerology — plus what this is not.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/astro/how-it-works.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="How Moonwake calculates your chart">
+<meta property="og:description" content="Ephemeris positions, whole-sign houses, aspect orbs, transit scanning — the method, and its limits.">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/astro/assets/og-image.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">MW</span><span>Moonwake<small>Charts &amp; readings</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="reading.html">Free reading</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="birth-chart.html">Birth charts</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary btn-sm" href="reading.html">Start free</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="section">
+  <div class="wrap-narrow prose">
+    <p class="kicker">Method</p>
+    <h1>How the chart is calculated</h1>
+    <p class="lead">We would rather you could check us than trust us. Here is every step between the date you type and the paragraph you read — and, at the bottom, what this is not.</p>
+
+    <h2>1. Your moment, converted properly</h2>
+    <p>Your birth is a place and a time, and a chart needs both in a single instant: <em>Coordinated Universal Time</em>. Local clock time is ambiguous — daylight saving, war time, a country that changed its offset in the year you were born — so the site looks up your city's actual offset for your actual date using the time-zone database built into your browser, and iterates until the conversion is stable. That is why a July birth in London and a January birth in London come out an hour apart, correctly.</p>
+
+    <h2>2. Where the planets were</h2>
+    <p>Positions come from an ephemeris library (astronomy-engine, MIT licensed) that models the orbits of the Sun, Moon and planets and returns geocentric ecliptic longitude to a small fraction of a degree. We compute ten bodies: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, plus the mean lunar node.</p>
+    <p>Retrograde status is not looked up in a table. Each body is computed twelve hours before and after your birth; if its longitude is decreasing, it is marked <span class="rx">R</span> retrograde.</p>
+
+    <h2>3. Your ascendant and midheaven</h2>
+    <p>The ascendant is the degree of the zodiac rising on the eastern horizon at your moment and place. It is derived from the local sidereal time (from the same ephemeris), your longitude, and the obliquity of the ecliptic, using the standard spherical formula; the midheaven comes from the same calculation. This is the part that changes fastest with time — roughly one degree every four minutes — and the reason your birth time matters more than you think.</p>
+
+    <h2>4. Houses</h2>
+    <p>We use <strong>whole-sign houses</strong>: the rising sign becomes the first house, and each following sign is the next house. It is the oldest house system in the tradition, it is unambiguous, and it does not require the birth time to be exact to the minute. Other software may show Placidus cusps and therefore different house numbers near the edges — same sky, different ruler.</p>
+
+    <h2>5. Aspects</h2>
+    <p>An aspect is an angle between two points. We look for conjunctions (0°), oppositions (180°), trines (120°), squares (90°) and sextiles (60°), with orbs of 6–8° when a luminary is involved and 3–5° for everything else. Tighter aspects are listed first, because they are felt first.</p>
+
+    <h2>6. The 2026 timeline</h2>
+    <p>The timeline is scanned, not written. For every day between today and the end of 2026 we compute the position of Jupiter, Saturn, Uranus, Neptune and Pluto, and record the days when each forms an exact aspect to your Sun, Moon, Venus, Mars, ascendant, descendant or midheaven. Mercury retrograde periods are found the same way, by watching the planet's daily motion change sign. Sign changes of the slow planets are included as background.</p>
+
+    <h2>7. The Eastern layer</h2>
+    <p>Your four pillars use solar terms rather than Roman months: the year changes at Lichun (the Sun reaching 315° of ecliptic longitude, around 4 February) and the month pillar advances every 30° of solar longitude. The day pillar is counted from the Julian day number of your local birth date, and the hour pillar from the two-hour branch containing your birth time. That produces four stems and four branches — eight characters — which we read as an element balance.</p>
+
+    <h2>8. Numbers and cards</h2>
+    <p>The Life Path, birthday, expression and personal-year numbers use standard Pythagorean reduction, keeping master numbers. The three tarot cards are drawn deterministically from your chart and the current month, so they change as your cycle turns and stay stable if you reload — a card that reshuffles every refresh is not a reading.</p>
+
+    <h2>What we don't do</h2>
+    <ul>
+      <li>We don't use an LLM at the moment you press the button. The reading is assembled from your computed placements by written rules, which is why it is consistent, and why it cannot invent a placement you don't have.</li>
+      <li>We don't store your birth data on a server. There is no database to store it in.</li>
+      <li>We don't adjust the reading to be flattering. If your chart says Saturn is squaring your Moon, the reading says so.</li>
+    </ul>
+
+    <h2>What this is not</h2>
+    <p>Astrology is not a science and this is not a prediction of your future. It is a symbolic language that some people find genuinely useful for reflection, and it is offered as entertainment. It is not medical, psychological, legal or financial advice, and no decision of consequence should be made on it alone. The sky part is accurate. The meaning part is a tradition you are free to take or leave.</p>
+
+    <div class="note-box" style="margin-top:2rem">
+      <b>Sources.</b> Planetary theory: astronomy-engine (MIT), implementing VSOP87 for the planets and an ELP-based lunar theory. House and ascendant formulas: standard spherical astronomy as given in Meeus, <em>Astronomical Algorithms</em>. Chinese calendar rules: solar-term definition of the sexagenary cycle.
+    </div>
+
+    <p style="margin-top:2rem"><a class="btn btn-primary" href="reading.html">Calculate my chart — free</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">MW</span><span>Moonwake<small>Charts &amp; readings</small></span></a>
+        <p>Birth chart, soulmate and yearly readings calculated from real ephemeris data and written for one person at a time.</p></div>
+      <div class="footer-links">
+        <div><strong>Read</strong><a href="reading.html">Free reading</a><a href="reading.html?sample=1">Sample report</a><a href="birth-chart.html">Birth chart guide</a><a href="soulmate-reading.html">Soulmate reading</a></div>
+        <div><strong>Info</strong><a href="how-it-works.html">How it works</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></div>
+        <div><strong>Legal</strong><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="support.html">Support</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="yr">2026</span> Moonwake. All rights reserved.</span><span>Entertainment and self-reflection. Not medical, legal or financial advice.</span></div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
