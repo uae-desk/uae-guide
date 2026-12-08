@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gulf Deal Sniper — UAE auction alerts, priced down to the landed cost</title>
+<meta name="description" content="Every live Emirates Auction lot, scanned continuously and scored on closing time, bidder count and how much money is at stake — with the real landed cost including 5% VAT and the auction's admin fee. $19/mo.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/sniper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gulf Deal Sniper">
+<meta property="og:title" content="Gulf Deal Sniper — UAE auction alerts before the hammer falls">
+<meta property="og:description" content="1,500+ live UAE auction lots scanned continuously. Alerts when a lot closes with almost nobody bidding, with the landed cost added up for you.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/sniper/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1014">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1014'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffb454' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ffb454'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b1014; --bg2:#0e141a; --panel:#121b22; --panel2:#16212a; --line:#22303c;
+  --ink:#e9eff5; --dim:#93a4b4; --dim2:#6c7f90; --amber:#ffb454; --amber-dim:#c9852f;
+  --ok:#5bd48b; --warn:#ff8f6b; --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16303d 0%,transparent 60%),var(--bg);
+  color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--amber);color:#111;padding:8px 12px;border-radius:8px;z-index:99}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(11,16,20,.78);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.brand-mark{width:30px;height:30px;border-radius:50%;border:2px solid var(--amber);display:grid;place-items:center;position:relative}
+.brand-mark::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,180,84,.18)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.nav{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:14px}
+.nav a{color:var(--dim);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.nav-toggle{display:none;margin-left:auto;width:40px;height:40px;border:1px solid var(--line);background:var(--panel);border-radius:10px;position:relative}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{position:absolute;left:11px;width:18px;height:2px;background:var(--ink);content:""}
+.nav-toggle span{top:19px}
+.nav-toggle span::before{top:-6px;left:0}
+.nav-toggle span::after{top:6px;left:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--amber);color:#1a1204}
+.btn-primary:hover{background:#ffc274}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:#3a4f5f}
+.btn-sm{padding:8px 14px;font-size:14px;border-radius:9px}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);font-weight:650}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(91,212,139,.15)}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.025em;margin:18px 0 18px;max-width:17ch}
+.lead{font-size:18px;color:#c3d0db;max-width:62ch;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:var(--panel);padding:18px 16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--dim);line-height:1.35;display:block;margin-top:4px}
+
+/* sections */
+section{padding:56px 0}
+.section-head{max-width:64ch;margin-bottom:28px}
+.kicker{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);font-weight:650;margin:0 0 10px}
+h2{font-size:clamp(23px,3.2vw,32px);line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.muted{color:var(--dim)}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{display:flex;align-items:center;gap:10px}
+.num-badge{width:26px;height:26px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;color:var(--amber)}
+
+/* alert sample */
+.alert{background:linear-gradient(180deg,#15212a,#111a21);border:1px solid #2a3d4c;border-radius:18px;padding:0;overflow:hidden}
+.alert-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #22323e;font-size:12.5px;color:var(--dim);font-family:var(--mono)}
+.alert-body{padding:20px 18px}
+.alert-title{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 0 2px}
+.alert-sub{color:var(--dim);font-size:13.5px;margin-bottom:16px}
+.cost{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 18px}
+.cost div{background:#0d151b;border:1px solid #1e2c37;border-radius:12px;padding:12px 14px}
+.cost span{display:block;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.cost b{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.breakdown{font-family:var(--mono);font-size:12.5px;color:var(--dim);border-top:1px dashed #263743;padding-top:12px;display:grid;gap:4px}
+.breakdown b{color:var(--ink)}
+.why{font-size:14px;color:#c3d0db;margin-top:12px}
+.pill{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid #2b3d4a;color:var(--dim);margin:0 6px 6px 0}
+
+/* table */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:650;background:#101920}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lot-name{font-weight:600}
+.lot-meta{font-size:12.5px;color:var(--dim)}
+.score{display:inline-block;min-width:34px;text-align:center;padding:3px 8px;border-radius:8px;background:#1b2833;font-weight:700;font-variant-numeric:tabular-nums;font-size:13px}
+.score.hot{background:var(--amber);color:#1a1204}
+table a{text-decoration:none;border-bottom:1px solid #35495a}
+table a:hover{border-color:var(--amber)}
+
+/* pricing */
+.price-card{position:relative;display:flex;flex-direction:column}
+.price-card.featured{border-color:#3b5364;box-shadow:0 0 0 1px #2b3f4e,0 18px 50px -30px rgba(255,180,84,.5)}
+.badge{position:absolute;top:-11px;right:16px;background:var(--amber);color:#1a1204;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+.price{font-size:38px;letter-spacing:-.03em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.price small{font-size:14px;color:var(--dim);font-weight:500;letter-spacing:0}
+.features{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:9px;font-size:14.5px}
+.features li{display:flex;gap:9px;align-items:flex-start;color:#c3d0db}
+.features li::before{content:"";flex:0 0 auto;width:16px;height:16px;margin-top:3px;border-radius:50%;background:rgba(91,212,139,.12);border:1px solid rgba(91,212,139,.5);background-image:linear-gradient(135deg,transparent 45%,#5bd48b 45%,#5bd48b 55%,transparent 55%)}
+.price-card .btn{margin-top:auto;width:100%}
+.note{font-size:12.5px;color:var(--dim2);margin-top:12px;text-align:center}
+
+/* honesty */
+.honest{border-left:2px solid var(--amber);padding-left:18px;display:grid;gap:12px}
+.honest div{font-size:15px;color:#c3d0db}
+.honest b{color:var(--ink)}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--amber);font-weight:400;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--dim);font-size:15px}
+
+/* waitlist form */
+.form{display:grid;gap:10px;max-width:520px}
+.form label{font-size:13px;color:var(--dim)}
+.form input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d151b;color:var(--ink);font-size:15px}
+.form input:focus{outline:2px solid rgba(255,180,84,.4);border-color:var(--amber)}
+.form .row{display:flex;gap:10px;flex-wrap:wrap}
+.form .row input{flex:1 1 220px}
+.form-msg{font-size:14px;color:var(--ok);min-height:20px}
+.form-msg.err{color:var(--warn)}
+
+/* korean */
+.ko{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.ko ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:#c3d0db;font-size:15px}
+.ko b{color:var(--ink)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--dim);font-size:13px}
+.footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid #24333f}
+footer a:hover{color:var(--ink)}
+.legal{margin-top:16px;color:var(--dim2);max-width:70ch;line-height:1.6}
+
+@media (max-width:860px){
+  .nav{display:none}
+  .nav.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:#0e161c;border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  .nav.open a{padding:10px 0;width:100%;border-bottom:1px solid rgba(255,255,255,.04)}
+  .nav-toggle{display:block}
+  .header-in .btn{display:none}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cost{grid-template-columns:1fr}
+  .hero{padding:44px 0 24px}
+  section{padding:40px 0}
+  table{font-size:13.5px}
+  th,td{padding:10px 10px}
+  .hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="./"><span class="brand-mark"></span><span>Gulf Deal Sniper<small>UAE auction watch</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#sample">Today's scan</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm js-buy" href="#waitlist">Get alerts</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span><span id="scanLabel">Live scan · Emirates Auction</span></span>
+      <h1>The hammer falls whether you are watching or not.</h1>
+      <p class="lead">Gulf Deal Sniper reads every lot Emirates Auction has live right now — cars, 4x4s, pickups, trucks, machinery and plates — and messages you when one is about to close with almost nobody bidding. Every alert carries the landed cost: the 5% VAT, the auction's own admin fee and the fixed extras, added up for you.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary js-buy" href="#pricing">Start with Pro — $19/mo</a>
+        <a class="btn btn-ghost" href="#sample">See today's scan</a>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat"><b id="statLots">1,561</b><span>live lots read on the last scan</span></div>
+        <div class="stat"><b id="statSoon">374</b><span>closing within 24 hours</span></div>
+        <div class="stat"><b id="statBids">426</b><span>with zero bids so far</span></div>
+        <div class="stat"><b id="statUplift">+7.7%</b><span>median all-in uplift over the bid</span></div>
+      </div>
+      <p class="note" style="text-align:left;margin-top:14px">Last scan <span id="scanTime">09 Dec 2026, 03:48 GST</span>. Lots close on their own schedule — anything below may have finished by the time you read it.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2>Three steps, none of them a valuation guess</h2>
+        <p class="muted">The scanner only reports what the auction itself publishes: the current bid, how many people have bid, and when the lot closes. That is why every number on an alert can be checked by opening the lot.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3><span class="num-badge">01</span> Scan</h3>
+          <p class="muted">The engine walks the platform's public listing pages and its public live-lot endpoints — vehicles and machinery, everything closing today, general items, properties, Abu Dhabi plates — around 1,500 lots per pass.</p>
+        </div>
+        <div class="card">
+          <h3><span class="num-badge">02</span> Score</h3>
+          <p class="muted">Each lot is scored on time left, how many bidders it has, and how much money is at stake. Vehicles with no odometer reading and lots the platform tags salvage or scrap are pushed down, because that is usually a parts car.</p>
+        </div>
+        <div class="card">
+          <h3><span class="num-badge">03</span> Alert</h3>
+          <p class="muted">You set the thresholds: time left, how few bidders, a price band, a make. Where comparable lots exist you can also set “only if it is 25% under the peer median”. A lot that clears them lands in Telegram or your inbox within minutes — with the landed cost, the peer comparison and a direct link to bid.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What an alert looks like</p>
+        <h2>One real lot from today's scan</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start">
+        <div class="alert">
+          <div class="alert-top"><span>● LIVE ALERT · SCORE 50</span><span>closes in 14h</span></div>
+          <div class="alert-body">
+            <p class="alert-title">2017 Toyota Fortuner</p>
+            <p class="alert-sub">168,831 km · Lot 676329 · Emirates Auction</p>
+            <div class="cost">
+              <div><span>Current bid</span><b>AED 35,000</b></div>
+              <div><span>All-in estimate</span><b>AED 38,057</b></div>
+            </div>
+            <div class="breakdown">
+              <span>bid <b>35,000</b></span>
+              <span>VAT 5% <b>+1,750</b></span>
+              <span>auction admin fee <b>+1,050</b></span>
+              <span>loading / unloading <b>+100</b></span>
+              <span>document transfer <b>+157</b></span>
+            </div>
+            <p class="why"><b>Why it flagged:</b> closes within 24 hours, three bidders so far, and it sits 1% under the median of the other six live 2017 Fortuners. Ten minutes of checking could be worth more than the fee.</p>
+            <p><span class="pill">3 bids</span><span class="pill">6 live peers</span><span class="pill">odometer on file</span></p>
+          </div>
+        </div>
+        <div>
+          <h3>What the numbers actually mean</h3>
+          <div class="table-wrap" style="margin:12px 0 18px">
+            <table>
+              <thead><tr><th>Signal</th><th class="n">Max</th><th>Reads</th></tr></thead>
+              <tbody>
+                <tr><td>Time left</td><td class="n">45</td><td class="muted">≤2h 45 · ≤6h 38 · ≤24h 22 · ≤96h 6</td></tr>
+                <tr><td>Bidders so far</td><td class="n">30</td><td class="muted">0 bids 30 · ≤2 bids 24 · ≤5 18 · ≤15 10 (halved before bidding opens)</td></tr>
+                <tr><td>Money at stake</td><td class="n">25</td><td class="muted">≥200k 25 · ≥100k 20 · ≥50k 15 · ≥20k 10</td></tr>
+                <tr><td>No odometer reading</td><td class="n">−20</td><td class="muted">usually an as-is car with no papers</td></tr>
+                <tr><td>Tagged salvage / scrap</td><td class="n">−15</td><td class="muted">as the platform tags it, not our opinion</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:14px"><b style="color:var(--ink)">The peer comparison</b> is the one number that needs explaining. For a vehicle it is the median current bid of the <em>other live lots of the same make, model and year</em>; for a plate, the other live plates of the same emirate with the same number of digits. Fewer than three peers and we show “—” instead of a figure. It is a snapshot of what the auction is paying for that exact thing today, not a retail valuation — bidding on a lot that has just opened will always look cheap against one that closes tonight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Today's scan — free</p>
+        <h2>The lots that cleared the filters</h2>
+        <p class="muted">Straight from the engine, unfiltered by us: score, current bid, landed cost, bidders and the time left. Subscribers get the same rows the moment they are found, plus filters by make, price and category.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="lotsTable">
+          <thead><tr><th>Lot</th><th class="n">Score</th><th class="n">Bid</th><th class="n">All-in</th><th class="n hide-sm">Bidders</th><th class="n">Closes in</th></tr></thead>
+          <tbody id="lotsBody">
+            <tr><td><span class="lot-name">2017 Toyota Fortuner</span><div class="lot-meta">168,831 km · Lot 676329</div></td><td class="n"><span class="score hot">50</span></td><td class="n">AED 35,000</td><td class="n">AED 38,057</td><td class="n hide-sm">3</td><td class="n">14h</td></tr>
+            <tr><td><span class="lot-name">2017 Toyota Fortuner</span><div class="lot-meta">220,913 km · Lot 676330</div></td><td class="n"><span class="score hot">50</span></td><td class="n">AED 35,200</td><td class="n">AED 38,267</td><td class="n hide-sm">5</td><td class="n">14h</td></tr>
+            <tr><td><span class="lot-name">2020 Kia Sorento</span><div class="lot-meta">124,318 km · Lot 680644</div></td><td class="n"><span class="score">48</span></td><td class="n">AED 20,000</td><td class="n">AED 22,157</td><td class="n hide-sm">1</td><td class="n">38h</td></tr>
+            <tr><td><span class="lot-name">2022 Toyota Land Cruiser</span><div class="lot-meta">245,867 km · Lot 676196</div></td><td class="n"><span class="score">46</span></td><td class="n">AED 150,000</td><td class="n">AED 159,257</td><td class="n hide-sm">36</td><td class="n">14h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="text-align:left">Showing the top rows of the scan run at <span id="scanTime2">09 Dec 2026, 03:48 GST</span>. Every row links to the lot; if a link says the auction has ended, it ended — that is the job.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Straight talk</p>
+        <h2>What this is not</h2>
+      </div>
+      <div class="honest">
+        <div><b>Not a valuation.</b> We do not know what your car is worth and we will not pretend to. The peer median is the median of live lots of the same model and year on the same platform, with the peer count shown next to it.</div>
+        <div><b>Not a guarantee.</b> Condition, accident history, papers and the provider's approval are yours to check. UAE auction lots are largely sold “as is, where is”, and the seller can still refuse the sale.</div>
+        <div><b>Not a bidding service.</b> We never bid, deposit or buy in your name. No account of yours is touched.</div>
+        <div><b>No invented numbers.</b> No “97% win rate”, no testimonials we cannot source, no projected returns. The stats on this page come from a scan you can re-run yourself with the open engine.</div>
+        <div><b>No hidden cost.</b> The 5% VAT, the admin fee table, the AED 100 loading and the AED 157 document transfer are the auction's own published terms, shown on every alert so the number you see is the number you pay.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Pricing</p>
+        <h2>One deal covers a year of it</h2>
+        <p class="muted">Cancel from the receipt link at any time. 7-day refund on the first payment, no questions.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card price-card featured">
+          <span class="badge">Most popular</span>
+          <h3>Pro</h3>
+          <p class="price">$19<small> / month</small></p>
+          <p class="muted" style="font-size:14px">For dealers, exporters and anyone buying more than one car a year.</p>
+          <ul class="features">
+            <li>Unlimited alerts on Telegram and email</li>
+            <li>Landed cost on every alert (VAT, admin fee, loading, transfer)</li>
+            <li>Filters: make, model, price band, category, time left</li>
+            <li>Closing-soon digest twice a day</li>
+            <li>Peer comparison with the peer count shown</li>
+          </ul>
+          <a class="btn btn-primary js-buy" href="#waitlist" data-plan="Pro monthly">Start Pro — $19/mo</a>
+        </div>
+        <div class="card price-card">
+          <h3>Quarter</h3>
+          <p class="price">$49<small> / 3 months</small></p>
+          <p class="muted" style="font-size:14px">Same as Pro, paid once. Works out at $16.33 a month.</p>
+          <ul class="features">
+            <li>Everything in Pro</li>
+            <li>Three months for the price of two and a half</li>
+            <li>Good if you are buying through the winter auction season</li>
+            <li>Same 7-day refund</li>
+          </ul>
+          <a class="btn btn-ghost js-buy" href="#waitlist" data-plan="Quarter">Get the quarter — $49</a>
+        </div>
+      </div>
+      <div id="waitlist" class="card" style="margin-top:22px">
+        <h3 id="waitTitle">Checkout is not live yet — get the first alerts free</h3>
+        <p class="muted" style="font-size:14.5px">Card checkout opens on Polar shortly. Leave an email and we will send you the scan digest for the first week at no cost, then the checkout link when it is up. One email a day, unsubscribe in one click.</p>
+        <form class="form" id="waitForm" novalidate>
+          <div style="display:none" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <div class="row">
+            <input type="email" name="email" id="wlEmail" placeholder="you@example.com" required autocomplete="email">
+            <input type="text" name="telegram" id="wlTg" placeholder="@telegram (optional)" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" type="submit" id="waitBtn">Send me the scan digest</button>
+          <p class="form-msg" id="waitMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2>Questions worth asking</h2>
+      </div>
+      <details>
+        <summary>Which auctions do you cover?</summary>
+        <p>Emirates Auction's public lots: vehicles and machinery (the largest part, 1,300+ lots live at the time of this scan), everything closing today across categories, general items and surplus, properties, and the Abu Dhabi number-plate auctions. Dubai and Abu Dhabi police auctions are covered where the platform lists them publicly.</p>
+      </details>
+      <details>
+        <summary>How often is it scanned, and how fast is the alert?</summary>
+        <p>A full pass over the live lots takes about a minute of polite requests. Pro alerts are sent from a scan that runs every 15 minutes, so a lot that clears your filters reaches you minutes after it does, not hours. The table on this page is a single run of the same engine, and its timestamp is printed next to it.</p>
+      </details>
+      <details>
+        <summary>Do you value the car or tell me what it is worth?</summary>
+        <p>No. Every figure is either published by the auction or is a statistic over the lots the auction is publishing right now, and the peer count is always shown. Cars worth a valuation are worth a mechanic and a chassis check, not a number from us.</p>
+      </details>
+      <details>
+        <summary>Can I only get the 25%-under-the-peers lots?</summary>
+        <p>Yes — that is a filter, not a promise. It fires only when the lot has at least three live peers of the same make, model and year (same emirate and digit count for plates), and on some days that set is empty because the auction is not offering comparable lots. When it is empty we say so rather than widen the definition quietly. The current scan found <b id="peerCount">0</b> vehicle lots and <b id="peerCountPlates">47</b> plate lots 25% or more under their peer median.</p>
+      </details>
+      <details>
+        <summary>What are the fees you add?</summary>
+        <p>The auction's own published terms: 5% VAT on the final price, an admin fee that steps from AED 200 to 1% of the price depending on the band, AED 100 loading/unloading and AED 157 document transfer for a vehicle. Your deposit, bidding registration and any inspection report are separate.</p>
+      </details>
+      <details>
+        <summary>Do watches and jewellery appear?</summary>
+        <p>They are a separate Emirates Auction category and appear in much smaller numbers than vehicles; we include those lots when they are live, and the alert says which category it is. If you want only that category once you subscribe, filter to it and you will hear nothing else.</p>
+      </details>
+      <details>
+        <summary>Can I pay in AED, and can I get an invoice?</summary>
+        <p>Checkout is in US dollars on Polar (card or Apple Pay), and every receipt is a downloadable invoice. The price in dirhams moves with the peg, so $19 is roughly AED 70.</p>
+      </details>
+      <details>
+        <summary>What happens to my email?</summary>
+        <p>It is used to send you alerts and receipts. It is not sold, not shown anywhere on this site, and one click unsubscribes. Telegram alerts need nothing from you but the chat.</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="ko">
+        <h2 style="font-size:22px;margin-bottom:6px">한국어 요약</h2>
+        <p class="muted" style="margin-bottom:4px">영어로 된 서비스라 핵심만 정리했습니다.</p>
+        <ul>
+          <li><b>무엇을 하나요</b> — 에미레이트 옥션(Emirates Auction)에 지금 올라와 있는 매물 전체(차량·중장비·번호판·일반물품, 이번 스캔 기준 1,561건)를 읽어, <b>마감이 임박했는데 입찰자가 거의 없는 매물</b>을 텔레그램·이메일로 알려드립니다.</li>
+          <li><b>알림에 뭐가 오나요</b> — 현재 입찰가, <b>실제 총비용</b>(5% 부가세 + 옥션 수수료 + 하역비 100디르함 + 명의이전 157디르함), 입찰자 수, 남은 시간, 매물 링크.</li>
+          <li><b>시세는 어떻게 보나요</b> — 저희가 감정가를 만들지 않습니다. 같은 연식·모델의 <b>현재 살아있는 매물</b>들의 중위 입찰가와 비교하고, 비교 매물 수(n)를 항상 같이 보여드립니다. 3건 미만이면 숫자 대신 “—”로 표시합니다.</li>
+          <li><b>가격</b> — Pro 월 $19(약 70디르함), 3개월 $49. 첫 결제는 7일 내 전액 환불.</li>
+          <li><b>지금은</b> — 카드 결제(Polar) 연결 전이라, 이메일을 남기시면 <b>첫 주 스캔 요약을 무료로</b> 보내드리고 결제 링크가 열리면 알려드립니다.</li>
+          <li><b>주의</b> — 매물 상태·서류·판매 승인은 직접 확인하셔야 합니다. 저희는 대신 입찰하지 않습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px"><span class="brand-mark"></span><span>Gulf Deal Sniper<small>UAE auction watch</small></span></div>
+        <div class="muted">Independent auction monitoring. Built and run in the UAE.</div>
+      </div>
+      <div style="display:grid;gap:6px">
+        <a href="#how">How it works</a>
+        <a href="#sample">Today's scan</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#waitlist">Contact</a>
+      </div>
+    </div>
+    <p class="legal">Not affiliated with, endorsed by or acting for Emirates Auction LLC. Lot data is read from the platform's public listing pages at the time shown and is shown as published; lots, prices and closing times change without notice. Nothing here is investment, valuation or legal advice, and no outcome is promised. Fees quoted are the auction's published terms and can change.</p>
+    <p class="legal">© <span id="year">2026</span> Gulf Deal Sniper · Last scan <span id="scanTime3">09 Dec 2026, 03:48 GST</span></p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Gulf Deal Sniper — Pro",
+ "description":"Continuous monitoring of live Emirates Auction lots with Telegram and email alerts, landed cost including VAT and admin fee, and peer comparison.",
+ "brand":{"@type":"Brand","name":"Gulf Deal Sniper"},
+ "offers":[{"@type":"Offer","name":"Pro monthly","price":"19.00","priceCurrency":"USD","availability":"https://schema.org/PreOrder"},
+           {"@type":"Offer","name":"Quarter","price":"49.00","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}]}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- the one line to change when the Polar checkout is live ---- */
+  var POLAR_CHECKOUT_URL = "POLAR_CHECKOUT_URL";           // e.g. https://buy.polar.sh/polar_cl_xxx
+  var CHECKOUT_LIVE = /^https:\/\//.test(POLAR_CHECKOUT_URL);
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return "AED " + Math.round(n).toLocaleString("en-US"); };
+  var pct = function(v){ return (v>0?"+":"") + Math.round(v*100) + "%"; };
+
+  /* ---- nav ---- */
+  var toggle = document.querySelector(".nav-toggle"), nav = document.getElementById("primary-nav");
+  if (toggle && nav){
+    toggle.addEventListener("click", function(){
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function(e){ if (e.target.tagName === "A") nav.classList.remove("open"); });
+  }
+
+  /* ---- checkout buttons ---- */
+  document.querySelectorAll(".js-buy").forEach(function(a){
+    if (CHECKOUT_LIVE){
+      a.setAttribute("href", POLAR_CHECKOUT_URL);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+    } else {
+      a.addEventListener("click", function(){ /* falls through to #waitlist */ });
+    }
+  });
+  if (!CHECKOUT_LIVE && $("waitTitle")){
+    $("waitTitle").textContent = "Checkout is not live yet — get the first alerts free";
+  }
+
+  /* ---- today's scan from the engine ---- */
+  function render(d){
+    if (!d || !d.stats || !d.lots) return;
+    var s = d.stats;
+    $("statLots").textContent = s.lots_live.toLocaleString("en-US");
+    $("statSoon").textContent = s.closing_24h.toLocaleString("en-US");
+    $("statBids").textContent = s.no_bids.toLocaleString("en-US");
+    if (s.median_all_in_uplift_pct != null){
+      $("statUplift").textContent = "+" + s.median_all_in_uplift_pct + "%";
+    }
+    var label = d.scanned_at || "";
+    ["scanTime","scanTime2","scanTime3"].forEach(function(id){
+      if ($(id)) $(id).textContent = label + " GST";
+    });
+    if ($("peerCount") && s.below_peers_25 != null) $("peerCount").textContent = s.below_peers_25.toLocaleString("en-US");
+    if ($("peerCountPlates") && s.below_peers_25_plates != null) $("peerCountPlates").textContent = s.below_peers_25_plates.toLocaleString("en-US");
+    if ($("scanLabel")) $("scanLabel").textContent = "Live scan · " + s.lots_live.toLocaleString("en-US") + " lots read";
+
+    var body = $("lotsBody");
+    if (!body || !d.lots.length) return;
+    body.innerHTML = d.lots.slice(0, 8).map(function(l){
+      var meta = [];
+      if (l.year) meta.push(l.year);
+      if (l.odometer) meta.push(l.odometer.toLocaleString("en-US") + " km");
+      meta.push("Lot " + l.id);
+      var hot = l.score >= 45 ? " hot" : "";
+      return '<tr>' +
+        '<td><a class="lot-name" href="' + l.url + '" target="_blank" rel="noopener">' + l.title + '</a>' +
+        '<div class="lot-meta">' + meta.join(" · ") + '</div></td>' +
+        '<td class="n"><span class="score' + hot + '">' + l.score + '</span></td>' +
+        '<td class="n">' + fmt(l.price) + '</td>' +
+        '<td class="n">' + fmt(l.all_in) + '</td>' +
+        '<td class="n hide-sm">' + l.bids + '</td>' +
+        '<td class="n">' + Math.round(l.ends_in_h) + 'h</td>' +
+        '</tr>';
+    }).join("");
+  }
+
+  fetch("data/latest.json", {cache:"no-store"})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ try { render(d); } catch(e){ console.warn("scan render", e); } })
+    .catch(function(){ /* baked-in sample stays */ });
+
+  /* ---- waitlist ---- */
+  var form = $("waitForm");
+  if (form){
+    var ENDPOINT = "https://flowform.to/e/WwWLJA27862rVqa2";
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var msg = $("waitMsg"), btn = $("waitBtn");
+      var email = ($("wlEmail").value || "").trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+        msg.className = "form-msg err"; msg.textContent = "That email does not look right.";
+        $("wlEmail").focus(); return;
+      }
+      var data = {};
+      new FormData(form).forEach(function(v,k){ data[k] = v; });
+      data.email = email;
+      data._subject = "[Gulf Deal Sniper] launch list · " + email;
+      data.source = "sniper-landing";
+      btn.disabled = true; btn.textContent = "Sending…";
+      msg.className = "form-msg"; msg.textContent = "";
+      fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)})
+        .then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          msg.className = "form-msg"; msg.textContent = "You are on the list. The first digest lands tomorrow morning.";
+          form.reset();
+        })
+        .catch(function(){
+          msg.className = "form-msg err";
+          msg.textContent = "Could not send that. Try again in a moment.";
+        })
+        .finally(function(){ btn.disabled = false; btn.textContent = "Send me the scan digest"; });
+    });
+  }
+
+  if ($("year")) $("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
