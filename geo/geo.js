@@ -117,6 +117,14 @@
   }
 
   /* ────────────────────────── HTML analysis ────────────────────────── */
+  function textOf(el) {
+    var c = el.cloneNode(true);
+    all("br", c).forEach(function (b) {
+      b.parentNode.replaceChild(document.createTextNode(" "), b);
+    });
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+
   function analyseHtml(html) {
     var doc = new DOMParser().parseFromString(html, "text/html");
     var head = doc.head || doc.documentElement;
@@ -127,8 +135,7 @@
     var metaDesc = (doc.querySelector('meta[name="description"]') || {}).getAttribute
       ? (doc.querySelector('meta[name="description"]').getAttribute("content") || "").trim() : "";
 
-    var h1s = all("h1", body).map(function (h) { return h.textContent.replace(/\s+/g, " ").trim(); })
-      .filter(Boolean);
+    var h1s = all("h1", body).map(textOf).filter(Boolean);
 
     var og = {
       "og:title": (doc.querySelector('meta[property="og:title"]') || {}).content || "",
@@ -613,6 +620,7 @@
       if (page.ok && /<[a-z!]/i.test(page.text.slice(0, 4000))) { $("inHtml").value = page.text; loaded.push("page HTML"); }
       else blocked.push("page HTML");
       var robotsCands = fileCandidates(u, "robots.txt");
+      // the host root is what crawlers actually read, so it wins when both exist
       robotsCands = [u.origin + "/robots.txt"].concat(robotsCands.filter(function (c) { return c !== u.origin + "/robots.txt"; }));
       return firstValid(robotsCands).then(function (found) {
         if (found) { $("inRobots").value = found.text; loaded.push("robots.txt @ " + found.url.replace(u.origin, "")); }
@@ -711,7 +719,9 @@
     if (!raw) return "";
     try {
       var u = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw);
-      return u.origin;
+      var path = u.pathname.replace(/\/[^/]*$/, "");
+      if (path === "/") path = "";
+      return u.origin + path;
     } catch (e) { return ""; }
   }
   function absUrl(p) {
