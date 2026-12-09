@@ -957,6 +957,7 @@ async function analyze(img, opts = {}) {
   showStage('load');
   els.loadRing.style.display = 'grid';
   progress(8, '사진을 불러오는 중…', '사진은 이 브라우저 안에서만 처리됩니다. 잠시만 기다려 주세요.');
+  els.stageLoad.scrollIntoView({ behavior: 'smooth', block: 'center' });
   await tick(50);
 
   const canvasA = drawToSource(img);
@@ -1008,6 +1009,7 @@ async function analyze(img, opts = {}) {
   renderRoutine(S.scores);
   showStage('result');
   requestAnimationFrame(() => { drawPreview(); applyClip(); });
+  setTimeout(() => els.stageResult.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   progress(100, '완료');
 }
 
