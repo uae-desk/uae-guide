@@ -845,11 +845,11 @@
       btn.setAttribute("rel", "noopener");
       btn.removeAttribute("aria-disabled");
       btn.textContent = "Get the pack — $49";
-      $("packNote").textContent = "One-off payment through Polar. Delivered as a download link by email.";
+      $("packNote").textContent = "One-off payment through Gumroad, our payment provider. The download appears on the receipt and is emailed to you as a copy.";
     } else {
       btn.setAttribute("aria-disabled", "true");
       btn.textContent = "Checkout opens shortly";
-      $("packNote").textContent = "The pack is being finalised. The button is already wired to our Polar checkout — until that link is live it opens the contact form.";
+      $("packNote").textContent = "The pack is being finalised. The button is already wired to our checkout — until that link is live it opens the contact form.";
     }
   }
 
