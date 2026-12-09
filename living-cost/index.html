@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE living cost 2026: Dubai vs Abu Dhabi budget calculator</title>
+<meta name="description" content="What a household really spends in Dubai or Abu Dhabi: rent, 5% housing fee, DEWA or TAQA bills, cooling, schools, cars and help — and what is left.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/living-cost/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#080d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Desk">
+<meta property="og:title" content="UAE living cost: what is left of your salary">
+<meta property="og:description" content="A family of five in a West Yas 4-bed villa, three children at a mid-tier Abu Dhabi school, two cars and a live-in housekeeper: AED 46,679 a month on a 55,000 salary, 15.1% saved. Put in your own household.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/living-cost/">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/living-cost/og.png">
+<meta property="og:image:alt" content="UAE living cost calculator: monthly spending split into housing, utilities, education, transport and food, against a salary">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dubai and Abu Dhabi living cost, month by month">
+<meta name="twitter:description" content="Rent plus the 5% housing fee, DEWA or TAQA tariffs, Empower or Tasleem cooling, school fees, two cars and a housekeeper — and the savings rate that is left.">
+<meta name="twitter:image" content="https://uae-desk.github.io/uae-guide/living-cost/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d12'/%3E%3Cpath d='M12 46V27l20-13 20 13v19' stroke='%23f5c26b' stroke-width='4.5' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M24 46V34h16v12' stroke='%235eead4' stroke-width='4.5' fill='none'/%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:"Inter";src:url("../roi/assets/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  :root{
+    --bg:#080d12; --bg2:#0b1219; --card:#0f1720; --card2:#121c27; --line:#1f2d3a; --line2:#2b3d4d;
+    --ink:#e9f0f6; --dim:#9db0c0; --dim2:#6f8598;
+    --gold:#f5c26b; --gold2:#d9a44c; --teal:#5eead4; --green:#4ade80; --red:#f87171; --amber:#fbbf24;
+    --violet:#a78bfa; --blue:#60a5fa; --slate:#8fa3b5;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1200px 560px at 78% -12%,#143040 0%,transparent 62%),
+      radial-gradient(900px 420px at 6% 4%,#261f10 0%,transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.22}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:var(--gold);color:#171003;padding:8px 12px;border-radius:8px;z-index:60}
+
+  .site-header{position:sticky;top:0;z-index:30;background:rgba(8,13,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:750}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#1b2a37,#0e1720);border:1px solid var(--line2);display:grid;place-items:center}
+  .brand-mark svg{width:17px;height:17px}
+  .brand small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2)}
+  .nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:13.5px}
+  .nav a{color:var(--dim)}
+  .nav a:hover{color:var(--ink);text-decoration:none}
+  .nav .cta{color:#171003;background:var(--gold);padding:8px 13px;border-radius:9px;font-weight:750}
+  @media(max-width:860px){.nav a:not(.cta){display:none}}
+
+  .hero{padding:54px 0 22px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--gold)}
+  h1{font-size:clamp(31px,5.2vw,50px);margin:0 0 16px;max-width:24ch}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{font-size:17.5px;color:var(--dim);max-width:70ch;margin:0 0 22px}
+  .lede b{color:var(--ink);font-weight:650}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--dim2);margin-bottom:6px}
+  .trust span{display:inline-flex;align-items:flex-start;gap:6px}
+  .trust span i{margin-top:8px}
+  .trust i{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block}
+
+  .card{background:linear-gradient(180deg,var(--card),#0d141c);border:1px solid var(--line);border-radius:16px}
+  .section{padding:24px 0}
+  section[id]{scroll-margin-top:74px}
+  .section-head{margin:0 0 16px}
+  .section-head h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 6px}
+  .section-head p{color:var(--dim);margin:0;max-width:74ch;font-size:15px}
+  .note{font-size:12.5px;color:var(--dim2)}
+  .ad-slot{border:1px dashed var(--line2);border-radius:12px;min-height:96px;display:flex;align-items:center;justify-content:center;color:#54697c;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;background:#070c11;margin:24px 0}
+
+  .presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+  .presets button{border:1px solid var(--line2);background:#0b131a;color:var(--dim);border-radius:11px;padding:9px 11px;font:inherit;font-size:12.5px;font-weight:700;text-align:left;cursor:pointer;transition:.15s;line-height:1.3}
+  .presets button small{display:block;font-weight:500;font-size:10.5px;color:var(--dim2);margin-top:2px}
+  .presets button:hover{border-color:#4d6a80;color:var(--ink)}
+  .presets button[aria-pressed="true"]{border-color:var(--gold);background:#1d1809;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(245,194,107,.25)}
+  .presets button[aria-pressed="true"] small{color:#c9ab6f}
+  @media(max-width:700px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;overflow:hidden;margin-top:8px}
+  .panel{padding:22px 22px 20px;min-width:0}
+  .panel-in{border-right:1px solid var(--line);background:#0c131b}
+  .panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+  .panel-h h3{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.11em;color:var(--dim);font-weight:750}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .seg.three-b{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seg.four-b{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .seg button{border:1px solid var(--line2);background:#0c141c;color:var(--dim);padding:9px 11px;border-radius:10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:.15s;text-align:left}
+  .seg button small{display:block;font-weight:500;font-size:11px;color:var(--dim2);letter-spacing:.02em}
+  .seg button[aria-pressed="true"]{border-color:var(--gold);background:#1d1809;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(245,194,107,.25)}
+  .seg button[aria-pressed="true"] small{color:#c9ab6f}
+  .field{display:block;margin-bottom:11px;min-width:0}
+  .field > span:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:650;color:var(--dim);margin-bottom:5px;letter-spacing:.02em}
+  .field > span em{font-style:normal;font-weight:500;color:var(--dim2);font-size:11px;text-align:right}
+  .inp{display:flex;align-items:center;background:#0a1219;border:1px solid var(--line2);border-radius:9px;padding:0 10px;transition:.15s}
+  .inp:focus-within{border-color:#4d6a80;box-shadow:0 0 0 3px rgba(94,234,212,.08)}
+  .inp i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim2);letter-spacing:.03em;white-space:nowrap}
+  .inp input,.inp select{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:0;color:var(--ink);font-family:var(--mono);font-size:15px;padding:9px 7px;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+  .inp select{font-family:var(--sans);font-size:13px}
+  .inp select option{background:#0a1219;color:var(--ink)}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inp input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:-3px 0 12px}
+  .chip{background:#0c141c;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:5px 10px;font-size:11.5px;font-family:inherit;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--line2);color:var(--ink)}
+  .sub-h{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);font-weight:750;margin:16px 0 9px}
+  .sub-h::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sub-h:first-of-type{margin-top:2px}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#0b131a;border-radius:10px;padding:8px 11px;margin:0 0 10px}
+  .switch span{font-size:12.5px;font-weight:650}
+  .switch em{display:block;font-style:normal;font-size:11px;color:var(--dim2);font-weight:400;line-height:1.35}
+  .tog{position:relative;width:42px;height:24px;flex:0 0 42px;border-radius:999px;border:1px solid var(--line2);background:#0a1219;cursor:pointer;transition:.18s}
+  .tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:.18s}
+  .tog[aria-checked="true"]{background:#123c33;border-color:#2c7a68}
+  .tog[aria-checked="true"]::after{left:21px;background:var(--teal)}
+  details.adv{border:1px solid var(--line);border-radius:10px;background:#0b1218;padding:0 12px;margin-top:6px}
+  details.adv summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.04em;text-transform:uppercase;padding:10px 0;list-style:none}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::after{content:"＋";float:right;color:var(--dim2)}
+  details.adv[open] summary::after{content:"−"}
+  details.adv .adv-body{padding-bottom:8px}
+
+  .res{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
+  .tile{background:#0b131a;border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+  .tile.hero-tile{grid-column:1/-1;background:linear-gradient(135deg,#1a1508,#101820);border-color:#3d3320;padding:16px 16px 14px}
+  .tile .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);font-weight:750;margin-bottom:3px}
+  .tile .v{font-family:var(--mono);font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;word-break:break-word}
+  .tile .v.sm{font-size:16px}
+  .tile.hero-tile .v{font-size:clamp(26px,4.4vw,38px);color:var(--gold)}
+  .tile .m{font-size:11.5px;color:var(--dim2);margin-top:3px;line-height:1.4}
+  .tile .m b{color:var(--dim);font-weight:650}
+  .tile.pos .v{color:var(--teal)}
+  .tile.neg .v{color:var(--amber)}
+  .chart-wrap{background:#080f15;border:1px solid var(--line);border-radius:12px;padding:8px 6px 2px;margin-top:4px}
+  .chart-wrap svg{display:block;width:100%;height:auto}
+  .chart-grid{display:grid;grid-template-columns:186px minmax(0,1fr);gap:6px 10px;align-items:center}
+  @media(max-width:520px){.chart-grid{grid-template-columns:1fr;justify-items:center}.chart-grid .chart-wrap{width:230px;max-width:100%}.chart-grid .legend{justify-content:center}}
+  .chart-full{margin-top:8px}
+  .stack-wrap{position:relative;padding-top:15px}
+  .stack{display:flex;height:36px;border-radius:8px;overflow:hidden;background:#0e1720;border:1px solid #16222d}
+  .stack .sg{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;font-size:10.5px;font-weight:750;color:#07100f}
+  .stack .sg.save{background:#1f6f5f;color:#d8fff6}
+  .stack .sg.over{background:#7f1d1d;color:#fff}
+  .stack .sg span{white-space:nowrap;overflow:hidden;padding:0 2px}
+  .stack-wrap .mark{position:absolute;top:15px;bottom:0;width:2px;background:#e9f0f6;opacity:.85;pointer-events:none}
+  .stack-wrap .mark b{position:absolute;top:-14px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:750;white-space:nowrap}
+  .stack-cap{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--dim2);margin:7px 1px 0}
+  .stack-cap b{color:var(--dim);font-weight:650}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11.5px;color:var(--dim);margin:6px 2px 2px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .verdict{border-left:3px solid var(--gold);background:#12100a;padding:10px 12px;border-radius:0 10px 10px 0;font-size:13.5px;color:var(--dim);margin-top:12px}
+  .verdict b{color:var(--ink)}
+  .btn{border:1px solid var(--line2);background:#0c141c;color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:#4d6a80}
+  .btn-gold{background:var(--gold);color:#171003;border-color:var(--gold);font-weight:750}
+  .btn-ghost{background:transparent}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#0b1119;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.5px}
+  table.mini{min-width:0}
+  table.mini th,table.mini td{padding:8px 8px}
+  table.mini th{white-space:normal;line-height:1.3}
+  table.mini td:first-child{white-space:normal}
+  th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #16222d}
+  th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim2);font-weight:750;background:#0d151d;position:sticky;top:0}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:hover{background:#101a24}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  tr.grp td{background:#0e1720;font-weight:750;color:var(--ink);letter-spacing:.03em;font-size:11px;text-transform:uppercase}
+  tr.total td{border-top:1px solid var(--line2);font-weight:750;background:#0e1720}
+  tr.save td{font-weight:750;color:var(--teal)}
+  tr.save.neg td{color:var(--amber)}
+  td.ind{padding-left:20px;color:var(--dim)}
+  td.pct{color:var(--dim2);font-family:var(--mono)}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:750;letter-spacing:.02em}
+  .pill.du{background:#2a2110;color:var(--gold)}
+  .pill.ad{background:#0e2b28;color:var(--teal)}
+
+  .badge{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid #2c3f50;background:linear-gradient(135deg,#0d1a22,#0c141c);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .badge .bt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);font-weight:750}
+  .badge .bv{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:2px}
+  .badge .bd{font-size:11.5px;color:var(--dim2);margin-top:2px;line-height:1.4}
+  .badge .bside{font-family:var(--mono);font-size:12px;color:var(--dim);text-align:right;white-space:nowrap}
+  @media(max-width:520px){.badge{grid-template-columns:1fr}.badge .bside{text-align:left}}
+
+  .prose h2{font-size:clamp(21px,3.2vw,28px);margin:0 0 10px}
+  .prose h3{font-size:17px;margin:22px 0 6px;color:var(--ink)}
+  .prose h4{font-size:14.5px;margin:16px 0 4px;color:var(--ink)}
+  .prose p,.prose li{color:var(--dim);font-size:14.5px}
+  .prose b,.prose strong{color:var(--ink);font-weight:650}
+  .prose ul{padding-left:18px;margin:8px 0}
+  .prose li{margin:4px 0}
+  .prose code{font-family:var(--mono);font-size:12.5px;background:#0b141c;border:1px solid var(--line);padding:1px 5px;border-radius:5px;color:#cfe3f1}
+  .srcs{list-style:none;padding:0;margin:8px 0 0;font-size:12.5px}
+  .srcs li{display:grid;grid-template-columns:150px minmax(0,1fr) 76px;gap:10px;padding:7px 0;border-bottom:1px solid #16222d;color:var(--dim);align-items:baseline}
+  .srcs .p{font-weight:700;color:var(--ink);font-size:12px}
+  .srcs .d{color:var(--dim2);font-size:11px;text-align:right;white-space:nowrap}
+  @media(max-width:640px){.srcs li{grid-template-columns:1fr;gap:2px}.srcs .d{text-align:left}}
+  details.faq{border-bottom:1px solid #16222d;padding:10px 0}
+  details.faq summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:14.5px;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"＋";color:var(--gold);margin-right:8px;font-weight:700}
+  details.faq[open] summary::before{content:"−"}
+  details.faq p{color:var(--dim);font-size:14px;margin:8px 0 2px}
+
+  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:900px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.links{grid-template-columns:1fr}}
+  .link-card{display:block;padding:16px 16px 14px;border:1px solid var(--line);border-radius:13px;background:#0d151d;transition:.15s;text-decoration:none}
+  .link-card:hover{border-color:var(--line2);background:#101a24;text-decoration:none}
+  .link-card .t{font-weight:750;color:var(--ink);font-size:14.5px;margin-bottom:4px}
+  .link-card .d{font-size:12.5px;color:var(--dim2);line-height:1.5}
+  .link-card .go{font-size:12px;color:var(--gold);margin-top:8px;font-weight:700}
+
+  .traps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:900px){.traps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.traps{grid-template-columns:1fr}}
+  .trap{border:1px solid var(--line);border-radius:13px;background:#0c141c;padding:14px 15px}
+  .trap .n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+  .trap .t{font-weight:750;font-size:14px;margin-bottom:5px}
+  .trap .d{font-size:12.5px;color:var(--dim);line-height:1.55}
+  .trap .d b{color:var(--ink)}
+
+  .ko{border:1px solid var(--line);border-radius:14px;background:#0c141c;padding:22px}
+  .ko h2{font-size:19px;margin:0 0 8px;color:var(--gold)}
+  .ko p,.ko li{color:var(--dim);font-size:14px}
+  .ko b{color:var(--ink)}
+  .ko ul{padding-left:18px;margin:8px 0}
+  .ko li{margin:5px 0}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;font-size:12.5px;color:var(--dim2)}
+  .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-bottom:12px}
+  .foot a{color:var(--dim);margin-left:14px}
+  .legal{max-width:96ch;line-height:1.55;margin:6px 0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#132029;border:1px solid var(--line2);color:var(--ink);padding:9px 15px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media(max-width:900px){
+    .calc{grid-template-columns:minmax(0,1fr)}
+    .panel-in{border-right:0;border-bottom:1px solid var(--line)}
+    .hero{padding:38px 0 14px}
+    .res{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile.hero-tile{grid-column:1/-1}
+  }
+  @media(max-width:560px){
+    table.mini{font-size:11px}
+    table.mini th,table.mini td{padding:7px 5px}
+    table{min-width:460px}
+  }
+  @media(max-width:520px){
+    .res{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile .v{font-size:19px}
+    .tile .v.sm{font-size:14.5px}
+    h1{font-size:clamp(27px,8vw,34px)}
+    .panel{padding:16px 14px}
+    .seg.four-b{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .two{gap:8px}
+    .field{margin-bottom:9px}
+    .field > span:first-child{font-size:11.5px}
+    .inp input,.inp select{font-size:14px;padding:8px 6px}
+  }
+  @media(max-width:360px){.res{grid-template-columns:minmax(0,1fr)}}
+  @media print{body{background:#fff;color:#111}.site-header,.ad-slot,.nav,.btn{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 48V26l18-12 18 12v22" stroke="#f5c26b" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M26 48V36h12v12" stroke="#5eead4" stroke-width="5" fill="none"/></svg></span>
+      <span>UAE Desk<small>Living cost tools</small></span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="#calc">Calculator</a>
+      <a href="#lines">Six lines</a>
+      <a href="#compare">Dubai or Abu Dhabi</a>
+      <a href="#method">Method</a>
+      <a class="cta" href="../tools/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Dubai &amp; Abu Dhabi · Household budget, 2026</p>
+    <h1>What a month costs here — <em>and what is left</em>.</h1>
+    <p class="lede">A family of five in a West Yas 4-bed villa, three children at a mid-tier Abu Dhabi school, two cars and a live-in housekeeper spends <b>AED 46,679</b> a month on an <b>AED 55,000</b> salary. That leaves <b>AED 8,321</b> — a savings rate of <b>15.1%</b>. Housing is <b>47%</b> of the bill before a single school fee. Keep the same villa and the same rent in Dubai and the month costs <b>AED 543 more</b> in electricity and fees alone.</p>
+    <div class="trust">
+      <span><i></i>DEWA 23–38 fils/kWh + 6 fils fuel + 5% VAT</span>
+      <span><i></i>Abu Dhabi 26.8 fils/kWh, VAT included</span>
+      <span><i></i>Housing fee 5% of rent</span>
+      <span><i></i>Empower 750 per RT a year, Tasleem 81.435 a month</span>
+      <span><i></i>No sign-up, runs in your browser</span>
+    </div>
+    <p class="note" style="margin:8px 0 0;color:#8199ab">Rates, fees and school anchors read on 9 December 2026.</p>
+  </div>
+</section>
+
+<section class="section" id="calc">
+  <div class="wrap">
+    <div class="presets" role="group" aria-label="Presets">
+      <button type="button" data-preset="family" aria-pressed="true">Family of 5<small>West Yas villa · 3 schools</small></button>
+      <button type="button" data-preset="couple" aria-pressed="false">Couple<small>JLT 2-bed · one car</small></button>
+      <button type="button" data-preset="single" aria-pressed="false">Single<small>Marina 1-bed · metro</small></button>
+      <button type="button" data-preset="nomad" aria-pressed="false">Remote nomad<small>Al Reem studio</small></button>
+    </div>
+
+    <div class="card calc">
+      <div class="panel panel-in">
+        <div class="panel-h"><h3>Your household</h3><span class="note">AED</span></div>
+
+        <div class="seg" role="group" aria-label="Emirate">
+          <button type="button" data-em="dubai" aria-pressed="false">Dubai<small>DEWA · Empower</small></button>
+          <button type="button" data-em="abudhabi" aria-pressed="true">Abu Dhabi<small>TAQA · Tasleem</small></button>
+        </div>
+
+        <div class="sub-h">Housing</div>
+        <div class="two">
+          <label class="field"><span>Home</span>
+            <span class="inp"><select id="home">
+              <option value="studio">Studio</option>
+              <option value="1br">1 bedroom</option>
+              <option value="2br">2 bedrooms</option>
+              <option value="3br">3 bedrooms</option>
+              <option value="villa3">3-bed villa</option>
+              <option value="villa4" selected>4-bed villa</option>
+            </select></span>
+          </label>
+          <label class="field"><span>Annual rent</span>
+            <span class="inp"><i>AED</i><input id="rent" type="number" inputmode="numeric" min="0" max="3000000" step="5000" value="250000"></span>
+          </label>
+        </div>
+        <div class="chips" role="group" aria-label="Median rent">
+          <button type="button" class="chip" data-rent="median">Use the median rent here</button>
+          <button type="button" class="chip" data-rent="minus">−10,000</button>
+          <button type="button" class="chip" data-rent="plus">+10,000</button>
+        </div>
+        <div class="switch">
+          <span>Chiller-free building
+            <em>Cooling is inside the rent; you pay no capacity or consumption charge</em>
+          </span>
+          <button type="button" class="tog" id="chillerTog" role="switch" aria-checked="false" aria-label="Chiller-free building"></button>
+        </div>
+
+        <div class="sub-h">People</div>
+        <div class="two">
+          <label class="field"><span>Adults</span>
+            <span class="inp"><select id="adults">
+              <option value="1">1 adult</option>
+              <option value="2" selected>2 adults</option>
+              <option value="3">3 adults</option>
+            </select></span>
+          </label>
+          <label class="field"><span>Children <em>school age</em></span>
+            <span class="inp"><select id="kids">
+              <option value="0">None</option>
+              <option value="1">1 child</option>
+              <option value="2">2 children</option>
+              <option value="3" selected>3 children</option>
+            </select></span>
+          </label>
+        </div>
+
+        <div class="sub-h">Transport</div>
+        <div class="seg three-b" role="group" aria-label="How you get around">
+          <button type="button" data-car="own" aria-pressed="true">Own car</button>
+          <button type="button" data-car="rent" aria-pressed="false">Long rental</button>
+          <button type="button" data-car="transit" aria-pressed="false">Metro / bus</button>
+        </div>
+        <div class="two" id="carFields">
+          <label class="field"><span>Cars</span>
+            <span class="inp"><select id="cars">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+            </select></span>
+          </label>
+          <label class="field"><span>Km a month <em>per car</em></span>
+            <span class="inp"><input id="km" type="number" inputmode="numeric" min="0" max="10000" step="100" value="1200"><i>km</i></span>
+          </label>
+        </div>
+        <div class="two" id="tollFields">
+          <label class="field"><span>Tolls a month <em>Salik or Darb</em></span>
+            <span class="inp"><i>AED</i><input id="tolls" type="number" inputmode="numeric" min="0" max="3000" step="10" value="100"></span>
+          </label>
+          <label class="field"><span>Paid parking <em>a month</em></span>
+            <span class="inp"><i>AED</i><input id="parking" type="number" inputmode="numeric" min="0" max="3000" step="10" value="0"></span>
+          </label>
+        </div>
+
+        <div class="sub-h">School</div>
+        <div class="seg three-b" role="group" aria-label="School tier">
+          <button type="button" data-tier="budget" aria-pressed="false">Budget<small>Indian · MOE</small></button>
+          <button type="button" data-tier="mid" aria-pressed="true">Mid<small>British · US</small></button>
+          <button type="button" data-tier="premium" aria-pressed="false">Premium<small>IB · top British</small></button>
+        </div>
+        <div class="switch">
+          <span>School bus, both ways
+            <em>AED 5,000 a child a year, plus AED 3,000 of books, uniform and devices</em>
+          </span>
+          <button type="button" class="tog" id="busTog" role="switch" aria-checked="true" aria-label="School bus both ways"></button>
+        </div>
+
+        <div class="sub-h">Food and living</div>
+        <div class="two">
+          <label class="field"><span>Groceries <em id="grocNote">2 adults + 3 children</em></span>
+            <span class="inp"><i>AED</i><input id="groceries" type="number" inputmode="numeric" min="0" max="40000" step="100" value="3800"><i>/mo</i></span>
+          </label>
+          <label class="field"><span>Eating out <em>a month</em></span>
+            <span class="inp"><i>AED</i><input id="dining" type="number" inputmode="numeric" min="0" max="30000" step="50" value="1150"></span>
+          </label>
+        </div>
+        <div class="two">
+          <label class="field"><span>Domestic help</span>
+            <span class="inp"><select id="help">
+              <option value="0">None</option>
+              <option value="960">Part-time, twice a week</option>
+              <option value="2250" selected>Live-in housekeeper</option>
+              <option value="3500">Live-out nanny</option>
+            </select></span>
+          </label>
+          <label class="field"><span>Everything else <em>clothes, health, hobbies</em></span>
+            <span class="inp"><i>AED</i><input id="misc" type="number" inputmode="numeric" min="0" max="20000" step="50" value="1200"><i>/mo</i></span>
+          </label>
+        </div>
+
+        <div class="sub-h">Salary</div>
+        <label class="field"><span>Monthly salary, before deductions <em>the number you are offered</em></span>
+          <span class="inp"><i>AED</i><input id="salary" type="number" inputmode="numeric" min="0" max="500000" step="500" value="55000"></span>
+        </label>
+
+        <details class="adv">
+          <summary>Advanced assumptions</summary>
+          <div class="adv-body">
+            <div class="two">
+              <label class="field"><span>Car use <em>litres per 100 km</em></span>
+                <span class="inp"><input id="liters" type="number" inputmode="decimal" min="2" max="30" step="0.5" value="9"><i>L</i></span>
+              </label>
+              <label class="field"><span>Gas <em>cooking, villas</em></span>
+                <span class="inp"><i>AED</i><input id="gas" type="number" inputmode="numeric" min="0" max="2000" step="10" value="120"><i>/mo</i></span>
+              </label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Metro or bus pass <em>a month</em></span>
+                <span class="inp"><i>AED</i><input id="transit" type="number" inputmode="numeric" min="0" max="2000" step="10" value="200"></span>
+              </label>
+              <label class="field"><span>Tuition override <em>a child a year</em></span>
+                <span class="inp"><i>AED</i><input id="schoolFee" type="number" inputmode="numeric" min="0" max="200000" step="1000" placeholder="tier"></span>
+              </label>
+            </div>
+            <p class="note" style="margin:2px 0 0">A blank tuition box uses the tier anchor for the emirate. Type a school's own fee to use that instead. Rents, fuel use, groceries, dining, help and the nine home profiles are assumptions you can change; the tariffs and fees are the published ones.</p>
+          </div>
+        </details>
+
+        <p class="note" style="margin:10px 0 0">Nothing leaves your browser. The link carries every input, so the same household can be reopened or sent.</p>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <div class="panel-h"><h3>The month</h3><span class="note" id="modeNote">Abu Dhabi · 4-bed villa · 3 children</span></div>
+
+        <div class="res">
+          <div class="tile hero-tile">
+            <div class="k">Total spend, every month</div>
+            <div class="v" id="heroV">AED 46,679</div>
+            <div class="m" id="heroNote">AED 560,142 a year · <b>AED 46,679</b> of <b>AED 55,000</b></div>
+          </div>
+          <div class="tile" id="tileSave">
+            <div class="k">Saved a month</div>
+            <div class="v sm" id="saveV">AED 8,321</div>
+            <div class="m" id="saveNote">AED 99,858 a year</div>
+          </div>
+          <div class="tile" id="tileRate">
+            <div class="k">Savings rate</div>
+            <div class="v sm" id="rateV">15.1%</div>
+            <div class="m">Of the salary, after everything</div>
+          </div>
+          <div class="tile">
+            <div class="k">Salary for a 20% rate</div>
+            <div class="v sm" id="needV">AED 58,348</div>
+            <div class="m">On this exact spending</div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-wrap" style="padding:6px">
+            <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Monthly spending split by category"></svg>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="chart-wrap chart-full">
+          <p class="note" style="margin:2px 0 0 2px;font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:750">Where the month goes <span style="color:#54697c">— share of salary</span></p>
+          <div class="stack-wrap" id="stackWrap" role="img" aria-label="Where the salary goes each month">
+            <div class="stack" id="stack"></div>
+          </div>
+          <p class="stack-cap" id="stackCap"></p>
+        </div>
+
+        <div class="verdict" id="verdict"></div>
+
+        <div class="table-wrap" style="margin-top:12px">
+          <table class="mini">
+            <caption class="note" style="text-align:left;padding:8px 10px;caption-side:top">Every line, per month and per year</caption>
+            <thead><tr><th>Line</th><th>Month</th><th>Year</th><th>Share</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="badge" id="badge">
+          <div>
+            <div class="bt" id="badgeK">The same home in Dubai</div>
+            <div class="bv" id="badgeV">AED 47,222 · +543 a month</div>
+            <div class="bd" id="badgeD">Same rent, same household, same school fee — only the tariffs and fees change.</div>
+          </div>
+          <div class="bside" id="badgeSide">+AED 6,516<br>a year</div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-gold" id="shareBtn" type="button" style="flex:1 1 160px">Share this household</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Copy link</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="ad-slot" data-ad-slot="livingcost-top" aria-hidden="true">Advertisement</div></div>
+
+<section class="section" id="lines">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Where the money goes</p>
+      <h2>Six lines that decide the month</h2>
+      <p>None of them is in the rent advert. Together they are AED 3,000 to 8,000 a month for a family, and each one has a published schedule you can check.</p>
+    </div>
+    <div class="traps">
+      <div class="trap">
+        <div class="n">01 · HOUSING FEE</div>
+        <div class="t">Rent, plus 5%</div>
+        <div class="d">Dubai Municipality and Abu Dhabi's DMT both take <b>5% of the annual rent</b>, split over twelve bills. On AED 250,000 that is <b>AED 12,500 a year</b>, AED 1,042 a month, with no VAT. Abu Dhabi sets a floor of <b>AED 450</b> a year; a tenant in Dubai pays on the Ejari figure, an owner on the RERA index value of the home.</div>
+      </div>
+      <div class="trap">
+        <div class="n">02 · DISTRICT COOLING</div>
+        <div class="t">Paid whether you use it or not</div>
+        <div class="d">Empower charges <b>750 per refrigeration ton a year</b> — a 7 RT two-bedroom pays AED 5,250 a year before a ton-hour is metered — then <b>0.568 a ton-hour</b>, plus a meter fee and 5% VAT. Abu Dhabi's Tasleem bills <b>81.435 per RT a month</b> (AED 977 a year) and <b>0.299 a ton-hour</b>: dearer capacity, cheaper use. A 14 RT villa pays <b>AED 10,500 to 13,700 a year</b> in capacity alone.</div>
+      </div>
+      <div class="trap">
+        <div class="n">03 · DEWA SLABS</div>
+        <div class="t">The more you use, the more each unit costs</div>
+        <div class="d">Dubai bills <b>23 fils</b> for the first 2,000 kWh, <b>28</b> to 4,000, <b>32</b> to 6,000 and <b>38</b> above, then adds a <b>6 fils</b> fuel surcharge and <b>5% VAT</b>, plus 2 fils a gallon of sewerage. A 4-bed villa using 6,000 kWh in August pays <b>AED 2,734</b>. The same units in Abu Dhabi, all inside the 200 kWh-a-day villa allowance at <b>26.8 fils with VAT included</b>, cost <b>AED 1,608</b>.</div>
+      </div>
+      <div class="trap">
+        <div class="n">04 · SCHOOL EXTRAS</div>
+        <div class="t">Tuition is not the bill</div>
+        <div class="d">KHDA froze Dubai's fees for 2026-27 and ADEK approves Abu Dhabi's grade by grade, but the bus is <b>AED 5,000</b>, books, uniform and devices are <b>AED 3,000</b>, and registration can be <b>5% of tuition</b> in Abu Dhabi, up to 10% as a Dubai deposit. Three children add <b>AED 24,000 a year</b> on top of mid-tier tuition of AED 99,000.</div>
+      </div>
+      <div class="trap">
+        <div class="n">05 · TOLLS</div>
+        <div class="t">Two crossing a day is a rent rise</div>
+        <div class="d">Salik costs <b>6.30</b> at peak since June 2026, when 5% VAT came in, <b>4.20</b> off-peak and nothing from 1am to 6am. Darb charges <b>4</b> per crossing, has had <b>no monthly cap since September 2025</b>, and its Ghantoot and Al Qurm gates charge around the clock. Two peak crossings, five days a week, is <b>AED 273 a month</b>.</div>
+      </div>
+      <div class="trap">
+        <div class="n">06 · CONNECTIVITY</div>
+        <div class="t">Two subscriptions per adult</div>
+        <div class="d">The standard 250 Mbps home plan is <b>389 plus VAT</b> from both du and e&amp; — AED 408 a month after the three-month offer ends. A 4 GB postpaid line is <b>125 plus VAT</b>. For two adults that is <b>AED 671 a month</b>, AED 8,053 a year, before a single streaming subscription.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="card" style="padding:26px">
+      <div class="prose">
+        <p class="kicker">Same household, two emirates</p>
+        <h2>Dubai or Abu Dhabi — what actually differs</h2>
+        <p>At the same rent, with the same household and the same school fee, the two emirates are closer than the internet suggests. The calculator above recomputes every input in the other emirate and shows the difference in the badge. For the default villa that is <b>AED 543 a month</b>; for a two-bedroom flat paying AED 120,000 it is <b>AED 81 a month</b>. The gap is electricity: Dubai's slabs, fuel surcharge and 5% VAT against Abu Dhabi's VAT-inclusive bands.</p>
+        <div class="table-wrap" style="margin:14px 0">
+          <table>
+            <caption class="note" style="text-align:left;padding:8px 10px;caption-side:top">Same home, same rent — what the emirate itself adds</caption>
+            <thead><tr><th>Line</th><th>Dubai</th><th>Abu Dhabi</th><th>Difference</th></tr></thead>
+            <tbody>
+              <tr><td>Housing fee, 5% of AED 120,000</td><td class="num">500</td><td class="num">500</td><td class="num">0</td></tr>
+              <tr><td>Tenancy registration, per month</td><td class="num">15</td><td class="num">4</td><td class="num">+11</td></tr>
+              <tr><td>Electricity, water, sewerage and VAT, 2-bed</td><td class="num">616</td><td class="num">556</td><td class="num">+60</td></tr>
+              <tr><td>District cooling, 7 RT</td><td class="num">858</td><td class="num">848</td><td class="num">+10</td></tr>
+              <tr><td>Internet and two phones</td><td class="num">671</td><td class="num">671</td><td class="num">0</td></tr>
+              <tr class="total"><td>Total of these lines</td><td class="num">2,660</td><td class="num">2,579</td><td class="num">+81</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The real difference is in what the home and the school cost, and there the two cities disagree by area:</p>
+        <div class="table-wrap" style="margin:14px 0">
+          <table>
+            <caption class="note" style="text-align:left;padding:8px 10px;caption-side:top">Median annual figures, read 9 December 2026</caption>
+            <thead><tr><th>Item</th><th>Dubai</th><th>Abu Dhabi</th><th>Cheaper</th></tr></thead>
+            <tbody>
+              <tr><td>1-bed flat</td><td class="num">87,863 <span class="note">Marina</span></td><td class="num">76,000 <span class="note">Al Reem</span></td><td class="num">Abu Dhabi by 11,863</td></tr>
+              <tr><td>2-bed flat</td><td class="num">135,000 <span class="note">Marina</span></td><td class="num">106,000 <span class="note">Al Reem</span></td><td class="num">Abu Dhabi by 29,000</td></tr>
+              <tr><td>4-bed villa</td><td class="num">205,000 <span class="note">Dubai-wide</span></td><td class="num">280,000 <span class="note">Yas Island</span></td><td class="num">Dubai by 75,000</td></tr>
+              <tr><td>Mid-tier school, a child</td><td class="num">44,000</td><td class="num">33,000</td><td class="num">Abu Dhabi by 11,000</td></tr>
+              <tr><td>All-curriculum average</td><td class="num">42,916</td><td class="num">23,900 <span class="note">median</span></td><td class="num">Abu Dhabi</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A family with three children at a mid-tier school is <b>AED 33,000 a year better off</b> on school fees in Abu Dhabi before rent. A family that wants a villa on Yas pays for it: AED 280,000 there against a Dubai-wide villa median that includes much cheaper outer areas. The honest answer is that neither emirate is cheaper: the area and the school decide, and the utility difference — AED 543 a month on a villa, AED 81 on a flat — is small next to a AED 75,000 rent gap or AED 33,000 of school fees a year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="ad-slot" data-ad-slot="livingcost-bottom" aria-hidden="true">Advertisement</div></div>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="card" style="padding:26px">
+      <div class="prose">
+        <h2>How the numbers are calculated</h2>
+        <p>Every figure is a monthly average unless the row says otherwise. Rent, salaries, fuel use, groceries, dining, help and the six home profiles are inputs; the tariffs, fees and anchors are the published schedules listed at the end, read on 9 December 2026.</p>
+
+        <h3>Electricity and water</h3>
+        <div class="table-wrap" style="margin:10px 0">
+          <table>
+            <thead><tr><th>Dubai, DEWA</th><th>Rate</th><th>Abu Dhabi, TAQA Distribution</th><th>Rate</th></tr></thead>
+            <tbody>
+              <tr><td>First 2,000 kWh a month</td><td class="num">23 fils</td><td>Expat, up to the daily allowance</td><td class="num">26.8 fils</td></tr>
+              <tr><td>2,001–4,000 kWh</td><td class="num">28 fils</td><td>Above the allowance</td><td class="num">30.5 fils</td></tr>
+              <tr><td>4,001–6,000 kWh</td><td class="num">32 fils</td><td>Flat allowance</td><td class="num">20 kWh a day</td></tr>
+              <tr><td>Above 6,000 kWh</td><td class="num">38 fils</td><td>Villa allowance</td><td class="num">200 kWh a day</td></tr>
+              <tr><td>Fuel surcharge, Nov 2026</td><td class="num">6 fils/kWh</td><td>Water, up to the allowance</td><td class="num">7.84/m³</td></tr>
+              <tr><td>Water, first 27 m³</td><td class="num">7.70/m³</td><td>Water above the allowance</td><td class="num">10.41/m³</td></tr>
+              <tr><td>Water fuel surcharge</td><td class="num">1.10/m³</td><td>Flat water allowance</td><td class="num">0.7 m³ a day</td></tr>
+              <tr><td>Meter charges</td><td class="num">5 + 5</td><td>Villa water allowance</td><td class="num">5 m³ a day</td></tr>
+              <tr><td>VAT</td><td class="num">5%</td><td>VAT</td><td class="num">included</td></tr>
+              <tr><td>Sewerage, 2026</td><td class="num">2 fils/gallon</td><td>—</td><td class="num">none</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Dubai's bill is built per month: slab charges on the month's units, the fuel surcharge on every unit, the meter charges, then 5% VAT on all of it, and the sewerage fee on the water, without VAT. Abu Dhabi's published rates already include VAT, and the band is set by the <b>average daily use</b> in the billing period, so the model compares the month's use with the daily allowance times 30.</p>
+
+        <h3>What each home is assumed to use</h3>
+        <div class="table-wrap" style="margin:10px 0">
+          <table>
+            <thead><tr><th>Home</th><th>kWh, mild half</th><th>kWh, hot half</th><th>Water m³</th><th>Cooling load</th><th>Ton-hours, hot month</th></tr></thead>
+            <tbody>
+              <tr><td>Studio</td><td class="num">500</td><td class="num">1,100</td><td class="num">5–9</td><td class="num">4 RT</td><td class="num">550</td></tr>
+              <tr><td>1 bedroom</td><td class="num">700</td><td class="num">1,500</td><td class="num">7–12</td><td class="num">5 RT</td><td class="num">700</td></tr>
+              <tr><td>2 bedrooms</td><td class="num">1,000</td><td class="num">2,100</td><td class="num">10–17</td><td class="num">7 RT</td><td class="num">950</td></tr>
+              <tr><td>3 bedrooms</td><td class="num">1,400</td><td class="num">2,800</td><td class="num">14–24</td><td class="num">9 RT</td><td class="num">1,200</td></tr>
+              <tr><td>3-bed villa</td><td class="num">2,400</td><td class="num">4,800</td><td class="num">25–45</td><td class="num">12 RT</td><td class="num">1,700</td></tr>
+              <tr><td>4-bed villa</td><td class="num">3,000</td><td class="num">6,000</td><td class="num">32–58</td><td class="num">14 RT</td><td class="num">2,100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Mild half is November to April, hot half May to October, and the annual line is the average of the two. The cooling load follows the developer-assigned capacity Empower publishes for studios to three-bedrooms (4, 5, 7 and 9 RT); the villa figures are extrapolations at the same ratio. A chiller-free building removes both the capacity and the consumption charge — and usually carries a higher rent instead.</p>
+
+        <h3>Housing, transport, schools</h3>
+        <ul>
+          <li><b>Housing:</b> rent ÷ 12, plus 5% of the annual rent ÷ 12 (Abu Dhabi floor AED 450 a year), plus Ejari at AED 178 online in Dubai or Tawtheeq at AED 50 a year in Abu Dhabi.</li>
+          <li><b>Own car:</b> fuel at AED 4.04 a litre (Special 95, November 2026), insurance AED 2,700, registration AED 400, servicing AED 2,400 and tyres AED 800 a year, plus the tolls and parking you enter. Depreciation is excluded — charge it in the <a href="../car-cost/">car calculator</a>, which compares buying, renting and leasing.</li>
+          <li><b>Long rental:</b> AED 1,900 a month a car, which is the middle of the AED 1,499–1,999 small-car market, plus fuel, tolls and parking.</li>
+          <li><b>Metro or bus:</b> the Nol 30-day pass at AED 350 in Dubai, or AED 200 of Hafilat and bus fares in Abu Dhabi.</li>
+          <li><b>School:</b> the tier anchors are the midpoints of the KHDA and ADEK ranges the school-fee page uses — Dubai AED 17,500 / 44,000 / 72,000 and Abu Dhabi AED 11,500 / 33,000 / 58,500 a child a year, budget, mid and premium. Add AED 3,000 of books and uniform, and AED 5,000 of bus if you use it. Type a school's own fee to override the anchor.</li>
+          <li><b>Food and living:</b> groceries are AED 1,000 an adult and AED 600 a child, seven nights cooked at home; eating out is AED 350 an adult and AED 150 a child. Help is either AED 960 of part-time cleaning, a live-in housekeeper at AED 2,000 plus AED 250 of visa and insurance a month, or a live-out nanny at AED 3,500.</li>
+          <li><b>Excluded:</b> the refundable DEWA (AED 2,000 flat, AED 4,000 villa) and TAQA (AED 1,000) deposits, the agency fee of 5% of rent, the security deposit of 5–10%, health insurance for dependants, visa and Emirates ID fees, and one-off furniture. Those belong to the move, not the month.</li>
+        </ul>
+
+        <h3>Sources</h3>
+        <ul class="srcs">
+          <li><span class="p">DEWA</span><a href="https://www.dewa.gov.ae/en/consumer/billing/slab-tariff" rel="noopener nofollow">Slab tariff: 23/28/32/38 fils a kWh, 7.70/8.80/10.12 a m³, 6 fils and 1.10 fuel surcharge, 5% VAT, 5 + 5 meter charges</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Dubai Municipality</span><a href="https://www.dewa.gov.ae/en/consumer/billing/slab-tariff" rel="noopener nofollow">Housing fee 5% of annual rent over twelve bills, no VAT; sewerage 2 fils a gallon in 2026 under Decree 47 of 2024</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">TAQA Distribution</span><a href="https://www.addc.ae/" rel="noopener nofollow">Utility Tariff 2025: expat 26.8 / 30.5 fils, water 7.84 / 10.41, allowances 20 and 200 kWh a day, VAT included</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">ADREC</span><a href="https://adrec.gov.ae/" rel="noopener nofollow">Municipality fee 5% of rent with an AED 450 minimum, and the rental index medians used in the comparison table</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Empower</span><a href="https://www.empower.ae/" rel="noopener nofollow">750 per RT a year capacity, 0.568 a ton-hour, AED 30 meter fee, 5% VAT; RSB cap 0.643 a ton-hour including fuel</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Tasleem</span><a href="https://www.tasleem.ae/reem-island.html" rel="noopener nofollow">Reem Island: 81.435 per RT a month, 0.299 a ton-hour, AED 53.38 billing, plus VAT</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">RTA / Salik</span><a href="https://www.dubai.ae/living/driving-transportation/road-toll-in-dubai-salik" rel="noopener nofollow">AED 6 peak 06:00–10:00 and 16:00–20:00, AED 4 off-peak, free 01:00–06:00, 5% VAT from 1 June 2026</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Abu Dhabi Mobility</span><a href="https://admobility.gov.ae/en/darb" rel="noopener nofollow">Darb AED 4 a crossing, 07:00–09:00 and 15:00–19:00, no daily or monthly cap since 1 September 2025</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">DLD / DARI</span><a href="https://dubailand.gov.ae/en/eservices/register-renew-ejari-contract/" rel="noopener nofollow">Ejari AED 178 online; Tawtheeq AED 50 a contract a year, AED 900 property registration</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">KHDA</span><a href="https://www.khda.gov.ae/en" rel="noopener nofollow">Fees frozen for 2026-27; British median AED 45,000 at Year 2, Indian CBSE AED 11,319, all-curriculum average AED 42,916</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">ADEK</span><a href="https://www.tamm.abudhabi/" rel="noopener nofollow">Approved grade-by-grade tuition on TAMM; median school average AED 23,900, British AED 34,000, Indian AED 12,057</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">du / e&amp;</span><a href="https://www.du.ae/home" rel="noopener nofollow">Home Starter 250 Mbps AED 389 plus VAT; Power Plan 125 AED 125 plus VAT for 4 GB</a><span class="d">9 Dec 2026</span></li>
+        </ul>
+        <p class="note">Two figures are sensitive to the month you read them: the DEWA fuel surcharge, which moves monthly, and the rent anchors, which move with the market. The model uses the November 2026 surcharge and the latest registered medians, and every one of them is on a schedule you can open.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="card" style="padding:26px">
+      <div class="prose">
+        <h2>Questions the calculator answers</h2>
+        <details class="faq" open><summary>What salary do I need to save 20% in Dubai or Abu Dhabi?</summary>
+          <p>Divide the monthly spend by 0.8. On this page's default household — five people, a West Yas 4-bed villa at AED 250,000, three children at a mid-tier Abu Dhabi school, two cars and a live-in housekeeper — the month costs <b>AED 46,679</b>, so a 20% savings rate needs <b>AED 58,348</b> a month. A single person in a Dubai Marina 1-bed on the metro needs AED 15,287 to save 20% of <b>AED 12,230</b>. The number moves almost linearly with rent: every AED 10,000 of annual rent adds AED 10,500 a year once the 5% housing fee is counted.</p></details>
+        <details class="faq"><summary>Is Dubai or Abu Dhabi cheaper for the same household?</summary>
+          <p>At the same rent, the same household and the same school fee, Abu Dhabi is marginally cheaper: <b>AED 81 a month</b> for a two-bedroom flat and <b>AED 543 a month</b> for a four-bedroom villa, almost entirely because Dubai's electricity is charged on rising slabs with a fuel surcharge and 5% VAT while Abu Dhabi's bands include VAT. The bigger differences sit in the market: a two-bedroom on Al Reem is around AED 106,000 against AED 135,000 in Dubai Marina, and a mid-tier Abu Dhabi school is AED 33,000 against AED 44,000 in Dubai. A villa on Yas Island at AED 280,000 is the exception — Dubai's villa median is AED 205,000.</p></details>
+        <details class="faq"><summary>Why is a DEWA bill higher than an ADDC bill for the same flat?</summary>
+          <p>Three additions and one structure. DEWA adds a <b>6 fils</b> fuel surcharge to every kWh, a <b>5% VAT</b> on the whole bill, and a sewerage fee of 2 fils a gallon of water, then charges <b>28, 32 and 38 fils</b> as use climbs. Abu Dhabi's published rates — <b>26.8 fils</b> and <b>7.84 a m³</b> up to a daily allowance — already include VAT and carry no separate sewerage line. For a two-bedroom using 2,100 kWh and 17 m³ in August that is AED 820 in Dubai against AED 752 in Abu Dhabi; for a four-bed villa at 6,000 kWh it is AED 2,734 against AED 2,063.</p></details>
+        <details class="faq"><summary>What does chiller-free mean, and is it cheaper?</summary>
+          <p>It means the landlord pays for cooling, so you never see a capacity or consumption charge from Empower or Tasleem. The rent is usually higher to match. It matters because the capacity charge is fixed by the cooling load the developer assigned, not by what you use: a 7 RT flat pays AED 437.50 a month in Dubai before a single ton-hour, and Empower keeps charging capacity while a meter is disconnected. Ask for the cooling load, the provider and the last twelve months of bills before you sign, and check whether the tenancy contract says chiller-free or simply omits it.</p></details>
+        <details class="faq"><summary>What do schools charge on top of the annual fee?</summary>
+          <p>The bus is <b>AED 5,000</b> a year at most Abu Dhabi schools and AED 5,755–10,710 by area at the Dubai schools that publish a schedule; books, uniform and devices run <b>AED 3,000</b> or more a child. Abu Dhabi allows a registration fee of up to 5% of the approved tuition, Dubai an application fee up to AED 500 and a deposit up to 10% that is credited against fees. KHDA froze Dubai's fees for 2026-27 and ADEK approves each grade, so the tuition itself is published — the extras are the line nobody quotes.</p></details>
+        <details class="faq"><summary>Can a family live here without a car?</summary>
+          <p>In a Marina or Al Reem tower, yes: the Dubai Metro and Nol pass cost about AED 350 a month and Abu Dhabi's buses about AED 200. In a villa community, no — the school run, the supermarket and the clinic all assume a car. Two cars cost about <b>AED 2,123 a month</b> in running costs on this page's assumptions (fuel, insurance, registration, servicing and tolls), before depreciation. A long-term rental at AED 1,900 a car replaces insurance and servicing but not fuel or tolls.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Keep going</p><h2>Work out the rest of the move</h2></div>
+    <div class="links">
+      <a class="link-card" href="../school-cost/"><div class="t">School fees, five years</div><div class="d">KHDA and ADEK ladders, sibling discounts, bus and joining costs, and what an education allowance covers.</div><div class="go">Open /school-cost/ →</div></a>
+      <a class="link-card" href="../car-cost/"><div class="t">Car: buy, rent or lease</div><div class="d">The same car on cash, a loan, a long rental or lease-to-own, with insurance, registration and depreciation.</div><div class="go">Open /car-cost/ →</div></a>
+      <a class="link-card" href="../rent-vs-buy/"><div class="t">Rent vs buy</div><div class="d">Whether buying beats renting the same home, and the year the lines cross.</div><div class="go">Open /rent-vs-buy/ →</div></a>
+      <a class="link-card" href="../family-visa/"><div class="t">Family visa cost and deadline</div><div class="d">What sponsoring a spouse, three children and a housekeeper costs, and the six steps from entry permit to Emirates ID.</div><div class="go">Open /family-visa/ →</div></a>
+      <a class="link-card" href="../sim/"><div class="t">SIM and phone plans</div><div class="d">Prepaid and postpaid lines compared on data, minutes and the 5% VAT that sits on top.</div><div class="go">Open /sim/ →</div></a>
+      <a class="link-card" href="../store/"><div class="t">Expat toolkit</div><div class="d">The move-in checklists and cost sheets behind these pages, including the lease and utility handover list.</div><div class="go">Open /store/ →</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="ko" lang="ko">
+      <h2>한국어 요약</h2>
+      <p>두바이·아부다비에서 한 달에 실제로 나가는 돈과 월급에서 남는 돈(저축률)을 계산합니다. 기본값은 <b>아부다비 웨스트 야스 4베드 빌라(연세 25만 디르함), 성인 2명·자녀 3명, 중간 티어 국제학교 3명, 자가용 2대, 상주 가사도우미, 월급 5만 5천 디르함</b>입니다.</p>
+      <ul>
+        <li><b>월 총지출 4만 6,679디르함</b>(연 56만 142), 그중 <b>주거 2만 1,879</b>(46.9%) — 월세 2만 833 + 하우징 피 5%(1,042) + 타우띠크 4.</li>
+        <li><b>공과금 4,027</b> — 전기·수도 약 1,559(아부다비 26.8필스, VAT 포함), 칠러 1,677(타슬림 81.435디르함/RT·월, 14RT), 인터넷 408, 휴대폰 2대 263, 가스 120.</li>
+        <li><b>교육 1만 250</b> — 중간 티어 3만 3,000×3 + 버스 5,000×3 + 교재·교복 3,000×3 = 연 12만 3,000.</li>
+        <li><b>교통 2,123</b> — 차 2대(연료 436 + 보험·등록·정비 525 + 통행료 100), <b>식비·생활 8,400</b> — 장보기 3,800 + 외식 1,150 + 도우미 2,250 + 기타 1,200.</li>
+        <li><b>저축 8,321디르함(15.1%)</b>. 저축률 20%를 채우려면 월급이 <b>5만 8,348디르함</b>은 되어야 합니다.</li>
+        <li><b>같은 집·같은 월세로 두바이면</b> 월 47,222로 <b>543디르함 더</b> 나갑니다(연 6,516). 2베드 플랫은 차이가 월 81디르함뿐이고, 진짜 차이는 집값과 학교비입니다.</li>
+        <li><b>2026년 요율</b> — 두바이 DEWA 전기 23/28/32/38필스 + 연료할증 6필스 + VAT 5% + 하수 2필스/갤런, 하우징 피 연세의 5%. 아부다비는 26.8필스(VAT 포함)·일일 허용량 초과 30.5필스, 시 민니시팔리티 피 5%(최소 연 450). 살릭 성수기 6.30디르함, 다르브 4디르함(월 상한 폐지).</li>
+      </ul>
+      <p class="note">모든 계산은 브라우저 안에서만 이루어지고 저장되지 않습니다. 세부 요율과 출처는 위 Method 항목에 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><b style="color:var(--dim)">UAE Desk</b> · Living cost tools · Built and run in the UAE.</div>
+      <div><a href="../">Home</a><a href="../tools/">All tools</a><a href="../school-cost/">Schools</a><a href="../car-cost/">Cars</a><a href="../rent-vs-buy/">Rent vs buy</a><a href="../sim/">SIM</a><a href="../store/">Packs</a></div>
+    </div>
+    <p class="legal">Tariffs, fees and school anchors change without notice; the figures here are the published schedules read on 9 December 2026 and are a budgeting guide, not a bill or a quote. Consumption, rent, salary, fuel use, groceries, dining, help and school fees are assumptions you set, not forecasts. No savings, salary or cost outcome is promised. Check your own DEWA or TAQA bill, your tenancy contract, the cooling provider's tariff for your building and the school's stamped fee schedule before you commit. This is not financial, legal or tax advice.</p>
+    <p class="legal">© <span id="year">2026</span> UAE Desk · Not affiliated with DEWA, TAQA Distribution, ADDC, Dubai Municipality, DMT, ADREC, Empower, Tasleem, Tabreed, the RTA, Abu Dhabi Mobility, KHDA, ADEK, du, e&amp; or any school named.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UAE Living Cost Calculator: Dubai & Abu Dhabi",
+ "url":"https://uae-desk.github.io/uae-guide/living-cost/","applicationCategory":"FinanceApplication","operatingSystem":"Any",
+ "datePublished":"2026-12-09","dateModified":"2026-12-09",
+ "description":"Monthly and annual household cost in Dubai or Abu Dhabi — rent and the 5% housing fee, DEWA or TAQA electricity and water, district cooling, school fees, cars, tolls, groceries and domestic help — with the monthly saving and savings rate against a salary.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"inLanguage":"en",
+ "featureList":["Monthly and annual household budget","Savings and savings rate against a salary","Salary needed for a 20% savings rate","DEWA slab tariff, fuel surcharge, VAT and sewerage","TAQA Distribution green and red bands with daily allowances","Empower and Tasleem district cooling capacity and consumption","5% housing fee, Ejari and Tawtheeq","KHDA and ADEK school fee tiers with bus and extras","Salik and Darb tolls","Salary comparison of the same household in Dubai and Abu Dhabi"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"What salary do I need to save 20% in Dubai or Abu Dhabi?","acceptedAnswer":{"@type":"Answer","text":"Divide the monthly spend by 0.8. On the page's default household — five people, a West Yas 4-bed villa at AED 250,000, three children at a mid-tier Abu Dhabi school, two cars and a live-in housekeeper — the month costs AED 46,679, so a 20% savings rate needs AED 58,348 a month. A single person in a Dubai Marina 1-bed on the metro needs AED 15,287 to save 20% of AED 12,230."}},
+ {"@type":"Question","name":"Is Dubai or Abu Dhabi cheaper for the same household?","acceptedAnswer":{"@type":"Answer","text":"At the same rent, household and school fee, Abu Dhabi is marginally cheaper: AED 81 a month for a two-bedroom flat and AED 543 for a four-bedroom villa, mostly because Dubai charges rising electricity slabs plus a fuel surcharge and 5% VAT while Abu Dhabi's bands include VAT. The bigger differences are market rents — Al Reem two-bedroom about AED 106,000 against Dubai Marina AED 135,000 — and school fees, AED 33,000 against AED 44,000 for a mid-tier school."}},
+ {"@type":"Question","name":"Why is a DEWA bill higher than an ADDC bill for the same flat?","acceptedAnswer":{"@type":"Answer","text":"DEWA adds a 6 fils fuel surcharge to every kWh, 5% VAT on the whole bill and a sewerage fee of 2 fils a gallon of water, then charges 28, 32 and 38 fils as use climbs. Abu Dhabi's 26.8 fils and 7.84 a cubic metre, up to a daily allowance, already include VAT and carry no separate sewerage line. A two-bedroom using 2,100 kWh and 17 m3 in August costs AED 820 in Dubai and AED 752 in Abu Dhabi."}},
+ {"@type":"Question","name":"What does chiller-free mean and is it cheaper?","acceptedAnswer":{"@type":"Answer","text":"It means the landlord pays for cooling and you see no capacity or consumption charge from Empower or Tasleem; the rent is usually higher to match. The capacity charge is set by the cooling load assigned to the flat, not by use: a 7 RT flat pays AED 437.50 a month in Dubai before a ton-hour, and Empower bills capacity while a meter is disconnected."}},
+ {"@type":"Question","name":"What do schools charge on top of the annual fee?","acceptedAnswer":{"@type":"Answer","text":"The bus is AED 5,000 a year at most Abu Dhabi schools and AED 5,755 to 10,710 by area at Dubai schools that publish a schedule; books, uniform and devices add AED 3,000 or more a child. Abu Dhabi permits a registration fee up to 5% of approved tuition, Dubai an application fee up to AED 500 and a deposit up to 10% credited against fees. KHDA froze Dubai fees for 2026-27."}},
+ {"@type":"Question","name":"Can a family live in the UAE without a car?","acceptedAnswer":{"@type":"Answer","text":"In a Marina or Al Reem tower yes: a Dubai Metro Nol pass is about AED 350 a month and Abu Dhabi buses about AED 200. In a villa community no: two cars cost about AED 2,123 a month in running costs — fuel, insurance, registration, servicing and tolls — before depreciation."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"UAE Desk","item":"https://uae-desk.github.io/uae-guide/"},
+ {"@type":"ListItem","position":2,"name":"Tools","item":"https://uae-desk.github.io/uae-guide/tools/"},
+ {"@type":"ListItem","position":3,"name":"Living cost calculator","item":"https://uae-desk.github.io/uae-guide/living-cost/"}
+]}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- published rates, read 9 December 2026 ---------- */
+  var RATES = {
+    dewa: {
+      elec: [[2000,0.23],[4000,0.28],[6000,0.32],[Infinity,0.38]],
+      water: [[27,7.70],[54,8.80],[Infinity,10.12]],
+      fuelElec: 0.06, fuelWater: 1.10, meterE: 5, meterW: 5, vat: 0.05,
+      sewerPerM3: 0.002 * 219.9692
+    },
+    addc: {
+      elecGreen: 0.268, elecRed: 0.305, waterGreen: 7.84, waterRed: 10.41,
+      allowKwhFlat: 20, allowKwhVilla: 200, allowM3Flat: 0.7, allowM3Villa: 5
+    },
+    chiller: {
+      dubai: { cap: 62.50, cons: 0.568, meter: 30 },
+      abudhabi: { cap: 81.435, cons: 0.299, meter: 53.38 },
+      vat: 0.05
+    },
+    housing: { rate: 0.05, abuMin: 450 },
+    reg: { dubai: 178, abudhabi: 50 },
+    internet: 389 * 1.05,
+    mobile: 125 * 1.05,
+    fuelPrice: 4.04
+  };
+  var HOMES = {
+    studio:  { label:"studio",       kwhW:500,  kwhS:1100, m3W:5,  m3S:9,  rt:4,  rthW:150, rthS:550 },
+    "1br":   { label:"1-bedroom",    kwhW:700,  kwhS:1500, m3W:7,  m3S:12, rt:5,  rthW:200, rthS:700 },
+    "2br":   { label:"2-bedroom",    kwhW:1000, kwhS:2100, m3W:10, m3S:17, rt:7,  rthW:280, rthS:950 },
+    "3br":   { label:"3-bedroom",    kwhW:1400, kwhS:2800, m3W:14, m3S:24, rt:9,  rthW:350, rthS:1200 },
+    "villa3":{ label:"3-bed villa",  kwhW:2400, kwhS:4800, m3W:25, m3S:45, rt:12, rthW:500, rthS:1700 },
+    "villa4":{ label:"4-bed villa",  kwhW:3000, kwhS:6000, m3W:32, m3S:58, rt:14, rthW:600, rthS:2100 }
+  };
+  var RENTS = {
+    dubai:    { studio:40000, "1br":58000, "2br":76000, "3br":118000, villa3:150000, villa4:205000 },
+    abudhabi: { studio:50000, "1br":68000, "2br":98000, "3br":139000, villa3:160000, villa4:200000 }
+  };
+  var SCHOOL = {
+    dubai:    { budget:17500, mid:44000, premium:72000 },
+    abudhabi: { budget:11500, mid:33000, premium:58500 }
+  };
+  var SCHOOL_LABEL = { budget:"Budget school", mid:"Mid-tier school", premium:"Premium school" };
+  var BUS_FEE = 5000, EXTRAS = 3000;
+  var GROUP_LABEL = { housing:"Housing", utilities:"Utilities", school:"Education", transport:"Transport", living:"Food & living" };
+  var GROUP_COLOR = { housing:"#f5c26b", utilities:"#5eead4", school:"#a78bfa", transport:"#60a5fa", living:"#8fa3b5" };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("en-US", { maximumFractionDigits:0 });
+  function money(n){ var r = Math.round(n); return (r < 0 ? "−AED " : "AED ") + nf.format(Math.abs(r)); }
+  function signed(n){ var r = Math.round(n); return (r < 0 ? "−AED " : "+AED ") + nf.format(Math.abs(r)); }
+  function pct(v){ return (Math.round(v*1000)/10) + "%"; }
+  function num(v, d){ var n = typeof v === "number" ? v : parseFloat(v); return isFinite(n) ? n : d; }
+  function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+  function val(id, dflt){ var el = $(id); if (!el) return dflt; var raw = el.value; if (raw === "" || raw === null) return dflt; var v = parseFloat(raw); return isFinite(v) ? v : dflt; }
+
+  /* ---------- the model ---------- */
+  function slab(units, table){
+    var left = units, out = 0, prev = 0;
+    for (var i = 0; i < table.length; i++){
+      var cap = table[i][0], rate = table[i][1];
+      var take = Math.min(left, cap - prev);
+      if (take > 0){ out += take * rate; left -= take; }
+      prev = cap;
+      if (left <= 0) break;
+    }
+    return out;
+  }
+  function dewaMonth(kwh, m3){
+    var e = slab(kwh, RATES.dewa.elec) + kwh * RATES.dewa.fuelElec;
+    var w = slab(m3, RATES.dewa.water) + m3 * RATES.dewa.fuelWater;
+    var fixed = RATES.dewa.meterE + RATES.dewa.meterW;
+    var vat = (e + w + fixed) * RATES.dewa.vat;
+    var sewer = m3 * RATES.dewa.sewerPerM3;
+    return { elec:e, water:w, vat:vat, sewer:sewer, total:e + w + fixed + vat + sewer };
+  }
+  function addcMonth(kwh, m3, villa){
+    var a = RATES.addc, days = 30;
+    var allowKwh = (villa ? a.allowKwhVilla : a.allowKwhFlat) * days;
+    var allowM3 = (villa ? a.allowM3Villa : a.allowM3Flat) * days;
+    var e = Math.min(kwh, allowKwh) * a.elecGreen + Math.max(0, kwh - allowKwh) * a.elecRed;
+    var w = Math.min(m3, allowM3) * a.waterGreen + Math.max(0, m3 - allowM3) * a.waterRed;
+    return { elec:e, water:w, vat:0, sewer:0, total:e + w };
+  }
+  function chiller(em, home, free){
+    if (free) return 0;
+    var t = RATES.chiller[em], h = HOMES[home];
+    var w = (h.rt * t.cap + h.rthW * t.cons + t.meter) * (1 + RATES.chiller.vat);
+    var s = (h.rt * t.cap + h.rthS * t.cons + t.meter) * (1 + RATES.chiller.vat);
+    return (w + s) / 2;
+  }
+
+  function compute(s){
+    var em = s.em === "abudhabi" ? "abudhabi" : "dubai";
+    var home = HOMES[s.home] ? s.home : "2br";
+    var h = HOMES[home];
+    var villa = home.indexOf("villa") === 0;
+    var rent = Math.max(0, num(s.rent, 0));
+    var adults = clamp(Math.round(num(s.adults, 2)), 1, 6);
+    var kids = clamp(Math.round(num(s.kids, 0)), 0, 8);
+    var feePerKid = (s.schoolFee !== null && s.schoolFee !== undefined && s.schoolFee !== "")
+      ? Math.max(0, num(s.schoolFee, 0)) : (SCHOOL[em][s.tier] || SCHOOL[em].mid);
+
+    var lines = [], g = { housing:0, utilities:0, school:0, transport:0, living:0 };
+    function add(group, label, v, ind){
+      v = isFinite(v) ? v : 0;
+      lines.push({ g:group, l:label, v:v, ind:!!ind });
+      g[group] += v;
+    }
+
+    /* Housing */
+    var feeYear = RATES.housing.rate * rent;
+    if (em === "abudhabi") feeYear = Math.max(feeYear, RATES.housing.abuMin);
+    add("housing", "Rent", rent / 12);
+    add("housing", (em === "dubai" ? "Housing fee 5%" : "Municipality fee 5%"), feeYear / 12, true);
+    add("housing", (em === "dubai" ? "Ejari" : "Tawtheeq"), RATES.reg[em] / 12, true);
+
+    /* Utilities */
+    var uW = em === "dubai" ? dewaMonth(h.kwhW, h.m3W) : addcMonth(h.kwhW, h.m3W, villa);
+    var uS = em === "dubai" ? dewaMonth(h.kwhS, h.m3S) : addcMonth(h.kwhS, h.m3S, villa);
+    var utilAvg = (uW.total + uS.total) / 2;
+    var chillAvg = chiller(em, home, !!s.chillerFree);
+    var gas = Math.max(0, num(s.gas, villa ? 120 : 60));
+    add("utilities", "Electricity, water" + (em === "dubai" ? ", VAT & sewerage" : ""), utilAvg);
+    add("utilities", "District cooling" + (s.chillerFree ? " (in rent)" : ""), chillAvg, true);
+    add("utilities", "Home internet 250 Mbps", RATES.internet, true);
+    add("utilities", "Mobile, " + adults + (adults > 1 ? " lines" : " line"), RATES.mobile * adults, true);
+    add("utilities", "Gas", gas, true);
+
+    /* Education */
+    var busAdd = s.bus ? BUS_FEE : 0;
+    add("school", "Tuition, " + kids + (kids === 1 ? " child" : " children"), kids * feePerKid / 12);
+    add("school", "Bus and extras", kids * (busAdd + EXTRAS) / 12, true);
+
+    /* Transport */
+    var km = Math.max(0, num(s.km, 1200));
+    var fuel = km * clamp(num(s.litersPer100, 9), 1, 40) / 100 * RATES.fuelPrice;
+    var cars = clamp(Math.round(num(s.cars, 1)), 0, 6);
+    var tolls = Math.max(0, num(s.tolls, em === "dubai" ? 200 : 100));
+    var parking = Math.max(0, num(s.parking, em === "dubai" ? 120 : 0));
+    var mode = s.carMode || "own";
+    if (mode === "transit"){
+      add("transport", "Metro or bus pass", Math.max(0, num(s.transit, em === "dubai" ? 350 : 200)));
+      cars = 0;
+    } else if (mode === "rent"){
+      add("transport", "Long-term rental, " + cars + (cars === 1 ? " car" : " cars"), cars * 1900);
+      add("transport", "Fuel", cars * fuel, true);
+      add("transport", "Tolls and parking", cars * tolls + parking, true);
+    } else {
+      add("transport", "Fuel", cars * fuel);
+      add("transport", "Insurance, registration, servicing", cars * (2700 + 400 + 2400 + 800) / 12, true);
+      add("transport", "Tolls and parking", cars * tolls + parking, true);
+    }
+
+    /* Food and living */
+    var groceries = Math.max(0, num(s.groceries, adults * 1000 + kids * 600));
+    var dining = Math.max(0, num(s.dining, adults * 350 + kids * 150));
+    var help = Math.max(0, num(s.help, 0));
+    var misc = Math.max(0, num(s.misc, adults * 300 + kids * 200));
+    add("living", "Groceries", groceries);
+    add("living", "Eating out", dining, true);
+    add("living", "Domestic help", help, true);
+    add("living", "Clothes, health, hobbies", misc, true);
+
+    var total = g.housing + g.utilities + g.school + g.transport + g.living;
+    var salary = Math.max(0, num(s.salary, 0));
+    var save = salary - total;
+
+    return {
+      em:em, home:home, rent:rent, adults:adults, kids:kids, feePerKid:feePerKid,
+      bus:!!s.bus, total:total, year:total * 12, salary:salary, save:save,
+      saveYear:save * 12, rate: salary > 0 ? save / salary : 0,
+      salaryFor20: total / 0.8, groups:g, lines:lines, cars:cars
+    };
+  }
+
+  /* ---------- rendering ---------- */
+  var state = { em:"abudhabi", tier:"mid", carMode:"own", chillerFree:false, bus:true, preset:"family" };
+
+  function isNum(el){ return el && String(el.value).trim() !== "" && isFinite(parseFloat(el.value)); }
+
+  function readInputs(){
+    var homeSel = $("home");
+    return {
+      em: state.em,
+      home: homeSel ? homeSel.value : "villa4",
+      rent: isNum($("rent")) ? parseFloat($("rent").value) : 0,
+      adults: isNum($("adults")) ? parseFloat($("adults").value) : 2,
+      kids: isNum($("kids")) ? parseFloat($("kids").value) : 0,
+      carMode: state.carMode,
+      cars: isNum($("cars")) ? parseFloat($("cars").value) : 1,
+      km: isNum($("km")) ? parseFloat($("km").value) : 1200,
+      tolls: isNum($("tolls")) ? parseFloat($("tolls").value) : 0,
+      parking: isNum($("parking")) ? parseFloat($("parking").value) : 0,
+      transit: isNum($("transit")) ? parseFloat($("transit").value) : 200,
+      tier: state.tier,
+      schoolFee: isNum($("schoolFee")) ? parseFloat($("schoolFee").value) : null,
+      bus: state.bus,
+      groceries: isNum($("groceries")) ? parseFloat($("groceries").value) : 0,
+      dining: isNum($("dining")) ? parseFloat($("dining").value) : 0,
+      help: isNum($("help")) ? parseFloat($("help").value) : 0,
+      misc: isNum($("misc")) ? parseFloat($("misc").value) : 0,
+      gas: isNum($("gas")) ? parseFloat($("gas").value) : 0,
+      litersPer100: isNum($("liters")) ? parseFloat($("liters").value) : 9,
+      salary: isNum($("salary")) ? parseFloat($("salary").value) : 0,
+      chillerFree: state.chillerFree
+    };
+  }
+
+  function drawDonut(r){
+    var svg = $("donut");
+    if (!svg) return;
+    var cx = 100, cy = 100, rad = 66, sw = 26, C = 2 * Math.PI * rad;
+    var order = ["housing","utilities","school","transport","living"];
+    var out = ['<circle cx="100" cy="100" r="'+rad+'" fill="none" stroke="#141f2a" stroke-width="'+sw+'"/>'];
+    var total = r.total > 0 ? r.total : 1;
+    var off = 0;
+    order.forEach(function(k){
+      var v = r.groups[k];
+      if (v <= 0) return;
+      var len = C * v / total;
+      var gap = Math.min(len * 0.12, 5);
+      out.push('<circle cx="100" cy="100" r="'+rad+'" fill="none" stroke="'+GROUP_COLOR[k]+'" stroke-width="'+sw+
+        '" stroke-dasharray="'+Math.max(0.1, len - gap).toFixed(2)+' '+(C - Math.max(0.1, len - gap)).toFixed(2)+
+        '" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 100 100)" stroke-linecap="butt"/>');
+      off += len;
+    });
+    out.push('<text x="100" y="94" text-anchor="middle" fill="#e9f0f6" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="700">'+nf.format(Math.round(r.total))+'</text>');
+    out.push('<text x="100" y="116" text-anchor="middle" fill="#6f8598" font-family="Inter,system-ui,sans-serif" font-size="10.5" letter-spacing="1.2">AED / MONTH</text>');
+    svg.innerHTML = out.join("");
+    svg.setAttribute("aria-label", "Monthly spending of " + money(r.total) + ": housing " + money(r.groups.housing) +
+      ", utilities " + money(r.groups.utilities) + ", education " + money(r.groups.school) +
+      ", transport " + money(r.groups.transport) + ", food and living " + money(r.groups.living));
+    var lg = $("legend");
+    if (lg){
+      lg.innerHTML = '<span style="width:100%;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:#6f8598;font-weight:750">Share of spend</span>' + order.map(function(k){
+        return '<span><i style="background:'+GROUP_COLOR[k]+'"></i>'+GROUP_LABEL[k]+' '+Math.round(r.groups[k] / total * 100)+'%</span>';
+      }).join("");
+    }
+  }
+
+  function drawBar(r){
+    var stack = $("stack"), cap = $("stackCap");
+    if (!stack) return;
+    var wrap = $("stackWrap");
+    var order = ["housing","utilities","school","transport","living"];
+    var scale = Math.max(r.total, r.salary, 1);
+    var html = "";
+    order.forEach(function(k){
+      var v = r.groups[k];
+      if (v <= 0) return;
+      var w = v / scale * 100;
+      html += '<div class="sg" style="flex:0 0 '+w.toFixed(3)+'%;background:'+GROUP_COLOR[k]+'" title="'+GROUP_LABEL[k]+' '+money(v)+'">' +
+        (w > 9 ? '<span>'+Math.round(w)+'%</span>' : '') + '</div>';
+    });
+    if (r.save > 0){
+      var ws = r.save / scale * 100;
+      html += '<div class="sg save" style="flex:0 0 '+ws.toFixed(3)+'%" title="Saved '+money(r.save)+'">' + (ws > 9 ? '<span>saved</span>' : '') + '</div>';
+    } else if (r.save < 0){
+      var wo = Math.min(100, -r.save / scale * 100);
+      html += '<div class="sg over" style="flex:0 0 '+wo.toFixed(3)+'%" title="Short '+money(-r.save)+'">' + (wo > 9 ? '<span>short</span>' : '') + '</div>';
+    }
+    var mark = "";
+    if (r.salary > 0){
+      var p = Math.min(100, r.salary / scale * 100);
+      var right = p > 70;
+      mark = '<div class="mark" style="left:calc('+p.toFixed(2)+'% - 1px)"><b style="'+(right?'right:0':'left:0')+'">salary</b></div>';
+    }
+    wrap.innerHTML = '<div class="stack" id="stack">'+html+'</div>' + mark;
+    cap.innerHTML = '<span>Spend <b>'+money(r.total)+'</b></span><span>'+(r.save >= 0 ? 'Saved <b>'+money(r.save)+'</b>' : 'Short <b>'+money(-r.save)+'</b>')+'</span><span>Salary <b>'+money(r.salary)+'</b></span>';
+    if (wrap) wrap.setAttribute("aria-label", "Monthly spend of " + money(r.total) + " against a salary of " + money(r.salary) +
+      ", leaving " + (r.save >= 0 ? money(r.save) : money(-r.save) + " short"));
+  }
+
+  function render(){
+    var s = readInputs();
+    var r = compute(s);
+    var other = s.em === "dubai" ? "abudhabi" : "dubai";
+    var o = compute(Object.assign({}, s, { em:other, schoolFee:r.feePerKid, bus:s.bus }));
+
+    $("heroV").textContent = money(r.total);
+    $("heroNote").innerHTML = money(r.year) + " a year · " +
+      (r.salary > 0 ? "<b>" + pct(r.total / r.salary) + "</b> of a <b>" + money(r.salary) + "</b> salary" : "no salary entered");
+    $("saveV").textContent = money(r.save);
+    $("saveNote").textContent = money(r.saveYear) + " a year";
+    $("rateV").textContent = pct(r.rate);
+    $("needV").textContent = money(r.salaryFor20);
+    $("tileSave").className = "tile " + (r.save >= 0 ? "pos" : "neg");
+    $("tileRate").className = "tile " + (r.rate >= 0 ? "pos" : "neg");
+    $("modeNote").textContent = (r.em === "dubai" ? "Dubai" : "Abu Dhabi") + " · " + HOMES[r.home].label +
+      (r.kids > 0 ? " · " + r.kids + (r.kids === 1 ? " child" : " children") : "");
+
+    var diff = Math.round(o.total) - Math.round(r.total);
+    $("badgeK").textContent = "The same home in " + (other === "dubai" ? "Dubai" : "Abu Dhabi");
+    $("badgeV").textContent = money(o.total) + " · " + (diff >= 0 ? "+" : "−") + nf.format(Math.abs(diff)) + " a month";
+    $("badgeSide").innerHTML = (diff >= 0 ? "+" : "−") + money(Math.abs(diff * 12)) + "<br>a year";
+    $("badgeD").textContent = "Same rent, same household, same school fee — only the tariffs, fees and registration change.";
+
+    var pctHousing = r.total > 0 ? r.groups.housing / r.total : 0;
+    var v = $("verdict");
+    var share = r.salary > 0 ? r.save / r.salary : 0;
+    if (r.save < 0){
+      v.innerHTML = "This household is <b>" + money(-r.save) + " short every month</b>. Housing is <b>" + pct(pctHousing) +
+        "</b> of the spend; dropping one school tier or one car usually closes a gap of this size before rent does.";
+    } else if (share < 0.10){
+      v.innerHTML = "At <b>" + pct(share) + "</b> the month works, but a single rent rise or a school fee increase takes it. Housing is <b>" +
+        pct(pctHousing) + "</b> of the spend; every AED 10,000 of annual rent costs AED 10,500 a year once the 5% fee is added.";
+    } else if (share < 0.25){
+      v.innerHTML = "Saving <b>" + pct(share) + "</b> — <b>" + money(r.save) + " a month</b>, " + money(r.saveYear) +
+        " a year. Housing is <b>" + pct(pctHousing) + "</b> of the spend. A 20% rate needs a salary of <b>" + money(r.salaryFor20) + "</b> on this spending.";
+    } else {
+      v.innerHTML = "Saving <b>" + pct(share) + "</b> of the salary — <b>" + money(r.save) + " a month</b>. That is above what most households here keep; check that the rent and the school fees in the boxes are the ones you will actually sign.";
+    }
+
+    var rows = [];
+    var order = ["housing","utilities","school","transport","living"];
+    order.forEach(function(k){
+      if (r.groups[k] <= 0 && k === "school"){ return; }
+      rows.push('<tr class="grp"><td>'+GROUP_LABEL[k]+'</td><td class="num">'+money(r.groups[k])+'</td><td class="num">'+money(r.groups[k]*12)+'</td><td class="pct">'+(r.total>0?Math.round(r.groups[k]/r.total*100):0)+'%</td></tr>');
+      r.lines.filter(function(l){ return l.g === k; }).forEach(function(l){
+        rows.push('<tr><td class="ind">'+l.l+'</td><td class="num">'+money(l.v)+'</td><td class="num">'+money(l.v*12)+'</td><td class="pct">'+(r.total>0?Math.round(l.v/r.total*100):0)+'%</td></tr>');
+      });
+    });
+    rows.push('<tr class="total"><td>Total spend</td><td class="num">'+money(r.total)+'</td><td class="num">'+money(r.year)+'</td><td class="pct">100%</td></tr>');
+    rows.push('<tr class="save'+(r.save<0?' neg':'')+'"><td>'+(r.save>=0?'Saved':'Short')+'</td><td class="num">'+money(r.save)+'</td><td class="num">'+money(r.saveYear)+'</td><td class="pct">'+pct(r.rate)+'</td></tr>');
+    $("rows").innerHTML = rows.join("");
+
+    drawDonut(r);
+    drawBar(r);
+    syncSegs();
+    writeHash(s);
+    window.LC_LAST = { s:s, r:r, other:o };
+  }
+
+  function setPressed(sel, attr, value){
+    var nodes = document.querySelectorAll(sel);
+    for (var i=0;i<nodes.length;i++){
+      nodes[i].setAttribute("aria-pressed", String(nodes[i].getAttribute(attr) === String(value)));
+    }
+  }
+  function syncSegs(){
+    setPressed("[data-em]", "data-em", state.em);
+    setPressed("[data-tier]", "data-tier", state.tier);
+    setPressed("[data-car]", "data-car", state.carMode);
+    setPressed("[data-preset]", "data-preset", state.preset);
+    var ct = $("chillerTog"), bt = $("busTog");
+    if (ct) ct.setAttribute("aria-checked", String(state.chillerFree));
+    if (bt) bt.setAttribute("aria-checked", String(state.bus));
+    var kids = isNum($("kids")) ? parseFloat($("kids").value) : 0;
+    var tierSeg = document.querySelector("[data-tier]");
+    if (tierSeg){ tierSeg.parentNode.style.opacity = kids > 0 ? "1" : ".45"; }
+    var carFields = $("carFields"), tollFields = $("tollFields");
+    if (carFields) carFields.style.display = state.carMode === "transit" ? "none" : "grid";
+    if (tollFields) tollFields.style.display = state.carMode === "transit" ? "none" : "grid";
+  }
+
+  /* ---------- presets ---------- */
+  var PRESETS = {
+    family: { em:"abudhabi", home:"villa4", rent:250000, adults:2, kids:3, carMode:"own", cars:2, km:1200,
+      tolls:100, parking:0, tier:"mid", bus:true, help:2250, groceries:3800, dining:1150, misc:1200,
+      gas:120, salary:55000, transit:200, schoolFee:"", liters:9, chillerFree:false },
+    couple: { em:"dubai", home:"2br", rent:120000, adults:2, kids:0, carMode:"own", cars:1, km:1200,
+      tolls:200, parking:120, tier:"mid", bus:false, help:960, groceries:2000, dining:800, misc:600,
+      gas:60, salary:42000, transit:350, schoolFee:"", liters:9, chillerFree:false },
+    single: { em:"dubai", home:"1br", rent:88000, adults:1, kids:0, carMode:"transit", cars:0, km:0,
+      tolls:0, parking:0, tier:"mid", bus:false, help:0, groceries:1000, dining:600, misc:900,
+      gas:60, salary:18000, transit:350, schoolFee:"", liters:9, chillerFree:false },
+    nomad:  { em:"abudhabi", home:"studio", rent:58000, adults:1, kids:0, carMode:"transit", cars:0, km:0,
+      tolls:0, parking:0, tier:"mid", bus:false, help:0, groceries:1100, dining:700, misc:1200,
+      gas:60, salary:14000, transit:200, schoolFee:"", liters:9, chillerFree:false }
+  };
+  function applyPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    state.em = p.em; state.tier = p.tier; state.carMode = p.carMode; state.bus = p.bus;
+    state.chillerFree = p.chillerFree; state.preset = name;
+    $("home").value = p.home; $("rent").value = p.rent; $("adults").value = p.adults; $("kids").value = p.kids;
+    $("cars").value = p.cars; $("km").value = p.km; $("tolls").value = p.tolls; $("parking").value = p.parking;
+    $("transit").value = p.transit; $("groceries").value = p.groceries; $("dining").value = p.dining;
+    $("help").value = p.help; $("misc").value = p.misc; $("gas").value = p.gas; $("salary").value = p.salary;
+    $("schoolFee").value = p.schoolFee; $("liters").value = p.liters;
+    render();
+  }
+  function clearPreset(){ state.preset = ""; }
+
+  /* ---------- sharing ---------- */
+  function writeHash(s){
+    var parts = ["em="+s.em.substr(0,2), "ho="+s.home, "r="+Math.round(s.rent), "ad="+s.adults, "kd="+s.kids,
+      "cm="+s.carMode, "cs="+s.cars, "km="+Math.round(s.km), "tl="+Math.round(s.tolls), "pk="+Math.round(s.parking),
+      "tr="+Math.round(s.transit), "ti="+s.tier, "sf="+Math.round(s.schoolFee||0), "bu="+(s.bus?1:0),
+      "gr="+Math.round(s.groceries), "dn="+Math.round(s.dining), "hp="+Math.round(s.help), "ms="+Math.round(s.misc),
+      "gs="+Math.round(s.gas), "li="+s.litersPer100, "sa="+Math.round(s.salary), "cf="+(s.chillerFree?1:0)];
+    try { history.replaceState(null, "", "#" + parts.join("&")); } catch(e){}
+  }
+  function readHash(){
+    if (!location.hash || location.hash.length < 4) return;
+    var q = {};
+    location.hash.slice(1).split("&").forEach(function(kv){
+      var p = kv.split("=");
+      if (p.length === 2) q[p[0]] = decodeURIComponent(p[1]);
+    });
+    state.preset = "";
+    if (q.em === "ab" || q.em === "du") state.em = q.em === "du" ? "dubai" : "abudhabi";
+    if (q.ho && HOMES[q.ho]) $("home").value = q.ho;
+    if (q.r !== undefined) $("rent").value = q.r;
+    if (q.ad !== undefined) $("adults").value = q.ad;
+    if (q.kd !== undefined) $("kids").value = q.kd;
+    if (q.cm === "own" || q.cm === "rent" || q.cm === "transit") state.carMode = q.cm;
+    if (q.cs !== undefined) $("cars").value = q.cs;
+    if (q.km !== undefined) $("km").value = q.km;
+    if (q.tl !== undefined) $("tolls").value = q.tl;
+    if (q.pk !== undefined) $("parking").value = q.pk;
+    if (q.tr !== undefined) $("transit").value = q.tr;
+    if (q.ti && SCHOOL.abudhabi[q.ti]) state.tier = q.ti;
+    if (q.sf !== undefined) $("schoolFee").value = (+q.sf > 0 ? q.sf : "");
+    if (q.bu !== undefined) state.bus = q.bu === "1";
+    if (q.gr !== undefined) $("groceries").value = q.gr;
+    if (q.dn !== undefined) $("dining").value = q.dn;
+    if (q.hp !== undefined) $("help").value = q.hp;
+    if (q.ms !== undefined) $("misc").value = q.ms;
+    if (q.gs !== undefined) $("gas").value = q.gs;
+    if (q.li !== undefined) $("liters").value = q.li;
+    if (q.sa !== undefined) $("salary").value = q.sa;
+    if (q.cf !== undefined) state.chillerFree = q.cf === "1";
+  }
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    if (b.hasAttribute("data-preset")){ applyPreset(b.getAttribute("data-preset")); return; }
+    if (b.hasAttribute("data-em")){ state.em = b.getAttribute("data-em"); clearPreset(); render(); return; }
+    if (b.hasAttribute("data-tier")){ state.tier = b.getAttribute("data-tier"); clearPreset(); render(); return; }
+    if (b.hasAttribute("data-car")){ state.carMode = b.getAttribute("data-car"); clearPreset(); render(); return; }
+    if (b.hasAttribute("data-rent")){
+      var kind = b.getAttribute("data-rent");
+      var home = $("home").value;
+      var med = (RENTS[state.em] || RENTS.abudhabi)[home] || 100000;
+      var cur = parseFloat($("rent").value) || 0;
+      if (kind === "median") $("rent").value = med;
+      if (kind === "minus") $("rent").value = Math.max(0, cur - 10000);
+      if (kind === "plus") $("rent").value = cur + 10000;
+      clearPreset(); render(); return;
+    }
+    if (b.id === "chillerTog"){ state.chillerFree = !state.chillerFree; clearPreset(); render(); return; }
+    if (b.id === "busTog"){ state.bus = !state.bus; clearPreset(); render(); return; }
+    if (b.id === "shareBtn"){
+      var url = location.href.split("#")[0] + location.hash;
+      if (navigator.share){ navigator.share({ title:"UAE living cost", url:url }).catch(function(){}); }
+      else if (navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast("Link copied"); }, function(){ toast(url); }); }
+      else toast(url);
+      return;
+    }
+    if (b.id === "copyBtn"){
+      var u2 = location.href.split("#")[0] + location.hash;
+      if (navigator.clipboard){ navigator.clipboard.writeText(u2).then(function(){ toast("Link copied"); }, function(){ toast(u2); }); }
+      else toast(u2);
+      return;
+    }
+    if (b.id === "resetBtn"){ location.hash = ""; location.reload(); }
+  });
+
+  ["home","rent","adults","kids","cars","km","tolls","parking","transit","groceries","dining","help",
+   "misc","gas","schoolFee","liters","salary"].forEach(function(id){
+    var el = $(id);
+    if (el){ el.addEventListener("input", function(){ clearPreset(); render(); }); el.addEventListener("change", function(){ clearPreset(); render(); }); }
+  });
+
+  window.LC = { compute: compute, state: state, RATES: RATES, HOMES: HOMES, RENTS: RENTS, SCHOOL: SCHOOL, PRESETS: PRESETS };
+  readHash();
+  syncSegs();
+  render();
+  $("year").textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
