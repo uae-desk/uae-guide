@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai &amp; Abu Dhabi Property Net ROI &amp; Golden Visa Calculator (2026)</title>
+<meta name="description" content="Free UAE property calculator: net rental yield after DLD 4% or DARI 2% fees, service charges, vacancy and mortgage — plus the AED 2,000,000 golden visa test.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/roi/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#080d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Desk">
+<meta property="og:title" content="Dubai &amp; Abu Dhabi Property Net ROI &amp; Golden Visa Calculator">
+<meta property="og:description" content="Gross yield flatters. This one subtracts the 4%/2% transfer fee, agency, service charges, vacancy and the mortgage — then tests the AED 2,000,000 golden visa threshold.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/roi/">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/roi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UAE Property Net ROI &amp; Golden Visa Calculator">
+<meta name="twitter:description" content="Dubai vs Abu Dhabi: true net yield, acquisition costs, monthly cash flow and the AED 2m golden visa test.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d12'/%3E%3Cpath d='M14 48V26l18-12 18 12v22' stroke='%23f5c26b' stroke-width='4' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' stroke='%235eead4' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:"Inter";src:url("assets/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  :root{
+    --bg:#080d12; --bg2:#0b1219; --card:#0f1720; --card2:#121c27; --line:#1f2d3a; --line2:#2b3d4d;
+    --ink:#e9f0f6; --dim:#9db0c0; --dim2:#6f8598;
+    --gold:#f5c26b; --gold2:#d9a44c; --teal:#5eead4; --green:#4ade80; --red:#f87171; --amber:#fbbf24;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1200px 560px at 78% -12%,#143040 0%,transparent 62%),
+      radial-gradient(900px 420px at 6% 4%,#261f10 0%,transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.22}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:var(--gold);color:#171003;padding:8px 12px;border-radius:8px;z-index:60}
+
+  /* header */
+  .site-header{position:sticky;top:0;z-index:30;background:rgba(8,13,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:750}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#1b2a37,#0e1720);border:1px solid var(--line2);display:grid;place-items:center}
+  .brand-mark svg{width:17px;height:17px}
+  .brand small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2)}
+  .nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:13.5px}
+  .nav a{color:var(--dim)}
+  .nav a:hover{color:var(--ink);text-decoration:none}
+  .nav .cta{color:#171003;background:var(--gold);padding:8px 13px;border-radius:9px;font-weight:750}
+
+  /* hero */
+  .hero{padding:58px 0 26px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--gold)}
+  h1{font-size:clamp(31px,5.2vw,52px);margin:0 0 16px;max-width:19ch}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{font-size:17.5px;color:var(--dim);max-width:66ch;margin:0 0 22px}
+  .lede b{color:var(--ink);font-weight:650}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--dim2);margin-bottom:6px}
+  .trust span{display:inline-flex;align-items:center;gap:6px}
+  .trust i{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block}
+
+  /* generic */
+  .card{background:linear-gradient(180deg,var(--card),#0d141c);border:1px solid var(--line);border-radius:16px}
+  .section{padding:26px 0}
+  .section-head{margin:0 0 16px}
+  .section-head h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 6px}
+  .section-head p{color:var(--dim);margin:0;max-width:70ch;font-size:15px}
+  .muted{color:var(--dim)}
+  .note{font-size:12.5px;color:var(--dim2)}
+  .ad-slot{border:1px dashed var(--line2);border-radius:12px;min-height:96px;display:flex;align-items:center;justify-content:center;color:#54697c;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;background:#070c11;margin:26px 0}
+
+  /* calculator */
+  .calc{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.18fr);gap:0;overflow:hidden;margin-top:8px}
+  .panel{padding:24px 24px 22px;min-width:0}
+  .panel-in{border-right:1px solid var(--line)}
+  .panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 14px}
+  .panel-h h3{font-size:14px;margin:0;text-transform:uppercase;letter-spacing:.11em;color:var(--dim);font-weight:750}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .seg button{border:1px solid var(--line2);background:#0c141c;color:var(--dim);padding:10px 12px;border-radius:10px;font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;transition:.15s}
+  .seg button small{display:block;font-weight:500;font-size:11px;color:var(--dim2);letter-spacing:.02em}
+  .seg button[aria-pressed="true"]{border-color:var(--gold);background:#1d1809;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(245,194,107,.25)}
+  .seg button[aria-pressed="true"] small{color:#c9ab6f}
+  .field{display:block;margin-bottom:12px;min-width:0}
+  .field > span:first-child{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:650;color:var(--dim);margin-bottom:5px;letter-spacing:.02em}
+  .field > span em{font-style:normal;font-weight:500;color:var(--dim2);font-size:11px}
+  .inp{display:flex;align-items:center;background:#0a1219;border:1px solid var(--line2);border-radius:9px;padding:0 10px;transition:.15s}
+  .inp:focus-within{border-color:#4d6a80;box-shadow:0 0 0 3px rgba(94,234,212,.08)}
+  .inp i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim2);letter-spacing:.03em}
+  .inp input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-family:var(--mono);font-size:15px;padding:9px 7px;font-variant-numeric:tabular-nums}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inp input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+  .chip{background:#0c141c;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:5px 10px;font-size:11.5px;font-family:inherit;cursor:pointer}
+  .chip:hover{border-color:var(--line2);color:var(--ink)}
+  .chip[aria-pressed="true"]{border-color:var(--teal);color:var(--teal);background:#0b1a1c}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#0b131a;border-radius:10px;padding:10px 12px;margin:2px 0 13px}
+  .switch span{font-size:13px;font-weight:650}
+  .switch em{display:block;font-style:normal;font-size:11.5px;color:var(--dim2);font-weight:400}
+  .tog{position:relative;width:44px;height:25px;flex:0 0 44px;border-radius:999px;border:1px solid var(--line2);background:#0a1219;cursor:pointer;transition:.18s}
+  .tog::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--dim);transition:.18s}
+  .tog[aria-checked="true"]{background:#123c33;border-color:#2c7a68}
+  .tog[aria-checked="true"]::after{left:22px;background:var(--teal)}
+  .mort-fields{display:none}
+  .mort-fields.on{display:block}
+  details.adv{margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
+  details.adv summary{cursor:pointer;font-size:12.5px;color:var(--dim);font-weight:650;list-style:none}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::before{content:"＋ ";color:var(--gold)}
+  details.adv[open] summary::before{content:"－ "}
+  details.adv .body{padding-top:12px}
+
+  /* results */
+  .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{background:#0b131a;border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-width:0}
+  .tile .k{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);font-weight:750;display:flex;align-items:center;gap:5px}
+  .tile .v{font-family:var(--mono);font-size:25px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+  .tile .v.sm{font-size:20px}
+  .tile .m{font-size:11.5px;color:var(--dim2);margin-top:2px}
+  .tile.hero-tile{grid-column:1/-1;background:linear-gradient(135deg,#10222a,#0d171f 60%,#1a1609);border-color:#2b4a52}
+  .tile.hero-tile .v{font-size:34px;color:var(--teal)}
+  .tile.hero-tile.neg .v{color:var(--red)}
+  .bad{color:var(--red)}.good{color:var(--green)}.neutral{color:var(--amber)}
+  .drag{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim2);margin-top:8px}
+  .drag b{color:var(--ink);font-family:var(--mono);font-weight:600}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+
+  .kv{width:100%;border-collapse:collapse;font-size:13px}
+  .kv td{padding:6px 0;border-bottom:1px dashed #1a2733;vertical-align:top}
+  .kv tr:last-child td{border-bottom:0}
+  .kv td:last-child{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:10px}
+  .kv td:first-child{color:var(--dim)}
+  .kv tr.total td{font-weight:750;color:var(--ink);border-top:1px solid var(--line2);border-bottom:0;padding-top:9px}
+  .kv .sub{display:block;font-size:11px;color:var(--dim2);font-family:var(--sans)}
+
+  /* golden visa */
+  .quick{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  .quick h4{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);margin:0 0 4px;font-weight:750}
+  .gv{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:stretch;margin-top:6px}
+  .gv-badge{border-radius:16px;padding:22px;border:1px solid #2f4a3d;background:linear-gradient(145deg,#0e2418,#0e1a22 65%,#141a10)}
+  .gv-badge.miss{border-color:#5a3a2a;background:linear-gradient(145deg,#25160f,#131a20 65%,#1a1208)}
+  .gv-badge .status{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--green)}
+  .gv-badge.miss .status{color:var(--amber)}
+  .gv-badge .status i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(74,222,128,.12)}
+  .gv-badge h3{font-size:22px;margin:10px 0 8px}
+  .gv-badge p{font-size:13.5px;color:var(--dim);margin:0 0 10px}
+  .gv-meter{height:9px;border-radius:99px;background:#0a1219;border:1px solid var(--line2);overflow:hidden;margin:12px 0 6px}
+  .gv-meter i{display:block;height:100%;background:linear-gradient(90deg,#2c7a68,var(--teal));width:0%;transition:width .4s}
+  .gv-badge.miss .gv-meter i{background:linear-gradient(90deg,#8a5a24,var(--gold))}
+  .gv-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:11.5px;color:var(--dim2);font-family:var(--mono)}
+  .gv-rules{background:#0b131a;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .gv-rules h3{margin:0 0 8px;font-size:15px}
+  .gv-rules ul{margin:0;padding-left:18px;font-size:13px;color:var(--dim)}
+  .gv-rules li{margin:7px 0}
+  .gv-rules li b{color:var(--ink)}
+
+  /* chart */
+  .chart-card{margin-top:16px;padding:20px}
+  .chart-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .chart-head h3{margin:0;font-size:16px}
+  .legend{display:flex;gap:14px;font-size:11.5px;color:var(--dim2);flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .chart-box{overflow:hidden}
+  .chart-box svg{display:block;width:100%;height:auto}
+  .stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+  .stat{background:#0b131a;border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+  .stat .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);font-weight:750}
+  .stat .v{font-family:var(--mono);font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stat .m{font-size:11px;color:var(--dim2)}
+
+  /* tables */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#0b131a}
+  table.fees{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+  table.fees th,table.fees td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  table.fees th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);background:#0c151d}
+  table.fees td.n{font-family:var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.fees tr:last-child td{border-bottom:0}
+  table.fees td small{display:block;color:var(--dim2);font-size:11.5px}
+  .yes{color:var(--green)}.no{color:var(--red)}
+
+  /* lead */
+  .lead{margin-top:8px;display:grid;grid-template-columns:1.1fr 1fr;gap:0;overflow:hidden;border:1px solid #2f4a52;border-radius:16px;background:linear-gradient(135deg,#10242b,#0d1720 55%,#1d1a0c)}
+  .lead .l{padding:26px}
+  .lead .r{padding:26px;border-left:1px solid #29414a;background:rgba(8,13,18,.35)}
+  .lead h2{margin:0 0 8px;font-size:24px}
+  .lead p{color:var(--dim);font-size:14px;margin:0 0 12px}
+  .lead ul{margin:0 0 4px;padding-left:18px;color:var(--dim);font-size:13.5px}
+  .lead li{margin:5px 0}
+  .lead li b{color:var(--ink)}
+  .form{display:grid;gap:9px}
+  .form label{font-size:11.5px;color:var(--dim2);display:block;margin-bottom:3px;font-weight:650}
+  .form input,.form select,.form textarea{width:100%;background:#0a1219;border:1px solid var(--line2);border-radius:9px;color:var(--ink);font:inherit;font-size:14px;padding:9px 11px;outline:0}
+  .form input:focus,.form select:focus,.form textarea:focus{border-color:#4d6a80}
+  .form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:11px 18px;font:inherit;font-size:14.5px;font-weight:750;cursor:pointer;transition:.15s}
+  .btn-gold{background:linear-gradient(180deg,#f7cd85,#e0ab52);color:#1a1203}
+  .btn-gold:hover{filter:brightness(1.05)}
+  .btn-ghost{background:transparent;border-color:var(--line2);color:var(--ink)}
+  .btn-ghost:hover{border-color:#446073}
+  .btn:disabled{opacity:.6;cursor:default}
+  .form-msg{font-size:12.5px;margin:2px 0 0;min-height:18px}
+  .form-msg.err{color:var(--red)}
+  .form-msg.ok{color:var(--green)}
+  .hp{position:absolute;left:-9999px}
+
+  /* pack */
+  .pack{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:center;border:1px solid #4a4326;border-radius:16px;padding:24px;background:linear-gradient(135deg,#211d0e,#0f1a22 62%,#0e1f22)}
+  .pack h2{margin:0 0 6px;font-size:22px}
+  .pack p{color:#c9d3cf;font-size:14px;margin:0 0 10px}
+  .pack ul{margin:0;padding-left:18px;color:#a9bdb5;font-size:13.5px}
+  .pack li{margin:4px 0}
+  .buybox{text-align:center;border-left:1px solid #4a4326;padding-left:22px}
+  .price{font-family:var(--mono);font-size:42px;line-height:1;letter-spacing:-2px}
+  .price small{font-size:13px;color:var(--dim2);letter-spacing:0}
+  .notice{display:none;margin-top:9px;font-size:12px;color:#fde68a;background:#241f0d;border:1px solid #56471a;border-radius:8px;padding:8px 10px;text-align:left}
+  .notice.on{display:block}
+
+  /* prose */
+  .prose{font-size:14.5px;color:var(--dim)}
+  .prose h2{color:var(--ink);font-size:24px;margin:0 0 10px}
+  .prose h3{color:var(--ink);font-size:15.5px;margin:20px 0 6px}
+  .prose p{margin:0 0 10px}
+  .prose ul,.prose ol{padding-left:20px;margin:0 0 10px}
+  .prose li{margin:4px 0}
+  .prose code{font-family:var(--mono);font-size:12.5px;background:#0a1219;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#cfe6e0}
+  .srcs{list-style:none;padding:0;margin:8px 0 0}
+  .srcs li{display:grid;grid-template-columns:170px 1fr auto;gap:10px;align-items:baseline;border-bottom:1px dashed #1a2733;padding:8px 0;font-size:12.5px}
+  .srcs .p{color:var(--dim2);font-weight:650}
+  .srcs a{color:var(--teal);word-break:break-all}
+  .srcs .d{color:var(--dim2);font-family:var(--mono);font-size:11px;white-space:nowrap}
+  details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+  details.faq summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:14.5px;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"＋ ";color:var(--gold)}
+  details.faq[open] summary::before{content:"－ "}
+  details.faq p{color:var(--dim);font-size:13.8px;margin:8px 0 0}
+  .ko{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:#0b1219}
+  .ko h2{font-size:18px;margin:0 0 8px;color:var(--ink)}
+  .ko p,.ko li{font-size:13.5px;color:var(--dim)}
+  .ko ul{padding-left:18px;margin:6px 0 0}
+  .ko li{margin:4px 0}
+  .ko b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 40px;font-size:12.5px;color:var(--dim2)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .foot a{color:var(--dim);margin-right:14px}
+  .legal{font-size:11.5px;color:#617587;max-width:100ch;margin:6px 0 0}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#17242e;border:1px solid var(--line2);color:var(--ink);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .calc{grid-template-columns:minmax(0,1fr)}
+    .panel-in{border-right:0;border-bottom:1px solid var(--line)}
+    .gv,.lead,.pack{grid-template-columns:1fr}
+    .lead .r{border-left:0;border-top:1px solid #29414a}
+    .buybox{border-left:0;border-top:1px solid #4a4326;padding-left:0;padding-top:18px}
+    .stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat{padding:10px}
+    .stat .v{font-size:16px}
+    .nav{display:none}
+    h1{max-width:none}
+  }
+  @media (max-width:560px){
+    .panel{padding:18px 16px}
+    .res{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile{padding:11px 11px}
+    .tile .v{font-size:19px}
+    .tile .v.sm{font-size:16px}
+    .stat .v{font-size:15px}
+    .tile.hero-tile .v{font-size:27px}
+    .three,.form .row{grid-template-columns:1fr}
+    .srcs li{grid-template-columns:1fr;gap:2px}
+    .srcs .d{margin-bottom:4px}
+    .hero{padding:38px 0 18px}
+    .lede{font-size:16px}
+    .trust{font-size:11.5px}
+  }
+  @media (max-width:430px){
+    .split{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 48V26l18-12 18 12v22" stroke="#f5c26b" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M26 48V36h12v12" stroke="#5eead4" stroke-width="5" fill="none"/></svg></span>
+      <span>UAE Desk<small>Property &amp; residency tools</small></span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="#calc">Calculator</a>
+      <a href="#visa">Golden visa</a>
+      <a href="#fees">Fees</a>
+      <a href="#method">Method</a>
+      <a class="cta" href="#shortlist">Get a shortlist</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Dubai &amp; Abu Dhabi · Net yield · Residency</p>
+    <h1>The yield the brochure shows, and <em>the one you keep</em>.</h1>
+    <p class="lede">Enter a real deal and see the <b>net rental yield after the 4% or 2% transfer fee, agency commission, service charges, vacancy and management</b> — then the monthly cash flow with a mortgage, and whether the property clears the <b>AED 2,000,000 golden visa</b> test. All fees are the published 2026 schedules, itemised line by line.</p>
+    <div class="trust">
+      <span><i></i>DLD &amp; DARI fee schedules, 2026</span>
+      <span><i></i>ICP / DLD / ADDED golden visa rules</span>
+      <span><i></i>No sign-up, runs in your browser</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calc">
+  <div class="wrap">
+    <div class="card calc">
+      <!-- INPUTS -->
+      <div class="panel panel-in">
+        <div class="panel-h"><h3>Your deal</h3><span class="note">AED</span></div>
+
+        <div class="seg" role="group" aria-label="Emirate">
+          <button type="button" data-emirate="dubai" aria-pressed="true">Dubai<small>DLD · 4% transfer</small></button>
+          <button type="button" data-emirate="abudhabi" aria-pressed="false">Abu Dhabi<small>DARI · 2% transfer</small></button>
+        </div>
+
+        <div class="chips" id="presets" aria-label="Example deals">
+          <button class="chip" type="button" data-preset="marina">Marina 1BR</button>
+          <button class="chip" type="button" data-preset="jvc">JVC studio</button>
+          <button class="chip" type="button" data-preset="yas">Yas 1BR</button>
+          <button class="chip" type="button" data-preset="saadiyat">Saadiyat 2BR</button>
+        </div>
+
+        <div class="two">
+          <label class="field"><span>Purchase price</span><span class="inp"><i>AED</i><input id="price" type="number" inputmode="decimal" min="50000" step="10000" value="1500000"></span></label>
+          <label class="field"><span>Size</span><span class="inp"><input id="size" type="number" inputmode="decimal" min="100" step="10" value="1000"><i>sqft</i></span></label>
+        </div>
+
+        <div class="two">
+          <label class="field"><span>Annual rent</span><span class="inp"><i>AED</i><input id="rent" type="number" inputmode="decimal" min="0" step="1000" value="90000"></span></label>
+          <label class="field"><span>Service charge</span><span class="inp"><input id="sc" type="number" inputmode="decimal" min="0" step="0.5" value="16"><i>/sqft</i></span></label>
+        </div>
+
+        <div class="switch">
+          <span>Mortgage<em>Off = cash purchase</em></span>
+          <button class="tog" id="mortTog" type="button" role="switch" aria-checked="false" aria-label="Mortgage"></button>
+        </div>
+
+        <div class="mort-fields" id="mortFields">
+          <div class="two">
+            <label class="field"><span>Loan-to-value <em>%</em></span><span class="inp"><input id="ltv" type="number" inputmode="decimal" min="0" max="85" step="1" value="60"><i>%</i></span></label>
+            <label class="field"><span>Interest rate <em>% / yr</em></span><span class="inp"><input id="rate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="4.5"><i>%</i></span></label>
+          </div>
+          <div class="chips" aria-label="Loan-to-value presets">
+            <button class="chip" type="button" data-ltv="80">Resident, first home 80%</button>
+            <button class="chip" type="button" data-ltv="60">Resident, investment 60%</button>
+            <button class="chip" type="button" data-ltv="50">Non-resident 50%</button>
+          </div>
+          <div class="two">
+            <label class="field"><span>Term <em>years</em></span><span class="inp"><input id="term" type="number" inputmode="numeric" min="1" max="30" step="1" value="25"><i>yrs</i></span></label>
+            <label class="field"><span>Arrangement fee <em>% of loan</em></span><span class="inp"><input id="arr" type="number" inputmode="decimal" min="0" max="3" step="0.05" value="1"><i>%</i></span></label>
+          </div>
+          <label class="field"><span>Valuation &amp; processing <em>AED</em></span><span class="inp"><i>AED</i><input id="valfee" type="number" inputmode="decimal" min="0" step="250" value="3000"></span></label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="two">
+          <label class="field"><span>Vacancy <em>days / yr</em></span><span class="inp"><input id="vac" type="number" inputmode="numeric" min="0" max="180" step="1" value="21"><i>days</i></span></label>
+          <label class="field"><span>Management <em>% of rent</em></span><span class="inp"><input id="mgmt" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="5"><i>%</i></span></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>Maintenance &amp; insurance <em>% of rent</em></span><span class="inp"><input id="maint" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="3"><i>%</i></span></label>
+          <label class="field"><span>Other owner costs</span><span class="inp"><i>AED</i><input id="other" type="number" inputmode="decimal" min="0" step="250" value="0"></span></label>
+        </div>
+
+        <details class="adv">
+          <summary>Advanced: fees, ownership, growth</summary>
+          <div class="body">
+            <div class="two">
+              <label class="field"><span>Transfer fee paid by buyer <em>share</em></span>
+                <select class="inp" id="feeShare" style="width:100%;padding:9px 10px;border-radius:9px;background:#0a1219;border:1px solid var(--line2);color:var(--ink);font-family:inherit">
+                  <option value="100" selected>Full (market practice)</option>
+                  <option value="50">Half (legal default split)</option>
+                </select>
+              </label>
+              <label class="field"><span>Agency commission <em>% + 5% VAT</em></span><span class="inp"><input id="agency" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="2"><i>%</i></span></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Your ownership share <em>%</em></span><span class="inp"><input id="own" type="number" inputmode="decimal" min="1" max="100" step="1" value="100"><i>%</i></span></label>
+              <label class="field"><span>Rent growth <em>% / yr</em></span><span class="inp"><input id="rentg" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="2"><i>%</i></span></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Price growth <em>% / yr</em></span><span class="inp"><input id="priceg" type="number" inputmode="decimal" min="-5" max="15" step="0.5" value="3"><i>%</i></span></label>
+              <span></span>
+            </div>
+            <p class="note" style="margin:2px 0 0">Fees and vacancy are the usual reason a 6% brochure yield becomes 4% in hand. Change any line to match the contract you were given.</p>
+          </div>
+        </details>
+
+        <div class="quick">
+          <h4>Quick checks</h4>
+          <table class="kv"><tbody id="quickRows"></tbody></table>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="panel" aria-live="polite">
+        <div class="panel-h"><h3>The real numbers</h3><span class="note" id="modeNote">Cash purchase</span></div>
+
+        <div class="res">
+          <div class="tile hero-tile" id="netTile">
+            <div class="k">Net yield <span class="note" style="text-transform:none;letter-spacing:0">after every cost below</span></div>
+            <div class="v" id="outNet">—</div>
+            <div class="m">Gross <b id="outGross" style="color:var(--ink)">—</b> · <span id="outDrag">—</span> lost to costs</div>
+          </div>
+          <div class="tile">
+            <div class="k">Cash-on-cash</div>
+            <div class="v" id="outCoc">—</div>
+            <div class="m" id="cocNote">On cash invested</div>
+          </div>
+          <div class="tile">
+            <div class="k">Monthly cash flow</div>
+            <div class="v" id="outMonthly">—</div>
+            <div class="m" id="monthlyNote">After costs and mortgage</div>
+          </div>
+          <div class="tile">
+            <div class="k">Cash needed</div>
+            <div class="v sm" id="outCash">—</div>
+            <div class="m" id="cashNote">Deposit + acquisition costs</div>
+          </div>
+          <div class="tile">
+            <div class="k">NOI <span class="note" style="text-transform:none">/ yr</span></div>
+            <div class="v sm" id="outNoi">—</div>
+            <div class="m" id="outDscr">—</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="two split" style="gap:18px">
+          <div>
+            <h4 style="font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);margin:0 0 6px">Purchase costs</h4>
+            <table class="kv"><tbody id="acqRows"></tbody></table>
+          </div>
+          <div>
+            <h4 style="font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);margin:0 0 6px">Year 1 operations</h4>
+            <table class="kv"><tbody id="opRows"></tbody></table>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-gold" id="shareBtn" type="button" style="flex:1 1 180px">Share this calculation</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Copy link</button>
+        </div>
+        <p class="note" style="margin-top:8px">The link carries every input, so the person you send it to sees exactly these numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="ad-slot" data-ad-slot="roi-top" aria-hidden="true">Advertisement</div></div>
+
+<!-- GOLDEN VISA -->
+<section class="section" id="visa">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Residency</p>
+      <h2>The AED 2,000,000 test — on value, and on money actually paid</h2>
+      <p>The golden visa threshold is a property value of AED 2,000,000 in total, fully owned and registered in your name. With a mortgage, the emirates also look at how much of it is yours: Dubai's DLD asks for a bank letter showing AED 2,000,000 paid, and Abu Dhabi asks that your own capital be at least AED 2,000,000.</p>
+    </div>
+    <div class="gv">
+      <div class="gv-badge" id="gvCard">
+        <div class="status"><i></i><span id="gvStatus">Checking</span></div>
+        <h3 id="gvHeadline">—</h3>
+        <p id="gvBody">—</p>
+        <div class="gv-meter"><i id="gvBar"></i></div>
+        <div class="gv-legend"><span>Value counted: <b id="gvValue">—</b></span><span>Target AED 2,000,000</span></div>
+        <p class="note" style="margin-top:10px" id="gvFine">Indicative only — the filing authority checks the title deed, valuation certificate and bank letter.</p>
+        <p class="note" style="margin-top:8px">Spouse, children and parents can be sponsored on the 10-year permit. Comprehensive health insurance is required for the whole period.</p>
+      </div>
+      <div class="gv-rules">
+        <h3>What each authority publishes</h3>
+        <ul>
+          <li><b>Federal (ICP):</b> one or more properties totalling at least <b>AED 2,000,000</b>, fully owned and registered in your name; a loan from an approved local bank is allowed; off-plan counts from an approved developer.</li>
+          <li><b>Dubai (DLD):</b> purchase value at purchase time; a mortgaged property needs a bank no-objection letter stating the amount paid and the balance — its service page asks for <b>AED 2,000,000 paid</b>.</li>
+          <li><b>Abu Dhabi (ADDED):</b> your own capital must be at least <b>AED 2,000,000</b> — on a AED 5,000,000 home the outstanding mortgage may not exceed AED 3,000,000.</li>
+          <li><b>Off-plan:</b> Abu Dhabi asks for evidence that at least <b>AED 2,000,000 has been paid</b> to the developer.</li>
+        </ul>
+        <p class="note" style="margin-top:10px">A AED 2,000,000 home bought with an 80% mortgage qualifies only once the loan is paid down to zero — the value is there, the paid amount is not.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHART -->
+<section class="section" id="outlook">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Ten-year outlook</p>
+      <h2>Cumulative net income, and what the asset adds</h2>
+      <p>Rent grows at your rate; service charges and other costs at 3% a year; the mortgage payment is fixed for its term. The bars are each year's cash flow after debt, the line is the running total.</p>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head">
+        <h3>Annual and cumulative net cash flow</h3>
+        <div class="legend">
+          <span><i style="background:#2dd4bf;opacity:.6"></i>Annual cash flow</span>
+          <span><i style="background:#f5c26b"></i>Cumulative</span>
+          <span><i style="background:#f87171;opacity:.6"></i>Negative year</span>
+        </div>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <div class="stat-row">
+        <div class="stat"><div class="k">5-year cash flow</div><div class="v" id="cum5">—</div><div class="m">After mortgage payments</div></div>
+        <div class="stat"><div class="k">10-year cash flow</div><div class="v" id="cum10">—</div><div class="m">After mortgage payments</div></div>
+        <div class="stat"><div class="k">10-year total profit</div><div class="v" id="total10">—</div><div class="m" id="total10m">Cash flow + appreciation</div></div>
+        <div class="stat"><div class="k">Return on cash</div><div class="v" id="roic">—</div><div class="m">Total profit ÷ cash invested</div></div>
+      </div>
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer;font-size:12.5px;color:var(--dim);font-weight:650">Year-by-year table</summary>
+        <div class="table-wrap" style="margin-top:10px">
+          <table class="fees" id="yearTable">
+            <thead><tr><th>Year</th><th class="n">Net operating income</th><th class="n">Mortgage paid</th><th class="n">Cash flow</th><th class="n">Cumulative</th><th class="n">Property value</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FEES -->
+<section class="section" id="fees">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Reference</p>
+      <h2>What buying costs, emirate by emirate</h2>
+      <p>Published 2026 schedules. The calculator applies these automatically; the table is here so you can check any line against your own contract.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="fees">
+        <thead><tr><th>Cost</th><th>Dubai</th><th>Abu Dhabi</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td>Transfer / registration fee<small>Legal default split unless the contract says otherwise</small></td><td class="n">4% of price<small>2% seller + 2% buyer; buyers usually pay all 4%</small></td><td class="n">2% of price<small>often split 1% + 1%; buyer commonly pays all</small></td><td>On transfer</td></tr>
+          <tr><td>Registration trustee / e-service</td><td class="n">AED 4,200<small>AED 4,000 + VAT, price ≥ AED 500,000; AED 2,100 below</small></td><td class="n">AED 875<small>DARI sale registration e-service</small></td><td>On transfer</td></tr>
+          <tr><td>Title deed &amp; admin</td><td class="n">AED 580<small>title deed, unit fee, knowledge and innovation fees</small></td><td class="n">issued on DARI<small>no separate title-deed line in the 2026 schedule</small></td><td>On transfer</td></tr>
+          <tr><td>Broker commission</td><td class="n">2% + 5% VAT</td><td class="n">2% + 5% VAT<small>capped at 2%, max AED 500,000</small></td><td>On signing</td></tr>
+          <tr><td>Mortgage registration</td><td class="n">0.25% of loan + AED 290</td><td class="n">0.1% of loan + AED 450 + VAT</td><td>If financed</td></tr>
+          <tr><td>Bank arrangement</td><td class="n">typically 0.5–1% of loan<small>plus valuation, AED 2,500–3,500</small></td><td class="n">same</td><td>If financed</td></tr>
+          <tr><td>Annual property tax</td><td class="n yes">None</td><td class="n yes">None</td><td>—</td></tr>
+          <tr><td>VAT on residential rent</td><td class="n yes">Exempt</td><td class="n yes">Exempt</td><td>—</td></tr>
+          <tr><td>Service charge</td><td class="n">AED 12–20 /sqft<small>DLD median ≈ AED 16 across 1,600+ budgets; prime towers far higher</small></td><td class="n">AED 10–28 /sqft<small>Yas 15–25, Saadiyat 20–35, Khalifa City 10–18</small></td><td>Yearly</td></tr>
+          <tr><td>Corporate tax if held in a company</td><td class="n">9% above AED 375,000<small>personal ownership of a home is not a business</small></td><td class="n">same</td><td>Yearly</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Off-plan: the 4% is paid on the Oqood registration through the developer at booking, and the trustee fee is not charged at that stage. Al Reem and Al Maryah islands register under ADGM's fee schedule rather than the DMT/DARI schedule — check which one applies to the unit before you compare two Abu Dhabi buildings.</p>
+  </div>
+</section>
+
+<!-- LEAD -->
+<section class="section" id="shortlist">
+  <div class="wrap">
+    <div class="lead">
+      <div class="l">
+        <p class="kicker" style="margin-bottom:8px">Curated shortlist</p>
+        <h2>Get a curated off-plan &amp; high-yield shortlist</h2>
+        <p>Tell us the budget and the emirate. We send back a short list of units that pass the same maths you just ran — net yield after service charge and fees, not the brochure number — with the building, the rent evidence and the catch for each.</p>
+        <ul>
+          <li><b>Dubai or Abu Dhabi</b>, ready or off-plan.</li>
+          <li><b>Numbers first:</b> net yield, service charge per sqft, days vacant, developer track record.</li>
+          <li><b>No pressure and no listing spam:</b> one reply from a person, not a drip campaign.</li>
+          <li><b>Commission disclosed:</b> where a broker or developer pays us for an introduction, the reply says so before you view anything.</li>
+        </ul>
+        <p class="note" style="margin-top:10px">We do not publish a personal email address. Messages go through a form relay and are used only to answer you.</p>
+      </div>
+      <div class="r">
+        <form class="form" id="leadForm" novalidate>
+          <div class="hp" aria-hidden="true"><label>Company<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <div>
+            <label for="ldEmail">Email</label>
+            <input id="ldEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="row">
+            <div>
+              <label for="ldEmirate">Emirate</label>
+              <select id="ldEmirate" name="emirate">
+                <option>Dubai</option><option>Abu Dhabi</option><option>Either</option>
+              </select>
+            </div>
+            <div>
+              <label for="ldBudget">Budget</label>
+              <select id="ldBudget" name="budget">
+                <option>AED 1–2m</option><option selected>AED 2–3m</option><option>AED 3–5m</option><option>AED 5m+</option><option>Under AED 1m</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="ldTimeline">Timeline</label>
+            <select id="ldTimeline" name="timeline">
+              <option>Ready to buy this quarter</option>
+              <option selected>Next 3–6 months</option>
+              <option>This year, researching</option>
+              <option>Also want the golden visa</option>
+            </select>
+          </div>
+          <div>
+            <label for="ldNote">Anything specific? <span style="text-transform:none;color:var(--dim2)">(optional)</span></label>
+            <textarea id="ldNote" name="note" rows="2" placeholder="e.g. 2BR near a school, or a unit that already has a tenant"></textarea>
+          </div>
+          <button class="btn btn-gold" type="submit" id="leadBtn">Send me the shortlist</button>
+          <p class="form-msg" id="leadMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- $19 PACK -->
+<section class="section">
+  <div class="wrap">
+    <div class="pack">
+      <div>
+        <p class="kicker" style="margin-bottom:8px">Due diligence</p>
+        <h2>The UAE Property Due Diligence Pack</h2>
+        <p>Everything the calculator cannot see: the paperwork, the building, and the questions that change the price.</p>
+        <ul>
+          <li>40-point pre-offer checklist, split into title, building, developer and tenant</li>
+          <li>How to read a service-charge budget and spot the lines that recur</li>
+          <li>Golden visa document list for Dubai and Abu Dhabi, including the bank letter</li>
+          <li>Snagging and handover checklist for off-plan, plus the payment-plan traps</li>
+          <li>Negotiation sheet: what a seller will move on, and what they will not</li>
+        </ul>
+      </div>
+      <div class="buybox">
+        <div class="price">$19 <small>one-time</small></div>
+        <div class="note" style="margin-top:6px">Instant download · PDF + editable checklists</div>
+        <button class="btn btn-gold" type="button" id="buyBtn" style="width:100%;margin-top:12px">Get the pack</button>
+        <div class="notice" id="buyNotice">Checkout is being connected. The download link will appear here as soon as it is live.</div>
+        <div class="note" style="margin-top:9px">Pays for itself the first time it catches a service-charge line you would have missed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="ad-slot" data-ad-slot="roi-bottom" aria-hidden="true">Advertisement</div></div>
+
+<!-- METHOD -->
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="card" style="padding:26px">
+      <div class="prose">
+        <h2>How the numbers are calculated</h2>
+        <p>Let <code>P</code> be the price, <code>R</code> the annual rent, <code>S</code> the size in sqft, <code>c</code> the service charge per sqft, <code>v</code> vacancy days, <code>m</code> management and <code>k</code> maintenance as fractions of collected rent.</p>
+        <ul>
+          <li><code>gross yield = R / P</code></li>
+          <li><code>collected rent = R × (1 − v/365)</code></li>
+          <li><code>NOI = collected − c·S − collected·m − collected·k − other costs</code></li>
+          <li><code>net yield = NOI / P</code>; <code>yield on total capital = NOI / (P + purchase costs)</code></li>
+          <li><code>monthly payment = L × i/12 / (1 − (1 + i/12)^(−12n))</code> for loan <code>L</code>, rate <code>i</code>, term <code>n</code></li>
+          <li><code>cash-on-cash = (NOI − 12 × payment) / (P − L + purchase costs)</code></li>
+          <li><code>golden visa equity = P × ownership share − L × ownership share</code></li>
+        </ul>
+        <h3>What is deliberately excluded</h3>
+        <p>District cooling and chiller capacity charges (billed separately and often the largest line after the service charge), master-community fees, DEWA or AADC connection and deposit, Ejari/Tawtheeq fees, furnishing, agent letting fees, income tax in your home country, and currency movement if you earn in something other than dollars or dirhams. Nothing here is tax, legal or investment advice.</p>
+        <h3>Why net yield is the only yield worth comparing</h3>
+        <p>The published citywide gross yields are around 5.5% for Dubai apartments and 5.8% for Abu Dhabi (Global Property Guide, Q2 2026), and net is typically 1.5–2 points lower. On a AED 1.5m unit with a AED 16/sqft charge on 1,000 sqft, service charge alone takes 1.07 points off gross before a single day of vacancy. A building with a AED 28/sqft charge needs a rent about AED 12,000 a year higher than a AED 16/sqft building to hand you the same money.</p>
+        <h3>Sources, checked 9 December 2026</h3>
+        <ul class="srcs">
+          <li><span class="p">Dubai Land Department</span><a href="https://dubailand.gov.ae/en/eservices/property-sale-registration/" target="_blank" rel="noopener nofollow">Property sale registration — fee schedule</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">DLD — golden visa</span><a href="https://dubailand.gov.ae/en/eservices/request-for-golden-visa-investor" target="_blank" rel="noopener nofollow">Golden visa application — investor terms</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">ICP</span><a href="https://icp.gov.ae/en/services/uae-golden-residency/" target="_blank" rel="noopener nofollow">UAE golden residency — investor requirements</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Abu Dhabi (ADDED)</span><a href="https://www.added.gov.ae/en/live/long-term-residency/abu-dhabi-golden-visa/Investors/visa-for-real-estate-investors" target="_blank" rel="noopener nofollow">Golden visa for real estate investors</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">DARI / TAMM fees</span><a href="https://www.invest-emirates.ae/real-estate/buying-in-abu-dhabi" target="_blank" rel="noopener nofollow">Abu Dhabi purchase fees, checked Nov 2026</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">DLD service charges</span><a href="https://continentalclub.ae/service-charges-dubai/" target="_blank" rel="noopener nofollow">2026 service-charge index by community</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Mortgage rates &amp; LTV</span><a href="https://mortgagecompare.ae/rates.html" target="_blank" rel="noopener nofollow">Published UAE rates and CBUAE LTV caps</a><span class="d">4 Dec 2026</span></li>
+          <li><span class="p">Rental yields</span><a href="https://www.globalpropertyguide.com/middle-east/united-arab-emirates/rental-yields" target="_blank" rel="noopener nofollow">UAE gross yields, Q2–Q4 2026</a><span class="d">9 Dec 2026</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="card" style="padding:26px">
+      <div class="prose">
+        <h2>Questions worth asking before you buy</h2>
+        <details class="faq" open><summary>Is a 6% yield in Dubai actually 6%?</summary><p>Almost never. Six percent is rent ÷ price. Subtract the service charge (often AED 12–20 per sqft), management at 5%, maintenance, and two to four weeks empty, and a 6% gross on a mid-market apartment usually lands near 4–4.5% net. On a AED 1.5m, 1,000 sqft unit at AED 16/sqft, the service charge alone is 1.07 points.</p></details>
+        <details class="faq"><summary>Dubai or Abu Dhabi for net yield?</summary><p>Abu Dhabi usually wins on cost of ownership: the transfer fee is 2% instead of 4%, and service charges in mid-market buildings run AED 10–16 per sqft against Dubai's 12–20. Dubai wins on depth of stock and liquidity. The calculator is built so you can put the same rent and price into both and see which one actually keeps more.</p></details>
+        <details class="faq"><summary>Can I get the golden visa with a mortgage?</summary><p>Yes, with a loan from an approved local bank — but the value test and the paid-amount test are different. Dubai's DLD asks for a bank letter showing AED 2,000,000 paid; Abu Dhabi requires your own capital to be at least AED 2,000,000. A AED 2m home at 80% LTV passes the value test and fails the paid test until the loan is paid down.</p></details>
+        <details class="faq"><summary>Who actually pays the 4% DLD fee?</summary><p>By law the 4% is split equally between seller and buyer unless the contract says otherwise. Market practice in Dubai is that the buyer pays the full 4%. That is a negotiable AED 40,000 on a AED 2m deal — put it in the contract before the deposit, not after.</p></details>
+        <details class="faq"><summary>Does the calculator include district cooling?</summary><p>No, because it is metered separately and varies by provider and building. Ask the building manager for the chiller capacity charge per ton and the consumption tariff; in some towers it adds AED 4,000–10,000 a year to the owner's cost, which is another 0.3–0.7 points of yield.</p></details>
+        <details class="faq"><summary>How much can a non-resident borrow?</summary><p>CBUAE caps are 80% LTV for a resident expat's first home under AED 5m, 60% for a second or investment property, and 50% for off-plan. Non-residents are limited by bank policy rather than the cap, typically 50–60% on ready property. Rates in December 2026 start near 3.75–4.1% fixed for residents; non-residents usually pay half a point to a point more.</p></details>
+        <details class="faq"><summary>Is rental income taxed in the UAE?</summary><p>There is no personal income tax and residential rent is VAT-exempt. If you hold the property through a UAE company, corporate tax at 9% applies to taxable profits above AED 375,000. Your home country may tax the rent or the gain — that is outside this calculator.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="ko">
+      <h2>한국어 요약</h2>
+      <p>영문 투자자용 계산기입니다. 핵심만 정리하면:</p>
+      <ul>
+        <li><b>순수익률</b> — 표시되는 6%는 월세÷매매가(그로스)입니다. 서비스차지(두바이 중위 약 16디르함/sqft), 관리비 5%, 공실 3주, 유지비를 빼면 보통 4~4.5%로 내려갑니다.</li>
+        <li><b>취득비용</b> — 두바이는 이전세 4%(법정은 매도·매수 각 2%지만 실무상 매수자 전액) + 트러스티 4,200 + 등기 580 + 중개 2%+VAT로 약 6.5~7%. 아부다비는 등록세 2% + DARI 875 + 중개 2%+VAT로 약 4.5% 수준입니다.</li>
+        <li><b>골든비자</b> — 부동산 가액 200만 디르함 이상(지분 기준). 모기지가 있으면 두바이는 DLD에 <b>실제 납입 200만</b> 은행 확인서, 아부다비는 <b>자기자본 200만</b>이 필요합니다. 200만 디르함 집을 80% 대출로 사면 가액은 넘지만 납입액이 모자라 대상이 아닙니다.</li>
+        <li><b>주의</b> — 지구냉방(디스트릭트 쿨링), 마스터 커뮤니티비, 취득세 외 은행 수수료는 별도입니다. 이 계산기는 참고용이며 투자·세무·법률 조언이 아닙니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><b style="color:var(--dim)">UAE Desk</b> · Property &amp; residency tools · Built and run in the UAE.</div>
+      <div><a href="../">Home</a><a href="../tools/golden-visa-checker.html">Golden visa checker</a><a href="../guide-buyer.html">Buyer guide</a><a href="../sim/">Wealth simulator</a></div>
+    </div>
+    <p class="legal">Fees, thresholds and rates change without notice; figures here are the published 2026 schedules read on 9 December 2026 and are a budgeting guide, not a quote. This calculator is not investment, tax, legal or valuation advice, and no return is promised. Mortgage figures assume a fixed rate for the whole term and ignore early-settlement fees. Verify every figure with the Dubai Land Department, Abu Dhabi DARI/ADREC, your bank and a licensed adviser before you commit.</p>
+    <p class="legal">© <span id="year">2026</span> UAE Desk · Not affiliated with DLD, ADREC, ICP or any bank or broker named.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dubai & Abu Dhabi Property Net ROI & Golden Visa Calculator",
+ "url":"https://uae-desk.github.io/uae-guide/roi/","applicationCategory":"FinanceApplication","operatingSystem":"Any",
+ "description":"Calculate net rental yield after DLD or ADM transfer fees, agency, service charges, vacancy and management; cash flow with a mortgage; and golden visa eligibility at AED 2,000,000.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"inLanguage":"en"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Is a 6% rental yield in Dubai actually 6%?","acceptedAnswer":{"@type":"Answer","text":"It is a gross figure. After service charges of roughly AED 12–20 per sqft, 5% management, maintenance and two to four weeks vacant, a 6% gross yield on a mid-market Dubai apartment typically lands near 4–4.5% net."}},
+ {"@type":"Question","name":"Can I get the UAE golden visa with a mortgage?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a loan from an approved local bank, but the property must be worth at least AED 2,000,000 and the amount you have paid must also be at least AED 2,000,000: Dubai's DLD asks for a bank letter showing AED 2,000,000 paid, and Abu Dhabi requires own capital of at least AED 2,000,000."}},
+ {"@type":"Question","name":"Who pays the 4% Dubai Land Department fee?","acceptedAnswer":{"@type":"Answer","text":"The law splits the 4% equally between seller and buyer unless the contract says otherwise, but market practice in Dubai is that the buyer pays the full 4%. It is negotiable and should be fixed in the sale contract before the deposit."}},
+ {"@type":"Question","name":"Dubai or Abu Dhabi for net rental yield?","acceptedAnswer":{"@type":"Answer","text":"Abu Dhabi usually keeps more of the rent: the transfer fee is 2% instead of 4% and service charges in mid-market buildings run about AED 10–16 per sqft against Dubai's 12–20. Dubai offers deeper stock and easier resale."}}
+]}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var GOLDEN = 2000000, VAT = 1.05, SERVICE_INFLATION = 0.03;
+
+  var FEE = {
+    dubai:     { transferPct: 4.0, adminFixed: 580, trusteeHigh: 4200, trusteeLow: 2100, trustThreshold: 500000, mortRegPct: 0.25, mortRegFixed: 290, mortRegVat: false, agencyCap: Infinity },
+    abudhabi:  { transferPct: 2.0, eService: 875, mortRegPct: 0.10, mortRegFixed: 450, mortRegVat: true, agencyCap: 500000 }
+  };
+
+  var state = { emirate: "dubai", mortgage: false };
+  var lastRows = [];
+
+  function num(id){ var el = $(id); if(!el) return 0; var v = parseFloat(String(el.value).replace(/,/g,"")); return isFinite(v) ? v : 0; }
+  function setVal(id, v){ var el = $(id); if(el) el.value = v; }
+  function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+  function aed(n){ return n < 0 ? "−AED " + fmt(Math.abs(n)) : "AED " + fmt(n); }
+  function shortAed(n){
+    var s = n < 0 ? "-" : "";
+    var a = Math.abs(n);
+    if (a >= 1e6) return s + (a/1e6).toFixed(a >= 1e7 ? 0 : 1) + "M";
+    if (a >= 1e3) return s + Math.round(a/1e3) + "k";
+    return s + Math.round(a);
+  }
+  function pct(n){ return n.toFixed(2) + "%"; }
+  function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+
+  function monthlyPayment(loan, annualPct, years){
+    if (loan <= 0 || years <= 0) return 0;
+    var r = annualPct / 100 / 12, n = years * 12;
+    if (r === 0) return loan / n;
+    var f = Math.pow(1 + r, -n);
+    return loan * r / (1 - f);
+  }
+  function balanceAfter(loan, annualPct, years, afterYears){
+    if (loan <= 0) return 0;
+    if (afterYears >= years) return 0;
+    var r = annualPct / 100 / 12, n = years * 12, m = afterYears * 12;
+    if (r === 0) return loan * (1 - m/n);
+    return loan * (Math.pow(1 + r, n) - Math.pow(1 + r, m)) / (Math.pow(1 + r, n) - 1);
+  }
+
+  function compute(){
+    var E = state.emirate;
+    var f = FEE[E];
+    var P = Math.max(0, num("price"));
+    var S = Math.max(0, num("size"));
+    var R = Math.max(0, num("rent"));
+    var c = Math.max(0, num("sc"));
+    var vac = clamp(num("vac"), 0, 365);
+    var m = clamp(num("mgmt"), 0, 100) / 100;
+    var k = clamp(num("maint"), 0, 100) / 100;
+    var other = Math.max(0, num("other"));
+    var feeShare = num("feeShare") / 100 || 1;
+    var agencyPct = Math.max(0, num("agency")) / 100;
+    var own = clamp(num("own"), 1, 100) / 100;
+    var ltv = state.mortgage ? clamp(num("ltv"), 0, 85) / 100 : 0;
+    var rate = Math.max(0, num("rate"));
+    var term = Math.max(1, Math.round(num("term")));
+    var arrPct = Math.max(0, num("arr")) / 100;
+    var valFee = Math.max(0, num("valfee"));
+    var rentG = num("rentg") / 100, priceG = num("priceg") / 100;
+
+    var loan = P * ltv;
+
+    // ---- acquisition ----
+    var transfer = P * (f.transferPct / 100) * feeShare;
+    var fixed;
+    if (E === "dubai") {
+      fixed = f.adminFixed + (P >= f.trustThreshold ? f.trusteeHigh : f.trusteeLow);
+    } else {
+      fixed = f.eService;
+    }
+    var agencyBase = Math.min(P * agencyPct, f.agencyCap);
+    var agency = agencyBase * VAT;
+    var mortFees = 0;
+    if (loan > 0) {
+      mortFees += loan * arrPct + valFee;
+      var reg = loan * (f.mortRegPct / 100) + f.mortRegFixed;
+      if (f.mortRegVat) reg *= VAT;
+      mortFees += reg;
+    }
+    var acq = transfer + fixed + agency + mortFees;
+
+    // ---- year 1 operations ----
+    var collected = R * (1 - vac / 365);
+    var service = c * S;
+    var mgmtFee = collected * m;
+    var maintFee = collected * k;
+    var noi = collected - service - mgmtFee - maintFee - other;
+
+    var grossYield = P > 0 ? R / P * 100 : 0;
+    var netYield = P > 0 ? noi / P * 100 : 0;
+    var yieldCapital = (P + acq) > 0 ? noi / (P + acq) * 100 : 0;
+    var payMonthly = monthlyPayment(loan, rate, term);
+    var debtYear = payMonthly * 12;
+    var cashFlow = noi - debtYear;
+    var cashInvested = P - loan + acq;
+    var coc = cashInvested > 0 ? cashFlow / cashInvested * 100 : 0;
+    var dscr = debtYear > 0 ? noi / debtYear : null;
+
+    // ---- golden visa ----
+    var gvValue = P * own;
+    var gvEquity = (P - loan) * own;
+    var needsPaid = loan > 0;
+    var gvOk = gvValue >= GOLDEN && (!needsPaid || gvEquity >= GOLDEN);
+    var gapValue = Math.max(0, GOLDEN - gvValue);
+    var gapPaid = needsPaid ? Math.max(0, GOLDEN - gvEquity) : 0;
+
+    // ---- projection ----
+    var rows = [], cum = 0;
+    for (var y = 1; y <= 10; y++) {
+      var rentY = R * Math.pow(1 + rentG, y - 1);
+      var collectedY = rentY * (1 - vac / 365);
+      var serviceY = service * Math.pow(1 + SERVICE_INFLATION, y - 1);
+      var otherY = other * Math.pow(1 + SERVICE_INFLATION, y - 1);
+      var noiY = collectedY - serviceY - collectedY * m - collectedY * k - otherY;
+      var debtY = (loan > 0 && y <= term) ? debtYear : 0;
+      var cfY = noiY - debtY;
+      cum += cfY;
+      var bal = loan > 0 ? balanceAfter(loan, rate, term, y === term ? term : y) : 0;
+      var valueY = P * Math.pow(1 + priceG, y);
+      rows.push({ y: y, noi: noiY, debt: debtY, cf: cfY, cum: cum, value: valueY, balance: bal, equity: valueY - bal });
+    }
+
+    return {
+      E: E, P: P, S: S, R: R, c: c, vac: vac, m: m, k: k, other: other,
+      feeShare: feeShare, agencyPct: agencyPct, own: own,
+      loan: loan, ltv: ltv, rate: rate, term: term, arrPct: arrPct, valFee: valFee,
+      transfer: transfer, fixed: fixed, agency: agency, mortFees: mortFees, acq: acq,
+      collected: collected, service: service, mgmtFee: mgmtFee, maintFee: maintFee, noi: noi,
+      grossYield: grossYield, netYield: netYield, yieldCapital: yieldCapital,
+      payMonthly: payMonthly, debtYear: debtYear, cashFlow: cashFlow, cashInvested: cashInvested,
+      coc: coc, dscr: dscr, gvValue: gvValue, gvEquity: gvEquity, needsPaid: needsPaid,
+      gvOk: gvOk, gapValue: gapValue, gapPaid: gapPaid, rows: rows,
+      rentG: rentG, priceG: priceG
+    };
+  }
+
+  function render(){
+    var d = compute();
+    lastRows = d.rows;
+    var mortgage = d.loan > 0;
+
+    // headline tiles
+    $("outNet").textContent = pct(d.netYield);
+    $("outGross").textContent = pct(d.grossYield);
+    var dragPts = d.grossYield - d.netYield;
+    $("outDrag").textContent = dragPts > 0 ? dragPts.toFixed(2) + " pts" : "nothing";    $("netTile").classList.toggle("neg", d.netYield < 0);
+
+    $("outCoc").textContent = d.cashInvested > 0 ? pct(d.coc) : "—";
+    $("outCoc").className = "v " + (d.coc < 0 ? "bad" : d.coc > 0 ? "" : "neutral");
+    $("cocNote").textContent = mortgage ? "On " + aed(d.cashInvested) + " of your cash" : "Cash purchase · on total capital";
+
+    $("outMonthly").textContent = aed(d.cashFlow / 12);
+    $("outMonthly").className = "v " + (d.cashFlow < 0 ? "bad" : "");
+    $("monthlyNote").textContent = mortgage ? "After " + aed(d.payMonthly) + " mortgage payment" : "No mortgage";
+
+    $("outCash").textContent = aed(d.cashInvested);
+    $("cashNote").textContent = mortgage ? "Deposit " + aed(d.P - d.loan) + " + costs" : "Price + costs";
+
+    $("outNoi").textContent = aed(d.noi);
+    $("outNoi").className = "v " + (d.noi < 0 ? "bad" : "");
+    if (mortgage) {
+      $("outDscr").textContent = "DSCR " + d.dscr.toFixed(2) + (d.dscr < 1 ? " · rent does not cover the loan" : "");
+    } else {
+      var costShare2 = d.collected > 0 ? (d.collected - d.noi - d.other) / d.collected * 100 : 0;
+      $("outDscr").textContent = d.collected > 0 ? "Costs take " + costShare2.toFixed(1) + "% of the rent" : "No rent entered";
+    }
+
+    $("modeNote").textContent = mortgage ? Math.round(d.ltv * 100) + "% LTV · " + d.rate + "% · " + d.term + " yrs" : "Cash purchase";
+
+    // acquisition table
+    var ar = [];
+    var transferRate = (d.E === "dubai" ? 4 : 2) * d.feeShare;
+    var label = (d.E === "dubai" ? "DLD transfer fee " : "DARI registration ") + (Math.round(transferRate * 100) / 100) + "%";
+    ar.push(row(label, aed(d.transfer), d.feeShare < 1 ? "half share, per contract" : "full fee, market practice"));
+    ar.push(row(d.E === "dubai" ? "Trustee + title &amp; admin" : "DARI e-service", aed(d.fixed), d.E === "dubai" ? "AED 4,200 above AED 500k" : "sale registration e-service"));
+    ar.push(row("Agency " + (Math.round(d.agencyPct * 1000) / 10) + "% + VAT", aed(d.agency), d.E === "abudhabi" ? "capped at 2%, max AED 500k" : "2% + 5% VAT"));
+    if (d.loan > 0) {
+      ar.push(row("Mortgage registration", aed(d.mortFees - (d.loan * d.arrPct + d.valFee)), d.E === "dubai" ? "0.25% + AED 290" : "0.1% + AED 450 + VAT"));
+      ar.push(row("Bank arrangement + valuation", aed(d.loan * d.arrPct + d.valFee), d.arrPct * 100 + "% of loan + " + aed(d.valFee)));
+    }
+    ar.push(row("Total purchase costs", aed(d.acq), d.P > 0 ? (d.acq / d.P * 100).toFixed(2) + "% of price" : "—", true));
+    $("acqRows").innerHTML = ar.join("");
+
+    // operations table
+    var op = [];
+    op.push(row("Rent collected", aed(d.collected), Math.round(d.vac) + " days vacant"));
+    op.push(row("Service charge", "−" + aed(d.service), aed(d.c) + "/sqft × " + fmt(d.S) + " sqft"));
+    op.push(row("Management", "−" + aed(d.mgmtFee), Math.round(d.m * 100) + "% of rent"));
+    op.push(row("Maintenance &amp; insurance", "−" + aed(d.maintFee), Math.round(d.k * 100) + "% of rent"));
+    if (d.other > 0) op.push(row("Other owner costs", "−" + aed(d.other), "as entered"));
+    op.push(row("Net operating income", aed(d.noi), "before mortgage", true));
+    $("opRows").innerHTML = op.join("");
+
+    // quick checks
+    var targetYield = 0.05;
+    var factor = (1 - d.vac / 365) * (1 - d.m - d.k);
+    var rentFor5 = factor > 0 ? (targetYield * d.P + d.service + d.other) / factor : 0;
+    var priceFor5 = d.noi > 0 ? d.noi / targetYield : 0;
+    var costShare = d.collected > 0 ? (d.collected - d.noi - d.other) / d.collected * 100 : 0;
+    var qr = [];
+    if (rentFor5 > 0) qr.push(row("Rent for a 5.00% net yield", aed(rentFor5), rentFor5 > d.R ? aed(rentFor5 - d.R) + " above your rent" : aed(d.R - rentFor5) + " below your rent"));
+    if (priceFor5 > 0) qr.push(row("Price that gives 5.00% at this rent", aed(priceFor5), priceFor5 < d.P ? aed(d.P - priceFor5) + " below your price" : aed(priceFor5 - d.P) + " above your price"));
+    if (mortgage) {
+      var up = monthlyPayment(d.loan, d.rate + 1, d.term) - d.payMonthly;
+      qr.push(row("If the rate rises 1 point", "+" + aed(up) + " / mo", "payment becomes " + aed(d.payMonthly + up)));
+    } else {
+      qr.push(row("Costs as a share of rent", costShare.toFixed(1) + "%", "service charge, management, maintenance"));
+    }
+    $("quickRows").innerHTML = qr.join("");
+
+    // golden visa
+    var card = $("gvCard");
+    card.classList.toggle("miss", !d.gvOk);
+    $("gvStatus").textContent = d.gvOk ? "Golden visa threshold met" : "Below the threshold";
+    $("gvValue").textContent = aed(d.gvValue);
+    var barPct = Math.min(100, d.gvValue / GOLDEN * 100);
+    $("gvBar").style.width = barPct + "%";
+    if (d.gvOk) {
+      $("gvHeadline").textContent = "Qualifies at " + aed(d.gvValue) + " of property value";
+      $("gvBody").textContent = d.needsPaid
+        ? "Your paid equity of " + aed(d.gvEquity) + " also clears the AED 2,000,000 paid-amount test. You still need the title deed, a valuation certificate, the bank's no-objection letter and health insurance."
+        : "No mortgage, so the value stands on its own: the title deed and a valuation certificate are the core documents, plus health insurance for you and your family.";
+    } else {
+      $("gvHeadline").textContent = "Not eligible yet — " + aed(d.gapValue > 0 ? d.gapValue : d.gapPaid) + " short";
+      $("gvBody").textContent = d.gapValue > 0
+        ? "Your counted share is " + aed(d.gvValue) + ". You need " + aed(d.gapValue) + " more in property value: a second unit counts, but only your registered share does."
+        : "The value clears AED 2,000,000, but your paid equity is " + aed(d.gvEquity) + ". Dubai's DLD asks for a bank letter showing AED 2,000,000 paid and Abu Dhabi requires own capital of AED 2,000,000, so you need " + aed(d.gapPaid) + " more equity — pay the loan down or increase the deposit.";
+    }
+    $("gvFine").textContent = d.needsPaid
+      ? "Indicative: DLD/ADDED check the title deed, valuation certificate and the bank letter at filing."
+      : "Indicative: the filing authority checks the title deed and valuation certificate.";
+
+    // chart + stats
+    drawChart(d.rows);
+    var r5 = d.rows[4], r10 = d.rows[9];
+    $("cum5").textContent = aed(r5.cum);
+    $("cum10").textContent = aed(r10.cum);
+    $("cum5").className = "v " + (r5.cum < 0 ? "bad" : "");
+    $("cum10").className = "v " + (r10.cum < 0 ? "bad" : "");
+    var profit10 = r10.cum + (r10.value - d.P);
+    $("total10").textContent = aed(profit10);
+    $("total10").className = "v " + (profit10 < 0 ? "bad" : "");
+    $("total10m").textContent = "Cash flow " + shortAed(r10.cum) + " + value " + shortAed(r10.value - d.P);
+    $("roic").textContent = d.cashInvested > 0 ? (profit10 / d.cashInvested * 100).toFixed(1) + "%" : "—";
+    $("roic").className = "v " + (profit10 < 0 ? "bad" : "");
+
+    // year table
+    var tb = $("yearTable").getElementsByTagName("tbody")[0];
+    tb.innerHTML = d.rows.map(function(r){
+      return "<tr><td>Year " + r.y + "</td><td class='n'>" + aed(r.noi) + "</td><td class='n'>" + aed(r.debt) +
+        "</td><td class='n " + (r.cf < 0 ? "bad" : "") + "'>" + aed(r.cf) + "</td><td class='n'>" + aed(r.cum) +
+        "</td><td class='n'>" + aed(r.value) + "</td></tr>";
+    }).join("");
+
+    syncURL(d);
+  }
+
+  function row(k, v, sub, total){
+    return "<tr" + (total ? " class='total'" : "") + "><td>" + k + (sub ? "<span class='sub'>" + sub + "</span>" : "") + "</td><td>" + v + "</td></tr>";
+  }
+
+  function drawChart(rows){
+    var box = $("chartBox");
+    var W = Math.max(300, Math.round(box.getBoundingClientRect().width || 760));
+    var narrow = W < 520;
+    var H = narrow ? 292 : 348, padL = narrow ? 48 : 62, padR = narrow ? 10 : 16;
+    var top = { y0: narrow ? 28 : 34, y1: narrow ? 138 : 168 }, bot = { y0: narrow ? 178 : 214, y1: narrow ? 258 : 310 };
+    var n = rows.length;
+    var cfs = rows.map(function(r){ return r.cf; });
+    var cums = rows.map(function(r){ return r.cum; });
+    var cumMax = Math.max.apply(null, [0].concat(cums)), cumMin = Math.min.apply(null, [0].concat(cums));
+    var cfMax = Math.max.apply(null, [0].concat(cfs)), cfMin = Math.min.apply(null, [0].concat(cfs));
+    if (cumMax === cumMin) { cumMax += 1000; cumMin -= 1000; }
+    if (cfMax === 0 && cfMin === 0) { cfMax = 1000; }
+    var xOf = function(i){ return padL + (i + 0.5) * (W - padL - padR) / n; };
+    var yT = function(v){ return top.y1 - (v - cumMin) / (cumMax - cumMin) * (top.y1 - top.y0); };
+    var yB = function(v){ return bot.y1 - (v - cfMin) / (cfMax - cfMin) * (bot.y1 - bot.y0); };
+    var s = [];
+    s.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cumulative net cash flow line over ten years, and annual cash flow bars after mortgage payments">');
+    s.push('<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c26b" stop-opacity=".28"/><stop offset="1" stop-color="#f5c26b" stop-opacity="0"/></linearGradient></defs>');
+
+    /* ---- top pane: cumulative ---- */
+    s.push('<text x="' + padL + '" y="18" fill="#71879a" font-size="10.5" font-weight="700" letter-spacing="1.2" font-family="ui-monospace,monospace">CUMULATIVE NET CASH FLOW</text>');
+    [cumMax, (cumMax + cumMin) / 2, cumMin].forEach(function(val, idx){
+      var y = yT(val);
+      s.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#1c2a36" stroke-width="1"/>');
+      s.push('<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#71879a" font-size="10.5" font-family="ui-monospace,monospace">' + shortAed(val) + '</text>');
+    });
+    var zeroT = yT(0);
+    var area = 'M ' + xOf(0).toFixed(1) + ' ' + zeroT.toFixed(1);
+    rows.forEach(function(r, i){ area += ' L ' + xOf(i).toFixed(1) + ' ' + yT(r.cum).toFixed(1); });
+    area += ' L ' + xOf(n - 1).toFixed(1) + ' ' + zeroT.toFixed(1) + ' Z';
+    s.push('<path d="' + area + '" fill="url(#cg)"/>');
+    s.push('<line x1="' + padL + '" y1="' + zeroT.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + zeroT.toFixed(1) + '" stroke="#33475a" stroke-width="1"/>');
+    var pts = rows.map(function(r, i){ return xOf(i).toFixed(1) + ',' + yT(r.cum).toFixed(1); }).join(' ');
+    s.push('<polyline points="' + pts + '" fill="none" stroke="#f5c26b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>');
+    rows.forEach(function(r, i){
+      s.push('<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yT(r.cum).toFixed(1) + '" r="3" fill="#080d12" stroke="#f5c26b" stroke-width="1.8"><title>Year ' + r.y + ' cumulative: ' + aed(r.cum) + '</title></circle>');
+    });
+    s.push('<text x="' + (xOf(n - 1) - 4).toFixed(1) + '" y="' + (yT(rows[n - 1].cum) - 10).toFixed(1) + '" text-anchor="end" fill="#f5c26b" font-size="11.5" font-family="ui-monospace,monospace"></text>');
+
+    /* ---- bottom pane: annual bars ---- */
+    s.push('<text x="' + padL + '" y="' + (bot.y0 - 10) + '" fill="#71879a" font-size="10.5" font-weight="700" letter-spacing="1.2" font-family="ui-monospace,monospace">ANNUAL CASH FLOW AFTER MORTGAGE</text>');
+    [cfMax, 0, cfMin].forEach(function(val){
+      var y = yB(val);
+      s.push('<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#71879a" font-size="10.5" font-family="ui-monospace,monospace">' + shortAed(val) + '</text>');
+    });
+    var zeroB = yB(0);
+    s.push('<line x1="' + padL + '" y1="' + zeroB.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + zeroB.toFixed(1) + '" stroke="#33475a" stroke-width="1"/>');
+    var bw = Math.min(26, (W - padL - padR) / n * 0.5);
+    rows.forEach(function(r, i){
+      var x = xOf(i) - bw / 2;
+      var yTop = yB(Math.max(0, r.cf));
+      var hBar = Math.max(1.5, Math.abs(yB(r.cf) - zeroB));
+      var col = r.cf >= 0 ? "#2dd4bf" : "#f87171";
+      s.push('<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hBar.toFixed(1) + '" rx="2" fill="' + col + '" opacity="0.5"><title>Year ' + r.y + ': ' + aed(r.cf) + '</title></rect>');
+      s.push('<text x="' + xOf(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#71879a" font-size="10.5" font-family="ui-monospace,monospace">' + r.y + '</text>');
+    });
+    s.push('</svg>');
+    $("chartBox").innerHTML = s.join("");
+  }
+
+  function syncURL(d){
+    if (!window.history || !history.replaceState) return;
+    var q = new URLSearchParams();
+    q.set("e", d.E === "dubai" ? "dxb" : "auh");
+    q.set("p", Math.round(d.P)); q.set("s", Math.round(d.S)); q.set("r", Math.round(d.R));
+    q.set("c", d.c); q.set("v", d.vac); q.set("m", d.m * 100); q.set("k", d.k * 100);
+    q.set("fs", d.feeShare * 100); q.set("a", d.agencyPct * 100); q.set("own", d.own * 100);
+    q.set("ltv", d.ltv * 100); q.set("i", d.rate); q.set("n", d.term); q.set("arr", d.arrPct * 100); q.set("vf", d.valFee);
+    q.set("rg", num("rentg")); q.set("pg", num("priceg")); q.set("oc", d.other);
+    if (d.loan > 0) q.set("mort", "1");
+    try { history.replaceState(null, "", location.pathname + "?" + q.toString()); } catch(e){}
+  }
+
+  function loadURL(){
+    var q = new URLSearchParams(location.search);
+    if (!q.toString()) return;
+    if (q.get("e") === "auh") setEmirate("abudhabi");
+    var map = { p:"price", s:"size", r:"rent", c:"sc", v:"vac", m:"mgmt", k:"maint", fs:"feeShare", a:"agency", own:"own", ltv:"ltv", i:"rate", n:"term", arr:"arr", vf:"valfee", rg:"rentg", pg:"priceg", oc:"other" };
+    Object.keys(map).forEach(function(key){
+      if (q.has(key)) setVal(map[key], q.get(key));
+    });
+    if (q.get("mort") === "1") { state.mortgage = true; $("mortTog").setAttribute("aria-checked","true"); $("mortFields").classList.add("on"); }
+  }
+
+  function setEmirate(e){
+    state.emirate = e;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-emirate]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-emirate") === e));
+    });
+    // sensible service-charge default when the user has not touched it
+    if (!setEmirate.touched) setVal("sc", e === "dubai" ? 16 : 14);
+  }
+
+  var PRESETS = {
+    marina:   { e:"dubai", p:1150000, s:750,  r:92000,  c:16.3 },
+    jvc:      { e:"dubai", p:650000,  s:430,  r:42000,  c:17.1 },
+    yas:      { e:"abudhabi", p:1050000, s:850, r:74000, c:18 },
+    saadiyat: { e:"abudhabi", p:2400000, s:1300, r:145000, c:25 }
+  };
+
+  function bind(){
+    window.addEventListener("resize", function(){ if (lastRows.length) drawChart(lastRows); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-emirate]"), function(b){
+      b.addEventListener("click", function(){ setEmirate(b.getAttribute("data-emirate")); render(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ltv]"), function(b){
+      b.addEventListener("click", function(){
+        setVal("ltv", b.getAttribute("data-ltv"));
+        Array.prototype.forEach.call(document.querySelectorAll("[data-ltv]"), function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
+      b.addEventListener("click", function(){
+        var p = PRESETS[b.getAttribute("data-preset")];
+        setEmirate(p.e); setEmirate.touched = true;
+        setVal("price", p.p); setVal("size", p.s); setVal("rent", p.r); setVal("sc", p.c);
+        setVal("vac", 21); setVal("mgmt", 5); setVal("maint", 3); setVal("other", 0);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+        render();
+      });
+    });
+    $("sc").addEventListener("input", function(){ setEmirate.touched = true; });
+    $("mortTog").addEventListener("click", function(){
+      state.mortgage = !state.mortgage;
+      $("mortTog").setAttribute("aria-checked", String(state.mortgage));
+      $("mortFields").classList.toggle("on", state.mortgage);
+      render();
+    });
+    var ids = ["price","size","rent","sc","vac","mgmt","maint","other","ltv","rate","term","arr","valfee","feeShare","agency","own","rentg","priceg"];
+    ids.forEach(function(id){
+      var el = $(id); if (!el) return;
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+  }
+
+  /* share */
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+  function share(){
+    var d = compute();
+    var text = "AED " + fmt(d.P) + " in " + (d.E === "dubai" ? "Dubai" : "Abu Dhabi") +
+      ": " + d.netYield.toFixed(2) + "% net yield, " + aed(d.cashFlow / 12) + "/month cash flow" +
+      (d.gvOk ? ", golden-visa value test met." : ", below the AED 2m golden visa threshold.");
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: "UAE property net ROI", text: text, url: url }).catch(function(){});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + " " + url).then(function(){ toast("Link copied"); }).catch(function(){ toast("Copy the address bar"); });
+    } else {
+      toast("Copy the address bar");
+    }
+  }
+  function copyLink(){
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href).then(function(){ toast("Link copied"); }).catch(function(){ toast("Copy the address bar"); });
+    } else { toast("Copy the address bar"); }
+  }
+
+  /* lead form */
+  function lead(){
+    var form = $("leadForm"); if (!form) return;
+    var ENDPOINT = "https://flowform.to/e/WwWLJA27862rVqa2";
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var msg = $("leadMsg"), btn = $("leadBtn");
+      var email = ($("ldEmail").value || "").trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        msg.className = "form-msg err"; msg.textContent = "That email does not look right."; $("ldEmail").focus(); return;
+      }
+      var data = {};
+      new FormData(form).forEach(function(v, k){ data[k] = v; });
+      data.email = email;
+      data._subject = "[ROI calculator] shortlist · " + email;
+      data.source = "roi-shortlist";
+      data.calc = location.href;
+      btn.disabled = true; btn.textContent = "Sending…";
+      msg.className = "form-msg"; msg.textContent = "";
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+        .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); msg.className = "form-msg ok"; msg.textContent = "Got it. A shortlist reply is on its way — check your inbox."; form.reset(); })
+        .catch(function(){ msg.className = "form-msg err"; msg.textContent = "Could not send that. Try again in a moment."; })
+        .finally(function(){ btn.disabled = false; btn.textContent = "Send me the shortlist"; });
+    });
+  }
+
+  function pack(){
+    var btn = $("buyBtn"); if (!btn) return;
+    btn.addEventListener("click", function(){ $("buyNotice").classList.add("on"); });
+  }
+
+  function init(){
+    if ($("year")) $("year").textContent = new Date().getFullYear();
+    bind();
+    loadURL();
+    lead();
+    pack();
+    $("shareBtn").addEventListener("click", share);
+    $("copyBtn").addEventListener("click", copyLink);
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>

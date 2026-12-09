@@ -52,6 +52,24 @@ figures match the calculators.
   Until then it explains that checkout is not open yet.
 - Ad slot: the `.ad-slot` block near the CTA is an empty placeholder for the AdSense unit.
 
+## Property ROI & golden visa calculator (`/roi/`)
+
+<https://uae-desk.github.io/uae-guide/roi/> — an English calculator for global buyers
+taking a Dubai or Abu Dhabi unit from gross yield to what the owner actually keeps.
+
+- Inputs: emirate, price, size, rent, service charge, vacancy, management, maintenance,
+  cash vs mortgage (LTV, rate, term), ownership share, rent and price growth.
+- Outputs: gross vs net yield, itemised DLD (4%) or DARI (2%) purchase costs, monthly
+  cash flow and cash-on-cash return, DSCR, the AED 2,000,000 golden visa value and
+  paid-equity test, and a 10-year cumulative chart. Every input is carried in the URL so
+  a shared link reproduces the same numbers.
+- Fees: DLD property sale registration schedule, DARI/TAMM Abu Dhabi fees, ICP/DLD/ADDED
+  golden visa terms, DLD 2026 service-charge index; sources are listed on the page.
+- Files: `roi/index.html`, `roi/og.png`, `roi/assets/inter.woff2`.
+- Lead capture posts to the same FlowForm alias as the rest of the site; no personal email
+  appears in the source. The `$19` pack button (`#buyBtn`) is a placeholder until a Polar
+  checkout URL exists. Ad slots are `data-ad-slot="roi-top"` and `"roi-bottom"`.
+
 ## 수정할 때
 
 `main` 브랜치가 원본입니다. **사이트는 `gh-pages` 브랜치에서 서빙되므로, 내용을 고친 뒤에는
