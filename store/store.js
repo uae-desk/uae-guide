@@ -9,6 +9,8 @@
  *   obsidian https://buy.polar.sh/polar_cl_...   (Obsidian AI & Productivity Vault, $15)
  *   aicost   https://buy.polar.sh/polar_cl_...   (AI API Cost-Cutting Playbook, $9)
  *   geo      https://buy.polar.sh/polar_cl_...   (GEO & llms.txt Setup Pack, $29)
+ *   roi      https://buy.polar.sh/polar_cl_...   (UAE Property Due-Diligence Pack, $19)
+ *   einvoice https://buy.polar.sh/polar_cl_...   (UAE PINT-AE e-Invoicing Compliance Pack, $49)
  *
  * Nothing else needs editing: buttons, labels and the top notice switch over
  * automatically when a URL is present.
@@ -17,7 +19,9 @@ var POLAR_CHECKOUT_URLS = {
   toolkit:  "",
   obsidian: "",
   aicost:   "",
-  geo:      ""
+  geo:      "",
+  roi:      "",
+  einvoice: ""
 };
 
 (function () {
@@ -28,7 +32,9 @@ var POLAR_CHECKOUT_URLS = {
     toolkit:  "UAE Expat Master Toolkit ($19)",
     obsidian: "Obsidian AI & Productivity Vault ($15)",
     aicost:   "AI API Cost-Cutting Playbook ($9)",
-    geo:      "GEO & llms.txt Pack ($29)"
+    geo:      "GEO & llms.txt Pack ($29)",
+    roi:      "UAE Property Due-Diligence Pack ($19)",
+    einvoice: "UAE PINT-AE e-Invoicing Compliance Pack ($49)"
   };
 
   function ready(fn) {
@@ -117,7 +123,9 @@ var POLAR_CHECKOUT_URLS = {
         toolkit: "UAE Expat Master Toolkit",
         obsidian: "Obsidian AI & Productivity Vault",
         aicost: "AI API Cost-Cutting Playbook",
-        geo: "GEO & llms.txt Pack"
+        geo: "GEO & llms.txt Pack",
+        roi: "UAE Property Due-Diligence Pack",
+        einvoice: "UAE PINT-AE e-Invoicing Compliance Pack"
       }[key] || "product";
     }
 
