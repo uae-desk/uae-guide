@@ -210,16 +210,18 @@
 
     /* ---- name ---- */
     var nameSize = fitFont(ctx, r.name, 880, 104, "500", "'Cormorant Garamond', serif");
+    /* long names shrink; lift them a little so descenders clear the archetype line */
+    var nameY = 866 - Math.max(0, 104 - nameSize) * 0.30;
     ctx.fillStyle = "#fbf4e7";
     ctx.font = "500 " + nameSize + "px 'Cormorant Garamond', serif";
-    ctx.fillText(r.name, 540, 868);
+    ctx.fillText(r.name, 540, nameY);
 
     /* ---- archetype ---- */
     ctx.fillStyle = hexA(aura.hex2, 0.95);
     var arcSize = fitFont(ctx, r.archetype.toUpperCase(), 860, 29, "600", "'InterVar', sans-serif");
     ctx.font = "600 " + arcSize + "px 'InterVar', sans-serif";
     if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
-    ctx.fillText(r.archetype.toUpperCase(), 542, 916);
+    ctx.fillText(r.archetype.toUpperCase(), 542, 922);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
     /* ---- divider ---- */
