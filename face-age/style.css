@@ -130,6 +130,8 @@ canvas{display:block}
 
 /* ── stage: loading ── */
 .stage{padding:10px 0 0}
+#stageLoad,#stageResult{scroll-margin-top:76px}
+#prices,#routine,#how{scroll-margin-top:76px}
 .load-card{max-width:420px;margin:40px auto;background:var(--paper);border:1px solid var(--line);
   border-radius:24px;padding:34px 28px;text-align:center;box-shadow:var(--shadow)}
 .load-ring{width:54px;height:54px;margin:0 auto 18px;border-radius:50%;
