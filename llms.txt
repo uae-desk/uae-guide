@@ -22,7 +22,7 @@ All calculators run client-side in plain JavaScript: no account, no upload, no s
 
 - [Dubai salary simulator](https://uae-desk.github.io/uae-guide/sim/): take-home pay in Dubai against six other countries, years to a G-Wagon or a Palm villa, and a Dubai wealth score.
 - [Property net ROI and golden visa calculator](https://uae-desk.github.io/uae-guide/roi/): net rental yield after the DLD 4% / DARI 2% transfer fee, agency, service charges, vacancy and mortgage, plus the AED 2,000,000 golden visa threshold.
-- [UAE Tools Desk (calculator index)](https://uae-desk.github.io/uae-guide/tools/): eleven English calculators for life in the UAE.
+- [UAE Tools Desk (calculator index)](https://uae-desk.github.io/uae-guide/tools/): thirteen English calculators for life in the UAE.
 - [End-of-service gratuity calculator](https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html): 21 days a year for the first five years, 30 after, capped at two years' wage (Federal Decree-Law 33/2021, Art. 51).
 - [Golden Visa eligibility and fees](https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html): the AED 30,000 skilled-professional route and the AED 2,000,000 property route, with government fees.
 - [UAE family visa cost and timeline checker](https://uae-desk.github.io/uae-guide/family-visa/): spouse, children, parents and a maid in Dubai (GDRFA) or Abu Dhabi (ICP) — every fee per person, refundable deposits shown apart, salary and housing tests, and the six dated stages from entry permit to residency stamp, including the 60-day deadline after landing.
@@ -34,6 +34,8 @@ All calculators run client-side in plain JavaScript: no account, no upload, no s
 - [Dubai and Abu Dhabi car cost: buy vs rent vs lease](https://uae-desk.github.io/uae-guide/car-cost/): three years of cash purchase, bank loan, long-term rental or lease-to-own, itemised through depreciation, interest, insurance, RTA or TAMM renewal, servicing, fuel and Salik or Darb.
 - [Rent vs buy break-even, Dubai and Abu Dhabi](https://uae-desk.github.io/uae-guide/rent-vs-buy/): the year buying overtakes renting once DLD 4% or DARI 2% transfer fees, mortgage interest, service charges and the return given up on the deposit are counted.
 - [Dubai and Abu Dhabi school fees, five-year TCO and allowance](https://uae-desk.github.io/uae-guide/school-cost/): KHDA and ADEK fee ladders, sibling discounts, bus and joining costs, the five-year total and what an education allowance covers.
+- [Holiday home (Airbnb) vs long-term lease](https://uae-desk.github.io/uae-guide/holiday-home/): the same Dubai or Abu Dhabi flat let nightly against a 12-month lease — DET holiday-home permit, Tourism Dirham, Airbnb's 15.5% host fee, management, furniture and utilities, with the occupancy each option needs to break even.
+- [UAE living cost and savings rate calculator](https://uae-desk.github.io/uae-guide/living-cost/): a household month in Dubai or Abu Dhabi — rent, the 5% housing fee, DEWA or TAQA, cooling, schools, cars, help and remittances — and the share of the salary left as savings.
 - [UAE free zone cost calculator](https://uae-desk.github.io/uae-guide/freezone/): IFZA, Meydan, SHAMS, RAKEZ and DMCC compared on first-year set-up, second-year renewal and three-year total for a chosen visa count, activity and desk — published zone prices, estimates marked as estimates.
 - [World Pay Desk (global calculator index)](https://uae-desk.github.io/uae-guide/global/): pay, long-term money and freelance pricing outside the UAE.
 - [Take-home pay comparison, 7 countries](https://uae-desk.github.io/uae-guide/global/salary-calculator.html): salary and family situation in, 2026 net pay out for seven countries side by side.
@@ -43,14 +45,15 @@ All calculators run client-side in plain JavaScript: no account, no upload, no s
 - [AI API cost calculator](https://uae-desk.github.io/uae-guide/ai-cost/): 23 models across five providers, priced on your monthly input/output tokens and cache hit rate, with switching savings.
 - [AI search visibility (GEO) checker](https://uae-desk.github.io/uae-guide/geo/): scores any page on the twelve signals answer engines read, and generates llms.txt, AI-crawler robots.txt and JSON-LD.
 - [GEO command-line audit script](https://uae-desk.github.io/uae-guide/geo/geo_audit.py): the same twelve checks in Python 3, standard library only, for auditing a list of URLs.
+- [Data infographics gallery](https://uae-desk.github.io/uae-guide/infographics/): eight shareable 1080×1350 cards (five in English, three in Korean) — free zone three-year cost, Dubai against Abu Dhabi for a family, Korea against UAE take-home pay, property ROI and the bank yield trap — each figure rebuilt from the live calculator on the date shown, with assumptions and embed code on the page.
 
 ## Podcast
 
-- [UAE Desk Brief](https://uae-desk.github.io/uae-guide/podcast/): three-minute audio briefings on take-home pay against the US, UK and Germany, the 2026 Golden Visa, PINT-AE e-invoicing and AI API costs. Free to listen; RSS feed at <https://uae-desk.github.io/uae-guide/podcast/feed.xml>.
+- [UAE Desk Brief](https://uae-desk.github.io/uae-guide/podcast/): seven three-minute audio briefings on take-home pay against the US, UK and Germany, the 2026 Golden Visa, PINT-AE e-invoicing, AI API costs, rent versus buy in Dubai and Abu Dhabi, and where bank interest leaks to fees. Free to listen; RSS feed at <https://uae-desk.github.io/uae-guide/podcast/feed.xml>.
 
 ## Paid tools and digital products
 
-- [UAE Desk Store](https://uae-desk.github.io/uae-guide/store/): four one-time digital toolkits — UAE relocation and tax toolkit, Obsidian AI productivity vault, AI API cost playbook, GEO and llms.txt pack.
+- [UAE Desk Store](https://uae-desk.github.io/uae-guide/store/): six one-time digital toolkits — UAE relocation and tax toolkit, Obsidian AI productivity vault, AI API cost playbook, GEO and llms.txt pack, a $19 property due-diligence pack and a $49 PINT-AE e-invoicing pack.
 - [Gulf Deal Sniper](https://uae-desk.github.io/uae-guide/sniper/): live Emirates Auction lots scored on closing time, bidders and money at stake, with landed cost including 5% VAT and the admin fee. USD 19/month.
 - [Embeddable UAE calculator widget](https://uae-desk.github.io/uae-guide/store/embed/): free gratuity and 0% tax calculator for a blog or HR page, one script tag or one iframe.
 
