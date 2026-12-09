@@ -423,7 +423,8 @@
     /* secondary traits colour the reading */
     var secondLine = "";
     if (second) {
-      secondLine = "Under that runs a second current — " + second.label.toLowerCase() + ": " + second.essence + ". " + fmt(second.tell, ctx);
+      var st = fmt(second.tell, ctx);
+      secondLine = "Under that runs a second current — " + second.label.toLowerCase() + ", " + second.essence + ". " + st.charAt(0).toUpperCase() + st.slice(1);
     }
     var thirdLine = "";
     if (third) {
