@@ -117,6 +117,7 @@ fieldset.block legend{font-size:.78rem;font-weight:700;letter-spacing:.08em;text
 .line-fields{display:grid;grid-template-columns:72px 82px 1fr 1.25fr;gap:8px}
 @media (max-width:560px){.line-fields{grid-template-columns:1fr 1fr}}
 .lf{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lf.wide2{grid-column:span 2}
 .lf span{font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .line-card input,.line-card select{padding:7px 8px;font-size:.9rem;border-radius:7px;width:100%}
 .line-card .rm{flex:0 0 auto;background:#fff;border:1px solid var(--line-2);border-radius:7px;width:30px;height:34px;line-height:1;cursor:pointer;color:var(--muted);font-size:1rem;padding:0}
