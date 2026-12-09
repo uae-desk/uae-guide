@@ -792,7 +792,7 @@
       }
     });
 
-    /* toolkit placeholder: one line to switch on when the Polar store clears verification */
+    /* toolkit checkout link (live: Gumroad) */
     $('btnToolkit').addEventListener('click', function () {
       var url = this.getAttribute('data-checkout');
       if (url) { window.open(url, '_blank', 'noopener'); return; }
