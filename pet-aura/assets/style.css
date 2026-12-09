@@ -536,6 +536,10 @@ blockquote::after{content:"”";color:var(--a1);margin-left:2px}
   .month-table th,.week-table th,.score-table th{background:#f2ede4;color:#333}
   .month-table td,.week-table td,.score-table td{border-bottom:1px solid #ddd;color:#222}
   .minibar{background:#e4ded2}
+  .report-section .sub{color:#666!important}
+  .score-table td.num,.score-table td.num b{color:#111!important}
+  .month-table b,.week-table b,.report-section strong{color:#111!important}
+  .report-cover .meta-row{display:none}
   .minibar i{background:#7d6030}
   .muted,.small{color:#666!important}
   .report-foot{display:none!important}
