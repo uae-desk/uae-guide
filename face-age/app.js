@@ -410,7 +410,7 @@ function buildAfterCanvas() {
   const ctx = out.getContext('2d');
 
   // 기본 톤: 맑게
-  ctx.filter = 'brightness(1.042) saturate(1.04) contrast(1.015)';
+  ctx.filter = 'brightness(1.03) saturate(1.04) contrast(1.015)';
   ctx.drawImage(src, 0, 0);
   ctx.filter = 'none';
 
@@ -646,7 +646,9 @@ function applyClip() {
   els.tagLeft.style.opacity = v < 45 ? 1 : 0.3;
   els.tagRight.style.opacity = v > 55 ? 1 : 0.3;
   els.compareRange.value = String(Math.round(v));
-  els.viewChip.textContent = v >= 98 ? '시술 후 (시뮬레이션)' : v <= 2 ? '원본 사진' : '비포 · 애프터';
+  els.viewChip.textContent = v >= 98
+    ? '시술 후 (시뮬레이션) · 탭하면 원본'
+    : v <= 2 ? '원본 사진 · 탭하면 시술 후' : '비포 · 애프터';
   els.viewChip.classList.toggle('show', true);
 }
 
