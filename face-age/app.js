@@ -20,8 +20,8 @@ const CAL = {
   wrGlabella: [4.0, 20],
   dark:       [0.95, 0.72],
   crow:       [6.0, 24],
-  fold:       [6.0, 22],
-  tex:        [8.0, 20],
+  fold:       [5.2, 20],
+  tex:        [6.8, 18.5],
   jawSharp:   [3.0, 14],
   jowl:       [0.90, 1.05]
 };
@@ -410,26 +410,26 @@ function buildAfterCanvas() {
   const ctx = out.getContext('2d');
 
   // 기본 톤: 맑게
-  ctx.filter = 'brightness(1.075) saturate(1.06) contrast(1.01)';
+  ctx.filter = 'brightness(1.042) saturate(1.04) contrast(1.015)';
   ctx.drawImage(src, 0, 0);
   ctx.filter = 'none';
 
   // 1) 피부 전체 부드럽게 (마스크 적용)
   const softBlur = mkCanvas(W, H, true);
   const sb = softBlur.getContext('2d');
-  sb.filter = `blur(${Math.max(2.0, W * 0.0065)}px)`;
+  sb.filter = `blur(${Math.max(1.8, W * 0.0055)}px)`;
   sb.drawImage(out, 0, 0);
   sb.filter = 'none';
   sb.globalCompositeOperation = 'destination-in';
   sb.drawImage(S.mask.canvas, 0, 0);
-  ctx.globalAlpha = 0.62;
+  ctx.globalAlpha = 0.55;
   ctx.drawImage(softBlur, 0, 0);
   ctx.globalAlpha = 1;
 
   // 은은한 광채 (윤기)
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-  ctx.globalAlpha = 0.16;
+  ctx.globalAlpha = 0.07;
   ctx.drawImage(softBlur, 0, 0);
   ctx.restore();
 
@@ -472,20 +472,20 @@ function buildAfterCanvas() {
   };
 
   if (S.toggles.botox) {
-    featherPaint(S.rois.forehead, 0.95);
-    featherPaint(S.rois.glabella, 0.9);
+    featherPaint(S.rois.forehead, 0.9);
+    featherPaint(S.rois.glabella, 0.85);
   }
   if (S.toggles.eye) {
-    featherPaint(S.rois.eyeL, 0.9);
-    featherPaint(S.rois.eyeR, 0.9);
-    featherPaint(S.rois.crowL, 0.85);
-    featherPaint(S.rois.crowR, 0.85);
+    featherPaint(S.rois.eyeL, 0.62);
+    featherPaint(S.rois.eyeR, 0.62);
+    featherPaint(S.rois.crowL, 0.7);
+    featherPaint(S.rois.crowR, 0.7);
   }
   if (S.toggles.lifting) {
-    featherPaint(S.rois.cheekL, 0.85);
-    featherPaint(S.rois.cheekR, 0.85);
-    featherPaint(S.rois.nasoL, 0.8);
-    featherPaint(S.rois.nasoR, 0.8);
+    featherPaint(S.rois.cheekL, 0.7);
+    featherPaint(S.rois.cheekR, 0.7);
+    featherPaint(S.rois.nasoL, 0.72);
+    featherPaint(S.rois.nasoR, 0.72);
   }
 
   // 3) 눈밑 그늘 밝히기
@@ -493,25 +493,17 @@ function buildAfterCanvas() {
     const glow = (r) => {
       if (!r) return;
       const cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2;
-      const rx = (r.x1 - r.x0) * 1.05, ry = (r.y1 - r.y0) * 1.7;
+      const rx = (r.x1 - r.x0) * 0.82, ry = (r.y1 - r.y0) * 1.25;
       ctx.save();
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry));
-      g.addColorStop(0, 'rgba(255,246,240,1)');
-      g.addColorStop(.45, 'rgba(255,242,236,.62)');
+      g.addColorStop(0, 'rgba(255,245,238,.72)');
+      g.addColorStop(.5, 'rgba(255,242,236,.38)');
       g.addColorStop(1, 'rgba(255,240,235,0)');
       ctx.globalCompositeOperation = 'soft-light';
+      ctx.globalAlpha = 0.85;
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fill();
-      // 한 번 더 밝게 (screen)
-      const g2 = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry) * 0.85);
-      g2.addColorStop(0, 'rgba(255,248,243,.34)');
-      g2.addColorStop(1, 'rgba(255,248,243,0)');
-      ctx.globalCompositeOperation = 'screen';
-      ctx.fillStyle = g2;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx * 0.9, ry * 0.9, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     };
@@ -540,9 +532,9 @@ function buildAfterCanvas() {
       const p = i * 4;
       let r = d[p], g = d[p + 1], b = d[p + 2];
       const m2 = (g + b) / 2;
-      if (r > m2) r -= (r - m2) * 0.44 * a;          // 붉은기·홍조 완화
+      if (r > m2) r -= (r - m2) * 0.36 * a;          // 붉은기·홍조 완화
       const l = 0.299 * r + 0.587 * g + 0.114 * b;
-      const lift = 1 + 0.085 * a * (1 - l / 255);     // 중간톤 맑게
+      const lift = 1 + 0.055 * a * (1 - l / 255);     // 중간톤 맑게
       r *= lift; g *= lift; b *= lift;
       if (S.toggles.lifting && inJaw(x, y)) {         // 턱선 윤곽 선명
         const rl = 0.299 * ref[p] + 0.587 * ref[p + 1] + 0.114 * ref[p + 2];
