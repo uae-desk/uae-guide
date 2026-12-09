@@ -199,8 +199,8 @@ function normalizeToFace(canvasA, faceA) {
 const rect = (cx, cy, w, h) => ({ x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 });
 const midRect = (a, b, w, h) => rect((a.x + b.x) / 2, (a.y + b.y) / 2, w, h);
 
-function roisFromLandmarks(lm, k, face) {
-  const P = (i) => ({ x: lm[i].x * k, y: lm[i].y * k });
+function roisFromLandmarks(lm, W, H, face) {
+  const P = (i) => ({ x: lm[i].x * W, y: lm[i].y * H });
   const { w: fw, h: fh } = face;
   const p10 = P(10), p152 = P(152);
   const browY = (P(105).y + P(334).y) / 2;
@@ -686,8 +686,9 @@ function renderRegions(scores) {
 
 function projectedScores() {
   const s = { ...S.scores };
+  const none = !Object.values(S.toggles).some(Boolean);
   Object.entries(TOGGLES).forEach(([key, def]) => {
-    if (!S.toggles[key]) return;
+    if (!none && !S.toggles[key]) return;
     Object.entries(def.gain).forEach(([region, gain]) => {
       s[region] = clamp(s[region] + gain, 15, 98);
     });
@@ -711,16 +712,17 @@ function updateAges() {
     const s2 = { ...S.scores };
     Object.entries(TOGGLES[key].gain).forEach(([r, g]) => { s2[r] = clamp(s2[r] + g, 15, 98); });
     const eff = Math.min(0, ageFrom(overall(s2)) - base);
-    btn.querySelector('.toggle-effect b').textContent = eff + '세';
+    btn.querySelector('.toggle-effect b').textContent = String(eff);
   });
 
   const chips = Object.entries(S.toggles).filter(([, v]) => v).map(([k]) => TOGGLES[k].label);
-  els.careChips.innerHTML = chips.length
-    ? chips.map(c => `<span>${c}</span>`).join('')
-    : '<span class="empty">아직 선택 없음</span>';
-  els.careNote.textContent = chips.length
-    ? '선택한 가정을 모두 적용한 예상치입니다. 실제 결과는 시술·개인차에 따라 달라집니다.'
-    : '아래 토글을 켜면 예상 나이와 비포·애프터가 바로 바뀝니다.';
+  if (chips.length) {
+    els.careChips.innerHTML = chips.map(c => `<span>${c}</span>`).join('');
+    els.careNote.textContent = '선택한 가정을 모두 적용한 예상치입니다. 실제 결과는 시술·개인차에 따라 달라집니다.';
+  } else {
+    els.careChips.innerHTML = '<span class="empty">추천 조합 3가지 기준</span>';
+    els.careNote.textContent = '아래 토글을 켜면 내가 고른 조합만 반영해 다시 계산합니다. 사진을 누르면 시술 후 모습으로 바뀝니다.';
+  }
 
   renderActualAge();
 }
@@ -943,7 +945,7 @@ async function analyze(img, opts = {}) {
   S.src = normed.canvas;
   S.face = normed.face;
   S.mask = buildSkinMask(S.src);
-  S.rois = lm ? roisFromLandmarks(lm, normed.k, S.face) : roisProportional(S.face);
+  S.rois = lm ? roisFromLandmarks(lm, S.src.width, S.src.height, S.face) : roisProportional(S.face);
   clampRois(S.rois, S.src.width, S.src.height);
 
   progress(70, '피부 결·그늘을 재는 중…');
