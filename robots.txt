@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /preview/
 
 Sitemap: https://uae-desk.github.io/uae-guide/sitemap.xml
