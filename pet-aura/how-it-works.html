@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the PawAura Reading Is Made (and What It Isn't) | PawAura</title>
+<meta name="description" content="Exactly how a PawAura reading is assembled from sign, species and traits — the twelve auras, the archetypes, the bond score, the daily luck draw, and the honest limits of the whole thing.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/pet-aura/how-it-works.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PawAura">
+<meta property="og:title" content="How the PawAura reading is made — and what it isn't">
+<meta property="og:description" content="Sign, species, traits, bond, daily luck: the method behind the reading, and its honest limits.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/pet-aura/how-it-works.html">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/pet-aura/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0712">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.2" rx="5.1" ry="4.2"/><ellipse cx="5.6" cy="10.2" rx="2.5" ry="2.9"/><ellipse cx="10" cy="6.6" rx="2.4" ry="2.9"/><ellipse cx="14.6" cy="6.6" rx="2.4" ry="2.9"/><ellipse cx="18.6" cy="10.6" rx="2.4" ry="2.8"/></svg></span>
+      <span class="brand-name">PawAura<small>Pet aura readings</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">☰</button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="index.html#reader">Free reading</a>
+      <a href="aura-colors.html">Aura colours</a>
+      <a href="how-it-works.html">How it works</a>
+      <a class="out" href="../astro/">Your chart ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="kicker">Method</p>
+      <h1>How the reading is made — and what it isn't.</h1>
+      <p class="lead">A short, unsentimental description of the machine behind the aura. It builds trust faster than pretending the machine is magic.</p>
+    </div>
+
+    <div class="prose">
+      <h2>What happens when you press the button</h2>
+      <p>Four inputs go in: name, species, birth date (or a rough age), and up to three traits in the order you picked them. Optionally, your own birthday. Everything downstream is calculated on your device.</p>
+      <ol>
+        <li><strong>The sign.</strong> The birth date is mapped to one of twelve zodiac signs and one of four elements — fire, earth, air, water. If you ticked “I don't know the exact date”, this step is skipped and the aura is read from the dominant trait instead.</li>
+        <li><strong>The aura.</strong> Each sign carries one of twelve colours, each with a meaning, a shadow note and a gradient used across the page and the card. A Pisces pet gets Moonwashed Indigo; a Taurus pet gets Moss Gold.</li>
+        <li><strong>The archetype.</strong> Your first trait, crossed with species, picks the title: the same mischievous trait becomes <em>The Velvet Trickster</em> for a dog, <em>The Silk Burglar</em> for a cat, <em>The Pocket Tornado</em> for a small pet. There are 36 possible titles.</li>
+        <li><strong>The reading.</strong> Sign copy and trait copy are woven into paragraphs. The second and third traits add a "second current" line and a "third thing" line, so two pets with the same sign never read identically.</li>
+        <li><strong>The bond.</strong> With your birthday added, the score is a real element pairing between the two signs (same element, complementary, or friction) nudged by how devoted the primary trait is, then capped between 78 and 99. Without it, the score is a one-way reading of attachment style.</li>
+        <li><strong>Today's luck.</strong> A separate draw, salted with the current date and your pet's name, picks one treat, one hour, one word, one shared activity and one ritual from curated pools. It changes when the day changes.</li>
+      </ol>
+
+      <h2>Why the same pet gets the same reading</h2>
+      <p>The text is deterministic: the same name, species, date and traits always produce the same aura, archetype and paragraphs, on any device, forever. Only the "today" block moves, because it is keyed to the calendar. That is deliberate — a reading that changes every refresh isn't a reading, it's a slot machine.</p>
+
+      <h2>What happens to your data</h2>
+      <p>Nothing leaves the browser. The photo is read with the browser's own file API and drawn to a canvas on your screen; there is no upload endpoint, no analytics on the form, no account and no cookie set by the reading itself. You can load the page, disconnect from the internet, and use it fully. The only record is the one you download.</p>
+
+      <h2>What the reading is not</h2>
+      <ul>
+        <li><strong>Not a diagnosis.</strong> Nothing here detects pain, illness or behavioural problems. A change in your pet's habits is a veterinary question, not a star sign.</li>
+        <li><strong>Not a measurement.</strong> Aura colour is a storytelling frame borrowed from astrology. It is not observed, photographed or sensed by anything.</li>
+        <li><strong>Not a prediction.</strong> "Today's luck" is a prompt for how to spend ten minutes with your animal, not a forecast of events.</li>
+        <li><strong>Not a substitute for a behaviourist.</strong> If a trait is causing real trouble — separation distress, resource guarding, aggression — the useful next step is a qualified professional, not a card.</li>
+      </ul>
+
+      <div class="note-box">The honest summary: this is a well-written piece of entertainment built on a transparent system, with unusually careful photo handling. The card is real, the privacy is real, and the affection it describes is yours — we just put words around it.</div>
+
+      <p><a class="btn btn-primary" href="index.html#reader">Read your pet's aura →</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.2" rx="5.1" ry="4.2"/><ellipse cx="5.6" cy="10.2" rx="2.5" ry="2.9"/><ellipse cx="10" cy="6.6" rx="2.4" ry="2.9"/><ellipse cx="14.6" cy="6.6" rx="2.4" ry="2.9"/><ellipse cx="18.6" cy="10.6" rx="2.4" ry="2.8"/></svg></span><span class="brand-name">PawAura<small>Pet aura readings</small></span></a>
+      <div class="footer-links"><a href="index.html#reader">Free reading</a><a href="aura-colors.html">Aura colours</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </div>
+    <p class="footer-note">Readings are generated in your browser for entertainment and are not veterinary, behavioural or medical advice. Photos are never uploaded. © <span id="year">2026</span> PawAura.</p>
+  </div>
+</footer>
+<script>(function(){var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();var t=document.querySelector('.nav-toggle'),n=document.getElementById('primary-nav');if(t)t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});})();</script>
+</body>
+</html>
