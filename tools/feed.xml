@@ -6,11 +6,12 @@
     <description>Free English calculators for the UAE, each with the law or tariff behind it and the date it was checked: 9% corporate tax and Small Business Relief, overstay and Emirates ID fines, end-of-service gratuity, Golden Visa eligibility and fees, Salik and Darb tolls, and — newest — tax residency, bank yield, three-year car cost, rent vs buy, school fees, family visas, holiday homes and household budgets.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 01:30:46 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 01:33:27 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.github.io/uae-guide/tools/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
 
     <item>
       <title>UAE living cost 2026: Dubai vs Abu Dhabi budget calculator</title>
