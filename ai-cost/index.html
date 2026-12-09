@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI API Cost Calculator — GPT vs Claude vs Gemini vs Grok vs DeepSeek (Dec 2026 Prices)</title>
+<meta name="description" content="Free AI API cost calculator. Enter your monthly input/output tokens and cache hit rate to see the cheapest LLM for your workload, monthly and annual savings vs the model you use today, and a hybrid routing blend. 23 models, 5 providers, official prices verified 9 Dec 2026.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/ai-cost/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI API Cost Calculator & Model Price Matrix">
+<meta property="og:description" content="23 LLM APIs priced side by side. Enter your token volume to see the cheapest model, your monthly and annual savings, and a hybrid routing plan.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/ai-cost/">
+<meta property="og:site_name" content="UAE Desk Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI API Cost Calculator & Model Price Matrix">
+<meta name="twitter:description" content="Compare GPT-6, Claude, Gemini 4, Grok and DeepSeek API prices and calculate your monthly savings in one second.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M16 44 L28 24 L38 38 L48 20' stroke='%236ee7a8' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f14; --bg2:#0f151d; --card:#121a24; --card2:#16202c;
+    --line:#22303f; --line2:#2c3d4f;
+    --tx:#e8eef5; --tx2:#a7b6c7; --tx3:#7c8da0;
+    --acc:#6ee7a8; --acc2:#4ade80; --blue:#7dd3fc; --amber:#fbbf24; --red:#f87171;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 520px at 12% -8%,#12303a 0%,transparent 60%),
+               radial-gradient(900px 460px at 92% 0%,#1a2438 0%,transparent 55%),
+               var(--bg);
+    color:var(--tx); font-family:var(--sans); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .topbar{border-bottom:1px solid var(--line);background:rgba(11,15,20,.72);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.2px;color:var(--tx)}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+  .topbar nav{display:flex;gap:18px;font-size:13.5px;color:var(--tx2)}
+  .topbar nav a{color:var(--tx2)}
+  header.hero{padding:54px 0 10px}
+  .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+  h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;letter-spacing:-1.1px;margin:12px 0 14px}
+  h1 .hl{background:linear-gradient(90deg,var(--acc),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--tx2);max-width:760px;font-size:17px;margin:0 0 20px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .badge{font-size:12px;padding:5px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--tx2);background:var(--card)}
+  .badge b{color:var(--tx);font-family:var(--mono)}
+  .badge.ok{border-color:#2f5f45;color:#b9f3d0;background:#10241a}
+  section{margin:0 0 34px}
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h2{font-size:19px;margin:0 0 4px;letter-spacing:-.3px}
+  .card h3{font-size:15px;margin:0 0 8px}
+  .sub{color:var(--tx3);font-size:13.5px;margin:0 0 16px}
+  .share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+  .share .lbl{font-size:12.5px;color:var(--tx3);margin-right:2px}
+  .sbtn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);color:var(--tx);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)}
+  .sbtn:hover{border-color:var(--acc);color:#d9ffe9}
+  .sbtn svg{width:14px;height:14px;flex:none}
+  .sbtn.primary{background:#10241a;border-color:#2f5f45;color:#c8f7db}
+  @media (max-width:700px){
+    #rankTbl{min-width:0}
+    #rankTbl .c-in, #rankTbl .c-out, #rankTbl .c-yr, #rankTbl .c-tier{display:none}
+    #rankTbl td, #rankTbl th{padding:8px 6px;font-size:12.5px}
+    #rankTbl td.vs{white-space:normal;font-size:11.5px;letter-spacing:-.2px}
+    #rankTbl .pp{display:block;margin-left:0;font-size:11px;color:var(--tx3)}
+    #rankTbl .pp:before{content:none}
+    #rankTbl tr.cur .pp{color:var(--tx2)}
+    #rankTbl .ven{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    #rankTbl .bar{min-width:60px}
+    .share{margin-bottom:14px}
+  }
+  /* ---- calculator ---- */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field label{font-size:12.5px;color:var(--tx2);font-weight:600;display:flex;justify-content:space-between;gap:6px}
+  .field label span{color:var(--tx3);font-weight:500}
+  input[type=number],input[type=search],select{
+    width:100%;background:#0a1620;border:1px solid var(--line2);color:var(--tx);
+    border-radius:10px;padding:11px 12px;font-size:15px;font-family:var(--mono);
+    appearance:none;-webkit-appearance:none;
+  }
+  select{font-family:var(--sans);background-image:linear-gradient(45deg,transparent 50%,var(--tx3) 50%),linear-gradient(135deg,var(--tx3) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+  input:focus,select:focus{outline:2px solid #2f6d55;outline-offset:1px;border-color:var(--acc)}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);color:var(--tx2);cursor:pointer}
+  .chip:hover{border-color:var(--acc);color:var(--tx)}
+  .toggles{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;align-items:center}
+  .switch{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;user-select:none}
+  .switch input{width:16px;height:16px;accent-color:var(--acc)}
+  /* ---- KPI ---- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 22px}
+  .kpi{background:linear-gradient(180deg,#101b25,#0d151d);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;position:relative;overflow:hidden}
+  .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2)}
+  .kpi.acc:before{background:var(--acc)}
+  .kpi.blue:before{background:var(--blue)}
+  .kpi.amber:before{background:var(--amber)}
+  .kpi .k{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-weight:700}
+  .kpi .v{font-family:var(--mono);font-size:26px;letter-spacing:-.6px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi .v.small{font-size:19px}
+  .kpi .m{font-size:12px;color:var(--tx3)}
+  .kpi .m b{color:var(--tx2)}
+  /* ---- table ---- */
+  .tblwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#0c141c}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+  thead th{
+    position:sticky;top:0;background:#0f1a24;color:var(--tx3);font-size:11.5px;font-weight:700;
+    letter-spacing:.07em;text-transform:uppercase;text-align:right;padding:11px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;z-index:2;
+  }
+  thead th.l{text-align:left}
+  tbody td{padding:10px 12px;border-bottom:1px solid #17232f;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--tx)}
+  tbody td.l{text-align:left;font-family:var(--sans);white-space:normal}
+  tbody tr:hover td{background:#101c27}
+  tbody tr.cur td{background:#132430}
+  tbody tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+  tbody tr:last-child td{border-bottom:none}
+  .rk{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:#1b2836;color:var(--tx2);font-size:12px;font-weight:700}
+  .rk.g1{background:#3c3412;color:#fde68a;border:1px solid #6b5a17}
+  .rk.g2{background:#28303a;color:#e2e8f0;border:1px solid #46525f}
+  .rk.g3{background:#332a1e;color:#e7c9a1;border:1px solid #5c4630}
+  .mdl{font-weight:650;letter-spacing:-.1px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ven{color:var(--tx3);font-size:12px;font-weight:500}
+  .tag{font-size:10.5px;padding:1.5px 7px;border-radius:6px;letter-spacing:.04em;font-weight:700;border:1px solid var(--line2);color:var(--tx2);background:#131d27;white-space:nowrap}
+  .tag.fr{color:#d8c4ff;border-color:#4a3a70;background:#1d1630}
+  .tag.mid{color:#a8d8ff;border-color:#2f4f68;background:#12222e}
+  .tag.bud{color:#a9f0c6;border-color:#2c5d45;background:#0f2319}
+  .tag.best{color:#0b0f14;background:var(--acc);border-color:var(--acc)}
+  .tag.you{color:#0b0f14;background:var(--blue);border-color:var(--blue)}
+  .bar{height:6px;border-radius:3px;background:#1c2a38;overflow:hidden;margin-top:6px;min-width:90px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#38bdf8);border-radius:3px}
+  tr.cur .bar i{background:linear-gradient(90deg,var(--blue),#818cf8)}
+  .save{color:var(--acc)}
+  .pp{margin-left:5px;color:inherit;opacity:.85}
+  .pp:before{content:"· "}
+  .cost{color:var(--red)}
+  .zero{color:var(--tx3)}
+  /* ---- hybrid ---- */
+  .hyb{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+  .route{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .splitbar{display:flex;height:12px;border-radius:8px;overflow:hidden;margin:14px 0 8px;border:1px solid var(--line2)}
+  .splitbar i{display:block;height:100%}
+  .splitbar i:first-child{background:linear-gradient(90deg,#22c55e,#4ade80)}
+  .splitbar i:last-child{background:linear-gradient(90deg,#818cf8,#38bdf8)}
+  .splitlbl{display:flex;justify-content:space-between;font-size:12px;color:var(--tx3);font-family:var(--mono)}
+  .out{border-left:1px solid var(--line);padding-left:22px}
+  .out .big{font-family:var(--mono);font-size:32px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .out .cmp{font-size:13px;color:var(--tx2);margin-top:2px}
+  /* ---- simulation ---- */
+  .simrow{display:flex;gap:12px;flex-wrap:wrap}
+  .simbtn{flex:1 1 120px;text-align:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);cursor:pointer;font-size:13px;color:var(--tx2)}
+  .simbtn.on{border-color:var(--acc);background:#0f2419;color:var(--tx)}
+  .simout{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .simcell{background:#0c141c;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .simcell .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3);font-weight:700}
+  .simcell .v{font-family:var(--mono);font-size:21px;margin-top:4px;font-variant-numeric:tabular-nums}
+  .simcell .m{font-size:11.5px;color:var(--tx3)}
+  /* ---- matrix ---- */
+  .filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:stretch}
+  .filter input{flex:1 1 220px}
+  .filter select{flex:0 0 190px;width:auto}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--tx3);margin-top:10px}
+  /* ---- offer / ads ---- */
+  .ad-slot{
+    border:1px dashed var(--line2);border-radius:12px;min-height:96px;display:flex;align-items:center;justify-content:center;
+    color:#5b6b7d;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:#0a1118;margin:0 0 26px;
+  }
+  .offer{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;
+    background:linear-gradient(135deg,#10261d 0%,#0f1b2a 60%,#131a2e 100%);border:1px solid #2b5b45;border-radius:16px;padding:26px}
+  .offer h2{margin:0 0 6px;font-size:22px;letter-spacing:-.5px}
+  .offer p{color:#bfd8cc;margin:0 0 12px;font-size:14.5px}
+  .offer ul{margin:0 0 4px;padding-left:18px;color:#a8c3b6;font-size:13.5px}
+  .offer li{margin:3px 0}
+  .buybox{text-align:center;border-left:1px solid #2b5b45;padding-left:24px}
+  .price{font-family:var(--mono);font-size:44px;letter-spacing:-2px;line-height:1}
+  .price small{font-size:15px;color:var(--tx3);letter-spacing:0}
+  .btn{
+    display:inline-block;width:100%;margin-top:12px;padding:13px 18px;border-radius:11px;border:1px solid #3ecf8e;
+    background:linear-gradient(180deg,#4ade80,#22c55e);color:#08130d;font-weight:800;font-size:15px;cursor:pointer;
+    font-family:var(--sans);text-align:center;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn.ghost{background:transparent;color:var(--tx);border-color:var(--line2);font-weight:600}
+  .fineprint{font-size:11.5px;color:#7f9a8d;margin-top:9px;line-height:1.5}
+  .notice{margin-top:10px;font-size:12.5px;color:#fde68a;background:#241f0d;border:1px solid #56471a;border-radius:9px;padding:9px 11px;display:none}
+  .notice.on{display:block}
+  /* ---- prose ---- */
+  .prose{max-width:none}
+  .prose h2{font-size:21px;margin:0 0 10px;letter-spacing:-.4px}
+  .prose h3{font-size:15.5px;margin:20px 0 6px}
+  .prose p,.prose li{color:var(--tx2);font-size:14.5px}
+  .prose ul{padding-left:20px}
+  .prose code{font-family:var(--mono);background:#0a1620;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px;color:var(--acc)}
+  .srcs{list-style:none;padding:0;margin:0}
+  .srcs li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #17232f;font-size:13.5px;flex-wrap:wrap}
+  .srcs li:last-child{border-bottom:none}
+  .srcs .p{font-weight:650;color:var(--tx);min-width:110px}
+  .srcs .d{font-family:var(--mono);color:var(--tx3);font-size:12.5px}
+  details{border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:9px;background:#0d151d}
+  details summary{cursor:pointer;font-weight:650;font-size:14.5px;color:var(--tx)}
+  details p{margin:9px 0 0;color:var(--tx2);font-size:14px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 44px;color:var(--tx3);font-size:12.5px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(120%);bottom:26px;background:#0f2419;border:1px solid #3ecf8e;color:#d1fae5;padding:11px 18px;border-radius:11px;font-size:13.5px;transition:transform .28s ease;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+  .hint{font-size:12px;color:var(--tx3);margin-top:10px}
+  .nowrap{white-space:nowrap}
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .grid.grid3{grid-template-columns:1fr 1fr}
+    .grid.grid3 .field:first-child{grid-column:1 / -1}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .hyb{grid-template-columns:1fr}
+    .out{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:18px}
+    .offer{grid-template-columns:1fr}
+    .buybox{border-left:none;border-top:1px solid #2b5b45;padding-left:0;padding-top:18px}
+    .simout{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    body{font-size:15px}
+    .wrap{padding:0 14px}
+    header.hero{padding:34px 0 6px}
+    .card{padding:16px;border-radius:14px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .grid.grid3{grid-template-columns:1fr}
+    .grid.grid3 .field:first-child{grid-column:auto}
+    .kpi .v{font-size:21px}
+    .kpi .v.small{font-size:16px}
+    .topbar nav{display:none}
+    .route{grid-template-columns:1fr}
+    .simbtn{flex-basis:46%}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> AI API Cost Calculator</div>
+    <nav>
+      <a href="#calc">Calculator</a>
+      <a href="#routing">Routing</a>
+      <a href="#matrix">Price matrix</a>
+      <a href="#playbook">Playbook</a>
+      <a href="../tools/">More tools</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Pricing intelligence · verified 9 December 2026</div>
+    <h1>What does your LLM bill <span class="hl">actually</span> cost?</h1>
+    <p class="lede">Enter your monthly tokens once. This calculator prices every major API on your workload, ranks the cheapest options, and shows the monthly and annual saving from switching — including the prompt-cache discount and a hybrid routing mix of a cheap model with a flagship.</p>
+    <div class="badges">
+      <span class="badge"><b>23</b> models</span>
+      <span class="badge"><b>5</b> providers</span>
+      <span class="badge"><b>1M</b>-token standard unit pricing</span>
+      <span class="badge ok">Official price sheets · 9 Dec 2026</span>
+      <span class="badge">No sign-up · runs in your browser</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calc">
+    <div class="card">
+      <h2>1 · Your workload</h2>
+      <p class="sub">All token figures are in millions (M) per month. Cache hit rate is the share of input tokens that repeat a cached prefix, such as a system prompt or retrieved context.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="inM">Input tokens <span>M / month</span></label>
+          <input id="inM" type="number" min="0" step="1" value="50" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="outM">Output tokens <span>M / month</span></label>
+          <input id="outM" type="number" min="0" step="1" value="10" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="cache">Cache hit rate <span>% of input</span></label>
+          <input id="cache" type="number" min="0" max="100" step="5" value="30" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="req">Requests <span>per month</span></label>
+          <input id="req" type="number" min="1" step="10000" value="1000000" inputmode="numeric">
+        </div>
+      </div>
+      <div class="grid grid3" style="grid-template-columns:2fr 1fr 1fr;margin-top:14px">
+        <div class="field">
+          <label for="cur">Model you use today</label>
+          <select id="cur"></select>
+        </div>
+        <div class="field">
+          <label for="curIn">…or custom input $/M <span>optional</span></label>
+          <input id="curIn" type="number" min="0" step="0.01" placeholder="e.g. 3.00" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="curOut">Custom output $/M <span>optional</span></label>
+          <input id="curOut" type="number" min="0" step="0.01" placeholder="e.g. 15.00" inputmode="decimal">
+        </div>
+      </div>
+      <div class="presets">
+        <button class="chip" type="button" data-preset="20,8,40,300000">Chatbot · 20M / 8M</button>
+        <button class="chip" type="button" data-preset="150,25,60,600000">RAG assistant · 150M / 25M</button>
+        <button class="chip" type="button" data-preset="500,50,10,120000">Batch summariser · 500M / 50M</button>
+        <button class="chip" type="button" data-preset="1000,120,70,2000000">Agent/voice at scale · 1B / 120M</button>
+      </div>
+      <div class="toggles">
+        <label class="switch" for="offpeak"><input type="checkbox" id="offpeak" aria-label="Apply DeepSeek off-peak pricing, minus 50 percent"> Apply DeepSeek off-peak pricing (−50%, weekends included)</label>
+      </div>
+      <p class="hint" id="inputHint">Prices are official list rates, standard tier, pay-as-you-go, USD per 1M tokens. Batch (−50%) and long-context premiums are not applied.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="results">
+    <div class="kpis">
+      <div class="kpi blue">
+        <div class="k">Your bill today</div>
+        <div class="v" id="kCur">$0</div>
+        <div class="m" id="kCurM">—</div>
+      </div>
+      <div class="kpi acc">
+        <div class="k">Cheapest model</div>
+        <div class="v small" id="kCheapModel">—</div>
+        <div class="m" id="kCheapCost">—</div>
+      </div>
+      <div class="kpi amber">
+        <div class="k">Monthly saving</div>
+        <div class="v" id="kSaveMo">$0</div>
+        <div class="m" id="kSavePct">—</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Annual saving</div>
+        <div class="v" id="kSaveYr">$0</div>
+        <div class="m" id="kPerReq">—</div>
+      </div>
+    </div>
+
+    <div class="share">
+      <span class="lbl">Keep or send this estimate:</span>
+      <button class="sbtn primary" type="button" id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg>Copy share link</button>
+      <button class="sbtn" type="button" id="copySum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy summary</button>
+      <a class="sbtn" id="shareX" href="https://x.com/intent/post" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.6L21.8 21h-5.9l-4.6-6-5.3 6H3l7-8.1L2.6 3h6l4.1 5.5L17.5 3Zm-1.1 16h1.7L7.6 4.7H5.8L16.4 19Z"/></svg>Post</a>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:20px 22px 6px">
+        <h2 style="font-size:18px">2 · Every model, ranked by your monthly cost</h2>
+        <p class="sub">Δ columns compare each model with the one you use today. Bars are scaled to √cost so the cheapest rows stay readable.</p>
+      </div>
+      <div class="tblwrap" style="border:none;border-radius:0">
+        <table id="rankTbl">
+          <thead>
+            <tr>
+              <th class="l">#</th>
+              <th class="l">Model</th>
+              <th class="c-tier">Tier</th>
+              <th class="c-in">In $/M</th>
+              <th class="c-out">Out $/M</th>
+              <th>Monthly</th>
+              <th>vs today</th>
+              <th class="c-yr">Per year</th>
+            </tr>
+          </thead>
+          <tbody id="rankBody"></tbody>
+        </table>
+      </div>
+      <div style="padding:14px 22px 18px;border-top:1px solid var(--line)" class="legend">
+        <span><span class="tag fr">frontier</span> top-tier reasoning</span>
+        <span><span class="tag mid">mid</span> balanced</span>
+        <span><span class="tag bud">budget</span> high-volume</span>
+        <span style="color:var(--tx3)">Green = cheaper than your current model.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="ai-cost-top" aria-hidden="true">Advertisement</div>
+
+  <!-- ============ ROUTING ============ -->
+  <section id="routing">
+    <div class="card">
+      <h2>3 · Hybrid routing: the 80/20 that usually wins</h2>
+      <p class="sub">Route routine calls to a cheap model and send only hard cases to a flagship. Pick two models and the split.</p>
+      <div class="hyb">
+        <div>
+          <div class="route">
+            <div class="field">
+              <label for="cheapSel">Cheap model <span id="shareLbl">80% of calls</span></label>
+              <select id="cheapSel"></select>
+            </div>
+            <div class="field">
+              <label for="flagSel">Flagship model</label>
+              <select id="flagSel"></select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <label for="share" style="font-size:12.5px;color:var(--tx2);font-weight:600;display:block;margin-bottom:6px">Share of tokens going to the cheap model: <b id="shareVal" style="font-family:var(--mono);color:var(--acc)">80%</b></label>
+            <input type="range" id="share" min="0" max="100" step="5" value="80" style="width:100%;accent-color:var(--acc)">
+          </div>
+          <div class="splitbar"><i id="sbCheap" style="width:80%"></i><i id="sbFlag" style="width:20%"></i></div>
+          <div class="splitlbl"><span id="lblCheap">cheap</span><span id="lblFlag">flagship</span></div>
+          <p class="hint" id="hybHint"></p>
+        </div>
+        <div class="out">
+          <div class="m" style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-weight:700">Blended monthly cost</div>
+          <div class="big" id="hybCost">$0</div>
+          <div class="cmp" id="hybCmp">—</div>
+          <div class="cmp" id="hybYear" style="margin-top:8px">—</div>
+          <button class="btn ghost" type="button" id="applyHybrid" style="margin-top:14px">Use this blend as my baseline</button>
+          <div class="fineprint">Blending assumes the same token split for input and output and the same cache hit rate on both legs.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIMULATION ============ -->
+  <section id="sim">
+    <div class="card">
+      <h2>4 · Cost simulation</h2>
+      <p class="sub">The same workload projected over a day, a week, a month and a year.</p>
+      <div class="simrow" id="simBtns">
+        <button class="simbtn on" data-period="day" type="button">1 day</button>
+        <button class="simbtn" data-period="week" type="button">7 days</button>
+        <button class="simbtn" data-period="month" type="button">30 days</button>
+        <button class="simbtn" data-period="year" type="button">1 year</button>
+      </div>
+      <div class="simout">
+        <div class="simcell"><div class="k">Today</div><div class="v" id="sCur">$0</div><div class="m" id="sCurM">—</div></div>
+        <div class="simcell"><div class="k">Cheapest</div><div class="v" id="sCheap">$0</div><div class="m" id="sCheapM">—</div></div>
+        <div class="simcell"><div class="k">Hybrid blend</div><div class="v" id="sHyb">$0</div><div class="m" id="sHybM">—</div></div>
+        <div class="simcell"><div class="k">Saving with hybrid</div><div class="v" id="sSave" style="color:var(--acc)">$0</div><div class="m" id="sSaveM">—</div></div>
+      </div>
+      <p class="hint" id="simHint">A month is 30 days and a year is 365 days for projection; your invoice will follow actual token usage.</p>
+    </div>
+  </section>
+
+  <!-- ============ MATRIX ============ -->
+  <section id="matrix">
+    <div class="card">
+      <h2>5 · Full price matrix</h2>
+      <p class="sub">Official list prices per 1M tokens (USD), standard tier, collected 9 December 2026. Cached input is the discounted rate for a cache hit. On a phone, swipe the table sideways.</p>
+      <div class="filter">
+        <input id="q" type="search" placeholder="Filter by model, provider or tier…" aria-label="Filter the price matrix">
+        <select id="venFilter" aria-label="Filter by provider">
+          <option value="">All providers</option>
+        </select>
+      </div>
+      <div class="tblwrap">
+        <table id="matrixTbl">
+          <thead>
+            <tr>
+              <th class="l">Model</th>
+              <th class="l">Provider</th>
+              <th>Tier</th>
+              <th>Input</th>
+              <th>Cached in</th>
+              <th>Output</th>
+              <th>Your monthly</th>
+              <th class="l">Source</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+      <p class="hint">Some rows carry a condition: Claude Haiku 5.5 is priced for prompts up to 100k tokens ($0.50 / $2.50 above), Gemini 3.8 Flash is on introductory pricing until 31 Dec 2026 ($1.50 / $7.50 from 1 Jan 2027), Grok 4.7 doubles above a 200k-token prompt, and DeepSeek prices are peak rates (off-peak is half).</p>
+    </div>
+  </section>
+
+  <!-- ============ PLAYBOOK ============ -->
+  <section id="playbook">
+    <div class="offer">
+      <div>
+        <div class="kicker">For teams spending $500+/month</div>
+        <h2>The $9 AI API Cost-Cutting Playbook</h2>
+        <p>The exact moves that cut a typical bill 60–85% without a quality drop — written as checklists you can apply the same afternoon.</p>
+        <ul>
+          <li>Prompt-caching templates (system prompt, RAG context, tool schemas) with the layout rules that make hits land</li>
+          <li>Model-routing policy: which tasks deserve a flagship and which 80% should never see one</li>
+          <li>Token-diet checklist: 17 places output tokens leak and the system-prompt edits that stop it</li>
+          <li>Batch and off-peak scheduling plan, plus a negotiation script for committed-volume pricing</li>
+          <li>Before/after cost model (spreadsheet) with three worked examples from this calculator</li>
+        </ul>
+      </div>
+      <div class="buybox">
+        <div class="price">$9 <small>one-time</small></div>
+        <div class="fineprint" style="margin-top:6px">Instant download · PDF + templates</div>
+        <button class="btn" type="button" id="buyBtn">Get the Playbook</button>
+        <div class="notice" id="buyNotice">Checkout is being connected. The download link will appear here as soon as it is live.</div>
+        <div class="fineprint">Pays for itself if it removes $1 of monthly spend.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="ai-cost-bottom" aria-hidden="true">Advertisement</div>
+
+  <!-- ============ METHOD ============ -->
+  <section id="method">
+    <div class="card prose">
+      <h2>How the numbers are calculated</h2>
+      <p>For each model, with <code>I</code> = monthly input tokens in millions, <code>O</code> = monthly output tokens in millions, <code>c</code> = cache hit rate as a fraction, and <code>Pi</code>, <code>Pc</code>, <code>Po</code> the input, cached-input and output prices per million tokens:</p>
+      <ul>
+        <li><code>monthly = I × (1 − c) × Pi + I × c × Pc + O × Po</code></li>
+        <li><code>annual = monthly × 12</code>; a day is <code>monthly / 30</code>; a week is <code>monthly × 7 / 30</code></li>
+        <li><code>cost per 1,000 requests = monthly / (requests / 1000)</code></li>
+        <li>Hybrid blend = <code>share × cheap monthly + (1 − share) × flagship monthly</code></li>
+      </ul>
+      <p>What is deliberately <em>not</em> in these numbers: batch discounts (usually −50%), long-context premiums, regional or marketplace mark-ups, grounding and search fees, cache-storage fees, and images or audio tokens. Those vary by account and would make a comparison between providers misleading; the list rate is the one number that is comparable across all five.</p>
+      <h3>Why cached input matters more than the headline price</h3>
+      <p>A model at $2.00 input with a 90% cache discount ($0.20) can beat a model at $1.00 input with no caching as soon as your hit rate passes roughly a third — which is normal for chat with a long system prompt. That is why the calculator asks for a hit rate instead of comparing input prices alone.</p>
+      <h3>Sources, checked 9 December 2026</h3>
+      <ul class="srcs">
+        <li><span class="p">OpenAI</span><a href="https://platform.openai.com/docs/pricing" rel="nofollow noopener" target="_blank">platform.openai.com/docs/pricing</a><span class="d">9 Dec 2026</span></li>
+        <li><span class="p">Anthropic (Claude)</span><a href="https://docs.claude.com/en/docs/about-claude/pricing" rel="nofollow noopener" target="_blank">docs.claude.com/…/about-claude/pricing</a><span class="d">9 Dec 2026</span></li>
+        <li><span class="p">Google (Gemini)</span><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener" target="_blank">ai.google.dev/gemini-api/docs/pricing</a><span class="d">9 Dec 2026</span></li>
+        <li><span class="p">DeepSeek</span><a href="https://api-docs.deepseek.com/quick_start/pricing" rel="nofollow noopener" target="_blank">api-docs.deepseek.com/quick_start/pricing</a><span class="d">9 Dec 2026</span></li>
+        <li><span class="p">xAI (Grok)</span><a href="https://docs.x.ai/docs/models" rel="nofollow noopener" target="_blank">docs.x.ai/docs/models</a><span class="d">9 Dec 2026</span></li>
+      </ul>
+      <p style="font-size:13px;color:var(--tx3);margin-top:12px">Providers change prices without notice, and retired models keep old pages alive. Confirm on the provider's own page before you commit to a migration; this calculator re-checks the sheets and updates the date above when the numbers move.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="card prose">
+      <h2>Questions people ask before switching</h2>
+      <details open><summary>Which LLM API is cheapest right now?</summary><p>On the 9 December 2026 sheets, the cheapest capable text APIs per million tokens are GPT-6 Luna ($0.10 in / $0.50 out), Claude Haiku 5.5 ($0.10 / $0.50) and Gemini 3.5 Flash-Lite ($0.30 / $2.50), with DeepSeek V4.1 Flash at $0.30 / $1.20 in peak hours and half that off-peak. The cheapest overall on a cache-heavy workload depends on the cached rate — enter your hit rate above and read the ranking instead of the headline.</p></details>
+      <details><summary>Is the cheapest model good enough to replace a flagship?</summary><p>For classification, extraction, summarisation, translation and simple tool calls, a budget model with a good prompt usually matches a flagship closely enough that users cannot tell. Code generation, multi-step agent planning and long-document reasoning are where the gap shows. The hybrid routing panel exists because the honest answer is "route, do not replace".</p></details>
+      <details><summary>How much does prompt caching actually save?</summary><p>Providers discount a cache hit to 5–25% of the input price (Anthropic 0.025×–0.1×, OpenAI 0.05×–0.2× depending on model, Gemini implicit caching at 0.05×, DeepSeek 2%). If a third of your input is a cached prefix, that alone is a 10–30% bill reduction on a long-context workload. Set the cache slider to your real hit rate — most teams overestimate it.</p></details>
+      <details><summary>Does the calculator include batch pricing?</summary><p>No. Batch APIs are typically half price but return within hours, so they suit overnight jobs, not live chat. If your workload is batchable, halve the input and output prices of the model you choose; every provider here publishes a batch discount in the same range.</p></details>
+      <details><summary>Why are some popular models missing?</summary><p>Only models whose price we could read on the provider's own official page on 9 December 2026 are included. Where a price was hidden behind a login or a quote, the model is left out rather than guessed — a wrong row is worse than a missing one.</p></details>
+      <details><summary>How often is this updated?</summary><p>The date badge at the top is the last verification date, and each row links to the source page. Prices move every few weeks in this market; if the date is more than a month old, treat the ranking as directionally right and confirm the two or three models you are actually considering.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="padding:0">
+      <div class="foot">
+        <div>AI API Cost Calculator · prices verified 9 December 2026 · USD, standard tier, per 1M tokens.</div>
+        <div>Independent comparison. Not affiliated with any provider listed.</div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<!-- Single source of truth for prices. Verified 2026-12-09 against each provider's official page. -->
+<script type="application/json" id="modelData">
+[
+  {"id":"gpt-6-2-astra","name":"GPT-6.2 Astra","vendor":"OpenAI","tier":"frontier","in":8.0,"cached":0.40,"out":40.0,"note":""},
+  {"id":"gpt-6-2-sol","name":"GPT-6.2 Sol","vendor":"OpenAI","tier":"frontier","in":2.0,"cached":0.10,"out":10.0,"note":""},
+  {"id":"gpt-6-1-terra","name":"GPT-6.1 Terra","vendor":"OpenAI","tier":"mid","in":1.0,"cached":0.05,"out":5.0,"note":""},
+  {"id":"gpt-6-luna","name":"GPT-6 Luna","vendor":"OpenAI","tier":"budget","in":0.10,"cached":0.01,"out":0.50,"note":""},
+  {"id":"gpt-5-6-sol","name":"GPT-5.6 Sol","vendor":"OpenAI","tier":"frontier","in":5.0,"cached":0.50,"out":30.0,"note":""},
+  {"id":"gpt-5-4-mini","name":"GPT-5.4 Mini","vendor":"OpenAI","tier":"budget","in":0.75,"cached":0.075,"out":4.50,"note":""},
+  {"id":"gpt-5-4-nano","name":"GPT-5.4 Nano","vendor":"OpenAI","tier":"budget","in":0.20,"cached":0.02,"out":1.25,"note":""},
+  {"id":"gpt-5-2","name":"GPT-5.2","vendor":"OpenAI","tier":"mid","in":1.75,"cached":0.175,"out":14.0,"note":""},
+  {"id":"gpt-5-nano","name":"GPT-5 Nano","vendor":"OpenAI","tier":"budget","in":0.05,"cached":0.005,"out":0.40,"note":""},
+  {"id":"claude-fable-5-2","name":"Claude Fable 5.2","vendor":"Anthropic","tier":"frontier","in":8.0,"cached":0.20,"out":40.0,"note":"Cache hits at 0.025x input"},
+  {"id":"claude-opus-5-5","name":"Claude Opus 5.5","vendor":"Anthropic","tier":"frontier","in":4.0,"cached":0.20,"out":20.0,"note":"Cache hits at 0.05x input"},
+  {"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","vendor":"Anthropic","tier":"mid","in":2.0,"cached":0.10,"out":10.0,"note":"Cache hits at 0.05x input"},
+  {"id":"claude-sonnet-5","name":"Claude Sonnet 5","vendor":"Anthropic","tier":"mid","in":2.0,"cached":0.20,"out":10.0,"note":"$2/$10 is now the standard price"},
+  {"id":"claude-haiku-5-5","name":"Claude Haiku 5.5","vendor":"Anthropic","tier":"budget","in":0.10,"cached":0.01,"out":0.50,"note":"Prompts up to 100k tokens; $0.50/$2.50 above"},
+  {"id":"gemini-4-carbon","name":"Gemini 4 Carbon","vendor":"Google","tier":"frontier","in":4.0,"cached":0.20,"out":20.0,"note":"Implicit caching only"},
+  {"id":"gemini-4-neon","name":"Gemini 4 Neon","vendor":"Google","tier":"frontier","in":3.0,"cached":0.15,"out":15.0,"note":"Implicit caching only"},
+  {"id":"gemini-4-hydrogen","name":"Gemini 4 Hydrogen","vendor":"Google","tier":"mid","in":1.50,"cached":0.075,"out":7.50,"note":"Implicit caching only"},
+  {"id":"gemini-3-8-flash","name":"Gemini 3.8 Flash","vendor":"Google","tier":"mid","in":0.75,"cached":0.075,"out":3.75,"note":"Intro price to 31 Dec 2026, then $1.50/$7.50"},
+  {"id":"gemini-3-5-flash-lite","name":"Gemini 3.5 Flash-Lite","vendor":"Google","tier":"budget","in":0.30,"cached":0.03,"out":2.50,"note":""},
+  {"id":"deepseek-v4-1-flash","name":"DeepSeek V4.1 Flash","vendor":"DeepSeek","tier":"budget","in":0.30,"cached":0.006,"out":1.20,"note":"Peak rate; off-peak $0.15/$0.60"},
+  {"id":"deepseek-v4-pro","name":"DeepSeek V4 Pro","vendor":"DeepSeek","tier":"frontier","in":1.32,"cached":0.044,"out":3.96,"note":"Peak rate; off-peak $0.66/$1.98"},
+  {"id":"grok-4-7","name":"Grok 4.7","vendor":"xAI","tier":"frontier","in":2.0,"cached":0.50,"out":6.0,"note":"Up to 200k prompt; 2x above"},
+  {"id":"grok-4-3","name":"Grok 4.3","vendor":"xAI","tier":"mid","in":1.25,"cached":0.20,"out":2.50,"note":"Up to 200k prompt; 2x above"}
+]
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- POLAR CHECKOUT PLACEHOLDER ---------- */
+  var POLAR_CHECKOUT_URL = "POLAR_CHECKOUT_URL"; // replace with the Polar checkout link when live
+
+  var MODELS = JSON.parse(document.getElementById("modelData").textContent);
+  var byId = {};
+  MODELS.forEach(function(m){ byId[m.id] = m; m.monthly = 0; });
+
+  var SRC = {
+    "OpenAI": "https://platform.openai.com/docs/pricing",
+    "Anthropic": "https://docs.claude.com/en/docs/about-claude/pricing",
+    "Google": "https://ai.google.dev/gemini-api/docs/pricing",
+    "DeepSeek": "https://api.deepseek.com/quick_start/pricing",
+    "xAI": "https://docs.x.ai/docs/models"
+  };
+  SRC["DeepSeek"] = "https://api-docs.deepseek.com/quick_start/pricing";
+
+  var state = { inM:50, outM:10, cache:30, req:1000000, cur:"claude-sonnet-5-5",
+                cheap:"gpt-6-luna", flag:"gpt-6-2-astra", share:80, offpeak:false,
+                period:"month", custom:{in:null, cached:null, out:null} };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var num = function(v){ return (typeof v === "number" && isFinite(v)) ? v : 0; };
+
+  function priceOf(m){
+    var f = (state.offpeak && m.vendor === "DeepSeek") ? 0.5 : 1;
+    return { in: m.in*f, cached: m.cached*f, out: m.out*f };
+  }
+
+  function monthly(m){
+    var p = priceOf(m), c = Math.min(Math.max(state.cache,0),100)/100;
+    return state.inM*((1-c)*p.in + c*p.cached) + state.outM*p.out;
+  }
+
+  function fmt(v){
+    if (!isFinite(v)) return "$0.00";
+    var a = Math.abs(v), s;
+    if (a >= 1) {
+      s = a.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    } else if (a >= 0.01) {
+      s = a.toFixed(3);
+      if (s.charAt(s.length-1) === "0") s = s.slice(0, -1);
+    } else if (a > 0) {
+      s = a.toFixed(4);
+      if (s.charAt(s.length-1) === "0") s = s.slice(0, -1);
+    } else {
+      return "$0.00";
+    }
+    return "$" + s;
+  }
+  function fmtReq(v){
+    if (!isFinite(v) || v <= 0) return "$0";
+    if (v >= 1) return "$" + v.toFixed(2);
+    if (v >= 0.01) return "$" + v.toFixed(3);
+    return "$" + v.toFixed(4);
+  }
+  function pct(v){ return (v*100).toFixed(0) + "%"; }
+
+  function currentModel(){
+    if (state.cur === "custom") {
+      var ci = num(state.custom.in);
+      return { name:"Your custom stack", vendor:"Custom", tier:"mid",
+               in:ci, cached:(state.custom.cached != null ? num(state.custom.cached) : ci),
+               out:num(state.custom.out), note:"", id:"custom" };
+    }
+    return byId[state.cur] || MODELS[11];
+  }
+
+  /* ---------- URL state ---------- */
+  function readURL(){
+    var q = new URLSearchParams(location.search);
+    var g = function(k, f){ return q.has(k) ? q.get(k) : f; };
+    state.inM = Math.max(0, parseFloat(g("in", state.inM)) || 0);
+    state.outM = Math.max(0, parseFloat(g("out", state.outM)) || 0);
+    state.cache = Math.min(100, Math.max(0, parseFloat(g("cache", state.cache)) || 0));
+    state.req = Math.max(1, parseInt(g("req", state.req),10) || 1000000);
+    if (q.has("cur") && (byId[q.get("cur")] || q.get("cur") === "custom")) state.cur = q.get("cur");
+    if (q.has("cheap") && byId[q.get("cheap")]) state.cheap = q.get("cheap");
+    if (q.has("flag") && byId[q.get("flag")]) state.flag = q.get("flag");
+    if (q.has("share")) state.share = Math.min(100, Math.max(0, parseInt(q.get("share"),10) || 0));
+    state.offpeak = q.get("offpeak") === "1";
+    var ci = parseFloat(q.get("ci")), co = parseFloat(q.get("co"));
+    if (isFinite(ci) && ci >= 0) state.custom.in = ci;
+    if (isFinite(co) && co >= 0) state.custom.out = co;
+    if (q.has("p") && ["day","week","month","year"].indexOf(q.get("p")) >= 0) state.period = q.get("p");
+  }
+  function writeURL(){
+    var p = new URLSearchParams();
+    p.set("in", state.inM); p.set("out", state.outM); p.set("cache", state.cache);
+    p.set("req", state.req); p.set("cur", state.cur);
+    p.set("cheap", state.cheap); p.set("flag", state.flag); p.set("share", state.share);
+    if (state.offpeak) p.set("offpeak","1");
+    if (state.cur === "custom") { if (state.custom.in != null) p.set("ci", state.custom.in); if (state.custom.out != null) p.set("co", state.custom.out); }
+    p.set("p", state.period);
+    try { history.replaceState(null, "", location.pathname + "?" + p.toString()); } catch(e){}
+    return location.origin + location.pathname + "?" + p.toString();
+  }
+
+  /* ---------- selects ---------- */
+  function optLabel(m){ return m.name + " · " + m.vendor + " · " + (m.tier === "frontier" ? "frontier" : m.tier); }
+
+  function buildSelects(){
+    var cur = $("cur");
+    cur.innerHTML = "";
+    MODELS.forEach(function(m){
+      var o = document.createElement("option");
+      o.value = m.id; o.textContent = optLabel(m);
+      cur.appendChild(o);
+    });
+    var oc = document.createElement("option");
+    oc.value = "custom"; oc.textContent = "Custom / another provider (enter prices)";
+    cur.appendChild(oc);
+
+    ["cheapSel","flagSel"].forEach(function(id, i){
+      var s = $(id); s.innerHTML = "";
+      MODELS.forEach(function(m){
+        var o = document.createElement("option");
+        o.value = m.id; o.textContent = optLabel(m);
+        s.appendChild(o);
+      });
+    });
+    var vf = $("venFilter");
+    MODELS.map(function(m){ return m.vendor; })
+      .filter(function(v, i, a){ return a.indexOf(v) === i; })
+      .forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = v; vf.appendChild(o); });
+  }
+
+  function syncInputs(){
+    $("inM").value = state.inM;
+    $("outM").value = state.outM;
+    $("cache").value = state.cache;
+    $("req").value = state.req;
+    $("cur").value = state.cur;
+    $("cheapSel").value = state.cheap;
+    $("flagSel").value = state.flag;
+    $("share").value = state.share;
+    $("offpeak").checked = state.offpeak;
+    $("curIn").value = state.custom.in != null ? state.custom.in : "";
+    $("curOut").value = state.custom.out != null ? state.custom.out : "";
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var cur = currentModel();
+    var curMo = monthly(cur);
+    MODELS.forEach(function(m){ m.monthly = monthly(m); });
+
+    var ranked = MODELS.slice().sort(function(a,b){ return a.monthly - b.monthly; });
+    var cheapest = ranked[0];
+    var saveMo = curMo - cheapest.monthly;
+    var savePct = curMo > 0 ? saveMo / curMo : (cheapest.monthly > 0 ? -1 : 0);
+
+    $("kCur").textContent = fmt(curMo);
+    $("kCurM").innerHTML = esc(cur.name) + " · " + fmt(curMo/30) + "/day";
+    $("kCheapModel").textContent = cheapest.name;
+    $("kCheapCost").innerHTML = fmt(cheapest.monthly) + "/mo · " + esc(cheapest.vendor);
+    $("kSaveMo").textContent = (saveMo >= 0 ? "" : "−") + fmt(Math.abs(saveMo));
+    $("kSavePct").innerHTML = saveMo >= 0
+      ? "<b>" + pct(Math.max(0, savePct)) + "</b> lower than today"
+      : "<b>" + pct(Math.max(0, -savePct)) + "</b> more than the cheapest";
+    $("kSaveYr").textContent = (saveMo >= 0 ? "" : "−") + fmt(Math.abs(saveMo*12));
+    var perK = state.req > 0 ? curMo / (state.req/1000) : 0;
+    $("kPerReq").innerHTML = "your cost per 1,000 requests · <b>" + fmtReq(perK) + "</b>";
+
+    renderRank(ranked, cur, curMo);
+    renderHybrid(cur, curMo);
+    renderSim(cur, curMo, cheapest);
+    renderMatrix(cur);
+    writeURL();
+    var share = "On " + state.inM + "M in / " + state.outM + "M out tokens a month, " + cur.name + " costs " + fmt(curMo) + "/mo. Cheapest: " + cheapest.name + " at " + fmt(cheapest.monthly) + "/mo. Check your own stack:";
+    $("shareX").href = "https://x.com/intent/post?text=" + encodeURIComponent(share) + "&url=" + encodeURIComponent(location.origin + location.pathname);
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+  function renderRank(ranked, cur, curMo){
+    var max = Math.sqrt(Math.max.apply(null, ranked.map(function(m){ return Math.max(m.monthly, 0.000001); })));
+    var html = "";
+    ranked.forEach(function(m, i){
+      var isCur = m.id === cur.id;
+      var d = m.monthly - curMo;
+      var dTxt, dCls, base = curMo > 0 ? curMo : 1;
+      if (Math.abs(d) < 0.005) { dTxt = "same"; dCls = "zero"; }
+      else if (d < 0) { dTxt = "−" + fmt(Math.abs(d)) + '<span class="pp">−' + pct(Math.abs(d)/base) + "</span>"; dCls = "save"; }
+      else { dTxt = "+" + fmt(d) + '<span class="pp">+' + pct(d/base) + "</span>"; dCls = "cost"; }
+      var rk = i < 3 ? "g" + (i+1) : "";
+      var tier = m.tier === "frontier" ? '<span class="tag fr">frontier</span>'
+               : m.tier === "mid" ? '<span class="tag mid">mid</span>'
+               : '<span class="tag bud">budget</span>';
+      var extra = i === 0 ? ' <span class="tag best">cheapest</span>' : "";
+      var you = isCur ? ' <span class="tag you">your model</span>' : "";
+      var w = Math.max(2, Math.sqrt(Math.max(m.monthly,0)) / max * 100);
+      html += '<tr class="' + (isCur ? "cur" : "") + '">'
+        + '<td class="l"><span class="rk ' + rk + '">' + (i+1) + '</span></td>'
+        + '<td class="l"><div class="mdl">' + esc(m.name) + extra + you + '</div>'
+        +   '<div class="ven">' + esc(m.vendor) + (m.note ? ' · ' + esc(m.note) : '') + '</div>'
+        +   '<div class="bar"><i style="width:' + w.toFixed(1) + '%"></i></div></td>'
+        + '<td class="c-tier">' + tier + '</td>'
+        + '<td class="c-in">' + money2(m.in) + '</td>'
+        + '<td class="c-out">' + money2(m.out) + '</td>'
+        + '<td><b>' + fmt(m.monthly) + '</b></td>'
+        + '<td class="vs ' + dCls + '">' + dTxt + '</td>'
+        + '<td class="c-yr">' + fmt(m.monthly*12) + '</td>'
+        + '</tr>';
+    });
+    $("rankBody").innerHTML = html;
+  }
+  function money2(v){
+    if (!isFinite(v)) return "—";
+    var s;
+    if (v >= 1) {
+      s = v.toFixed(2);
+    } else if (v >= 0.01) {
+      s = v.toFixed(3);
+      if (s.charAt(s.length-1) === "0") s = s.slice(0, -1);
+    } else {
+      s = v.toFixed(4);
+      if (s.charAt(s.length-1) === "0") s = s.slice(0, -1);
+    }
+    return "$" + s;
+  }
+
+  function renderHybrid(cur, curMo){
+    var c = byId[state.cheap], f = byId[state.flag];
+    var mc = monthly(c), mf = monthly(f), s = s2(state.share/100);
+    var blend = mc*s + mf*(1-s);
+    $("shareVal").textContent = state.share + "%";
+    $("shareLbl").textContent = state.share + "% of calls";
+    $("sbCheap").style.width = state.share + "%";
+    $("sbFlag").style.width = (100-state.share) + "%";
+    $("lblCheap").textContent = c.name + " " + fmt(mc) + "/mo";
+    $("lblFlag").textContent = f.name + " " + fmt(mf) + "/mo";
+    $("hybCost").textContent = fmt(blend) + "/mo";
+    var d = blend - curMo;
+    $("hybCmp").innerHTML = d <= 0
+      ? 'Saves <b style="color:var(--acc)">' + fmt(Math.abs(d)) + '/mo</b> (' + pct(Math.abs(d)/curMo) + ') vs ' + esc(cur.name)
+      : 'Costs <b style="color:var(--red)">' + fmt(d) + '/mo</b> more than ' + esc(cur.name);
+    $("hybYear").innerHTML = 'Annual: <b>' + fmt(blend*12) + '</b> · per 1,000 requests ' + fmtReq(state.req > 0 ? blend/(state.req/1000) : 0);
+    $("hybHint").innerHTML = 'Tip: keep the flagship share as low as your quality checks allow. At ' + state.share + '% cheap / ' + (100-state.share) + "% flagship the blend is " + fmt(blend) + "/mo, and the cheap leg alone is " + fmt(mc) + "/mo.";
+    window.__hybrid = blend;
+  }
+  function s2(v){ return Math.round(v*100)/100; }
+  function r4(v){ return Math.round(v*10000)/10000; }
+
+  function renderSim(cur, curMo, cheapest){
+    var mult = {"day":1/30, "week":7/30, "month":1, "year":12}[state.period];
+    var hyb = window.__hybrid || curMo;
+    var label = {"day":"per day","week":"per 7 days","month":"per 30 days","year":"per year"}[state.period];
+    $("sCur").textContent = fmt(curMo*mult); $("sCurM").textContent = esc(cur.name);
+    $("sCheap").textContent = fmt(cheapest.monthly*mult); $("sCheapM").textContent = esc(cheapest.name);
+    $("sHyb").textContent = fmt(hyb*mult); $("sHybM").textContent = "blend " + state.share + "/" + (100-state.share);
+    var sd = curMo - hyb;
+    $("sSave").textContent = (sd >= 0 ? "" : "−") + fmt(Math.abs(sd*mult));
+    $("sSaveM").textContent = (sd >= 0 ? pct(sd/curMo) + " cut " : "") + label;
+    Array.prototype.forEach.call(document.querySelectorAll("#simBtns .simbtn"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-period") === state.period);
+    });
+  }
+
+  function renderMatrix(cur){
+    var q = ($("q").value || "").toLowerCase().trim();
+    var vf = $("venFilter").value;
+    var html = "";
+    MODELS.slice().sort(function(a,b){
+      if (a.vendor !== b.vendor) return a.vendor.localeCompare(b.vendor);
+      return a.in - b.in;
+    }).forEach(function(m){
+      var hay = (m.name + " " + m.vendor + " " + m.tier + " " + m.note).toLowerCase();
+      if (q && hay.indexOf(q) < 0) return;
+      if (vf && m.vendor !== vf) return;
+      var isCur = m.id === cur.id;
+      html += '<tr class="' + (isCur ? "cur" : "") + '">'
+        + '<td class="l"><div class="mdl">' + esc(m.name) + (isCur ? ' <span class="tag you">your model</span>' : '') + '</div>'
+        + (m.note ? '<div class="ven">' + esc(m.note) + '</div>' : '') + '</td>'
+        + '<td class="l" style="font-family:var(--sans)">' + esc(m.vendor) + '</td>'
+        + '<td>' + (m.tier === "frontier" ? '<span class="tag fr">frontier</span>' : m.tier === "mid" ? '<span class="tag mid">mid</span>' : '<span class="tag bud">budget</span>') + '</td>'
+        + '<td>' + money2(m.in) + '</td>'
+        + '<td>' + money2(m.cached) + '</td>'
+        + '<td>' + money2(m.out) + '</td>'
+        + '<td><b>' + fmt(m.monthly) + '</b></td>'
+        + '<td class="l" style="font-family:var(--sans)"><a href="' + SRC[m.vendor] + '" rel="nofollow noopener" target="_blank">official page</a></td>'
+        + '</tr>';
+    });
+    $("matrixBody").innerHTML = html || '<tr><td colspan="8" class="l" style="padding:18px;color:var(--tx3);font-family:var(--sans)">No model matches that filter.</td></tr>';
+  }
+
+  /* ---------- share / copy ---------- */
+  function copyText(txt, okMsg){
+    var done = function(){ toast(okMsg); };
+    var fb = function(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ toast("Press Ctrl/Cmd+C to copy"); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fb);
+    } else { fb(); }
+  }
+
+  function summaryText(){
+    var cur = currentModel(), curMo = monthly(cur);
+    var ranked = MODELS.map(function(m){ return {m:m, c:monthly(m)}; }).sort(function(a,b){ return a.c - b.c; });
+    var best = ranked[0];
+    var hyb = window.__hybrid || curMo;
+    return [
+      "AI API cost estimate — " + state.inM + "M input / " + state.outM + "M output tokens a month, " + state.cache + "% cache hit rate, " + Number(state.req).toLocaleString("en-US") + " requests.",
+      "Today: " + cur.name + " → " + fmt(curMo) + "/mo (" + fmt(curMo*12) + "/yr)",
+      "Cheapest: " + best.m.name + " → " + fmt(best.c) + "/mo, saving " + fmt(Math.max(0, curMo - best.c)*12) + "/yr",
+      "Hybrid " + state.share + "/" + (100-state.share) + " (" + byId[state.cheap].name + " + " + byId[state.flag].name + ") → " + fmt(hyb) + "/mo",
+      "Official prices verified 9 Dec 2026 · " + writeURL()
+    ].join("\n");
+  }
+
+  /* ---------- events ---------- */
+  function bind(){
+    var map = { inM:"inM", outM:"outM", cache:"cache", req:"req" };
+    Object.keys(map).forEach(function(k){
+      $(map[k]).addEventListener("input", function(e){
+        var v = parseFloat(e.target.value);
+        state[k] = isFinite(v) ? Math.max(0, v) : 0;
+        if (k === "cache") state.cache = Math.min(100, state.cache);
+        render();
+      });
+    });
+    $("cur").addEventListener("change", function(e){ state.cur = e.target.value; render(); });
+    $("curIn").addEventListener("input", function(e){
+      state.custom.in = e.target.value === "" ? null : Math.max(0, parseFloat(e.target.value) || 0);
+      state.custom.cached = state.custom.in;
+      render();
+    });
+    $("curOut").addEventListener("input", function(e){
+      state.custom.out = e.target.value === "" ? null : Math.max(0, parseFloat(e.target.value) || 0);
+      render();
+    });
+    $("cheapSel").addEventListener("change", function(e){ state.cheap = e.target.value; render(); });
+    $("flagSel").addEventListener("change", function(e){ state.flag = e.target.value; render(); });
+    $("share").addEventListener("input", function(e){ state.share = parseInt(e.target.value,10) || 0; render(); });
+    $("offpeak").addEventListener("change", function(e){ state.offpeak = e.target.checked; render(); });
+    $("q").addEventListener("input", function(){ renderMatrix(currentModel()); });
+    $("venFilter").addEventListener("change", function(){ renderMatrix(currentModel()); });
+    $("copyLink").addEventListener("click", function(){ copyText(writeURL(), "Share link copied"); });
+    $("copySum").addEventListener("click", function(){ copyText(summaryText(), "Summary copied to clipboard"); });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
+      b.addEventListener("click", function(){
+        var p = b.getAttribute("data-preset").split(",");
+        state.inM = parseFloat(p[0]); state.outM = parseFloat(p[1]);
+        state.cache = parseFloat(p[2]); state.req = parseInt(p[3],10);
+        syncInputs(); render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#simBtns .simbtn"), function(b){
+      b.addEventListener("click", function(){ state.period = b.getAttribute("data-period"); render(); });
+    });
+    $("applyHybrid").addEventListener("click", function(){
+      state.cur = "custom";
+      var c = byId[state.cheap], f = byId[state.flag];
+      var s = s2(state.share/100);
+      state.custom.in = r4(c.in*s + f.in*(1-s));
+      state.custom.cached = r4(c.cached*s + f.cached*(1-s));
+      state.custom.out = r4(c.out*s + f.out*(1-s));
+      syncInputs(); render();
+      toast("Baseline set to the " + state.share + "/" + (100-state.share) + " blend");
+    });
+
+    $("buyBtn").addEventListener("click", function(){
+      if (/^https?:\/\//i.test(POLAR_CHECKOUT_URL)) { location.href = POLAR_CHECKOUT_URL; return; }
+      $("buyNotice").classList.add("on");
+      $("buyNotice").scrollIntoView({block:"nearest", behavior:"smooth"});
+    });
+  }
+
+  var toastT;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+
+  /* ---------- boot ---------- */
+  readURL();
+  buildSelects();
+  syncInputs();
+  bind();
+  render();
+
+  // expose for tests
+  window.AICOST = { state: state, monthly: monthly, models: MODELS, render: render, fmt: fmt, currentModel: currentModel };
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"AI API Cost Calculator & Model Price Matrix",
+      "url":"https://uae-desk.github.io/uae-guide/ai-cost/",
+      "applicationCategory":"BusinessApplication",
+      "operatingSystem":"Any",
+      "description":"Compare official LLM API prices for GPT-6, Claude, Gemini 4, Grok and DeepSeek and calculate monthly and annual cost savings from your token volume and cache hit rate.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "dateModified":"2026-12-09"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Which LLM API is cheapest right now?","acceptedAnswer":{"@type":"Answer","text":"On the 9 December 2026 official price sheets, the cheapest text APIs are GPT-6 Luna at $0.10 input and $0.50 output per million tokens, Claude Haiku 5.5 at $0.10 and $0.50, and Gemini 3.5 Flash-Lite at $0.30 and $2.50. DeepSeek V4.1 Flash is $0.30 and $1.20 at peak and half that off-peak."}},
+        {"@type":"Question","name":"How much does prompt caching save?","acceptedAnswer":{"@type":"Answer","text":"Cache hits are billed at roughly 2% to 25% of the input price depending on provider and model, so caching a third of input tokens cuts a long-context bill by 10 to 30 percent."}},
+        {"@type":"Question","name":"Does the calculator include batch pricing?","acceptedAnswer":{"@type":"Answer","text":"No. Batch APIs are typically half price but return within hours, so they suit overnight jobs rather than live traffic. Halve the input and output prices of your chosen model if your workload is batchable."}},
+        {"@type":"Question","name":"How is the monthly cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Monthly cost equals input tokens times the non-cached share times the input price, plus input tokens times the cache hit rate times the cached input price, plus output tokens times the output price, with all prices per million tokens."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
