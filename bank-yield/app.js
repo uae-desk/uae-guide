@@ -273,6 +273,25 @@
       }
     },
     {
+      id: 'adcb-mds',
+      name: 'ADCB Millionaire Destiny Savings',
+      bank: 'ADCB',
+      short: 'ADCB Destiny',
+      sub: 'Prize-draw savings account',
+      headline: '0.01% + draws',
+      flags: [],
+      compute: function (c) {
+        var interest = c.deposit * 0.0001;
+        var fee = c.deposit >= 3000 ? 0 : 300;
+        return {
+          interest: interest, bonus: 0, fee: fee, eligible: true, rate: 0.0001,
+          rateNote: '0.01% declared, paid quarterly',
+          note: 'A prize-draw account: a AED 5,000 average balance buys entries into the monthly draws, not yield. A draw is a chance, not a return, so it is not counted here' +
+            (fee ? '; AED 25 a month applies below AED 3,000.' : '.')
+        };
+      }
+    },
+    {
       id: 'adcb-fd',
       name: 'ADCB 12-month Fixed Deposit',
       bank: 'ADCB',
