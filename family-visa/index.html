@@ -866,8 +866,10 @@
     var alt = compute(Object.assign({}, S, { emirate: altEmirate() }));
     renderBadges(r);
     $("modeNote").textContent = r.f.short + " · " + r.dependents + " file" + (r.dependents === 1 ? "" : "s") + " · " + (S.location === "inside" ? "inside the UAE" : "from abroad");
-    $("totalV").textContent = AED(r.cash);
-    $("totalM").innerHTML = "<b>" + AED(r.gov) + "</b> to the authority, <b>" + AED(r.market + r.docs) + "</b> to insurers, translators and counters" + (r.refundable ? ", plus <b>" + AED(r.refundable) + "</b> lodged as a deposit" : "");
+    $("totalV").textContent = r.dependents ? AED(r.cash) : "—";
+    $("totalM").innerHTML = r.dependents
+      ? "<b>" + AED(r.gov) + "</b> to the authority, <b>" + AED(r.market + r.docs) + "</b> to insurers, translators and counters" + (r.refundable ? ", plus <b>" + AED(r.refundable) + "</b> lodged as a deposit" : "")
+      : "Nothing selected yet — add a spouse, children or parents above.";
     $("govV").textContent = AED(r.gov);
     $("govM").textContent = Math.round(r.gov / Math.max(1, r.cash) * 100) + "% of the cash";
     $("refV").textContent = r.refundable ? AED(r.refundable) : "AED 0";
@@ -921,8 +923,8 @@
     // verdict
     var v = $("verdict");
     var parts = [];
-    parts.push("<b>" + (S.spouse ? "A spouse" : "") + (S.spouse && S.kids ? " and " : "") + (S.kids ? S.kids + " child" + (S.kids === 1 ? "" : "ren") : "") + (S.parents ? (S.spouse || S.kids ? " and " : "") + S.parents + " parent" + (S.parents === 1 ? "" : "s") : "") + "</b> applying " + (S.location === "inside" ? "inside the UAE" : "from abroad") + " in " + r.f.short + ": <span class=\"big\">" + AED(r.cash) + "</span> from the first form to the residence card, of which <b>" + AED(r.gov) + "</b> is the authority's, <b>" + AED(r.market + r.docs) + "</b> goes to insurers, typists and translators, and <b>" + AED(r.refundable) + "</b> is a deposit that should come back.");
-    if (S.worker) parts.push(" The domestic worker adds <b>" + AED(3640 + (S.inside ? 744 : 0)) + "</b> of government steps and <b>" + AED(num(S.pkg)) + "</b> of Tadbeer package.");
+    parts.push("<b>" + (S.spouse ? "A spouse" : "") + (S.spouse && S.kids ? " and " : "") + (S.kids ? S.kids + " child" + (S.kids === 1 ? "" : "ren") : "") + (S.parents ? (S.spouse || S.kids ? " and " : "") + S.parents + " parent" + (S.parents === 1 ? "" : "s") : "") + "</b> applying " + (S.location === "inside" ? "inside the UAE" : "from abroad") + " in " + r.f.short + ": <span class=\"big\">" + AED(r.cash) + "</span> from the first form to the residence card, of which <b>" + AED(r.gov) + "</b> is the authority's and <b>" + AED(r.market + r.docs) + "</b> goes to insurers, typists and translators" + (r.refundable ? ", and <b>" + AED(r.refundable) + "</b> is a deposit that should come back." : ", with <b>no refundable deposit</b> on this file."));
+    if (S.worker) parts.push(" The domestic worker adds <b>" + AED(3640 + (S.location === "inside" ? 744 : 0)) + "</b> of government steps and <b>" + AED(num(S.pkg)) + "</b> of Tadbeer package.");
     if (S.location === "outside" && r.dependents) parts.push(" Add the flights: nothing in this figure gets anyone to the UAE.");
     v.innerHTML = parts.join("");
   }
@@ -932,7 +934,7 @@
     function add(kind, sym, title, why){
       var d = document.createElement("div");
       d.className = "badge " + kind;
-      d.innerHTML = "<span class=\"ic\">" + sym + "</span><span><b>" + title + "</b> <span class=\"why\">" + why + "</span></span>";
+      d.innerHTML = "<span class=\"ic\">" + sym + "</span><span><b>" + title + "</b> <span class=\"why\">· " + why + "</span></span>";
       box.appendChild(d);
     }
     if (S.salary <= 0) add("bad", "!", "No salary entered", "the salary certificate is the first thing the file is tested on");
@@ -953,6 +955,7 @@
     if (S.worker){
       add("warn", "!", "Maid: route decides the test", "Tadbeer office-sponsored packages apply no household salary test; private sponsorship is quoted at AED 25,000 for expatriates");
     }
+    if (S.cancel) add("warn", "!", "Cancel only after approval", "the old residence is cancelled first only if the new permit is already granted — the dependants then have a 6-month grace window, not a 60-day one");
     if (S.years === 3) add("warn", "!", "3-year term", "the family's residence cannot outlast yours — GDRFA adds AED 100 a year past two");
   }
 
@@ -975,6 +978,7 @@
 
   function renderTimeline(){
     var r = compute(S);
+    var inside = S.location === "inside";
     var start = parseDate(S.start) || new Date(2026, 11, 9);
     var expiry = parseDate(S.expiry);
     var permit = workdays(start, 2);
@@ -985,7 +989,7 @@
     var entryDeadline = addDays(permit, 60);
     var resDeadline = addDays(land, 60);
 
-    $("planMode").textContent = r.f.short + " · " + (S.inside ? "inside the UAE" : "from abroad");
+    $("planMode").textContent = r.f.short + " · " + (inside ? "inside the UAE" : "from abroad");
     $("fPermit").textContent = "60 days";
     $("fRes").textContent = "60 days";
 
@@ -993,15 +997,15 @@
     steps.push({
       t: r.f.file ? "Open the sponsor file and pay the first fees" : "Start the residence application on ICP",
       w: fmt(start), wd: false,
-      p: "Sponsor file" + (r.f.file ? " AED 230 in Dubai" : " (ICP has no sponsor-file line)") + ", then the entry permit at " + AED(S.inside ? r.f.entryIn : r.f.entryOut) + " a person.",
+      p: "Sponsor file" + (r.f.file ? " AED 230 in Dubai" : " (ICP has no sponsor-file line)") + ", then the entry permit at " + AED(inside ? r.f.entryIn : r.f.entryOut) + " a person.",
       why: "Documents are checked here, not later. A refused file is refunded slowly."
     });
     steps.push({
       t: "Entry permit issued", w: fmt(permit), wd: true,
-      p: "The permit is valid for " + (S.inside ? "use inside the country" : "travel") + " and the family's clock starts when they land.",
-      why: S.inside ? "Give this to the status-change counter; the visit visa must still be valid." : "Nobody flies before this is in hand. It expires after 60 days."
+      p: "The permit is valid for " + (inside ? "use inside the country" : "travel") + " and the family's clock starts when they land.",
+      why: inside ? "Give this to the status-change counter; the visit visa must still be valid." : "Nobody flies before this is in hand. It expires after 60 days."
     });
-    if (S.inside){
+    if (inside){
       steps.push({
         t: "Change status inside the UAE",
         w: expiry ? "before " + fmt(expiry) : fmt(land), wd: true,
@@ -1031,11 +1035,11 @@
       why: "The family's residence expires with yours. Renew yours first if it ends sooner."
     });
 
-    if (S.inside && expiry && res > expiry){
+    if (inside && expiry && res > expiry){
       $("tlWarn").hidden = false;
       $("tlWarn").className = "warn bad";
       $("tlWarnText").innerHTML = "By this plan the residence lands on <b>" + fmt(res) + "</b> but the current visa ends <b>" + fmt(expiry) + "</b>. Either start earlier, or let them exit and re-enter on the entry permit — the flight is cheaper than the overstay.";
-    } else if (S.inside && expiry && expiry < addDays(start, 21)){
+    } else if (inside && expiry && expiry < addDays(start, 21)){
       $("tlWarn").hidden = false;
       $("tlWarn").className = "warn";
       $("tlWarnText").innerHTML = "The current visa ends on <b>" + fmt(expiry) + "</b>. Status change cannot be filed after that date, and the AED 50 a day overstay starts the day after.";
