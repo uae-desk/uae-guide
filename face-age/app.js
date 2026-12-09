@@ -27,9 +27,9 @@ const CAL = {
 };
 
 const TOGGLES = {
-  botox:   { label: '보톡스',    gain: { forehead: 13 } },
-  lifting: { label: '리프팅',    gain: { cheek: 11, jaw: 11 } },
-  eye:     { label: '눈가 케어', gain: { eye: 13 } }
+  botox:   { label: '보톡스',    gain: { forehead: 10 } },
+  lifting: { label: '리프팅',    gain: { cheek: 8, jaw: 8 } },
+  eye:     { label: '눈가 케어', gain: { eye: 10 } }
 };
 
 const WEIGHT = { forehead: .26, eye: .30, cheek: .24, jaw: .20 };
@@ -225,16 +225,16 @@ function roisFromLandmarks(lm, W, H, face) {
       y1: browY - foreSpan * 0.18
     },
     glabella: rect(P(168).x, noseY - fh * 0.045, fw * 0.085, fh * 0.075),
-    eyeL: rect(lidL.x, lidL.y + fh * 0.030, fw * 0.15, fh * 0.048),
-    eyeR: rect(lidR.x, lidR.y + fh * 0.030, fw * 0.15, fh * 0.048),
-    crowL: rect(eyeLc.x + outL * fw * 0.105, eyeLc.y + fh * 0.012, fw * 0.085, fh * 0.065),
-    crowR: rect(eyeRc.x + outR * fw * 0.105, eyeRc.y + fh * 0.012, fw * 0.085, fh * 0.065),
-    cheekL: rect(eyeLc.x + outL * fw * 0.02, lerp(noseY, mouthY, 0.30), fw * 0.15, fh * 0.10),
-    cheekR: rect(eyeRc.x + outR * fw * 0.02, lerp(noseY, mouthY, 0.30), fw * 0.15, fh * 0.10),
+    eyeL: rect(lidL.x, lidL.y + fh * 0.055, fw * 0.14, fh * 0.040),
+    eyeR: rect(lidR.x, lidR.y + fh * 0.055, fw * 0.14, fh * 0.040),
+    crowL: rect(eyeLc.x + outL * fw * 0.135, eyeLc.y + fh * 0.012, fw * 0.07, fh * 0.05),
+    crowR: rect(eyeRc.x + outR * fw * 0.135, eyeRc.y + fh * 0.012, fw * 0.07, fh * 0.05),
+    cheekL: rect(eyeLc.x + outL * fw * 0.07, lerp(noseY, mouthY, 0.42), fw * 0.15, fh * 0.10),
+    cheekR: rect(eyeRc.x + outR * fw * 0.07, lerp(noseY, mouthY, 0.42), fw * 0.15, fh * 0.10),
     nasoL: midRect(P(129), P(61), fw * 0.09, fh * 0.11),
     nasoR: midRect(P(358), P(291), fw * 0.09, fh * 0.11),
-    jawL: rect(lerp(P(172).x, p152.x, 0.45), lerp(P(172).y, chinY, 0.45), fw * 0.13, fh * 0.09),
-    jawR: rect(lerp(P(397).x, p152.x, 0.45), lerp(P(397).y, chinY, 0.45), fw * 0.13, fh * 0.09)
+    jawL: rect(lerp(P(172).x, p152.x, 0.40), lerp(P(172).y, chinY, 0.40), fw * 0.13, fh * 0.085),
+    jawR: rect(lerp(P(397).x, p152.x, 0.40), lerp(P(397).y, chinY, 0.40), fw * 0.13, fh * 0.085)
   };
   rois.liftBand = { y0: lerp(noseY, mouthY, 0.55), y1: chinY + fh * 0.02 };
   rois.anchor = { browY, noseY, mouthY, chinY };
@@ -395,7 +395,7 @@ const overall = (s) =>
 
 function ageFrom(score) {
   const t = clamp((100 - score) / 100, 0, 1);
-  return Math.round(clamp(17 + 64 * Math.pow(t, 0.92), 18, 78));
+  return Math.round(clamp(17 + 59.3 * Math.pow(t, 0.761), 18, 78));
 }
 
 /* ── 6. 시뮬레이션 필터 ── */
