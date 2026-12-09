@@ -803,7 +803,7 @@
         note.style.cssText = 'font-size:.84rem;color:#7c5616;font-weight:600;margin-top:4px';
         this.parentNode.insertBefore(note, this.nextSibling);
       }
-      note.textContent = 'Not open yet: the store is in its final payment verification. The $19 checkout will be linked here — nothing to sign up for in the meantime.';
+      note.textContent = 'If no tab opened, the checkout is at uaedesk.gumroad.com/l/uae-expat-toolkit — $19, instant download.';
     });
 
     if (document.fonts && document.fonts.ready) {
