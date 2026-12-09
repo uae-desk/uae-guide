@@ -131,7 +131,6 @@
     if (!visaOK) missing.push('a residence permit or GCC nationality');
     if (!(ppr || work)) missing.push('a permanent home or a UAE job/business');
 
-    var today = todayUTC();
     var left = Math.max(0, Math.round((w.end - Math.max(today, w.start)) / MS) + (today < w.start ? 0 : 1));
     if (today > w.end) left = 0;
     if (today < w.start) left = wDays;
