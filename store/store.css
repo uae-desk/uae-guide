@@ -107,6 +107,8 @@ h1{font-size:clamp(30px,5vw,52px);max-width:16ch}
 .c2{background:linear-gradient(135deg,#2a2036,#4b3560 60%,#8a5a44)}
 .c3{background:linear-gradient(135deg,#0f3d3a,#0f6e66 62%,#7fa96f)}
 .c4{background:linear-gradient(135deg,#3a2a12,#7c5a22 58%,#b98b3e)}
+.c5{background:linear-gradient(135deg,#0b2f3a,#17596a 60%,#5f9c8c)}
+.c6{background:linear-gradient(135deg,#1a1f36,#33396b 58%,#7a6aa8)}
 .p-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .p-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .p-top h3{font-size:18px;letter-spacing:-.02em}
