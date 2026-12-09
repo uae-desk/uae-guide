@@ -22,6 +22,7 @@
 <link rel="preload" href="../global/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../global/assets/style.css">
 <link rel="stylesheet" href="geo.css">
+<link rel="stylesheet" href="../assets/sample-preview.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","@id":"https://uae-desk.github.io/uae-guide/geo/#app","name":"AI Search Visibility (GEO) Checker & Generator","url":"https://uae-desk.github.io/uae-guide/geo/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"An in-browser audit that scores a web page 0-100 on the twelve signals generative search engines read, and generates a matching llms.txt, AI-crawler robots.txt rules and Schema.org JSON-LD.","datePublished":"2026-12-09","dateModified":"2026-12-09","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://uae-desk.github.io/uae-guide/#org"},"inLanguage":"en","featureList":["AI-readiness score out of 100","llms.txt generator","AI crawler robots.txt generator","Schema.org JSON-LD generator"]},
@@ -374,6 +375,59 @@
         <p>The same 12 checks, runnable on a list of URLs with no browser involved. Python 3, standard library only, no dependencies.</p>
         <a class="btn btn-ghost btn-sm" href="geo_audit.py" download>Download geo_audit.py</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── INSIDE THE PACK ─────────────────────────── -->
+<section class="section" id="inside">
+  <div class="wrap">
+    <div class="sampleblock" style="--sb-bg:#fff;--sb-bg2:#f4f8f7;--sb-ink:#12252c;--sb-dim:#5a6f74;--sb-line:#dbe6e4;--sb-accent:#0f7e74;--sb-pre-bg:#0a2630;--sb-pre-ink:#c9f0e7">
+      <p class="sb-kicker">Inside the deliverable</p>
+      <h2>Sample preview &amp; use cases</h2>
+      <p class="sb-lead">The $29 pack is the twelve checks this page runs, written down as files you keep: the rubric, the tracker, the templates and the audit script. Below are real lines from it, not a rendering.</p>
+      <div class="sb-grid">
+        <div class="sb-card">
+          <span class="sb-file">audit/geo-12-point-rubric.md</span>
+          <h3>One point per check, no guesswork</h3>
+          <ul class="sb-list">
+            <li><b>1 · Answer in raw HTML</b> — 1 point when the core answer appears with JavaScript disabled</li>
+            <li><b>5 · Numbers dated and united</b> — “As of Dec 2026, AED 30,000”</li>
+            <li><b>8 · llms.txt present</b> — root file, H1 + summary + sections; 0 if it is a sitemap dump</li>
+            <li><b>12 · Honest freshness</b> — dateModified changed with the content, not bumped</li>
+          </ul>
+        </div>
+        <div class="sb-card">
+          <span class="sb-file">audit/audit-log.csv</span>
+          <h3>The tracker, as a finished row</h3>
+          <dl class="sb-kv">
+            <dt>page</dt><dd>/pricing</dd>
+            <dt>audit_date</dt><dd>2026-12-09</dd>
+            <dt>score</dt><dd>9 of 12</dd>
+            <dt>checks_failed</dt><dd>“5”</dd>
+            <dt>schema</dt><dd>Product</dd>
+            <dt>action</dt><dd>add dated price line</dd>
+            <dt>reaudit_date</dt><dd>2027-01-09</dd>
+          </dl>
+          <p style="margin-top:9px">9+ on the rubric is the “likely quotable” line. Each failing check names the fix, the owner and the re-audit date.</p>
+        </div>
+        <div class="sb-card">
+          <span class="sb-file">llms-txt-templates/ · schema/ · robots/</span>
+          <h3>The files crawlers look for</h3>
+          <ul class="sb-list">
+            <li><b>5 llms.txt templates</b> — SaaS, local business, publisher, ecommerce, personal brand</li>
+            <li><b>7 JSON-LD blocks</b> — Organization, WebPage, Article, Product, FAQ, Service, LocalBusiness, each with a placement comment</li>
+            <li><b>robots.txt</b> — answer engines allowed, bulk training crawlers blocked, commented line by line</li>
+            <li><b>scripts/geo_audit.py</b> — Python 3.8+, standard library only, a list of URLs in one run</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sb-cases">
+        <div class="sb-case"><span>Use case · local business</span><p>A clinic fills the local-business llms.txt with its services, hours and Arabic name, adds LocalBusiness and FAQ JSON-LD, and becomes the clean source an assistant can quote.</p></div>
+        <div class="sb-case"><span>Use case · SaaS docs</span><p>Check 1 fails because the pricing table renders client-side. Server-render it, re-audit in thirty days, and the log shows the score moving from 7 to 11.</p></div>
+        <div class="sb-case"><span>Use case · agency</span><p>Run the script over a client's site, hand over the rebrandable report template, and keep the audit log as the evidence the retainer is working.</p></div>
+      </div>
+      <p class="sb-note">The rubric lines, the log rows and the file list are copied from the pack itself. We publish no score we did not run ourselves, and no client results: the audit history goes in your log, not on this page.</p>
     </div>
   </div>
 </section>
