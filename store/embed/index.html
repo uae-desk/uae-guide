@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free UAE gratuity &amp; 0% tax calculator widget — embed it in one line</title>
+<meta name="description" content="Add a UAE end-of-service gratuity and 0% income tax calculator to your blog, HR page or property listing with one script tag or one iframe. Free, 14 KB, no tracking, light and dark themes.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/store/embed/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../global/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="UAE Desk">
+<meta property="og:title" content="Free UAE salary calculator widget — one line to embed">
+<meta property="og:description" content="Gratuity and 0% tax mini-calculators for any site. 14 KB, no dependencies, no tracking.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/store/embed/">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/store/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d2b3e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../store.css">
+<style>
+  .doc{max-width:820px}
+  .doc h1{font-size:clamp(28px,4.4vw,42px);max-width:22ch}
+  .doc h2{font-size:clamp(20px,2.6vw,26px);margin-top:34px}
+  .doc h3{font-size:16px;margin-top:22px}
+  .doc p{font-size:14.5px;color:#3d4e57;margin-top:10px}
+  .doc ul.bullets{list-style:disc;padding-left:20px;margin-top:10px;display:grid;gap:6px;font-size:14px;color:#3d4e57}
+  .doc ol{margin-top:10px;padding-left:22px;display:grid;gap:6px;font-size:14px;color:#3d4e57}
+  .doc code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .doc pre code{background:none;border:0;padding:0;color:inherit}
+  .tbl{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+  .tbl th,.tbl td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{background:#fbfaf7;font-weight:700;color:#2c3d46}
+  .tbl tr:last-child td{border-bottom:0}
+  .demo-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;max-width:600px}
+  .demo-wrap .demo-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pill{font-size:11.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:#41525b}
+  .backlink{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:13px;font-weight:700;color:var(--teal);text-decoration:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../../"><span class="brand-mark">UAE</span><span>UAE Desk<small>Store</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../">Store</a>
+      <a href="../#widget">Preview</a>
+      <a href="#iframe">iframe</a>
+      <a class="cta" href="../">Browse products</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap doc">
+      <span class="eyebrow"><span class="dot"></span>Free widget · no sign-up</span>
+      <h1>UAE salary calculators, one line of HTML.</h1>
+      <p>A gratuity calculator and a 0% income-tax comparison, sized for a sidebar. Built for HR blogs, relocation services, property listings and anyone who keeps answering “how much gratuity will I get?” in the comments.</p>
+      <div class="pillrow">
+        <span class="pill">~14 KB</span>
+        <span class="pill">No dependencies</span>
+        <span class="pill">Light + dark</span>
+        <span class="pill">Script or iframe</span>
+        <span class="pill">No tracking, no cookies</span>
+      </div>
+
+      <h2 id="script">1. Script embed (recommended)</h2>
+      <p>Paste this where the calculator should appear. The container can sit anywhere in the page; the script finds it.</p>
+      <div class="code-card" style="margin-top:12px">
+        <div class="code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" id="copy-a">Copy</button></div>
+        <pre id="snip-a"><code>&lt;div data-uae-widget&gt;&lt;/div&gt;
+&lt;script src="https://uae-desk.github.io/uae-guide/store/embed-widget.js" async&gt;&lt;/script&gt;</code></pre>
+        <div class="code-note">Works in WordPress (Custom HTML block), Ghost (HTML card), Webflow (Embed), Shopify (custom liquid), and any plain page.</div>
+      </div>
+
+      <h2>2. Options</h2>
+      <p>Set these as attributes on the container (or on the script tag).</p>
+      <table class="tbl">
+        <thead><tr><th>Attribute</th><th>Values</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>data-theme</code></td><td><code>light</code> · <code>dark</code></td><td>Colour scheme. Default light.</td></tr>
+          <tr><td><code>data-tab</code></td><td><code>both</code> · <code>gratuity</code> · <code>tax</code></td><td>Show one calculator only, or tabs for both (default).</td></tr>
+          <tr><td><code>data-cta</code></td><td><code>1</code> · <code>0</code></td><td>Show or hide the “full toolkit” link. Default 1.</td></tr>
+          <tr><td><code>data-standalone</code></td><td><code>1</code></td><td>Removes the outer border — used by the iframe page.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="demo-wrap">
+        <div class="demo-label">Live example — dark theme, both tabs</div>
+        <div data-uae-widget data-theme="dark" data-tab="both" data-cta="0"></div>
+      </div>
+
+      <h2 id="iframe">3. iframe embed</h2>
+      <p>Some page builders strip scripts. The iframe version is the same widget, hosted by us, and resizes itself to fit.</p>
+      <div class="code-card" style="margin-top:12px">
+        <div class="code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" id="copy-b">Copy</button></div>
+        <pre id="snip-b"><code>&lt;iframe src="https://uae-desk.github.io/uae-guide/store/widget.html?theme=light"
+        title="UAE gratuity calculator" loading="lazy"
+        style="width:100%;max-width:560px;height:520px;border:0"&gt;&lt;/iframe&gt;</code></pre>
+        <div class="code-note">Query options: <code>theme=light|dark</code>, <code>tab=gratuity|tax|both</code>, <code>cta=0</code>. Height is reported to the parent automatically; a fixed height of 520px is a safe fallback.</div>
+      </div>
+
+      <h2>4. Automatic height (optional)</h2>
+      <p>If you use the script embed inside a fixed-height container, listen for the height message and resize:</p>
+      <div class="code-card" style="margin-top:12px">
+        <div class="code-head"><span>JavaScript</span><button class="btn btn-ghost btn-sm" type="button" id="copy-c">Copy</button></div>
+        <pre id="snip-c"><code>window.addEventListener("message", function (e) {
+  if (e.data &amp;&amp; e.data.type === "uae-widget-height") {
+    var f = document.querySelector("iframe[data-uae-widget]");
+    if (f) f.style.height = e.data.height + "px";
+  }
+});</code></pre>
+        <div class="code-note">Only messages from this widget carry that type; ignore anything else.</div>
+      </div>
+
+      <h2>What it calculates</h2>
+      <ul class="bullets">
+        <li><b>Gratuity:</b> 21 days of basic pay per year for the first five years, 30 days per year after that, capped at two years’ remuneration, with the resignation scale (⅓ / ⅔ / full).</li>
+        <li><b>0% tax:</b> annual gross, tax paid in the UAE (zero), and the difference against a home-country effective rate you choose.</li>
+        <li>All arithmetic runs in the visitor’s browser. Nothing is sent to us, and there is no analytics call in the widget.</li>
+      </ul>
+
+      <h2>Rules of the deal</h2>
+      <div class="two">
+        <div class="why-card">
+          <h3>Keep the credit link</h3>
+          <p>The “Powered by UAE Desk” line is the whole price. Do not remove it, hide it with CSS, or wrap it in <code>nofollow</code>-style tricks. If you need it removed, email us for a paid licence.</p>
+        </div>
+        <div class="why-card">
+          <h3>No warranty on the maths</h3>
+          <p>It is an estimate for illustration, not a settlement figure. DIFC/ADGM, limited contracts and unusual leave change the result. Say so near the widget.</p>
+        </div>
+      </div>
+
+      <h2>Why we give it away</h2>
+      <p>Every embed carries one link. That is the entire marketing budget. If the widget saves your readers a support ticket, the link is earned — and if you want the spreadsheet behind it, that is <a href="../#toolkit">the $19 toolkit</a>.</p>
+
+      <a class="backlink" href="../">← Back to the store</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" style="background:#fff;color:#0b2231">UAE</span>UAE Desk</div>
+        <p>Free tools and dated guides for people moving to the UAE.</p>
+      </div>
+      <div>
+        <h4>Widget</h4>
+        <ul>
+          <li><a href="#script">Script embed</a></li>
+          <li><a href="#iframe">iframe embed</a></li>
+          <li><a href="../">Store</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Free tools</h4>
+        <ul>
+          <li><a href="../../tools/">UAE calculators</a></li>
+          <li><a href="../../ai-cost/">AI API prices</a></li>
+          <li><a href="../../geo/">AI visibility check</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">Estimates only, not legal or tax advice. The widget may be changed or withdrawn at any time; the attribution link is required while it is in use.</div>
+  </div>
+</footer>
+
+<script src="../embed-widget.js" async></script>
+<script>
+(function(){
+  function copy(text, btn){
+    var done=function(){var o=btn.textContent;btn.textContent="Copied";setTimeout(function(){btn.textContent=o;},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text,done);});}
+    else fallback(text,done);
+  }
+  function fallback(t,done){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.left="-9999px";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}
+  var map={"copy-a":"snip-a","copy-b":"snip-b","copy-c":"snip-c"};
+  Object.keys(map).forEach(function(btnId){
+    var b=document.getElementById(btnId), s=document.getElementById(map[btnId]);
+    if(b&&s) b.addEventListener("click",function(){copy(s.innerText,b);});
+  });
+})();
+</script>
+</body>
+</html>
