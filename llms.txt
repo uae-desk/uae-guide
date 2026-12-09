@@ -5,6 +5,7 @@
 Site: https://uae-desk.github.io/uae-guide/
 Languages: Korean (relocation guides, Korean tool index) and English (calculators, store).
 Publisher: UAE Desk, an independent publisher. Not affiliated with any UAE or Korean government body or with any company named in the guides.
+- [얼굴나이 랩: 외관 나이·시술 시뮬레이션](https://uae-desk.github.io/uae-guide/face-age/): a photo stays in the browser (HTML5 Canvas, no upload); it measures forehead, eye, nasolabial and jaw signals, shows an estimated appearance age with a range, and simulates botox, lifting and eye care as a before/after preview, with published Korea and UAE price ranges. A reference simulation, not a medical assessment.
 
 ## Korean relocation guides
 
