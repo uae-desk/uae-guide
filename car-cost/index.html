@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai &amp; Abu Dhabi Car Buy vs Rent vs Lease Calculator (3-Year TCO)</title>
+<meta name="description" content="Free UAE car cost calculator: 3-year total cost of buying cash, buying on a bank loan, long-term renting or lease-to-own — depreciation, flat-rate interest, insurance, RTA or TAMM renewal, servicing, fuel and Salik/Darb in one number.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/car-cost/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#080d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Desk">
+<meta property="og:title" content="Dubai &amp; Abu Dhabi Car Buy vs Rent vs Lease Calculator">
+<meta property="og:description" content="An AED 120,000 car is not an AED 120,000 decision. Three years of cash purchase, bank finance, long-term rental and lease-to-own, side by side, with every UAE fee itemised.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/car-cost/">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/car-cost/og.png">
+<meta property="og:image:alt" content="Buy, rent or lease: three-year cost of an AED 120,000 car in Dubai, with the four totals compared as bars">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UAE Car Buy vs Rent vs Lease — 3-year cost">
+<meta name="twitter:description" content="Depreciation, flat-rate interest, insurance, RTA/TAMM fees, servicing, fuel and Salik/Darb: what three years of a car really costs in Dubai or Abu Dhabi.">
+<meta name="twitter:image" content="https://uae-desk.github.io/uae-guide/car-cost/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d12'/%3E%3Cpath d='M12 40h40M16 40l6-14h20l6 14' stroke='%23f5c26b' stroke-width='4' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='45' r='4' fill='%235eead4'/%3E%3Ccircle cx='42' cy='45' r='4' fill='%235eead4'/%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:"Inter";src:url("../roi/assets/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  :root{
+    --bg:#080d12; --bg2:#0b1219; --card:#0f1720; --card2:#121c27; --line:#1f2d3a; --line2:#2b3d4d;
+    --ink:#e9f0f6; --dim:#9db0c0; --dim2:#6f8598;
+    --gold:#f5c26b; --gold2:#d9a44c; --teal:#5eead4; --green:#4ade80; --red:#f87171; --amber:#fbbf24;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1200px 560px at 78% -12%,#143040 0%,transparent 62%),
+      radial-gradient(900px 420px at 6% 4%,#261f10 0%,transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.22}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:var(--gold);color:#171003;padding:8px 12px;border-radius:8px;z-index:60}
+
+  /* header */
+  .site-header{position:sticky;top:0;z-index:30;background:rgba(8,13,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:750}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#1b2a37,#0e1720);border:1px solid var(--line2);display:grid;place-items:center}
+  .brand-mark svg{width:17px;height:17px}
+  .brand small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2)}
+  .nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:13.5px}
+  .nav a{color:var(--dim)}
+  .nav a:hover{color:var(--ink);text-decoration:none}
+  .nav .cta{color:#171003;background:var(--gold);padding:8px 13px;border-radius:9px;font-weight:750}
+
+  /* hero */
+  .hero{padding:54px 0 22px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--gold)}
+  h1{font-size:clamp(31px,5.2vw,50px);margin:0 0 16px;max-width:21ch}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{font-size:17.5px;color:var(--dim);max-width:68ch;margin:0 0 22px}
+  .lede b{color:var(--ink);font-weight:650}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--dim2);margin-bottom:6px}
+  .trust span{display:inline-flex;align-items:center;gap:6px}
+  .trust i{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block}
+
+  /* generic */
+  .card{background:linear-gradient(180deg,var(--card),#0d141c);border:1px solid var(--line);border-radius:16px}
+  .section{padding:24px 0}
+  .section-head{margin:0 0 16px}
+  .section-head h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 6px}
+  .section-head p{color:var(--dim);margin:0;max-width:72ch;font-size:15px}
+  .note{font-size:12.5px;color:var(--dim2)}
+  .ad-slot{border:1px dashed var(--line2);border-radius:12px;min-height:96px;display:flex;align-items:center;justify-content:center;color:#54697c;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;background:#070c11;margin:24px 0}
+
+  /* calculator */
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;overflow:hidden;margin-top:8px}
+  .panel{padding:22px 22px 20px;min-width:0}
+  .panel-in{border-right:1px solid var(--line);background:#0c131b}
+  .panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+  .panel-h h3{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.11em;color:var(--dim);font-weight:750}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .seg button{border:1px solid var(--line2);background:#0c141c;color:var(--dim);padding:9px 11px;border-radius:10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:.15s;text-align:left}
+  .seg button small{display:block;font-weight:500;font-size:11px;color:var(--dim2);letter-spacing:.02em}
+  .seg button[aria-pressed="true"]{border-color:var(--gold);background:#1d1809;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(245,194,107,.25)}
+  .seg button[aria-pressed="true"] small{color:#c9ab6f}
+  .seg.five{grid-template-columns:repeat(5,1fr);gap:6px}
+  .seg.five button{text-align:center;padding:8px 4px;font-size:13px}
+  .seg.four{grid-template-columns:repeat(2,1fr)}
+  .field{display:block;margin-bottom:11px;min-width:0}
+  .field > span:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:650;color:var(--dim);margin-bottom:5px;letter-spacing:.02em}
+  .field > span em{font-style:normal;font-weight:500;color:var(--dim2);font-size:11px;text-align:right}
+  .inp{display:flex;align-items:center;background:#0a1219;border:1px solid var(--line2);border-radius:9px;padding:0 10px;transition:.15s}
+  .inp:focus-within{border-color:#4d6a80;box-shadow:0 0 0 3px rgba(94,234,212,.08)}
+  .inp i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim2);letter-spacing:.03em;white-space:nowrap}
+  .inp input,.inp select{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-family:var(--mono);font-size:15px;padding:9px 7px;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+  .inp select{font-family:var(--sans);font-size:13px}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inp input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:-3px 0 12px}
+  .chip{background:#0c141c;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:5px 10px;font-size:11.5px;font-family:inherit;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--line2);color:var(--ink)}
+  .chip[aria-pressed="true"]{border-color:var(--teal);color:var(--teal);background:#0b1a1c}
+  .sub-h{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);font-weight:750;margin:16px 0 9px}
+  .sub-h::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sub-h:first-of-type{margin-top:2px}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#0b131a;border-radius:10px;padding:8px 11px;margin:0 0 10px}
+  .switch span{font-size:12.5px;font-weight:650}
+  .switch em{display:block;font-style:normal;font-size:11px;color:var(--dim2);font-weight:400;line-height:1.35}
+  .tog{position:relative;width:42px;height:24px;flex:0 0 42px;border-radius:999px;border:1px solid var(--line2);background:#0a1219;cursor:pointer;transition:.18s}
+  .tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:.18s}
+  .tog[aria-checked="true"]{background:#123c33;border-color:#2c7a68}
+  .tog[aria-checked="true"]::after{left:21px;background:var(--teal)}
+  details.adv{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}
+  details.adv summary{cursor:pointer;font-size:12.5px;color:var(--dim);font-weight:650;list-style:none}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::before{content:"＋ ";color:var(--gold)}
+  details.adv[open] summary::before{content:"－ "}
+  details.adv .body{padding-top:12px}
+
+  /* results */
+  .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{background:#0b131a;border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-width:0}
+  .tile .k{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);font-weight:750}
+  .tile .v{font-family:var(--mono);font-size:23px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+  .tile .m{font-size:11.5px;color:var(--dim2);margin-top:2px}
+  .tile.hero-tile{grid-column:1/-1;background:linear-gradient(135deg,#10222a,#0d171f 60%,#1a1609);border-color:#2b4a52}
+  .tile.hero-tile .v{font-size:31px;color:var(--teal)}
+  .tile.hero-tile .k{color:#9fd6cd}
+  .divider{height:1px;background:var(--line);margin:14px 0}
+
+  /* bars */
+  .bars{display:grid;gap:9px;margin-top:4px}
+  .bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12.5px}
+  .bar-l{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-t{height:22px;background:#0a1219;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .bar-f{height:100%;border-radius:5px;transition:width .35s ease;min-width:2px}
+  .bar-row.win .bar-l{color:var(--ink);font-weight:700}
+  .bar-row.win .bar-f{box-shadow:0 0 0 1px rgba(94,234,212,.35) inset}
+  .bar-v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+  .bar-v small{display:block;font-size:10.5px;color:var(--dim2);font-family:var(--sans);text-align:right}
+
+  /* table */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#0b131a;-webkit-overflow-scrolling:touch}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+  table.cmp th,table.cmp td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.cmp th{font-family:var(--sans);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim2);background:#0c151d;font-weight:750;line-height:1.3}
+  table.cmp th:first-child,table.cmp td:first-child{text-align:left;font-family:var(--sans);color:var(--dim);white-space:normal;min-width:118px}
+  table.cmp tr:last-child td{border-bottom:0}
+  table.cmp tr.total td{font-weight:750;color:var(--ink);border-top:1px solid var(--line2);background:#0d1a1f;padding-top:10px;padding-bottom:10px}
+  table.cmp tr.sub td{color:var(--dim2);font-size:11.5px;padding-top:0;padding-bottom:6px;border-bottom:0}
+  table.cmp td.best{color:var(--teal)}
+  table.cmp .neg{color:var(--green)}
+  table.cmp .inc{color:var(--dim2);font-family:var(--sans);font-size:11.5px}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--dim2);margin-top:8px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+  .verdict{margin-top:12px;border:1px solid #2f4a52;border-radius:12px;padding:12px 14px;background:linear-gradient(135deg,#10242b,#0d1720);font-size:13.5px;color:var(--dim);line-height:1.55}
+  .verdict b{color:var(--ink)}
+  .verdict .num{color:var(--teal);font-family:var(--mono);font-weight:700}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;font-weight:750;cursor:pointer;transition:.15s}
+  .btn-gold{background:linear-gradient(180deg,#f7cd85,#e0ab52);color:#1a1203}
+  .btn-gold:hover{filter:brightness(1.05)}
+  .btn-ghost{background:transparent;border-color:var(--line2);color:var(--ink)}
+  .btn-ghost:hover{border-color:#446073}
+
+  /* prose */
+  .prose{font-size:14.5px;color:var(--dim)}
+  .prose h2{color:var(--ink);font-size:24px;margin:0 0 10px}
+  .prose h3{color:var(--ink);font-size:15.5px;margin:20px 0 6px}
+  .prose p{margin:0 0 10px}
+  .prose ul,.prose ol{padding-left:20px;margin:0 0 10px}
+  .prose li{margin:4px 0}
+  .prose b{color:var(--ink)}
+  .prose code{font-family:var(--mono);font-size:12.5px;background:#0a1219;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#cfe6e0}
+  .srcs{list-style:none;padding:0;margin:8px 0 0}
+  .srcs li{display:grid;grid-template-columns:180px 1fr auto;gap:10px;align-items:baseline;border-bottom:1px dashed #1a2733;padding:8px 0;font-size:12.5px}
+  .srcs .p{color:var(--dim2);font-weight:650}
+  .srcs a{color:var(--teal);word-break:break-all}
+  .srcs .d{color:var(--dim2);font-family:var(--mono);font-size:11px;white-space:nowrap}
+  details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+  details.faq summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:14.5px;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"＋ ";color:var(--gold)}
+  details.faq[open] summary::before{content:"－ "}
+  details.faq p{color:var(--dim);font-size:13.8px;margin:8px 0 0}
+  .ko{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:#0b1219}
+  .ko h2{font-size:18px;margin:0 0 8px;color:var(--ink)}
+  .ko p,.ko li{font-size:13.5px;color:var(--dim)}
+  .ko ul{padding-left:18px;margin:6px 0 0}
+  .ko li{margin:4px 0}
+  .ko b{color:var(--ink)}
+
+  /* auction */
+  .auc{display:grid;grid-template-columns:1.25fr 1fr;gap:0;overflow:hidden;border:1px solid #4a4326;border-radius:16px;background:linear-gradient(135deg,#211d0e,#0f1a22 62%,#0e1f22)}
+  .auc .l{padding:24px}
+  .auc .r{padding:24px;border-left:1px solid #4a4326;background:rgba(8,13,18,.35)}
+  .auc h2{margin:0 0 8px;font-size:24px}
+  .auc p{color:#c9d3cf;font-size:14px;margin:0 0 10px}
+  .auc ul{margin:0 0 6px;padding-left:18px;color:#a9bdb5;font-size:13.5px}
+  .auc li{margin:4px 0}
+  .auc li b{color:var(--ink)}
+  .landed{background:#0b131a;border:1px solid var(--line2);border-radius:12px;padding:16px}
+  .landed h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim2)}
+  .landed .kv{width:100%;border-collapse:collapse;font-size:13px}
+  .landed .kv td{padding:5px 0;border-bottom:1px dashed #1a2733;color:var(--dim)}
+  .landed .kv td:last-child{text-align:right;font-family:var(--mono);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .landed .kv tr.total td{font-weight:750;color:var(--ink);border-bottom:0;border-top:1px solid var(--line2);padding-top:8px}
+  .landed .field > span:first-child{color:#c2d2de;font-size:12.5px}
+  .landed .field > span em{color:#93a8b8}
+  .stamp{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:12px;font-weight:700;border-radius:8px;padding:6px 10px}
+  .stamp.ok{background:#0f2a1e;border:1px solid #2f6b45;color:#7ee2a8}
+  .stamp.no{background:#2a1a10;border:1px solid #6b432f;color:#f3b27a}
+
+  /* links */
+  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .link-card{display:block;border:1px solid var(--line);border-radius:13px;padding:16px;background:#0b131a;transition:.15s;color:inherit}
+  .link-card:hover{border-color:var(--line2);text-decoration:none;transform:translateY(-1px)}
+  .link-card .t{font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+  .link-card .d{font-size:12.5px;color:var(--dim2);line-height:1.5}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;font-size:12.5px;color:var(--dim2)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .foot a{color:var(--dim);margin-right:14px}
+  .legal{font-size:11.5px;color:#617587;max-width:100ch;margin:6px 0 0}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#17242e;border:1px solid var(--line2);color:var(--ink);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .calc{grid-template-columns:minmax(0,1fr)}
+    .panel-in{border-right:0;border-bottom:1px solid var(--line)}
+    .auc{grid-template-columns:1fr}
+    .auc .r{border-left:0;border-top:1px solid #4a4326}
+    .links{grid-template-columns:1fr}
+    .nav{display:none}
+    h1{max-width:none}
+  }
+  @media (max-width:560px){
+    .panel{padding:16px 14px}
+    .tile .v{font-size:19px}
+    .tile.hero-tile .v{font-size:25px}
+    .three{grid-template-columns:1fr}
+    .seg.five button{font-size:12px;padding:7px 2px}
+    .bar-row{grid-template-columns:88px minmax(0,1fr) auto;font-size:11.5px;gap:7px}
+    .bar-v{font-size:12px}
+    .srcs li{grid-template-columns:1fr;gap:2px}
+    .srcs .d{margin-bottom:4px}
+    .hero{padding:36px 0 16px}
+    .lede{font-size:16px}
+    .trust{font-size:11.5px}
+    table.cmp{font-size:12px}
+    table.cmp th,table.cmp td{padding:8px 8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media print{body{background:#fff;color:#111}.site-header,.ad-slot,.nav,.btn,nav{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 48V26l18-12 18 12v22" stroke="#f5c26b" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M26 48V36h12v12" stroke="#5eead4" stroke-width="5" fill="none"/></svg></span>
+      <span>UAE Desk<small>Car &amp; cost tools</small></span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="#calc">Calculator</a>
+      <a href="#years">Year by year</a>
+      <a href="#auction">Auction</a>
+      <a href="#method">Method</a>
+      <a class="cta" href="../sniper/">Deal Sniper</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Dubai &amp; Abu Dhabi · Buy vs rent vs lease · 3-year TCO</p>
+    <h1>An AED 120,000 car is not <em>an AED 120,000 decision</em>.</h1>
+    <p class="lede">Put in the car you are actually considering and see <b>three years of buying it for cash, buying it on a bank loan, renting it long term, or taking it on a lease-to-own plan</b> — depreciation, interest, insurance, RTA or TAMM renewal, servicing, fuel and Salik/Darb, itemised. Every fee is the published 2026 schedule; every assumption you can change is yours to change.</p>
+    <div class="trust">
+      <span><i></i>RTA &amp; TAMM fee cards, 2026</span>
+      <span><i></i>CBUAE car-loan caps (80% / 60 months)</span>
+      <span><i></i>December 2026 fuel prices</span>
+      <span><i></i>No sign-up, runs in your browser</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calc">
+  <div class="wrap">
+    <div class="card calc">
+      <!-- INPUTS -->
+      <div class="panel panel-in">
+        <div class="panel-h"><h3>The car</h3><span class="note">AED</span></div>
+
+        <div class="seg" role="group" aria-label="Emirate">
+          <button type="button" data-emirate="dubai" aria-pressed="true">Dubai<small>RTA · AED 370 renewal</small></button>
+          <button type="button" data-emirate="abudhabi" aria-pressed="false">Abu Dhabi<small>TAMM · AED 350 renewal</small></button>
+        </div>
+
+        <div class="chips" id="presets" aria-label="Example cars">
+          <button class="chip" type="button" data-preset="sunny">Sunny-class</button>
+          <button class="chip" type="button" data-preset="corolla">Corolla-class</button>
+          <button class="chip" type="button" data-preset="rav4">RAV4-class</button>
+          <button class="chip" type="button" data-preset="lc">Land Cruiser</button>
+        </div>
+
+        <label class="field"><span>Price you pay <em>on the road, before insurance</em></span><span class="inp"><i>AED</i><input id="price" type="number" inputmode="decimal" min="10000" step="1000" value="120000"></span></label>
+
+        <div class="field"><span>How long you keep it <em id="yearsNote">3 years = 36 months</em></span></div>
+        <div class="seg five" role="group" aria-label="Holding period" id="yearsSel">
+          <button type="button" data-years="1" aria-pressed="false">1</button>
+          <button type="button" data-years="2" aria-pressed="false">2</button>
+          <button type="button" data-years="3" aria-pressed="true">3</button>
+          <button type="button" data-years="4" aria-pressed="false">4</button>
+          <button type="button" data-years="5" aria-pressed="false">5</button>
+        </div>
+
+        <div class="two">
+          <label class="field"><span>Annual distance</span><span class="inp"><input id="km" type="number" inputmode="numeric" min="1000" step="1000" value="20000"><i>km</i></span></label>
+          <label class="field"><span>Consumption</span><span class="inp"><input id="l100" type="number" inputmode="decimal" min="3" max="30" step="0.1" value="7.5"><i>L/100</i></span></label>
+        </div>
+
+        <div class="sub-h">Bank loan option</div>
+        <div class="two">
+          <label class="field"><span>Down payment <em>CBUAE minimum 20%</em></span><span class="inp"><input id="down" type="number" inputmode="decimal" min="20" max="80" step="1" value="20"><i>%</i></span></label>
+          <label class="field"><span>Term <em>max 60 months</em></span><span class="inp"><input id="term" type="number" inputmode="numeric" min="12" max="60" step="6" value="48"><i>mo</i></span></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>Rate quoted</span><span class="inp"><input id="rate" type="number" inputmode="decimal" min="0" max="15" step="0.01" value="2.5"><i>% pa</i></span></label>
+          <label class="field"><span>Quoted as</span><span class="inp"><select id="rateType"><option value="flat" selected>Flat rate</option><option value="reducing">Reducing rate</option></select></span></label>
+        </div>
+        <p class="note" id="rateNote" style="margin:-4px 0 0">UAE banks advertise flat rates: 2.5% flat on 48 months is about 4.8% a year on the declining balance. The loan line below uses whichever you pick.</p>
+
+        <div class="sub-h">Long-term rental alternative</div>
+        <div class="two">
+          <label class="field"><span>Monthly rent <em>VAT included</em></span><span class="inp"><i>AED</i><input id="rentM" type="number" inputmode="decimal" min="500" step="50" value="2400"></span></label>
+          <label class="field"><span>Km included <em>per month</em></span><span class="inp"><input id="rentKm" type="number" inputmode="numeric" min="0" step="500" value="6000"><i>km</i></span></label>
+        </div>
+        <label class="field"><span>Excess-km charge <em>if you drive more than the cap</em></span><span class="inp"><i>AED</i><input id="rentX" type="number" inputmode="decimal" min="0" step="0.05" value="0.25"><i>per km</i></span></label>
+
+        <div class="sub-h">Lease-to-own alternative</div>
+        <div class="two">
+          <label class="field"><span>Initial payment</span><span class="inp"><input id="leaseDown" type="number" inputmode="decimal" min="0" max="60" step="5" value="20"><i>%</i></span></label>
+          <label class="field"><span>Term</span><span class="inp"><input id="leaseTerm" type="number" inputmode="numeric" min="12" max="60" step="6" value="36"><i>mo</i></span></label>
+        </div>
+        <label class="field"><span>Monthly payment <em id="leaseHint">auto from the published formula</em></span><span class="inp"><i>AED</i><input id="leaseM" type="number" inputmode="decimal" min="200" step="10" value="3227"></span></label>
+        <div class="switch">
+          <span>Insurance, registration and servicing<em>Included in the monthly, as most UAE lease-to-own plans quote it</em></span>
+          <button class="tog" id="leaseIncl" type="button" role="switch" aria-checked="true" aria-label="Lease includes insurance, registration and servicing"></button>
+        </div>
+        <div class="switch">
+          <span>The car is yours at the end<em>Lease-to-own. Off = a contract lease you hand back</em></span>
+          <button class="tog" id="leaseOwn" type="button" role="switch" aria-checked="true" aria-label="You own the car at the end of the lease"></button>
+        </div>
+        <label class="field"><span>Purchase option fee at the end</span><span class="inp"><i>AED</i><input id="leaseBuy" type="number" inputmode="decimal" min="0" step="100" value="1000"></span></label>
+
+        <details class="adv">
+          <summary>Advanced: insurance, servicing, tolls, depreciation</summary>
+          <div class="body">
+            <div class="two">
+              <label class="field"><span>Comprehensive insurance <em>% of value a year</em></span><span class="inp"><input id="ins" type="number" inputmode="decimal" min="0.5" max="8" step="0.05" value="2.75"><i>%</i></span></label>
+              <label class="field"><span>Servicing &amp; wear <em>per year</em></span><span class="inp"><i>AED</i><input id="maint" type="number" inputmode="decimal" min="0" step="100" value="2400"></span></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Salik / Darb <em>per month</em></span><span class="inp"><i>AED</i><input id="toll" type="number" inputmode="decimal" min="0" step="10" value="160"></span></label>
+              <label class="field"><span>Petrol <em>Special 95, Dec 2026</em></span><span class="inp"><i>AED</i><input id="fuelP" type="number" inputmode="decimal" min="1" max="10" step="0.01" value="3.16"><i>/L</i></span></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Value lost in year 1</span><span class="inp"><input id="d1" type="number" inputmode="decimal" min="5" max="35" step="0.5" value="20"><i>%</i></span></label>
+              <label class="field"><span>Value lost each year after</span><span class="inp"><input id="d2" type="number" inputmode="decimal" min="3" max="25" step="0.5" value="14"><i>%</i></span></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Early-settlement charge <em>if the loan outlasts your holding</em></span><span class="inp"><input id="settle" type="number" inputmode="decimal" min="0" max="5" step="0.25" value="1"><i>% owed</i></span></label>
+              <span></span>
+            </div>
+            <p class="note" style="margin:2px 0 0">The depreciation curve is the biggest single assumption here. 18% then 12% a year is the UAE mainstream average; Japanese SUVs hold closer to 10%, German saloons lose 12–14% a year and more in year one. Change it to what your model actually resells for.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="panel" aria-live="polite">
+        <div class="panel-h"><h3>Three years, four ways</h3><span class="note" id="modeNote">Dubai · 36 months</span></div>
+
+        <div class="res">
+          <div class="tile hero-tile">
+            <div class="k">Cheapest over the period</div>
+            <div class="v" id="winTotal">—</div>
+            <div class="m" id="winSub">—</div>
+          </div>
+          <div class="tile">
+            <div class="k">Effective monthly</div>
+            <div class="v" id="effMonthly">—</div>
+            <div class="m" id="effMonthlyNote">Cheapest option</div>
+          </div>
+          <div class="tile">
+            <div class="k">Cost per km, cheapest</div>
+            <div class="v sm" id="perKm">—</div>
+            <div class="m" id="perKmNote">At your annual distance</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="bars" id="bars"></div>
+
+        <div class="divider"></div>
+        <div class="table-wrap">
+          <table class="cmp" id="costTable">
+            <thead>
+              <tr>
+                <th scope="col">Cost over the period</th>
+                <th scope="col">Buy<br>cash</th>
+                <th scope="col">Buy<br>on loan</th>
+                <th scope="col">Long-term<br>rent</th>
+                <th scope="col">Lease<br>to own</th>
+              </tr>
+            </thead>
+            <tbody id="costRows"></tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:8px">Net cost, not cash out. For the ownership options the row for resale value is subtracted, because you still hold a car worth that much at the end.</p>
+
+        <div class="verdict" id="verdict"></div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-gold" id="shareBtn" type="button" style="flex:1 1 160px">Share this calculation</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Copy link</button>
+        </div>
+        <p class="note" style="margin-top:6px">The link carries every input, so whoever opens it sees exactly these numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="ad-slot" data-ad-slot="car-cost-top" aria-hidden="true">Advertisement</div></div>
+
+<!-- YEAR BY YEAR -->
+<section class="section" id="years">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The exit year changes everything</p>
+      <h2>What if you sell or hand back sooner?</h2>
+      <p>A car is not a three-year decision, it is a decision you can end at any anniversary. The same numbers, valued at the one-, two-, three-, four- and five-year mark — with the car sold at the depreciation curve and any loan settled out of the proceeds.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp" id="yearTable">
+        <thead>
+          <tr>
+            <th scope="col">Sell / hand back after</th>
+            <th scope="col">Buy cash</th>
+            <th scope="col">Buy on loan</th>
+            <th scope="col">Long-term rent</th>
+            <th scope="col">Lease-to-own</th>
+          </tr>
+        </thead>
+        <tbody id="yearRows"></tbody>
+      </table>
+    </div>
+    <div class="verdict" id="breakeven"></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section">
+  <div class="wrap">
+    <div class="card" style="padding:26px">
+      <div class="prose">
+        <h2>Where the money actually goes</h2>
+        <p>Nobody in the UAE pays sticker price for a car. They pay sticker price plus three years of things that never appear on the invoice. Four of them decide the answer.</p>
+
+        <h3>1. Depreciation is the largest line, and it is invisible</h3>
+        <p>A new car in the UAE loses roughly <b>15–25% of its value in the first year</b> and another 11–15% a year after that, so five years costs about half the car (YallaMotor's published UAE curve: 20%, 15%, 14%, 13%, 12%, leaving 55% of the price after five years). On an AED 120,000 car that is AED 24,000 of value gone before you have driven it 10,000 km, and about AED 49,000 gone by year three. Nothing you do at the petrol pump competes with that.</p>
+        <p>It is also the line buyers under-estimate most, because the loss arrives as a lower selling price, not as a payment. Renters pay for depreciation too — it is inside the monthly — but they never see it, and they never carry the resale risk.</p>
+
+        <h3>2. A UAE car loan quotes a flat rate, not the rate you pay</h3>
+        <p>Banks here advertise a <b>flat rate</b>: interest is charged on the original amount for the whole term, so a "2.5% flat" loan over 48 months costs about <b>4.8–5.1% a year on the declining balance</b>. The cheapest published products in 2026 convert to roughly 4.1%, the most expensive to about 7%. The Central Bank caps car finance at <b>80% of the value and 60 months</b> (Regulation 29/2011), which is why every quote starts at a 20% down payment.</p>
+        <p>Two details matter more than the headline rate: the processing fee (about 1.05% of the loan, capped near AED 2,625, plus 5% VAT) and what happens if you sell before the loan ends. Early settlement typically costs a percentage of the outstanding balance, and the registration stays pledged to the bank until it is released.</p>
+
+        <h3>3. Insurance is a percentage of what the car is worth today</h3>
+        <p>Comprehensive cover in the UAE is priced at roughly <b>2.5–3.25% of the insured value</b> each year, falling as the car depreciates, with a regulatory floor of about AED 1,300 for a saloon. Third-party-only starts near AED 750. On an AED 120,000 car the first policy is around AED 3,300; by year three the same cover is nearer AED 2,300. Expensive cars, EVs and Chinese models sit above the average because parts and workshops cost more — a spike UAE motorists complained about through 2025.</p>
+
+        <h3>4. Registration, testing and the road itself</h3>
+        <p>Renewal is annual and cheap next to everything else, but it is not the same in both emirates. In Dubai a private light vehicle renews for <b>AED 350 + AED 20</b> knowledge and innovation fee; from the third year the car also needs the technical test at <b>AED 150 + AED 20</b>, so a mature car costs about AED 540 a year. In Abu Dhabi the renewal is <b>AED 350</b> through TAMM and the ADNOC test is <b>AED 150</b>, about AED 500. A brand-new car is exempt from testing for its first three years — a detail that quietly makes a three-year holding cheaper than a four- or five-year one.</p>
+        <p>Then the road: Salik charges <b>AED 6 a gate</b> in Dubai's peaks and AED 4 off-peak, with no daily or monthly cap; Abu Dhabi's Darb charges AED 4 a crossing in two weekday windows. Two gates each way at peak is AED 24 a day, about AED 5,800 a year on a five-day commute — which is why the toll line is in this calculator and not an afterthought. Petrol for December 2026 is <b>AED 3.16</b> for Special 95, AED 3.28 for Super 98.</p>
+
+        <h3>What the rental and lease quotes really cover</h3>
+        <p>A long-term rental in Dubai starts around <b>AED 1,499–1,999 a month</b> including VAT, comprehensive insurance, registration, servicing and 6,000 km a month; a mid-size SUV is AED 2,400–3,300 and a Land Cruiser about AED 15,000. You pay fuel, tolls and fines, and the mileage cap is real — typically 3,500–6,000 km a month with an excess charge beyond it.</p>
+        <p>Lease-to-own is a different product: an initial payment of 15–20%, 12 to 48 months, and the car transfers to you at the end for a token purchase option. One published plan prices an AED 126,000 Jetour T2 at AED 25,200 down plus AED 2,688 a month for 48 months and an AED 1,000 option — <b>AED 155,224 in total</b>, before insurance if the provider bills it separately. That is roughly a 7% flat rate, and it is why the monthly looks low against a bank loan of the same length.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUCTION -->
+<section class="section" id="auction">
+  <div class="wrap">
+    <div class="auc">
+      <div class="l">
+        <p class="kicker">The only lever that beats depreciation</p>
+        <h2>Can you beat retail by 20%+ at auction?</h2>
+        <p>Everything above is priced off what you pay for the car. Buy the same car for 20% less and the largest line in the table falls by 20% with it — on an AED 120,000 car held three years, roughly <b>AED 9,800</b> off the total, more than a year of insurance and servicing combined.</p>
+        <p>But an auction lot is not a retail car. The hammer price is not the price you pay, and the discount has to survive four things:</p>
+        <ul>
+          <li><b>5% VAT</b> on the hammer, plus the auction house's admin fee.</li>
+          <li><b>As-is condition.</b> No test drive, no warranty, and a pre-purchase inspection is on you — an ADNOC comprehensive test is AED 350, a proper inspection more.</li>
+          <li><b>History.</b> Accident, flood and odometer records are incomplete; the auction's own report is not a substitute for checking the chassis and the service book.</li>
+          <li><b>Resale.</b> An auction-bought car resells into the same used market as any other, so the depreciation curve still applies — to the lower price you paid, which is precisely the advantage.</li>
+        </ul>
+        <p style="margin-top:12px"><a class="btn btn-gold" href="../sniper/">See live UAE auction lots, scored →</a></p>
+      </div>
+      <div class="r">
+        <div class="landed">
+          <h3>Landed cost of an auction lot</h3>
+          <label class="field"><span>Hammer price</span><span class="inp"><i>AED</i><input id="hammer" type="number" inputmode="decimal" min="1000" step="500" value="86000"></span></label>
+          <div class="two">
+            <label class="field"><span>VAT</span><span class="inp"><input id="vatPct" type="number" inputmode="decimal" min="0" max="10" step="0.5" value="5"><i>%</i></span></label>
+            <label class="field"><span>Admin fee</span><span class="inp"><i>AED</i><input id="adminFee" type="number" inputmode="decimal" min="0" step="25" value="300"></span></label>
+          </div>
+          <label class="field"><span>Pre-purchase inspection</span><span class="inp"><i>AED</i><input id="inspFee" type="number" inputmode="decimal" min="0" step="50" value="350"></span></label>
+          <table class="kv"><tbody id="landedRows"></tbody></table>
+          <div id="landedStamp"></div>
+          <button class="btn btn-ghost" id="useLanded" type="button" style="width:100%;margin-top:10px">Use this as the car price ↑</button>
+          <p class="note" style="margin:8px 0 0">The test compares the landed cost with retail minus 20% — the discount that actually moves the three-year total.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="ad-slot" data-ad-slot="car-cost-bottom" aria-hidden="true">Advertisement</div></div>
+
+<!-- LINKS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The rest of the bill</p>
+      <h2>Three calculators that finish this one</h2>
+    </div>
+    <div class="links">
+      <a class="link-card" href="../tools/toll-calculator.html">
+        <div class="t">Salik &amp; Darb toll calculator</div>
+        <div class="d">Peak and off-peak gates, trips and days, for a Dubai or Abu Dhabi commute — the toll line in this page, worked out properly.</div>
+      </a>
+      <a class="link-card" href="../tools/uae-fines-calculator.html">
+        <div class="t">Overstay &amp; Emirates ID fines</div>
+        <div class="d">AED 50 a day after the visa grace period and AED 20 a day for a late Emirates ID — plus the traffic-fine logic that hits a car owner.</div>
+      </a>
+      <a class="link-card" href="../sim/">
+        <div class="t">Dubai salary simulator</div>
+        <div class="d">Your take-home pay against six other countries, and how many years a car like this one costs you in working time.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="card" style="padding:26px">
+      <div class="prose">
+        <h2>How the numbers are calculated</h2>
+        <p>Let <code>P</code> be the price you pay, <code>n</code> the holding period in years, <code>k</code> the annual distance and <code>v(m)</code> the car's value after <code>m</code> months.</p>
+        <ul>
+          <li><code>v(m) = P × (1 − d₁)^(m/12)</code> in year one, then <code>P × (1 − d₁) × (1 − d₂)^((m−12)/12)</code></li>
+          <li><code>depreciation = P − v(12n)</code> — the ownership cost, not the cash you handed over</li>
+          <li><code>insurance year y = max(1,300, rate × v(12(y−1)))</code></li>
+          <li><code>registration = 370 + 170</code> from year three in Dubai, <code>350 + 150</code> in Abu Dhabi</li>
+          <li><code>fuel = k/100 × L/100 km × price per litre × n</code>; <code>tolls = monthly × 12 × n</code></li>
+          <li><code>loan: interest = P(1−down) × flat rate × term/12</code>, or the annuity equivalent on a reducing rate</li>
+          <li><code>loan net cost = depreciation + interest paid to date + fees + early-settlement charge + running costs</code></li>
+          <li><code>rent = monthly × 12n + excess-km charge + fuel + tolls</code> (insurance, registration and servicing are inside the monthly)</li>
+          <li><code>lease-to-own = deposit + payments + purchase option − v(12n) + fuel + tolls</code> if the car is yours at the end</li>
+          <li><code>effective monthly = net cost / 12n</code>; the break-even month is the first month in which buying's cumulative net cost is below renting's</li>
+        </ul>
+        <h3>What is deliberately excluded</h3>
+        <p>Bank arrangement fees beyond the processing fee shown, traffic fines and black points, the opportunity cost of the cash you put into a car instead of a deposit, the rental company's refundable security deposit, insurance excess and the cost of a claim, personal accident and roadside add-ons, and any tax in your home country. A rental also carries no resale risk and no repair risk, which this arithmetic does not price — that is the thing you are paying the premium for.</p>
+        <h3>Assumptions that decide the answer</h3>
+        <p>The depreciation curve, the loan rate and the rental quote you were given matter more than any other input. If a dealer quotes you a different resale value, put it in: the calculator asks for the percentage, not for a promise. Everything is computed in your browser and nothing is sent anywhere.</p>
+        <h3>Sources, checked 9 December 2026</h3>
+        <ul class="srcs">
+          <li><span class="p">RTA Dubai</span><a href="https://www.rta.ae/wps/portal/rta/ae/public-transport/vehicle-services/new-vehicle-registration" target="_blank" rel="noopener nofollow">Vehicle registration and renewal fees — AED 350 + 20, test AED 150 + 20</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">TAMM / Abu Dhabi Mobility</span><a href="https://www.tamm.abudhabi/en/aspects-of-life/vehicle-ownership/RenewVehicleRegistration" target="_blank" rel="noopener nofollow">Renew vehicle registration — AED 350</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">ADNOC Distribution</span><a href="https://www.adnocdistribution.ae/en/vic/" target="_blank" rel="noopener nofollow">Vehicle inspection centres — fresh test AED 150, retest AED 50</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Central Bank of the UAE</span><a href="https://www.centralbank.ae/en/" target="_blank" rel="noopener nofollow">Regulation 29/2011 — car finance capped at 80% of value, 60 months</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">FAB &amp; Emirates NBD</span><a href="https://www.emiratesnbd.com/en/loans/auto-loans/fixed-rate-auto-loan" target="_blank" rel="noopener nofollow">Published car-loan flat rates and their reducing-rate equivalents</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Khaleej Times</span><a href="https://www.khaleejtimes.com/uae/transport/motorists-say-reforms-needed-car-insurance-rates-spike" target="_blank" rel="noopener nofollow">UAE comprehensive insurance at about 2.5% of value; AED 1,300 minimum</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">YallaMotor</span><a href="https://uae.yallamotor.com/tools/resale-value" target="_blank" rel="noopener nofollow">UAE depreciation curve — 20% year one, 11–15% after, 55% over five years</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Gulf News</span><a href="https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-december-2026-announced-1.500765579" target="_blank" rel="noopener nofollow">December 2026 fuel prices — Special 95 at AED 3.16</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">RTA Salik</span><a href="https://www.salik.gov.ae/en" target="_blank" rel="noopener nofollow">Variable toll tariffs since 31 January 2025</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Goldenlease / Urban Go</span><a href="https://goldenlease.ae/en/monthly-car-rental" target="_blank" rel="noopener nofollow">Monthly rental rates, inclusions and mileage caps</a><span class="d">9 Dec 2026</span></li>
+          <li><span class="p">Lease 2 Own</span><a href="https://lease2own.ae/" target="_blank" rel="noopener nofollow">Lease-to-own terms and the Jetour T2 worked example</a><span class="d">9 Dec 2026</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="card" style="padding:26px">
+      <div class="prose">
+        <h2>Questions worth asking before you sign</h2>
+        <details class="faq" open><summary>Is it cheaper to buy or rent a car in Dubai for three years?</summary><p>Buying, on almost every mainstream car — but by less than people expect. An AED 120,000 car held three years costs about <b>AED 85,700</b> net after you sell it, roughly AED 2,380 a month including insurance, registration, servicing, fuel and tolls. Renting the same class at AED 2,400 a month for 36 months is about <b>AED 106,400</b> all in, or AED 2,955 a month. Buying wins by about AED 20,700 — and you carry the resale risk, the repair risk and an AED 120,000 payment on day one to earn it. In year one, renting is actually cheaper by about AED 1,300.</p></details>
+        <details class="faq"><summary>What does a car really cost per year in the UAE?</summary><p>On an AED 120,000 car driven 20,000 km a year: about AED 16,300 of depreciation, AED 2,700 of insurance, AED 2,400 of servicing and wear, AED 400–540 of registration and testing, AED 4,700 of petrol and AED 1,900 of tolls — roughly <b>AED 28,600 a year</b> before finance. A bank loan on 80% of the car over 48 months adds about AED 2,800 a year in interest and fees. Depreciation alone is more than half the bill.</p></details>
+        <details class="faq"><summary>What is the real interest rate on a UAE car loan?</summary><p>About double the advertised number. Banks quote a flat rate charged on the original amount; on a 48-month term a 2.5% flat rate costs roughly 4.8% a year on the declining balance, and a 3.44% flat rate about 6.4%. Across the 13 lenders tracked in 2026 the true reducing-balance cost runs from about 4.1% to 7%. Ask for the reducing rate or the APR before comparing two offers — a 2.15% flat and a 4.1% reducing are the same loan.</p></details>
+        <details class="faq"><summary>Do long-term rentals include insurance and registration?</summary><p>Yes, and servicing too. A monthly rental in Dubai is typically all-inclusive except fuel, Salik or Darb, and fines: VAT, comprehensive insurance, registration and renewal, scheduled maintenance, roadside assistance and a mileage allowance of 3,500–6,000 km a month. The two things to check are the mileage cap and the insurance excess — a basic policy can leave you paying AED 1,000 plus 10% of repairs on an at-fault claim, with zero-excess cover costing extra.</p></details>
+        <details class="faq"><summary>How much does car insurance cost in the UAE?</summary><p>Comprehensive cover is priced at roughly 2.5–3.25% of the car's insured value a year, so about AED 3,000 on an AED 120,000 car and AED 2,400 by year three as the value falls. Third-party-only runs AED 620–1,200. The regulatory minimum for comprehensive cover on a saloon is about AED 1,300, so a very cheap policy that says "comprehensive" on an old car is usually the minimum, not a bargain.</p></details>
+        <details class="faq"><summary>Does a new car really lose 20% in the first year?</summary><p>In the UAE, yes — 15–25% depending on the brand. Mainstream Japanese and Korean models lose 10–15%; German luxury saloons 18–22%, and again around the moment the warranty ends. A car bought 6–12 months old with 5,000 km on it has already absorbed that year, which is why nearly-new is the depreciation-efficient way into a car here.</p></details>
+        <details class="faq"><summary>Is lease-to-own cheaper than a bank loan?</summary><p>Rarely on finance cost, sometimes on total. A published lease-to-own plan prices an AED 126,000 car at 20% down, AED 2,688 a month for 48 months and an AED 1,000 option: AED 155,224 in total, an effective rate near 7% flat. The advantage is that insurance, servicing and registration are often inside the monthly and approval does not depend on a bank — not that the money is cheaper. Put both quotes into the calculator with the same car and the same term and let the totals speak.</p></details>
+        <details class="faq"><summary>Is buying at auction worth the discount?</summary><p>It can be, if the landed cost clears retail by enough to cover the risk you are taking. Add 5% VAT on the hammer, the admin fee and an inspection, then compare the result with what the same car sells for at retail. A 20% discount survives those costs comfortably; a 10% one often does not once you price in an unknown accident history and the repairs it implies.</p></details>
+        <details class="faq"><summary>Should I keep the car beyond three years?</summary><p>Usually yes, if it has been reliable. The depreciation curve flattens — the yearly loss falls to about 12% and then lower — so years four and five cost less in value than years one and two, while servicing rises. The catch is that the technical test starts at three years and out-of-warranty repairs become real money. Run the year-by-year table above at four and five years with your own repair estimate.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="ko">
+      <h2>한국어 요약</h2>
+      <p>아부다비·두바이에서 차를 살지, 장기렌트할지, 리스(소유형)할지 3년 총비용으로 비교하는 계산기입니다. 핵심만 정리하면:</p>
+      <ul>
+        <li><b>가장 큰 비용은 감가상각</b> — 신차는 1년에 15~25%, 이후 연 11~15%씩 떨어져 5년이면 차값의 절반이 사라집니다. 12만 디르함 차량이면 3년에 약 4만 9천 디르함이 사라지는 셈입니다.</li>
+        <li><b>자동차 할부는 '정액(flat)' 금리</b> — 은행이 광고하는 2.5%는 원금 전체에 붙는 정액금리로, 실제 잔액 기준으로는 연 4.8% 정도입니다. 중앙은행 규정상 선수금 최소 20%, 기간 최대 60개월입니다.</li>
+        <li><b>보험은 차값의 연 2.5~3.25%</b> — 12만 디르함 차량 첫해 약 3,300디르함, 3년차 약 2,300디르함. 살롱 종합보험 최저선은 약 1,300디르함입니다.</li>
+        <li><b>등록·검사</b> — 두바이 갱신 350+20디르함, 3년차부터 기술검사 150+20디르함(연 약 540). 아부다비는 TAMM 갱신 350디르함, ADNOC 검사 150디르함. 신차는 3년간 검사 면제.</li>
+        <li><b>살리크/다르브</b> — 두바이 피크 게이트당 6디르함(일·월 상한 없음), 아부다비 다르브 4디르함. 출퇴근 왕복 2게이트면 하루 24디르함입니다.</li>
+        <li><b>장기렌트</b> — 월 1,499~1,999디르함(VAT·보험·등록·정비 포함, 월 6,000km). 연료·통행료·범칙금은 별도입니다.</li>
+        <li><b>결론</b> — 보통 3년 기준 구매(현금)가 가장 싸고, 렌트가 가장 비쌉니다. 다만 구매는 초기 목돈과 잔존가치·수리 위험을 떠안고, 렌트는 그 위험을 월정액에 포함해 파는 상품입니다. 금액은 위 계산기에 본인 조건을 넣어 확인하세요.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><b style="color:var(--dim)">UAE Desk</b> · Car &amp; cost tools · Built and run in the UAE.</div>
+      <div><a href="../">Home</a><a href="../tools/toll-calculator.html">Tolls</a><a href="../tools/uae-fines-calculator.html">Fines</a><a href="../sniper/">Deal Sniper</a></div>
+    </div>
+    <p class="legal">Fees, rates and prices change without notice; the figures here are the published 2026 schedules read on 9 December 2026 and are a budgeting guide, not a quote. Depreciation, insurance and resale are estimates, and no rental, lease, loan or resale price is promised. Verify every figure with the RTA, Abu Dhabi Mobility/TAMM, your insurer and your bank before you commit. This is not financial, legal or valuation advice.</p>
+    <p class="legal">© <span id="year">2026</span> UAE Desk · Not affiliated with the RTA, Abu Dhabi Mobility, TAMM, ADNOC Distribution, Salik, Darb, or any bank, insurer, rental or auction company named.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dubai & Abu Dhabi Car Buy vs Rent vs Lease Calculator (3-Year TCO)",
+ "url":"https://uae-desk.github.io/uae-guide/car-cost/","applicationCategory":"FinanceApplication","operatingSystem":"Any",
+ "description":"Compare three years of owning a car for cash, financing it on a UAE bank loan, renting long term or lease-to-own, with depreciation, interest, insurance, RTA or TAMM renewal, servicing, fuel and Salik or Darb tolls itemised.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"inLanguage":"en",
+ "featureList":["3-year total cost of ownership","Cash vs bank loan vs long-term rental vs lease-to-own","Effective monthly cost and break-even month","UAE auction landed cost"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Is it cheaper to buy or rent a car in Dubai for three years?","acceptedAnswer":{"@type":"Answer","text":"Buying is usually cheaper, but by less than expected. An AED 120,000 car held three years costs about AED 85,700 net after resale, roughly AED 2,380 a month including insurance, registration, servicing, fuel and tolls. Renting the same class at AED 2,400 a month for 36 months is about AED 106,400, or AED 2,955 a month. Buying wins by about AED 20,700, although in year one renting is cheaper by about AED 1,300."}},
+ {"@type":"Question","name":"What does a car really cost per year in the UAE?","acceptedAnswer":{"@type":"Answer","text":"On an AED 120,000 car driven 20,000 km a year: about AED 16,300 of depreciation, AED 2,700 of insurance, AED 2,400 of servicing and wear, AED 400 to 540 of registration and testing, AED 4,700 of petrol and AED 1,900 of tolls, roughly AED 28,600 a year before finance."}},
+ {"@type":"Question","name":"What is the real interest rate on a UAE car loan?","acceptedAnswer":{"@type":"Answer","text":"About double the advertised flat rate. A 2.5% flat rate over 48 months costs roughly 4.8% a year on the declining balance, and 3.44% flat about 6.4%. Across 13 UAE lenders the true reducing-balance cost runs from about 4.1% to 7% in 2026. Car finance is capped at 80% of value over 60 months by Central Bank Regulation 29/2011."}},
+ {"@type":"Question","name":"Do long-term car rentals in Dubai include insurance and registration?","acceptedAnswer":{"@type":"Answer","text":"Yes. A monthly rental typically includes VAT, comprehensive insurance, registration and renewal, scheduled servicing, roadside assistance and 3,500 to 6,000 km a month; the renter pays fuel, Salik or Darb tolls and fines. Check the mileage cap and the insurance excess, because an at-fault claim on a basic policy can cost AED 1,000 plus 10% of repairs."}},
+ {"@type":"Question","name":"How much does comprehensive car insurance cost in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Comprehensive cover costs roughly 2.5 to 3.25% of the car's insured value a year, so about AED 3,000 on an AED 120,000 car and less as it depreciates. Third-party-only cover runs AED 620 to 1,200, and the regulatory minimum for comprehensive cover on a saloon is about AED 1,300."}},
+ {"@type":"Question","name":"How much does a new car lose in value in its first year in the UAE?","acceptedAnswer":{"@type":"Answer","text":"15 to 25%, depending on the brand. Mainstream Japanese and Korean models lose 10 to 15%, German luxury saloons 18 to 22%, with a further drop around warranty expiry. A published UAE curve applies 20% in year one and 11 to 15% a year after, leaving about 55% of the price after five years."}},
+ {"@type":"Question","name":"Is lease-to-own cheaper than a UAE bank car loan?","acceptedAnswer":{"@type":"Answer","text":"Rarely on finance cost. A published lease-to-own plan prices an AED 126,000 car at 20% down and AED 2,688 a month for 48 months plus an AED 1,000 purchase option, AED 155,224 in total, an effective rate near 7% flat. The advantage is that insurance, servicing and registration are often included and approval does not need a bank."}},
+ {"@type":"Question","name":"Is buying a car at a UAE auction worth the discount?","acceptedAnswer":{"@type":"Answer","text":"Only if the landed cost clears retail by enough to cover the risk. Add 5% VAT on the hammer price, the auction admin fee and an inspection, then compare with the retail price for the same car. A 20% discount survives those costs comfortably; a 10% one often does not once unknown accident history and repairs are priced in."}},
+ {"@type":"Question","name":"What are Salik and Darb tolls in 2026?","acceptedAnswer":{"@type":"Answer","text":"Dubai's Salik charges AED 6 a gate in peak hours (Monday to Saturday, 06:00-10:00 and 16:00-20:00), AED 4 off-peak, and nothing between 01:00 and 06:00, with no daily or monthly cap. Abu Dhabi's Darb charges AED 4 a crossing in the weekday morning and evening windows. Two gates each way at peak costs about AED 24 a day."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"UAE Desk","item":"https://uae-desk.github.io/uae-guide/"},
+ {"@type":"ListItem","position":2,"name":"Car cost calculator","item":"https://uae-desk.github.io/uae-guide/car-cost/"}
+]}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var CFG = {
+    dubai:    { name:"Dubai",     reg:370, test:170, testFrom:3 },
+    abudhabi: { name:"Abu Dhabi", reg:350, test:150, testFrom:3 }
+  };
+  var COLORS = { cash:"#5eead4", loan:"#f5c26b", rent:"#8fb4d9", lease:"#c58ff0" };
+  var MIN_PREMIUM = 1300;     // CBUAE-era market floor for comprehensive cover on a saloon
+  var PROC_PCT = 1.05, PROC_CAP = 2625, VAT_FEE = 1.05;
+  var LEASE_FLAT = 7;         // published lease-to-own pricing formula
+
+  var state = { emirate:"dubai", years:3, leaseOwn:true, leaseIncl:true, leaseManual:false };
+  var money, pct;
+
+  function num(id){ var el = $(id); if(!el) return 0; var v = parseFloat(String(el.value).replace(/,/g,"")); return isFinite(v)?v:0; }
+  money = function(n){ return "AED " + Math.round(Math.abs(n)).toLocaleString("en-US"); };
+  function aed(n){ return (n<0?"−":"") + money(n); }
+  pct = function(n){ return (n*100).toFixed(1) + "%"; };
+  function val(id, min, max){
+    var v = num(id);
+    if(!isFinite(v)) v = min;
+    if(v < min) v = min;
+    if(max !== undefined && v > max) v = max;
+    return v;
+  }
+
+  function opts(){
+    var price = Math.max(10000, num("price"));
+    return {
+      price: price,
+      years: state.years,
+      km: Math.max(1000, num("km")),
+      l100: Math.max(1, num("l100")),
+      fuelP: Math.max(0.5, num("fuelP")),
+      insPct: Math.max(0, num("ins")),
+      maint: Math.max(0, num("maint")),
+      toll: Math.max(0, num("toll")),
+      d1: Math.min(35, Math.max(0, num("d1"))) / 100,
+      d2: Math.min(25, Math.max(0, num("d2"))) / 100,
+      downPct: Math.min(80, Math.max(0, num("down"))),
+      rate: Math.max(0, num("rate")),
+      rateType: $("rateType").value,
+      term: Math.min(60, Math.max(6, Math.round(num("term")))),
+      settlePct: Math.max(0, num("settle")),
+      rentM: Math.max(0, num("rentM")),
+      rentKm: Math.max(0, num("rentKm")),
+      rentX: Math.max(0, num("rentX")),
+      leaseDownPct: Math.min(60, Math.max(0, num("leaseDown"))),
+      leaseTerm: Math.min(60, Math.max(6, Math.round(num("leaseTerm")))),
+      leaseM: Math.max(0, num("leaseM")),
+      leaseBuy: Math.max(0, num("leaseBuy")),
+      cfg: CFG[state.emirate]
+    };
+  }
+
+  /* value of the car after m months, on a declining-balance curve */
+  function resale(o, m){
+    m = Math.max(0, m);
+    if(m <= 12) return o.price * Math.pow(1 - o.d1, m/12);
+    return o.price * (1 - o.d1) * Math.pow(1 - o.d2, (m - 12)/12);
+  }
+  function regYear(o, y){ return o.cfg.reg + (y >= o.cfg.testFrom ? o.cfg.test : 0); }
+
+  function running(o, months){
+    var yrs = months / 12, ins = 0, reg = 0;
+    var fullYears = Math.floor(months / 12), rest = months - fullYears * 12;
+    for(var y = 1; y <= fullYears; y++){
+      ins += Math.max(MIN_PREMIUM, o.insPct/100 * resale(o, (y-1)*12));
+      reg += regYear(o, y);
+    }
+    if(rest > 0){
+      var fy = fullYears + 1;
+      ins += Math.max(MIN_PREMIUM, o.insPct/100 * resale(o, fullYears*12)) * (rest/12);
+    }
+    return {
+      ins: ins,
+      reg: reg,
+      maint: o.maint * yrs,
+      fuel: (o.km/100) * o.l100 * o.fuelP * yrs,
+      toll: o.toll * months
+    };
+  }
+
+  /* loan: schedule, balance, interest paid by month m */
+  function loan(o, months){
+    var L = o.price * (1 - o.downPct/100);
+    var term = o.term, r = o.rate/100, pay, totalInt, intPaid, bal;
+    var m = Math.min(months, term);
+    if(o.rateType === "flat"){
+      totalInt = L * r * term/12;
+      pay = (L + totalInt) / term;
+      intPaid = totalInt * (m/term);
+      bal = L * (1 - m/term);
+    } else {
+      var i = r/12;
+      pay = i === 0 ? L/term : L * i / (1 - Math.pow(1+i, -term));
+      bal = i === 0 ? L * (1 - m/term) : L * Math.pow(1+i, m) - pay * ((Math.pow(1+i, m) - 1)/i);
+      intPaid = (pay * m) - (L - bal);
+    }
+    if(bal < 0.5) bal = 0;
+    var feeBase = Math.min(L * PROC_PCT/100, PROC_CAP);
+    var proc = feeBase * VAT_FEE;
+    var settle = months < term ? bal * o.settlePct/100 : 0;
+    return {
+      L: L, pay: pay, totalInt: totalInt, intPaid: intPaid, bal: bal,
+      proc: proc, settle: settle, paidMonths: m,
+      cost: intPaid + proc + settle,
+      upfront: o.price * o.downPct/100 + proc
+    };
+  }
+
+  function compute(years){
+    var o = opts(); o.years = years;
+    var months = years * 12;
+    var run = running(o, months);
+    var endVal = resale(o, months);
+    var ln = loan(o, months);
+
+    var ins1 = Math.max(MIN_PREMIUM, o.insPct/100 * o.price), reg1 = regYear(o, 1);
+    var cash = {
+      dep: o.price - endVal, finance: 0,
+      ins: run.ins, reg: run.reg, maint: run.maint, fuel: run.fuel, toll: run.toll,
+      resale: endVal, upfront: o.price + ins1 + reg1
+    };
+    cash.total = cash.dep + cash.ins + cash.reg + cash.maint + cash.fuel + cash.toll;
+
+    var loanOpt = {
+      dep: o.price - endVal, finance: ln.cost,
+      ins: run.ins, reg: run.reg, maint: run.maint, fuel: run.fuel, toll: run.toll,
+      resale: endVal, upfront: ln.upfront + ins1 + reg1
+    };
+    loanOpt.total = loanOpt.dep + loanOpt.finance + loanOpt.ins + loanOpt.reg + loanOpt.maint + loanOpt.fuel + loanOpt.toll;
+
+    var extraKm = Math.max(0, (o.km/12) - o.rentKm) * o.rentX * months;
+    var rent = {
+      payments: o.rentM * months + extraKm,
+      finance: 0, ins: null, reg: null, maint: null, fuel: run.fuel, toll: run.toll,
+      resale: 0, upfront: o.rentM, included: true, extraKm: extraKm
+    };
+    rent.total = rent.payments + rent.fuel + rent.toll;
+
+    var leasePaidMonths = Math.min(o.leaseTerm, months);
+    var leaseOwned = state.leaseOwn && o.leaseTerm <= months;
+    var leaseDown = o.price * o.leaseDownPct/100;
+    var lease = {
+      payments: leaseDown + o.leaseM * leasePaidMonths,
+      finance: 0,
+      ins: state.leaseIncl ? null : run.ins,
+      reg: state.leaseIncl ? null : run.reg,
+      maint: state.leaseIncl ? null : run.maint,
+      fuel: run.fuel, toll: run.toll,
+      resale: leaseOwned ? endVal : 0,
+      buyout: leaseOwned ? o.leaseBuy : 0,
+      upfront: leaseDown + o.leaseM,
+      owned: leaseOwned,
+      remaining: Math.max(0, o.leaseTerm - months) * o.leaseM
+    };
+    lease.total = lease.payments + lease.buyout + (lease.ins||0) + (lease.reg||0) + (lease.maint||0) + lease.fuel + lease.toll - lease.resale;
+
+    return { o:o, months:months, endVal:endVal, cash:cash, loan:loanOpt, rent:rent, lease:lease, ln:ln, run:run };
+  }
+
+  function render(){
+    var r = compute(state.years);
+    var o = r.o;
+    $("modeNote").textContent = o.cfg.name + " · " + r.months + " months";
+    $("yearsNote").textContent = state.years + " year" + (state.years>1?"s":"") + " = " + r.months + " months";
+
+    var rows = [
+      { key:"cash",  label:"Buy, cash",      data:r.cash,  total:r.cash.total },
+      { key:"loan",  label:"Buy, bank loan", data:r.loan,  total:r.loan.total },
+      { key:"rent",  label:"Long-term rent", data:r.rent,  total:r.rent.total },
+      { key:"lease", label:"Lease-to-own",   data:r.lease, total:r.lease.total }
+    ];
+    var best = rows.reduce(function(a,b){ return b.total < a.total ? b : a; }, rows[0]);
+    var second = rows.filter(function(x){ return x !== best; }).reduce(function(a,b){ return b.total < a.total ? b : a; });
+
+    $("winTotal").textContent = money(best.total);
+    $("winSub").textContent = best.label + " over " + r.months + " months, all costs included";
+    $("effMonthly").textContent = money(best.total / r.months);
+    $("effMonthlyNote").textContent = "If you took " + best.label.toLowerCase();
+
+    $("perKm").textContent = "AED " + (best.total / (o.km * state.years)).toFixed(2);
+    $("perKmNote").textContent = best.label + " · " + (o.km * state.years).toLocaleString("en-US") + " km driven";
+
+    /* bars */
+    var max = Math.max.apply(null, rows.map(function(x){ return x.total; }));
+    var bars = rows.map(function(x){
+      var w = Math.max(2, x.total / max * 100);
+      var gap = x.total - best.total;
+      var sub = x === best ? "cheapest" : "+" + Math.round(gap).toLocaleString("en-US");
+      return '<div class="bar-row' + (x===best?' win':'') + '">'
+        + '<div class="bar-l">' + x.label + '</div>'
+        + '<div class="bar-t"><div class="bar-f" style="width:' + w.toFixed(2) + '%;background:' + COLORS[x.key] + ';opacity:' + (x===best?1:.62) + '"></div></div>'
+        + '<div class="bar-v">' + money(x.total) + '<small>' + sub + '</small></div>'
+        + '</div>';
+    }).join("");
+    $("bars").innerHTML = bars;
+
+    /* cost table */
+    function cell(v){ return v === null ? '<span class="inc">included</span>' : money(v); }
+    var lines = [
+      ["Depreciation", "dep", function(d){ return d.dep === undefined ? null : d.dep; }],
+      ["Rent / lease payments", "pay", function(d){ return d.payments === undefined ? null : d.payments; }],
+      ["Interest, fees, settlement", "fin", function(d){ return d.finance === undefined ? null : d.finance; }],
+      ["Insurance", "ins", function(d){ return d.ins === undefined ? null : d.ins; }],
+      ["Registration &amp; test", "reg", function(d){ return d.reg === undefined ? null : d.reg; }],
+      ["Servicing &amp; wear", "maint", function(d){ return d.maint === undefined ? null : d.maint; }],
+      ["Fuel", "fuel", function(d){ return d.fuel === undefined ? null : d.fuel; }],
+      ["Salik / Darb", "toll", function(d){ return d.toll === undefined ? null : d.toll; }]
+    ];
+    var body = "";
+    lines.forEach(function(line){
+      var dashWhenZero = (line[1]==="dep" || line[1]==="pay" || line[1]==="fin");
+      body += "<tr><td>" + line[0] + "</td>";
+      rows.forEach(function(x){
+        var v = line[2](x.data);
+        if(v === null) body += "<td><span class=\"inc\">" + (dashWhenZero ? "—" : "included") + "</span></td>";
+        else if(dashWhenZero && v === 0) body += "<td><span class=\"inc\">—</span></td>";
+        else body += "<td>" + money(v) + "</td>";
+      });
+      body += "</tr>";
+    });
+    body += "<tr><td>Resale / equity at the end</td>";
+    rows.forEach(function(x){ body += "<td class='" + (x.data.resale ? "neg" : "inc") + "'>" + (x.data.resale ? "−" + money(x.data.resale) : "—") + "</td>"; });
+    body += "</tr>";
+    body += "<tr class='total'><td>Net cost</td>";
+    rows.forEach(function(x){ body += "<td class='" + (x===best?"best":"") + "'>" + money(x.total) + "</td>"; });
+    body += "</tr>";
+    body += "<tr class='sub'><td>Per month</td>";
+    rows.forEach(function(x){ body += "<td>" + money(x.total/r.months) + "</td>"; });
+    body += "</tr>";
+    body += "<tr class='sub'><td>Per km</td>";
+    rows.forEach(function(x){ body += "<td>" + "AED " + (x.total / (o.km * state.years)).toFixed(2) + "</td>"; });
+    body += "</tr>";
+    $("costRows").innerHTML = body;
+
+    /* verdict */
+    var gap = second.total - best.total;
+    var v = "<b>" + best.label + "</b> is the cheapest of the four over " + r.months + " months at <span class='num'>" + money(best.total) + "</span>"
+      + ", about <span class='num'>" + money(best.total/r.months) + "</span> a month. "
+      + second.label + " comes to <span class='num'>" + money(second.total) + "</span>, <b>" + money(gap) + "</b> more. ";
+    if(best.key === "cash"){
+      v += "It asks for <b>" + money(best.data.upfront) + "</b> on day one — the car, its first policy and the first registration — and leaves you a car worth " + money(r.endVal) + " at the end, which you have to sell yourself. ";
+    } else if(best.key === "rent"){
+      v += "Nothing to sell, nothing to repair, no " + money(o.price) + " tied up — and nothing left at the end either. ";
+    } else if(best.key === "lease"){
+      v += "You put down " + money(best.data.upfront) + " and the car transfers to you for " + money(best.data.buyout) + " at the end. ";
+    } else {
+      v += "You put down " + money(best.data.upfront) + " instead of " + money(o.price) + " and keep the difference working elsewhere. ";
+    }
+    if(r.lease.remaining > 0){
+      v += "The lease quote runs longer than your holding period: " + money(r.lease.remaining) + " of payments would still be outstanding when you want out.";
+    }
+    $("verdict").innerHTML = v;
+
+    /* year table */
+    var yb = "";
+    for(var y = 1; y <= 5; y++){
+      var cy = compute(y);
+      var arr = [
+        {label:"cash", v:cy.cash.total}, {label:"loan", v:cy.loan.total},
+        {label:"rent", v:cy.rent.total}, {label:"lease", v:cy.lease.total}
+      ];
+      var ybBest = arr.reduce(function(a,b){ return b.v < a.v ? b : a; }, arr[0]);
+      yb += "<tr><td>Year " + y + (y===state.years?" <span style='color:var(--gold)'>(your period)</span>":"") + "</td>";
+      arr.forEach(function(a){ yb += "<td class='" + (a===ybBest ? "best" : "") + "'>" + money(a.v) + "</td>"; });
+      yb += "</tr>";
+    }
+    $("yearRows").innerHTML = yb;
+
+    /* buying vs renting, year by year */
+    function cumBuy(kind, m){
+      var rn = running(o, m), rv = resale(o, m);
+      if(kind === "cash") return o.price + rn.ins + rn.reg + rn.maint + rn.fuel + rn.toll - rv;
+      var ln2 = loan(o, m);
+      return o.price*o.downPct/100 + ln2.pay*ln2.paidMonths + ln2.proc + ln2.settle + ln2.bal
+           + rn.ins + rn.reg + rn.maint + rn.fuel + rn.toll - rv;
+    }
+    function cumRentM(m){
+      var ex = Math.max(0, (o.km/12) - o.rentKm) * o.rentX * m;
+      return o.rentM * m + ex + (o.km/100)*o.l100*o.fuelP*(m/12) + o.toll*m;
+    }
+    function firstAhead(kind){
+      var thresh = Math.max(1000, o.price * 0.01);
+      for(var m = 1; m <= 60; m++){
+        var ok = cumRentM(m) - cumBuy(kind, m) >= thresh;
+        if(ok){
+          for(var k = m + 1; k <= 60; k++){ if(cumRentM(k) - cumBuy(kind, k) < 0){ ok = false; break; } }
+        }
+        if(ok) return m;
+      }
+      return 0;
+    }
+    var mAheadCash = firstAhead("cash"), mAheadLoan = firstAhead("loan");
+    function monthTxt(m){ return m ? "month " + m : "no month in five years"; }
+
+    var gb = "";
+    var firstCash = 0, firstLoan = 0;
+    for(var gy = 1; gy <= 5; gy++){
+      var cy2 = compute(gy);
+      var gc = cy2.rent.total - cy2.cash.total;
+      var gl = cy2.rent.total - cy2.loan.total;
+      if(firstCash === 0 && gc > 0) firstCash = gy;
+      if(firstLoan === 0 && gl > 0) firstLoan = gy;
+      gb += "<tr><td>Year " + gy + (gy===state.years?" <span style='color:var(--gold)'>(your period)</span>":"") + "</td>"
+          + "<td class='" + (gc>0?"neg":"bad") + "'>" + (gc>0?"+":"−") + money(Math.abs(gc)) + "</td>"
+          + "<td class='" + (gl>0?"neg":"bad") + "'>" + (gl>0?"+":"−") + money(Math.abs(gl)) + "</td></tr>";
+    }
+    var sentence;
+    if(firstCash === 0 && firstLoan === 0){
+      sentence = "Renting stays cheaper than both at every one of the five marks — check your rental quote against the market before you believe it.";
+    } else if(firstCash === firstLoan){
+      sentence = "Paying cash and the loan both overtake renting in year " + firstCash + ".";
+    } else if(firstCash === 0){
+      sentence = "Paying cash never gets ahead within five years; the loan does in year " + firstLoan + ".";
+    } else if(firstLoan === 0){
+      sentence = "Paying cash overtakes renting in year " + firstCash + ", and the loan never does within five years.";
+    } else {
+      sentence = "Paying cash overtakes renting in year " + firstCash + ", and the loan in year " + firstLoan + ".";
+    }
+    $("breakeven").innerHTML = "<b>The gap, year by year</b> — rent minus buying, so a positive number is money you keep by owning:"
+      + "<div class='table-wrap' style='margin-top:10px'><table class='cmp' style='min-width:420px'><thead><tr><th style='text-align:left;padding-left:11px'>Kept after</th><th>Cash vs rent</th><th>Loan vs rent</th></tr></thead><tbody>"
+      + gb + "</tbody></table></div>"
+      + "<p style='margin:10px 0 0;font-size:13px;color:var(--dim)'>" + sentence + "</p>"
+      + "<p style='margin:6px 0 0;font-size:13px;color:var(--dim)'>Month by month, cash gets ahead and stays there from <b>" + monthTxt(mAheadCash)
+      + "</b>, and the loan from <b>" + monthTxt(mAheadLoan) + "</b> — counting the month buying first clears " + money(Math.max(1000, o.price*0.01)) + " (1% of the price) and never falls back.</p>"
+      + "<p class='note' style='margin:8px 0 0'>Ownership only wins if you can sell at the curve value, so the first year is optimistic: a private sale in month eight rarely fetches the model's number. The gap widens the longer you keep the car, and disappears entirely if you overpaid for it.</p>";
+
+    /* auction */
+    renderLanded(r);
+    saveState();
+  }
+
+  function renderLanded(r){
+    var o = r.o;
+    var hammer = Math.max(0, num("hammer"));
+    var vat = Math.max(0, num("vatPct")) / 100;
+    var admin = Math.max(0, num("adminFee"));
+    var insp = Math.max(0, num("inspFee"));
+    var landed = hammer * (1 + vat) + admin + insp;
+    var retail = o.price;
+    var disc = retail > 0 ? 1 - landed/retail : 0;
+    $("landedRows").innerHTML =
+      "<tr><td>Hammer price</td><td>" + money(hammer) + "</td></tr>"
+      + "<tr><td>VAT " + (vat*100).toFixed(1) + "%</td><td>" + money(hammer*vat) + "</td></tr>"
+      + "<tr><td>Admin fee</td><td>" + money(admin) + "</td></tr>"
+      + "<tr><td>Inspection</td><td>" + money(insp) + "</td></tr>"
+      + "<tr class='total'><td>Landed cost</td><td>" + money(landed) + "</td></tr>"
+      + "<tr><td>vs retail " + money(retail) + "</td><td>" + (disc>=0?"−":"+") + pct(Math.abs(disc)) + "</td></tr>";
+    var stamp = $("landedStamp");
+    if(disc >= 0.20){
+      stamp.innerHTML = "<span class='stamp ok'>◆ " + pct(disc) + " below retail — clears the 20% test</span>";
+    } else if(disc > 0){
+      stamp.innerHTML = "<span class='stamp no'>◆ " + pct(disc) + " below retail — short of 20%</span>";
+    } else {
+      stamp.innerHTML = "<span class='stamp no'>◆ Above retail — no discount at all</span>";
+    }
+  }
+
+  /* ---------- url state ---------- */
+  var FIELDS = ["price","km","l100","fuelP","ins","maint","toll","d1","d2","down","rate","term","settle","rentM","rentKm","rentX","leaseDown","leaseTerm","leaseM","leaseBuy"];
+  function saveState(){
+    if(!history.replaceState) return;
+    var q = [];
+    FIELDS.forEach(function(f){ q.push(f + "=" + encodeURIComponent(num(f))); });
+    q.push("e=" + state.emirate, "y=" + state.years, "rt=" + $("rateType").value,
+           "lo=" + (state.leaseOwn?1:0), "li=" + (state.leaseIncl?1:0));
+    try { history.replaceState(null, "", "?" + q.join("&") + location.hash); } catch(e){}
+  }
+  function loadState(){
+    var p = new URLSearchParams(location.search);
+    FIELDS.forEach(function(f){
+      if(p.has(f)){ var el = $(f); if(el) el.value = p.get(f); }
+    });
+    if(p.get("leaseM")){
+      var lp = parseFloat(p.get("leaseM")), bp = num("price") * (1 - num("leaseDown")/100), lt = Math.max(6, num("leaseTerm"));
+      var autoM = bp > 0 && lt > 0 ? bp * (1 + LEASE_FLAT/100 * lt/12) / lt : 0;
+      state.leaseManual = Math.abs(lp - autoM) > 2;
+    }
+    if(p.has("e") && CFG[p.get("e")]) {
+      state.emirate = p.get("e");
+      var btns = document.querySelectorAll("[data-emirate]");
+      for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-emirate") === state.emirate ? "true" : "false");
+    }
+    if(p.has("y")){ var y = parseInt(p.get("y"),10); if(y>=1 && y<=5) state.years = y; }
+    if(p.has("rt")) $("rateType").value = p.get("rt") === "reducing" ? "reducing" : "flat";
+    if(p.has("lo")){ state.leaseOwn = p.get("lo") === "1"; $("leaseOwn").setAttribute("aria-checked", state.leaseOwn?"true":"false"); }
+    if(p.has("li")){ state.leaseIncl = p.get("li") === "1"; $("leaseIncl").setAttribute("aria-checked", state.leaseIncl?"true":"false"); }
+    syncYears();
+  }
+
+  function syncYears(){
+    var btns = document.querySelectorAll("#yearsSel button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-pressed", parseInt(btns[i].getAttribute("data-years"),10) === state.years ? "true" : "false");
+    }
+  }
+
+  function autoLease(){
+    if(state.leaseManual) return;
+    var price = num("price"), down = num("leaseDown")/100, term = Math.max(6, num("leaseTerm"));
+    var base = price * (1 - down);
+    if(base > 0 && term > 0){
+      var m = base * (1 + LEASE_FLAT/100 * term/12) / term;
+      $("leaseM").value = Math.round(m);
+    }
+    var hint = $("leaseHint");
+    hint.textContent = "auto: " + LEASE_FLAT + "% flat, " + term + " months";
+  }
+
+  var PRESETS = {
+    sunny:   { price:55000,  rentM:1499, km:20000, l100:6.5, maint:1800, ins:2.75 },
+    corolla: { price:89900,  rentM:1999, km:20000, l100:6.9, maint:2200, ins:2.75 },
+    rav4:    { price:139900, rentM:2600, km:20000, l100:7.8, maint:3000, ins:2.75 },
+    lc:      { price:319000, rentM:15000, km:20000, l100:13.5, maint:4500, ins:2.9 }
+  };
+  function applyPreset(k){
+    var p = PRESETS[k]; if(!p) return;
+    $("price").value = p.price; $("rentM").value = p.rentM; $("km").value = p.km;
+    $("l100").value = p.l100; $("maint").value = p.maint; $("ins").value = p.ins;
+    $("hammer").value = Math.round(p.price * 0.72 / 500) * 500;
+    state.leaseManual = false;
+    autoLease();
+    var chips = document.querySelectorAll("#presets .chip");
+    for(var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-preset")===k ? "true" : "false");
+    render();
+  }
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+
+  /* ---------- wiring ---------- */
+  document.querySelectorAll("[data-emirate]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.emirate = b.getAttribute("data-emirate");
+      document.querySelectorAll("[data-emirate]").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+  document.querySelectorAll("#yearsSel button").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.years = parseInt(b.getAttribute("data-years"),10);
+      syncYears();
+      if(!state.leaseManual && num("leaseTerm") !== state.years*12){
+        $("leaseTerm").value = state.years*12; autoLease();
+      }
+      render();
+    });
+  });
+  document.querySelectorAll("#presets .chip").forEach(function(b){
+    b.addEventListener("click", function(){ applyPreset(b.getAttribute("data-preset")); });
+  });
+  ["leaseOwn","leaseIncl"].forEach(function(id){
+    $(id).addEventListener("click", function(){
+      state[id] = !state[id];
+      this.setAttribute("aria-checked", state[id] ? "true" : "false");
+      render();
+    });
+  });
+  ["price","leaseDown","leaseTerm"].forEach(function(id){
+    $(id).addEventListener("input", function(){ autoLease(); render(); });
+  });
+  $("leaseM").addEventListener("input", function(){ state.leaseManual = true; $("leaseHint").textContent = "using your quoted payment"; });
+  $("rateType").addEventListener("change", function(){
+    $("rateNote").textContent = this.value === "flat"
+      ? "UAE banks advertise flat rates: 2.5% flat on 48 months is about 4.8% a year on the declining balance. The loan line below uses whichever you pick."
+      : "You entered a reducing rate, which is what you actually pay on the outstanding balance. Convert a quoted flat rate upward by roughly 1.9× before comparing.";
+    render();
+  });
+  document.querySelectorAll("input, select").forEach(function(el){
+    if(el.id === "leaseM" || el.id === "price" || el.id === "leaseDown" || el.id === "leaseTerm") return;
+    el.addEventListener("input", render);
+    if(el.tagName === "SELECT") el.addEventListener("change", render);
+  });
+  document.querySelectorAll("#hammer,#vatPct,#adminFee,#inspFee").forEach(function(el){
+    el.addEventListener("input", function(){ renderLanded(compute(state.years)); });
+  });
+  $("useLanded").addEventListener("click", function(){
+    var hammer = Math.max(0, num("hammer"));
+    var landed = hammer * (1 + Math.max(0,num("vatPct"))/100) + Math.max(0,num("adminFee")) + Math.max(0,num("inspFee"));
+    if(landed > 0){
+      $("price").value = Math.round(landed);
+      toast("Car price set to the landed auction cost");
+      render();
+      window.scrollTo({ top: $("calc").offsetTop - 70, behavior: "smooth" });
+    }
+  });
+
+  $("shareBtn").addEventListener("click", function(){
+    var url = location.href;
+    if(navigator.share){
+      navigator.share({ title:"UAE car cost calculator", text:"Buy vs rent vs lease, three years", url:url }).catch(function(){});
+    } else {
+      copy(url); toast("Link copied — it carries every input");
+    }
+  });
+  $("copyBtn").addEventListener("click", function(){ copy(location.href); toast("Link copied — it carries every input"); });
+  function copy(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).catch(function(){ fallbackCopy(txt); }); }
+    else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  $("year").textContent = new Date().getFullYear();
+
+  loadState();
+  autoLease();
+  render();
+})();
+</script>
+</body>
+</html>
