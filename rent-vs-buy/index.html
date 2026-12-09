@@ -990,11 +990,15 @@
   }
 
   /* ---------- wire up ---------- */
+  function syncControls(){
+    document.querySelectorAll("[data-em]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-em") === state.emirate));
+    });
+    $("muniTog").setAttribute("aria-checked", String(state.muni));
+  }
   function setEmirate(em){
     state.emirate = em;
-    document.querySelectorAll("[data-em]").forEach(function(b){
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-em") === em));
-    });
+    syncControls();
     render();
   }
   document.querySelectorAll("[data-em]").forEach(function(b){
@@ -1038,6 +1042,7 @@
   }
 
   loadUrl();
+  syncControls();
   render();
   var rt;
   window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(render, 140); });
