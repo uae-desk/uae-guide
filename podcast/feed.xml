@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>UAE Desk Brief</title>
+    <link>https://uae-desk.github.io/uae-guide/podcast/</link>
+    <atom:link href="https://uae-desk.github.io/uae-guide/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <description><![CDATA[Three-minute audio briefings on the money and paperwork of living and building in the UAE: 0% income tax against the US, UK and Germany; the 2026 Golden Visa on AED 30,000 basic or AED 2 million of property; the PINT-AE e-invoicing deadline that fines you for waiting; and how to cut an AI API bill by 80% across 23 models. Each episode names its sources and ends on the free calculator that runs your own numbers. In English.]]></description>
+    <language>en</language>
+    <copyright>© 2026 UAE Desk</copyright>
+    <lastBuildDate>Wed, 09 Dec 2026 04:45:00 +0400</lastBuildDate>
+    <pubDate>Wed, 09 Dec 2026 04:20:00 +0400</pubDate>
+    <generator>UAE Desk static podcast builder</generator>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <ttl>720</ttl>
+    <image>
+      <url>https://uae-desk.github.io/uae-guide/podcast/cover.jpg</url>
+      <title>UAE Desk Brief</title>
+      <link>https://uae-desk.github.io/uae-guide/podcast/</link>
+    </image>
+    <itunes:image href="https://uae-desk.github.io/uae-guide/podcast/cover.jpg"/>
+    <itunes:author>UAE Desk</itunes:author>
+    <itunes:summary>Three-minute briefings on take-home pay, visas, e-invoicing and AI costs in the UAE — with the numbers checked and the free calculator linked.</itunes:summary>
+    <itunes:owner>
+      <itunes:name>UAE Desk</itunes:name>
+      <itunes:email>podcast@uae-desk.github.io</itunes:email>
+    </itunes:owner>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="Business">
+      <itunes:category text="Entrepreneurship"/>
+    </itunes:category>
+    <itunes:category text="Technology"/>
+    <itunes:keywords>UAE, Dubai, Abu Dhabi, income tax, take-home pay, Golden Visa, e-invoicing, PINT-AE, AI API pricing, expat</itunes:keywords>
+    <itunes:block>No</itunes:block>
+    <item>
+      <title><![CDATA[0% Income Tax vs UK/US/Germany — The Real Dubai Take-Home Math]]></title>
+      <link>https://uae-desk.github.io/uae-guide/podcast/#ep1</link>
+      <guid isPermaLink="false">uae-desk-brief-ep1</guid>
+      <pubDate>Wed, 09 Dec 2026 04:20:00 +0400</pubDate>
+      <description><![CDATA[<p>One salary — $120,000 a year, about AED 440,000 at the pegged rate of 3.6725 — priced in four countries, with the arithmetic shown.</p>
+<ul>
+<li><strong>UAE</strong>: no income tax and no social insurance for an expatriate employee. $120,000 kept. For a founder the other side applies: 9% corporate tax above AED 375,000, 5% VAT, no state pension.</li>
+<li><strong>United States</strong>, single filer, federal only: $17,570 federal income tax plus $9,180 Social Security and Medicare. Kept $93,250 (77.7%). State income tax is not included and runs from 0% in Texas to about 13.3% in California.</li>
+<li><strong>United Kingdom</strong>: $39,432 income tax and $4,411 National Insurance. Kept $76,157 (63.5%). The personal allowance is withdrawn between £100,000 and £125,140, an effective 60% band.</li>
+<li><strong>Germany</strong>, single and childless: $32,213 income tax and solidarity surcharge, $18,526 social insurance. Kept $69,262 (57.7%).</li>
+</ul>
+<p>Caveats in the episode: this is take-home pay, not purchasing power; rent and school fees in Dubai are real; no US state tax, no German church tax, no children.</p>
+<p>Run it with your own salary: <a href="https://uae-desk.github.io/uae-guide/sim/">Dubai salary simulator — what your salary is worth tax-free</a>. 2026 rates, checked 9 December 2026. Estimates, not financial advice.</p>]]></description>
+      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep1-dubai-tax-math.mp3" length="2534073" type="audio/mpeg"/>
+      <itunes:title><![CDATA[0% Income Tax vs UK/US/Germany — The Real Dubai Take-Home Math]]></itunes:title>
+      <itunes:episode>1</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>3:01</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>UAE Desk</itunes:author>
+    </item>
+    <item>
+      <title><![CDATA[UAE 2026 Golden Visa & PINT-AE e-Invoicing: What Expats and Founders Need to Know]]></title>
+      <link>https://uae-desk.github.io/uae-guide/podcast/#ep2</link>
+      <guid isPermaLink="false">uae-desk-brief-ep2</guid>
+      <pubDate>Wed, 09 Dec 2026 04:25:00 +0400</pubDate>
+      <description><![CDATA[<p>Two dates this winter: a ten-year visa assessed on basic salary, and a tax invoice that has to be structured XML.</p>
+<p><strong>Golden Visa.</strong> Skilled professionals: a basic salary of at least AED 30,000 a month (basic pay, not the full package), shown on the contract or salary certificate and by salary credits in six months of bank statements. Property owners: AED 2 million of UAE real estate, several units combinable, a joint share in Dubai counting only at AED 2 million on its own; a local-bank mortgage is accepted once AED 2 million has been paid, with a lien registered. Ten years, renewable on the same conditions — if the salary falls or the property is sold, the file can be reviewed. Family: spouse, children of any age and parents, about AED 5,775 each. Government fees from about AED 4,300 through GDRFA Dubai (salary route) to AED 9,884.75 on the property route, including the AED 4,020 DLD fee. Health insurance separate.</p>
+<p><strong>e-Invoicing (PINT-AE).</strong> From 1 January 2027, businesses with revenue of AED 50 million or more must send B2B invoices as structured XML through a single Accredited Service Provider, reported to the FTA; the provider had to be appointed by 30 October 2026. Businesses below AED 50 million: provider by 31 March 2027, live 1 July 2027. Government entities 1 October 2027. B2C is out of scope for now. A PDF is not an e-invoice, there is no QR code, a TIN is required even without VAT registration, and one provider covers both the invoices you send and receive.</p>
+<p><strong>Penalties</strong> (Cabinet Decision 173/2026): AED 5,000 for failing to implement, AED 5,000 more per month, capped at AED 50,000 in 12 months; AED 100 per invoice not issued or transmitted, capped at AED 5,000 a month.</p>
+<p>Checks: <a href="https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html">Golden Visa eligibility and fee checker</a> · <a href="https://uae-desk.github.io/uae-guide/e-invoice/">e-invoicing readiness score and PINT-AE sample XML builder</a>. Rules checked 9 December 2026.</p>]]></description>
+      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep2-golden-visa-e-invoicing.mp3" length="2601022" type="audio/mpeg"/>
+      <itunes:title><![CDATA[UAE 2026 Golden Visa & PINT-AE e-Invoicing: What Expats and Founders Need to Know]]></itunes:title>
+      <itunes:episode>2</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>3:06</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>UAE Desk</itunes:author>
+    </item>
+    <item>
+      <title><![CDATA[How to Cut Your AI API Bill by 80% Across 23 Models]]></title>
+      <link>https://uae-desk.github.io/uae-guide/podcast/#ep3</link>
+      <guid isPermaLink="false">uae-desk-brief-ep3</guid>
+      <pubDate>Wed, 09 Dec 2026 04:30:00 +0400</pubDate>
+      <description><![CDATA[<p>The same workload — 100 million input tokens a month, 20 million output, a 70% cache hit rate — priced three ways, then routed.</p>
+<ul>
+<li>Frontier model at $8 in / $40 out per million tokens: about $1,050 a month, of which $800 is output tokens.</li>
+<li>Mid tier at $2 / $10: about $267. Budget tier at $0.10 / $0.50: about $13.70.</li>
+<li>Route instead of replace — 70% to the budget tier, 30% to the mid tier: about $90 a month, a 91% cut.</li>
+</ul>
+<p>Three levers: prompt caching (a cache hit bills at 2–25% of the input price), batch pricing (about half price for work that can wait hours), and tier routing. Fine print that moves prices: Claude Haiku 5.5 is priced to 100k-token prompts and doubles above; Gemini 3.8 Flash is on introductory pricing until 31 December 2026 ($1.50 / $7.50 after); Grok 4.7 doubles above a 200k-token prompt; DeepSeek is quoted at peak rates and off-peak is half.</p>
+<p>Price your own tokens and hit rate: <a href="https://uae-desk.github.io/uae-guide/ai-cost/">AI API cost calculator — 23 models, 5 providers</a>. Official list prices verified 9 December 2026.</p>]]></description>
+      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep3-ai-api-cost.mp3" length="2468590" type="audio/mpeg"/>
+      <itunes:title><![CDATA[How to Cut Your AI API Bill by 80% Across 23 Models]]></itunes:title>
+      <itunes:episode>3</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>2:56</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>UAE Desk</itunes:author>
+    </item>
+  </channel>
+</rss>
