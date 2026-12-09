@@ -44,17 +44,17 @@
 <ul>
 <li><strong>UAE</strong>: no income tax and no social insurance for an expatriate employee. $120,000 kept. For a founder the other side applies: 9% corporate tax above AED 375,000, 5% VAT, no state pension.</li>
 <li><strong>United States</strong>, single filer, federal only: $17,570 federal income tax plus $9,180 Social Security and Medicare. Kept $93,250 (77.7%). State income tax is not included and runs from 0% in Texas to about 13.3% in California.</li>
-<li><strong>United Kingdom</strong>: $39,432 income tax and $4,411 National Insurance. Kept $76,157 (63.5%). The personal allowance is withdrawn between £100,000 and £125,140, an effective 60% band.</li>
-<li><strong>Germany</strong>, single and childless: $32,213 income tax and solidarity surcharge, $18,526 social insurance. Kept $69,262 (57.7%).</li>
+<li><strong>United Kingdom</strong>: £24,371 income tax and £3,858 National Insurance — $31,669 and $5,013. Kept £64,119, which is $83,319 (69.4%). The personal allowance is withdrawn between £100,000 and £125,140, an effective 60% band.</li>
+<li><strong>Germany</strong>, single and childless: €27,718 income tax and solidarity surcharge, €18,526 social insurance — $30,118 and $20,130. Kept €64,193, which is $69,752 (58.1%).</li>
 </ul>
 <p>Caveats in the episode: this is take-home pay, not purchasing power; rent and school fees in Dubai are real; no US state tax, no German church tax, no children.</p>
 <p>Run it with your own salary: <a href="https://uae-desk.github.io/uae-guide/sim/">Dubai salary simulator — what your salary is worth tax-free</a>. 2026 rates, checked 9 December 2026. Estimates, not financial advice.</p>]]></description>
-      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep1-dubai-tax-math.mp3" length="2534073" type="audio/mpeg"/>
+      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep1-dubai-tax-math.mp3" length="2526393" type="audio/mpeg"/>
       <itunes:title><![CDATA[0% Income Tax vs UK/US/Germany — The Real Dubai Take-Home Math]]></itunes:title>
       <itunes:episode>1</itunes:episode>
       <itunes:season>1</itunes:season>
       <itunes:episodeType>full</itunes:episodeType>
-      <itunes:duration>3:01</itunes:duration>
+      <itunes:duration>3:00</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:author>UAE Desk</itunes:author>
     </item>
