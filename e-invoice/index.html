@@ -488,7 +488,7 @@
           <button class="btn btn-ghost" type="button" id="btnDownload">Download .xml</button>
           <button class="btn btn-ghost" type="button" id="btnSample">Load sample</button>
         </div>
-        <p class="xml-meta">This document is a teaching sample, not a submission. Every scenario this form can produce — standard, zero-rated, exempt with a reason code, reverse charge with the item identifier, margin scheme, summary invoice, disclosed agent, e-commerce and export — was generated from this page on 9 December 2026 and validated against the OASIS UBL 2.1 schema and OpenPeppol's PINT-AE 1.0.5 Schematron (PINT rules and UAE rules) with no failed assertions; the form refuses to output a document when a rule needs data it does not have. Your own edits can still break that. Your ASP runs the rules again, may add fields your contract requires, and is the only route the FTA accepts. Every TRN above is fictional.</p>
+        <p class="xml-meta">This document is a teaching sample, not a submission. Every scenario this form can produce — standard, zero-rated, exempt with a reason code, reverse charge with the item identifier, margin scheme, summary invoice, disclosed agent, e-commerce and export — is generated to the PINT-AE 1.0.5 rules and has to pass the page's own self-check first: the fields that scenario requires, and totals that reconcile against the lines. That self-check is not the official validation — the OpenPeppol PINT-AE Schematron and your ASP's own rules run on the final document, and only your ASP can produce one the FTA accepts. Your own edits can still break the sample. Every TRN above is fictional.</p>
       </div>
     </div>
   </div>
@@ -610,7 +610,7 @@
       </details>
       <details>
         <summary>Is this page's output a real e-invoice?</summary>
-        <div class="answer"><p>No. It is a correctly shaped PINT-AE sample for education and for briefing a developer or an ASP. It is not validated against the official Schematron, it carries no digital signature or transmission, and the FTA will not accept it from you directly. Your ASP produces the real document.</p></div>
+        <div class="answer"><p>No. It is a correctly shaped PINT-AE sample for education and for briefing a developer or an ASP. It passes this page's built-in PINT-AE 1.0.5 rule and total-reconciliation self-check, but that is not the official validation: the Peppol and ASP Schematron runs on the final document, and this sample carries no digital signature or transmission, so the FTA will not accept it from you directly. Your ASP produces and validates the real document.</p></div>
       </details>
       <details>
         <summary>Where do the dates on this page come from?</summary>
@@ -642,7 +642,7 @@
       <div>
         <h2 style="font-size:1.3rem;margin-bottom:10px">What this page is not</h2>
         <p class="small">This is a free planning tool built by UAE Tools Desk, an independent site. It is not affiliated with, endorsed by or acting for the Ministry of Finance, the Federal Tax Authority or any Accredited Service Provider. It is not tax, legal or accounting advice, and the readiness score is a self-assessment — it carries no official weight and cannot be used as evidence of compliance.</p>
-        <p class="small" style="margin-top:12px">The XML builder produces a structural sample only. It does not run the official PINT-AE Schematron on what you type, does not sign or transmit anything, and must not be used as an invoice. TRNs, names and addresses in the sample data are fictional.</p>
+        <p class="small" style="margin-top:12px">The XML builder produces a structural sample only. It runs the page's built-in PINT-AE 1.0.5 field rules and a totals-versus-lines reconciliation, not the official PINT-AE Schematron; it does not sign or transmit anything, and must not be used as an invoice. TRNs, names and addresses in the sample data are fictional.</p>
         <p class="small" style="margin-top:12px">Everything you type stays in your browser. No field on this page is sent to us or stored.</p>
         <p class="small" style="margin-top:12px"><a href="../tools/corporate-tax-uae.html">UAE corporate tax calculator</a> · <a href="../guide-business.html">Setting up a business in Dubai</a> · <a href="../tools/">All UAE tools</a></p>
       </div>
