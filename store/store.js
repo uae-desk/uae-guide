@@ -16,12 +16,12 @@
  * automatically when a URL is present.
  */
 var POLAR_CHECKOUT_URLS = {
-  toolkit:  "",
-  obsidian: "",
-  aicost:   "",
-  geo:      "",
-  roi:      "",
-  einvoice: ""
+  toolkit:  "https://uaedesk.gumroad.com/l/uae-expat-toolkit",
+  obsidian: "https://uaedesk.gumroad.com/l/obsidian-ai-vault",
+  aicost:   "https://uaedesk.gumroad.com/l/ai-cost-playbook",
+  geo:      "https://uaedesk.gumroad.com/l/geo-llms-setup-pack",
+  roi:      "https://uaedesk.gumroad.com/l/property-roi-pack",
+  einvoice: "https://uaedesk.gumroad.com/l/pint-ae-compliance-pack"
 };
 
 (function () {
