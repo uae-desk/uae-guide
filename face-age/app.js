@@ -16,20 +16,20 @@ const MAX_SRC = 900;         // 분석/미리보기 원본 최대 변
 
 /* 지표 → 0..1 정규화 구간 (사진 크기·조명 편차를 줄이기 위한 캘리브레이션) */
 const CAL = {
-  wrForehead: [5.5, 30],
-  wrGlabella: [4.5, 26],
-  dark:       [0.985, 0.80],
-  crow:       [4.0, 22],
-  fold:       [4.0, 24],
-  tex:        [3.0, 17],
-  jawSharp:   [3.5, 17],
-  jowl:       [0.86, 1.04]
+  wrForehead: [6.0, 28],
+  wrGlabella: [5.0, 24],
+  dark:       [0.95, 0.75],
+  crow:       [5.0, 20],
+  fold:       [5.5, 22],
+  tex:        [6.5, 18],
+  jawSharp:   [4.5, 17],
+  jowl:       [0.90, 1.05]
 };
 
 const TOGGLES = {
-  botox:   { label: '보톡스',    gain: { forehead: 17 } },
-  lifting: { label: '리프팅',    gain: { cheek: 14, jaw: 15 } },
-  eye:     { label: '눈가 케어', gain: { eye: 16 } }
+  botox:   { label: '보톡스',    gain: { forehead: 13 } },
+  lifting: { label: '리프팅',    gain: { cheek: 11, jaw: 11 } },
+  eye:     { label: '눈가 케어', gain: { eye: 13 } }
 };
 
 const WEIGHT = { forehead: .26, eye: .30, cheek: .24, jaw: .20 };
@@ -41,6 +41,7 @@ const REGION_INFO = {
   jaw:      { name: '턱선',      sub: '윤곽·처짐' }
 };
 
+const DEBUG = /[?&]debug=1/.test(location.search);
 const $ = (s) => document.querySelector(s);
 const els = {};
 const S = {
@@ -201,30 +202,39 @@ const midRect = (a, b, w, h) => rect((a.x + b.x) / 2, (a.y + b.y) / 2, w, h);
 
 function roisFromLandmarks(lm, W, H, face) {
   const P = (i) => ({ x: lm[i].x * W, y: lm[i].y * H });
-  const { w: fw, h: fh } = face;
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const fw = face.w, fh = face.h, cx = face.cx;
   const p10 = P(10), p152 = P(152);
   const browY = (P(105).y + P(334).y) / 2;
   const noseY = P(168).y;
-  const mouthY = (P(0).y + P(13).y) / 2;
+  const mouthY = (P(0).y + P(17).y) / 2;
   const chinY = p152.y;
-  const eyeL = P(145), eyeR = P(374);
+  const topY = Math.min(p10.y, browY - fh * 0.16);
+  const foreSpan = Math.max(fh * 0.12, browY - topY);
 
-  const foreTop = Math.max(p10.y, face.cy - fh * 0.5) + fh * 0.10;
-  const foreBot = Math.max(foreTop + fh * 0.06, browY - fh * 0.045);
+  const eyeLc = mid(P(33), P(133));
+  const eyeRc = mid(P(263), P(362));
+  const outL = Math.sign(eyeLc.x - cx) || -1;
+  const outR = Math.sign(eyeRc.x - cx) || 1;
+  const lidL = P(145), lidR = P(374);
 
   const rois = {
-    forehead: { x0: face.cx - fw * 0.25, x1: face.cx + fw * 0.25, y0: foreTop, y1: foreBot },
-    glabella: rect(P(168).x, noseY - fh * 0.05, fw * 0.095, fh * 0.08),
-    eyeL: rect(eyeL.x, eyeL.y + fh * 0.010, fw * 0.17, fh * 0.055),
-    eyeR: rect(eyeR.x, eyeR.y + fh * 0.010, fw * 0.17, fh * 0.055),
-    crowL: rect(P(33).x - fw * 0.030, P(33).y, fw * 0.105, fh * 0.10),
-    crowR: rect(P(263).x + fw * 0.030, P(263).y, fw * 0.105, fh * 0.10),
-    cheekL: rect(P(116).x + fw * 0.02, P(116).y, fw * 0.15, fh * 0.10),
-    cheekR: rect(P(345).x - fw * 0.02, P(345).y, fw * 0.15, fh * 0.10),
-    nasoL: midRect(P(129), P(61), fw * 0.10, fh * 0.12),
-    nasoR: midRect(P(358), P(291), fw * 0.10, fh * 0.12),
-    jawL: rect(P(172).x, lerp(P(172).y, chinY, 0.45), fw * 0.15, fh * 0.11),
-    jawR: rect(P(397).x, lerp(P(397).y, chinY, 0.45), fw * 0.15, fh * 0.11)
+    forehead: {
+      x0: cx - fw * 0.25, x1: cx + fw * 0.25,
+      y0: topY + foreSpan * 0.30,
+      y1: browY - foreSpan * 0.18
+    },
+    glabella: rect(P(168).x, noseY - fh * 0.045, fw * 0.085, fh * 0.075),
+    eyeL: rect(lidL.x, lidL.y + fh * 0.030, fw * 0.15, fh * 0.048),
+    eyeR: rect(lidR.x, lidR.y + fh * 0.030, fw * 0.15, fh * 0.048),
+    crowL: rect(eyeLc.x + outL * fw * 0.105, eyeLc.y + fh * 0.012, fw * 0.085, fh * 0.065),
+    crowR: rect(eyeRc.x + outR * fw * 0.105, eyeRc.y + fh * 0.012, fw * 0.085, fh * 0.065),
+    cheekL: rect(eyeLc.x + outL * fw * 0.02, lerp(noseY, mouthY, 0.30), fw * 0.15, fh * 0.10),
+    cheekR: rect(eyeRc.x + outR * fw * 0.02, lerp(noseY, mouthY, 0.30), fw * 0.15, fh * 0.10),
+    nasoL: midRect(P(129), P(61), fw * 0.09, fh * 0.11),
+    nasoR: midRect(P(358), P(291), fw * 0.09, fh * 0.11),
+    jawL: rect(lerp(P(172).x, p152.x, 0.45), lerp(P(172).y, chinY, 0.45), fw * 0.13, fh * 0.09),
+    jawR: rect(lerp(P(397).x, p152.x, 0.45), lerp(P(397).y, chinY, 0.45), fw * 0.13, fh * 0.09)
   };
   rois.liftBand = { y0: lerp(noseY, mouthY, 0.55), y1: chinY + fh * 0.02 };
   rois.anchor = { browY, noseY, mouthY, chinY };
@@ -375,9 +385,9 @@ function measure(px, rois) {
 function scoresFromMetrics(m) {
   return {
     forehead: clamp(100 - 82 * norm(m.wrinkle, CAL.wrForehead), 15, 98),
-    eye:      clamp(100 - 58 * norm(m.dark, CAL.dark, true) - 42 * norm(m.crow, CAL.crow), 15, 98),
+    eye:      clamp(100 - 62 * norm(m.dark, CAL.dark) - 38 * norm(m.crow, CAL.crow), 15, 98),
     cheek:    clamp(100 - 54 * norm(m.fold, CAL.fold) - 46 * norm(m.tex, CAL.tex), 15, 98),
-    jaw:      clamp(24 + 66 * norm(m.jawSharp, CAL.jawSharp) - 30 * norm(m.jowl, CAL.jowl), 15, 98)
+    jaw:      clamp(46 + 48 * norm(m.jawSharp, CAL.jawSharp) - 26 * norm(m.jowl, CAL.jowl), 15, 98)
   };
 }
 const overall = (s) =>
@@ -597,6 +607,21 @@ function drawPreview() {
   bctx.clearRect(0, 0, cw, chh);
   bctx.imageSmoothingQuality = 'high';
   bctx.drawImage(S.src, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, cw, chh);
+
+  if (DEBUG) {
+    const k = cw / crop.sw;
+    bctx.save();
+    bctx.lineWidth = 2;
+    bctx.font = '600 12px sans-serif';
+    Object.entries(S.rois).forEach(([name, r]) => {
+      if (!r || typeof r.x0 !== 'number') return;
+      bctx.strokeStyle = 'rgba(255,40,60,.95)';
+      bctx.strokeRect((r.x0 - crop.sx) * k, (r.y0 - crop.sy) * k, (r.x1 - r.x0) * k, (r.y1 - r.y0) * k);
+      bctx.fillStyle = 'rgba(255,40,60,.95)';
+      bctx.fillText(name, (r.x0 - crop.sx) * k + 2, (r.y0 - crop.sy) * k + 12);
+    });
+    bctx.restore();
+  }
 
   const actx = els.cvAfter.getContext('2d');
   actx.clearRect(0, 0, cw, chh);
