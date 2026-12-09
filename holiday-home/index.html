@@ -480,7 +480,7 @@
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Month</th><th>Nights</th><th>Rate</th><th>Occupancy</th><th>Bookings</th><th>After platform &amp; manager</th></tr></thead>
+        <thead><tr><th>Month</th><th>Nights let</th><th>Rate</th><th>Occupancy</th><th>Bookings</th><th>After platform &amp; manager</th></tr></thead>
         <tbody id="monthRows"></tbody>
       </table>
     </div>
@@ -548,6 +548,9 @@
         <h3>Why the furniture reserve sits inside the annual figure</h3>
         <p>Comparing AED 118,281 of operating cash with a lease net of AED 109,355 flatters the short-let: in year one you spend AED 45,000 on furniture, and in year three you spend again. The headline figure is therefore AED 103,281, the number after a straight-line AED 15,000 a year. If you already own the furniture, set the set-up to zero and the answer changes by AED 15,000 a year.</p>
 
+        <h3>Abu Dhabi licence fees</h3>
+        <p>DCT Abu Dhabi's <i>Guide to Holiday Homes</i> for 2026 sets the process and the 6% tourism fee but no longer publishes fee amounts. The figures used here — <b>AED 900</b> for a licence or renewal and <b>AED 1,550</b> to register on the online system — are the last published table, in DCT's 2023 fee manual, so treat them as indicative and confirm the amount on TAMM before you budget. Apartments are licensed without an inspection; villas, townhouses, farms, caravans and floating units need an on-site inspection first.</p>
+
         <h3>Assumptions that decide the answer</h3>
         <p>Occupancy is first, then the platform fee, then the management fee. Going from 15.5% to Airbnb's old 3% split moves the short-let from AED 6,074 behind to AED 19,172 ahead; dropping management from 18% to nothing moves it to AED 31,389 ahead. The nightly rate is the third lever, and it is the one that moves most with the market: a two-bedroom in Marina or JBR clears AED 1,100 in January and struggles to clear AED 550 in July.</p>
 
@@ -586,7 +589,7 @@
         <details class="faq"><summary>Do I charge 5% VAT on short stays?</summary>
           <p>Yes, if you are VAT-registered. A nightly let with cleaning, linen and check-in is serviced accommodation, standard-rated at 5%, while the same flat on a 12-month lease is exempt. Registration is compulsory once taxable supplies pass <b>AED 375,000</b> in 12 months (voluntary from AED 187,500), and an unregistered host cannot recover VAT on furniture or cleaning. Corporate tax starts at AED 1,000,000 of turnover. The calculator bills VAT on top by default, because that is how a registered host quotes a guest.</p></details>
         <details class="faq"><summary>Dubai or Abu Dhabi — which is better for a short-let?</summary>
-          <p>Dubai has the demand and the per-night Dirham; Abu Dhabi has the licence and a <b>6% tourism fee</b> on the total guest invoice instead. On the defaults, moving the same flat to Abu Dhabi gives a short-let net of <b>AED 100,831</b> against AED 103,281 in Dubai, because the licence costs AED 900 a year plus AED 1,550 to register and the market clears lower nightly rates. Abu Dhabi's advantage is the absence of a per-night charge and a smaller oversupply of listings; Dubai's is that a 2BR can still clear AED 1,100 in January. Neither beats running the flat yourself.</p></details>
+          <p>Dubai has the demand and the per-night Dirham; Abu Dhabi has the licence and a <b>6% tourism fee</b> on the total guest invoice instead. On the defaults, moving the same flat to Abu Dhabi gives a short-let net of <b>AED 100,831</b> against AED 103,281 in Dubai, because the licence costs AED 900 a year plus AED 1,550 to register on DCT's last published fee table and the market clears lower nightly rates. Abu Dhabi's advantage is the absence of a per-night charge and a smaller oversupply of listings; Dubai's is that a 2BR can still clear AED 1,100 in January. Neither beats running the flat yourself.</p></details>
       </div>
     </div>
   </div>
@@ -653,7 +656,7 @@
  {"@type":"Question","name":"How much does a Dubai holiday home permit cost in 2026?","acceptedAnswer":{"@type":"Answer","text":"A new permit is AED 370 for a studio or one-bedroom: AED 300 per bedroom plus AED 50 for the classification certificate and AED 20 in knowledge and innovation fees, capped at AED 1,200 per home each year. Renewal is AED 320 for one bedroom. Registration on the Holiday Homes system is AED 1,520 once. DET has exempted permit and licence fees since 21 May 2026 with no published end date."}},
  {"@type":"Question","name":"What is the Tourism Dirham and who pays it?","acceptedAnswer":{"@type":"Answer","text":"The guest pays it and the permit holder remits it: AED 10 per bedroom-night for a Standard holiday home and AED 15 for a Deluxe one, on the first 30 consecutive nights of a stay, per room rather than per guest. DET-registered establishments have been exempt from collecting it since 21 May 2026, with no end date published."}},
  {"@type":"Question","name":"Do I charge 5% VAT on short stays in the UAE?","acceptedAnswer":{"@type":"Answer","text":"A nightly let with cleaning, linen and check-in is serviced accommodation, standard-rated at 5% VAT, while a 12-month residential lease is exempt. Registration is compulsory once taxable supplies pass AED 375,000 in 12 months, voluntary from AED 187,500. Corporate tax applies from AED 1,000,000 of turnover."}},
- {"@type":"Question","name":"Dubai or Abu Dhabi — which is better for a short-let?","acceptedAnswer":{"@type":"Answer","text":"Dubai has the deeper demand and charges the Tourism Dirham per bedroom-night. Abu Dhabi licenses the same flat for AED 900 a year plus AED 1,550 once and takes a 6% tourism fee on the guest invoice instead. On the page's defaults the same flat nets AED 100,831 in Abu Dhabi against AED 103,281 in Dubai."}}
+ {"@type":"Question","name":"Dubai or Abu Dhabi — which is better for a short-let?","acceptedAnswer":{"@type":"Answer","text":"Dubai has the deeper demand and charges the Tourism Dirham per bedroom-night. Abu Dhabi charges no per-night Dirham but takes a 6% tourism fee on the guest invoice instead; DCT's published fee table puts the licence at AED 900 a year plus AED 1,550 to register. On the page's defaults the same flat nets AED 100,831 in Abu Dhabi against AED 103,281 in Dubai."}}
 ]}
 </script>
 <script type="application/ld+json">
@@ -907,7 +910,7 @@
     tb.appendChild(row("Cleaning and linen", -(r.cleaning + r.supplies), "—"));
     tb.appendChild(row("Utilities and internet", -r.utilities, "tenant pays"));
     tb.appendChild(row("Service charge", -r.service, -r.service));
-    tb.appendChild(row("Repairs, insurance &amp; lease fee", -(r.maint + r.insurance), -(r.ltMaint + (s.emirate==="dubai"?220:50))));
+    tb.appendChild(row("Repairs, insurance & lease fee", -(r.maint + r.insurance), -(r.ltMaint + (s.emirate==="dubai"?220:50))));
     tb.appendChild(row("Permit", -r.permit, "—"));
     tb.appendChild(row("Furniture reserve", -r.reserve, "—"));
     if (r.absorbed > 0) tb.appendChild(row("Guest taxes you absorb", -r.absorbed, "—"));
@@ -951,7 +954,8 @@
       var rr = compute(Object.assign({}, s, {peakOcc:o, lowOcc:o}));
       var tr = document.createElement("tr");
       if (r.be !== null && Math.abs(o - r.be) < 0.03) tr.className = "be-row";
-      var cells = [pct(o*100), money(rr.gross), money(rr.net), money(rr.ltNet), signed(rr.diff)];
+      var cells = [pct(o*100), money(rr.gross), money(rr.net), money(rr.ltNet),
+        Math.abs(rr.diff) < 60 ? "level" : signed(rr.diff)];
       cells.forEach(function(c, j){
         var td = document.createElement("td");
         td.textContent = c;
