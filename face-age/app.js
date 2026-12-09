@@ -410,7 +410,7 @@ function buildAfterCanvas() {
   const ctx = out.getContext('2d');
 
   // 기본 톤: 맑게
-  ctx.filter = 'brightness(1.03) saturate(1.04) contrast(1.015)';
+  ctx.filter = 'brightness(1.022) saturate(1.04) contrast(1.02)';
   ctx.drawImage(src, 0, 0);
   ctx.filter = 'none';
 
@@ -532,9 +532,9 @@ function buildAfterCanvas() {
       const p = i * 4;
       let r = d[p], g = d[p + 1], b = d[p + 2];
       const m2 = (g + b) / 2;
-      if (r > m2) r -= (r - m2) * 0.36 * a;          // 붉은기·홍조 완화
+      if (r > m2) r -= (r - m2) * 0.30 * a;          // 붉은기·홍조 완화
       const l = 0.299 * r + 0.587 * g + 0.114 * b;
-      const lift = 1 + 0.055 * a * (1 - l / 255);     // 중간톤 맑게
+      const lift = 1 + 0.045 * a * (1 - l / 255);     // 중간톤 맑게
       r *= lift; g *= lift; b *= lift;
       if (S.toggles.lifting && inJaw(x, y)) {         // 턱선 윤곽 선명
         const rl = 0.299 * ref[p] + 0.587 * ref[p + 1] + 0.114 * ref[p + 2];
