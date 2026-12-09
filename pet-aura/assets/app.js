@@ -6,6 +6,12 @@
 
   var cfg = window.PAWAURA_CONFIG || {};
   var $ = function (s, root) { return (root || document).querySelector(s); };
+
+  /* a buyer can land on any /pet-aura/ page with the paid query — the reader lives on index.html */
+  (function routePaidReturn() {
+    var paid = /[?&](unlock=1|checkout=success|paid=1|checkout_id=)/.test(location.search || "");
+    if (paid && !document.getElementById("petForm")) location.replace("index.html" + location.search);
+  })();
   function rgba(hex, a) {
     var h = String(hex).replace("#", "");
     return "rgba(" + parseInt(h.slice(0, 2), 16) + "," + parseInt(h.slice(2, 4), 16) + "," + parseInt(h.slice(4, 6), 16) + "," + a + ")";
