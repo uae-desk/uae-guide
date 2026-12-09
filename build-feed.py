@@ -29,6 +29,10 @@ from xml.sax.saxutils import escape
 
 BASE = "https://uae-desk.github.io/uae-guide/"
 ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# Feed readers and the WebSub hub in work/rss/ping.py use this to hear about
+# new items as soon as the feed is republished.
+WEBSUB_HUBS = ["https://pubsubhubbub.appspot.com/"]
 REPO = ROOT
 DUBAI = timezone(timedelta(hours=4))
 
@@ -233,6 +237,8 @@ def render(channel):
     out.append("    <docs>https://www.rssboard.org/rss-specification</docs>")
     out.append("    <ttl>720</ttl>")
     out.append('    <atom:link href="%s" rel="self" type="application/rss+xml"/>' % escape(channel["self"]))
+    for hub in WEBSUB_HUBS:
+        out.append('    <atom:link rel="hub" href="%s"/>' % escape(hub))
     out.append("")
     for it in channel["items"]:
         url = BASE + it["path"]
