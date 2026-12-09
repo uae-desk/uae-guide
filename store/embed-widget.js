@@ -263,13 +263,18 @@
 
     /* ----- height reporting for iframe embeds ----- */
     var report = function () {
-      var h = Math.ceil(wrap.getBoundingClientRect().height);
+      var h = Math.ceil(Math.max(wrap.getBoundingClientRect().height, wrap.scrollHeight)) + 2;
       if (h > 0 && window.parent !== window) {
         window.parent.postMessage({ type: "uae-widget-height", version: VERSION, height: h }, "*");
       }
     };
     if (window.ResizeObserver) { try { new ResizeObserver(report).observe(wrap); } catch (e) {} }
     report();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(report).catch(function () {});
+    }
+    window.addEventListener("load", report);
+    setTimeout(report, 350);
 
     host.__uaeMounted = { version: VERSION, theme: o.theme };
     return host.__uaeMounted;
