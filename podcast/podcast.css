@@ -1,0 +1,55 @@
+/* UAE Desk Brief — podcast page */
+
+.pod-hero{background:linear-gradient(155deg,#071a24 0%,#0c2c3d 55%,#10465c 100%);color:#fff;padding:40px 0 54px;margin-top:8px}
+.pod-hero-in{display:grid;grid-template-columns:236px 1fr;gap:40px;align-items:center}
+.pod-cover{width:100%;border-radius:18px;box-shadow:0 22px 54px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.09)}
+.pod-hero .eyebrow{background:rgba(91,215,193,.14);color:#7fe3d1}
+.pod-hero h1{color:#fff;font-size:clamp(1.9rem,4.6vw,2.9rem)}
+.pod-hero .lead{font-size:1.06rem;line-height:1.66;color:#c9dde4;margin-top:14px;max-width:60ch}
+.pod-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pod-hero .btn-ghost{background:transparent;border-color:rgba(255,255,255,.3);color:#eaf6f4}
+.pod-hero .btn-ghost:hover{border-color:#7fe3d1;color:#7fe3d1}
+.pod-rss{font-size:.82rem;color:#8fb0bd;margin-top:16px;word-break:break-all}
+.pod-rss span{display:inline-block;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7fe3d1;margin-right:6px}
+.pod-rss code{font-size:.8rem;background:rgba(255,255,255,.07);padding:3px 7px;border-radius:6px;color:#dbecef}
+
+.pod-list{padding-top:34px}
+.pod-list > h2{margin-bottom:16px}
+.ep{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px 20px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.ep-head{display:flex;gap:16px;align-items:flex-start}
+.ep-no{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:1rem;letter-spacing:.02em}
+.ep h3{font-size:1.12rem;line-height:1.4}
+.ep-meta{margin-top:5px;font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+.ep audio{width:100%;margin:16px 0 12px;height:40px}
+.ep-body p{color:var(--ink-2);font-size:.95rem}
+.ep-body ul{margin:10px 0 0;padding-left:20px;color:var(--ink-2);font-size:.95rem}
+.ep-body li{margin-bottom:5px}
+.ep-links{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.ep-links a{font-weight:600}
+.ep-links span{margin:0 7px;opacity:.5}
+
+.pod-sub{padding-top:8px}
+.pod-sub-card{background:var(--teal-soft);border:1px solid #cfe6e2;border-radius:var(--radius);padding:26px}
+.pod-sub-card h2{font-size:1.3rem}
+.pod-sub-card p{margin-top:10px;color:var(--ink-2);font-size:.95rem}
+.rss-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rss-row input{flex:1 1 320px;min-width:0;padding:11px 12px;border:1px solid var(--line-2);border-radius:9px;font-size:.88rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;color:var(--ink)}
+.pod-note{margin-top:12px;font-size:.82rem;color:var(--muted)}
+.pod-note code{font-size:.78rem;background:#fff;border:1px solid var(--line);padding:2px 5px;border-radius:5px}
+
+.pod-about{padding:34px 0 46px;max-width:820px}
+.pod-about h2{margin-bottom:12px}
+.pod-about p{color:var(--ink-2);font-size:.96rem;margin-bottom:12px}
+.pod-disclaimer{font-size:.86rem;color:var(--muted);border-left:3px solid var(--line-2);padding-left:12px}
+
+.site-footer .fine{font-size:.82rem;color:#8fa9b5;margin-top:8px}
+
+@media (max-width:780px){
+  .pod-hero{padding:28px 0 38px}
+  .pod-hero-in{grid-template-columns:1fr;gap:22px}
+  .pod-cover{width:168px}
+  .ep{padding:18px 16px}
+  .ep-head{gap:12px}
+  .ep-no{width:38px;height:38px;border-radius:10px}
+  .pod-sub-card{padding:20px 16px}
+}
