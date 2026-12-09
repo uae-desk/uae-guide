@@ -178,18 +178,32 @@
     b.disabled = true;
     setTimeout(function(){ b.textContent = old; b.disabled = false; }, 1800);
   }
-  function copy(text){
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+  function legacyCopy(text){
     var ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+    ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch(e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
     document.body.removeChild(ta);
-    return Promise.resolve();
+    return ok;
+  }
+  function copy(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){
+        if (legacyCopy(text)) return true;
+        throw new Error('copy blocked');
+      });
+    }
+    if (legacyCopy(text)) return Promise.resolve(true);
+    return Promise.reject(new Error('copy blocked'));
   }
   Array.prototype.forEach.call(btns, function(b){
     b.addEventListener('click', function(){
-      copy(url).then(function(){ flash(b, 'Copied ✓'); }, function(){ flash(b, 'Press Ctrl+C'); });
+      copy(url).then(function(){ flash(b, 'Copied ✓'); }, function(){
+        var f = document.getElementById('rssUrl');
+        if (f) { f.focus(); f.select(); }
+        flash(b, 'Press Ctrl+C');
+      });
     });
   });
 })();
