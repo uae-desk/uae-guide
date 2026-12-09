@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uae-desk.github.io/uae-guide/pet-aura/sitemap.xml
