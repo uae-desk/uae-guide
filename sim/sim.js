@@ -13,7 +13,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var SHARE_URL = 'https://uae-desk.github.io/uae-guide/sim/';
+  var SHARE_URL = 'https://uae-desk.com/sim/';
   var PROMO_URL = location.protocol === 'file:' ? SHARE_URL : (location.origin + location.pathname);
   var INVEST_RATE = 0.06;            /* nominal, before inflation — stated on the page */
   var DEFAULT_SPEND_SHARE = 0.55;    /* of monthly take-home */
@@ -525,7 +525,7 @@
     /* footer */
     ctx.fillStyle = 'rgba(234,242,244,.62)';
     ctx.font = '600 ' + (28 * nb) + 'px Inter, system-ui, sans-serif';
-    ctx.fillText('Run yours \u2192 uae-desk.github.io/uae-guide/sim/', P, H - 120 * nb);
+    ctx.fillText('Run yours \u2192 uae-desk.com/sim/', P, H - 120 * nb);
     ctx.fillStyle = 'rgba(234,242,244,.38)';
     ctx.font = '500 ' + (23 * nb) + 'px Inter, system-ui, sans-serif';
     ctx.fillText('2026 tax rates \u00b7 estimates, not financial advice', P, H - 80 * nb);
@@ -623,7 +623,7 @@
 
     ctx.fillStyle = 'rgba(234,242,244,.5)';
     ctx.font = '600 ' + (21 * nb) + 'px Inter, system-ui, sans-serif';
-    ctx.fillText('uae-desk.github.io/uae-guide/sim/', P, H - 62 * nb);
+    ctx.fillText('uae-desk.com/sim/', P, H - 62 * nb);
 
     var bar2 = ctx.createLinearGradient(0, 0, W, 0);
     bar2.addColorStop(0, 'rgba(216,165,72,0)');

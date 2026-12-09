@@ -2,74 +2,74 @@
 
 > UAE Desk publishes Korean-language guides for Koreans moving to Abu Dhabi or Dubai — family visas, Golden Visa, housing, free-zone company setup and on-the-ground checks — together with free, browser-only calculators for UAE pay, property, tax, e-invoicing and AI costs. Every figure is tied to a published 2026 rule, and nothing typed into a calculator leaves the browser.
 
-Site: https://uae-desk.github.io/uae-guide/
+Site: https://uae-desk.com/
 Languages: Korean (relocation guides, Korean tool index) and English (calculators, store).
 Publisher: UAE Desk, an independent publisher. Not affiliated with any UAE or Korean government body or with any company named in the guides.
 
 ## Korean relocation guides
 
-- [UAE 정착 가이드 (home)](https://uae-desk.github.io/uae-guide/): the whole first 90 days on one page — visa order, housing, company setup, on-the-ground checks, plus a free-calculator index.
-- [가족비자·한국 서류 인증](https://uae-desk.github.io/uae-guide/guide-visa.html): family visa salary thresholds (AED 4,000, or AED 3,000 with employer housing), Korean document legalisation order (MOFA → UAE embassy → UAE MOFA), fees and the six points where files stall.
-- [프리존 법인·세금·계좌](https://uae-desk.github.io/uae-guide/guide-business.html): Meydan, IFZA, DMCC and ADGM published prices, costs added after the licence, the 0% qualifying free zone person test, and opening a bank account.
-- [현지 실사·전시회 대행](https://uae-desk.github.io/uae-guide/guide-biz-support.html): store and distributor checks, trade-show attendance for Korean exhibitors, buyer existence checks, with a published price list and stated limits.
-- [중고차 검수·구매 대행](https://uae-desk.github.io/uae-guide/guide-car.html): what UAE accident history does and does not show, flood and odometer checks, third-party inspection (AED 900) and purchase agency (AED 3,000).
-- [가족 정착·학교·렌트](https://uae-desk.github.io/uae-guide/guide-living.html): villa contract checks (Tawtheeq, cheques, chiller, AMC), international school admissions order, Tadbeer driver and housemaid cost structure.
-- [바이어·유통 패키지](https://uae-desk.github.io/uae-guide/guide-buyer.html): the six UAE retail channels, what to check on shelf, distributor and buyer shortlists, English first contact and sample delivery.
+- [UAE 정착 가이드 (home)](https://uae-desk.com/): the whole first 90 days on one page — visa order, housing, company setup, on-the-ground checks, plus a free-calculator index.
+- [가족비자·한국 서류 인증](https://uae-desk.com/guide-visa.html): family visa salary thresholds (AED 4,000, or AED 3,000 with employer housing), Korean document legalisation order (MOFA → UAE embassy → UAE MOFA), fees and the six points where files stall.
+- [프리존 법인·세금·계좌](https://uae-desk.com/guide-business.html): Meydan, IFZA, DMCC and ADGM published prices, costs added after the licence, the 0% qualifying free zone person test, and opening a bank account.
+- [현지 실사·전시회 대행](https://uae-desk.com/guide-biz-support.html): store and distributor checks, trade-show attendance for Korean exhibitors, buyer existence checks, with a published price list and stated limits.
+- [중고차 검수·구매 대행](https://uae-desk.com/guide-car.html): what UAE accident history does and does not show, flood and odometer checks, third-party inspection (AED 900) and purchase agency (AED 3,000).
+- [가족 정착·학교·렌트](https://uae-desk.com/guide-living.html): villa contract checks (Tawtheeq, cheques, chiller, AMC), international school admissions order, Tadbeer driver and housemaid cost structure.
+- [바이어·유통 패키지](https://uae-desk.com/guide-buyer.html): the six UAE retail channels, what to check on shelf, distributor and buyer shortlists, English first contact and sample delivery.
 
 ## Free calculators and tools
 
 All calculators run client-side in plain JavaScript: no account, no upload, no server-side calculation.
 
-- [Dubai salary simulator](https://uae-desk.github.io/uae-guide/sim/): take-home pay in Dubai against six other countries, years to a G-Wagon or a Palm villa, and a Dubai wealth score.
-- [Property net ROI and golden visa calculator](https://uae-desk.github.io/uae-guide/roi/): net rental yield after the DLD 4% / DARI 2% transfer fee, agency, service charges, vacancy and mortgage, plus the AED 2,000,000 golden visa threshold.
-- [UAE Tools Desk (calculator index)](https://uae-desk.github.io/uae-guide/tools/): thirteen English calculators for life in the UAE.
-- [End-of-service gratuity calculator](https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html): 21 days a year for the first five years, 30 after, capped at two years' wage (Federal Decree-Law 33/2021, Art. 51).
-- [Golden Visa eligibility and fees](https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html): the AED 30,000 skilled-professional route and the AED 2,000,000 property route, with government fees.
-- [UAE family visa cost and timeline checker](https://uae-desk.github.io/uae-guide/family-visa/): spouse, children, parents and a maid in Dubai (GDRFA) or Abu Dhabi (ICP) — every fee per person, refundable deposits shown apart, salary and housing tests, and the six dated stages from entry permit to residency stamp, including the 60-day deadline after landing.
-- [Salik and Darb toll calculator](https://uae-desk.github.io/uae-guide/tools/toll-calculator.html): monthly and yearly Dubai and Abu Dhabi commute cost under the 2025 variable tariffs.
-- [Corporate tax 9% calculator](https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html): 0% on the first AED 375,000, 9% above, the AED 3 million Small Business Relief test and the free zone 0%/9% split.
-- [Overstay and Emirates ID fines](https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html): AED 50 a day after the grace period and AED 20 a day for a late Emirates ID (Cabinet Resolution 89/2022).
-- [UAE tax residency (TRC) 183-day and 90-day calculator](https://uae-desk.github.io/uae-guide/tax-residency/): counts days in and out of the UAE, tests the 183-day route and the 90-day route with a residence permit and a home or job here, and prices the FTA tax residency certificate.
-- [UAE bank interest, salary bonus and fee-leakage calculator](https://uae-desk.github.io/uae-guide/bank-yield/): eleven accounts from seven banks (Wio, Mashreq, ADIB, RAKBANK, FAB, Emirates NBD, ADCB) on your salary, cash and card spend — interest, salary cashback and the minimum-balance fee, with a year-one net figure per account.
-- [Dubai and Abu Dhabi car cost: buy vs rent vs lease](https://uae-desk.github.io/uae-guide/car-cost/): three years of cash purchase, bank loan, long-term rental or lease-to-own, itemised through depreciation, interest, insurance, RTA or TAMM renewal, servicing, fuel and Salik or Darb.
-- [Rent vs buy break-even, Dubai and Abu Dhabi](https://uae-desk.github.io/uae-guide/rent-vs-buy/): the year buying overtakes renting once DLD 4% or DARI 2% transfer fees, mortgage interest, service charges and the return given up on the deposit are counted.
-- [Dubai and Abu Dhabi school fees, five-year TCO and allowance](https://uae-desk.github.io/uae-guide/school-cost/): KHDA and ADEK fee ladders, sibling discounts, bus and joining costs, the five-year total and what an education allowance covers.
-- [Holiday home (Airbnb) vs long-term lease](https://uae-desk.github.io/uae-guide/holiday-home/): the same Dubai or Abu Dhabi flat let nightly against a 12-month lease — DET holiday-home permit, Tourism Dirham, Airbnb's 15.5% host fee, management, furniture and utilities, with the occupancy each option needs to break even.
-- [UAE living cost and savings rate calculator](https://uae-desk.github.io/uae-guide/living-cost/): a household month in Dubai or Abu Dhabi — rent, the 5% housing fee, DEWA or TAQA, cooling, schools, cars, help and remittances — and the share of the salary left as savings.
-- [UAE free zone cost calculator](https://uae-desk.github.io/uae-guide/freezone/): IFZA, Meydan, SHAMS, RAKEZ and DMCC compared on first-year set-up, second-year renewal and three-year total for a chosen visa count, activity and desk — published zone prices, estimates marked as estimates.
-- [World Pay Desk (global calculator index)](https://uae-desk.github.io/uae-guide/global/): pay, long-term money and freelance pricing outside the UAE.
-- [Take-home pay comparison, 7 countries](https://uae-desk.github.io/uae-guide/global/salary-calculator.html): salary and family situation in, 2026 net pay out for seven countries side by side.
-- [Compound interest and FIRE calculator](https://uae-desk.github.io/uae-guide/global/fire-calculator.html): monthly investing, real returns and the years to financial independence.
-- [Freelance rate calculator](https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html): hourly rate against salary, with billable hours, costs and leave priced in.
-- [UAE e-invoicing (PINT-AE) readiness checker](https://uae-desk.github.io/uae-guide/e-invoice/): mandatory go-live date from revenue and VAT status, a 0–100 readiness score, ten fixes, and a downloadable sample PINT-AE (UBL 2.1) invoice.
-- [AI API cost calculator](https://uae-desk.github.io/uae-guide/ai-cost/): 23 models across five providers, priced on your monthly input/output tokens and cache hit rate, with switching savings.
-- [AI search visibility (GEO) checker](https://uae-desk.github.io/uae-guide/geo/): scores any page on the twelve signals answer engines read, and generates llms.txt, AI-crawler robots.txt and JSON-LD.
-- [GEO command-line audit script](https://uae-desk.github.io/uae-guide/geo/geo_audit.py): the same twelve checks in Python 3, standard library only, for auditing a list of URLs.
-- [Data infographics gallery](https://uae-desk.github.io/uae-guide/infographics/): eight shareable 1080×1350 cards (five in English, three in Korean) — free zone three-year cost, Dubai against Abu Dhabi for a family, Korea against UAE take-home pay, property ROI and the bank yield trap — each figure rebuilt from the live calculator on the date shown, with assumptions and embed code on the page.
+- [Dubai salary simulator](https://uae-desk.com/sim/): take-home pay in Dubai against six other countries, years to a G-Wagon or a Palm villa, and a Dubai wealth score.
+- [Property net ROI and golden visa calculator](https://uae-desk.com/roi/): net rental yield after the DLD 4% / DARI 2% transfer fee, agency, service charges, vacancy and mortgage, plus the AED 2,000,000 golden visa threshold.
+- [UAE Tools Desk (calculator index)](https://uae-desk.com/tools/): thirteen English calculators for life in the UAE.
+- [End-of-service gratuity calculator](https://uae-desk.com/tools/gratuity-calculator.html): 21 days a year for the first five years, 30 after, capped at two years' wage (Federal Decree-Law 33/2021, Art. 51).
+- [Golden Visa eligibility and fees](https://uae-desk.com/tools/golden-visa-checker.html): the AED 30,000 skilled-professional route and the AED 2,000,000 property route, with government fees.
+- [UAE family visa cost and timeline checker](https://uae-desk.com/family-visa/): spouse, children, parents and a maid in Dubai (GDRFA) or Abu Dhabi (ICP) — every fee per person, refundable deposits shown apart, salary and housing tests, and the six dated stages from entry permit to residency stamp, including the 60-day deadline after landing.
+- [Salik and Darb toll calculator](https://uae-desk.com/tools/toll-calculator.html): monthly and yearly Dubai and Abu Dhabi commute cost under the 2025 variable tariffs.
+- [Corporate tax 9% calculator](https://uae-desk.com/tools/corporate-tax-uae.html): 0% on the first AED 375,000, 9% above, the AED 3 million Small Business Relief test and the free zone 0%/9% split.
+- [Overstay and Emirates ID fines](https://uae-desk.com/tools/uae-fines-calculator.html): AED 50 a day after the grace period and AED 20 a day for a late Emirates ID (Cabinet Resolution 89/2022).
+- [UAE tax residency (TRC) 183-day and 90-day calculator](https://uae-desk.com/tax-residency/): counts days in and out of the UAE, tests the 183-day route and the 90-day route with a residence permit and a home or job here, and prices the FTA tax residency certificate.
+- [UAE bank interest, salary bonus and fee-leakage calculator](https://uae-desk.com/bank-yield/): eleven accounts from seven banks (Wio, Mashreq, ADIB, RAKBANK, FAB, Emirates NBD, ADCB) on your salary, cash and card spend — interest, salary cashback and the minimum-balance fee, with a year-one net figure per account.
+- [Dubai and Abu Dhabi car cost: buy vs rent vs lease](https://uae-desk.com/car-cost/): three years of cash purchase, bank loan, long-term rental or lease-to-own, itemised through depreciation, interest, insurance, RTA or TAMM renewal, servicing, fuel and Salik or Darb.
+- [Rent vs buy break-even, Dubai and Abu Dhabi](https://uae-desk.com/rent-vs-buy/): the year buying overtakes renting once DLD 4% or DARI 2% transfer fees, mortgage interest, service charges and the return given up on the deposit are counted.
+- [Dubai and Abu Dhabi school fees, five-year TCO and allowance](https://uae-desk.com/school-cost/): KHDA and ADEK fee ladders, sibling discounts, bus and joining costs, the five-year total and what an education allowance covers.
+- [Holiday home (Airbnb) vs long-term lease](https://uae-desk.com/holiday-home/): the same Dubai or Abu Dhabi flat let nightly against a 12-month lease — DET holiday-home permit, Tourism Dirham, Airbnb's 15.5% host fee, management, furniture and utilities, with the occupancy each option needs to break even.
+- [UAE living cost and savings rate calculator](https://uae-desk.com/living-cost/): a household month in Dubai or Abu Dhabi — rent, the 5% housing fee, DEWA or TAQA, cooling, schools, cars, help and remittances — and the share of the salary left as savings.
+- [UAE free zone cost calculator](https://uae-desk.com/freezone/): IFZA, Meydan, SHAMS, RAKEZ and DMCC compared on first-year set-up, second-year renewal and three-year total for a chosen visa count, activity and desk — published zone prices, estimates marked as estimates.
+- [World Pay Desk (global calculator index)](https://uae-desk.com/global/): pay, long-term money and freelance pricing outside the UAE.
+- [Take-home pay comparison, 7 countries](https://uae-desk.com/global/salary-calculator.html): salary and family situation in, 2026 net pay out for seven countries side by side.
+- [Compound interest and FIRE calculator](https://uae-desk.com/global/fire-calculator.html): monthly investing, real returns and the years to financial independence.
+- [Freelance rate calculator](https://uae-desk.com/global/freelancer-rate-calculator.html): hourly rate against salary, with billable hours, costs and leave priced in.
+- [UAE e-invoicing (PINT-AE) readiness checker](https://uae-desk.com/e-invoice/): mandatory go-live date from revenue and VAT status, a 0–100 readiness score, ten fixes, and a downloadable sample PINT-AE (UBL 2.1) invoice.
+- [AI API cost calculator](https://uae-desk.com/ai-cost/): 23 models across five providers, priced on your monthly input/output tokens and cache hit rate, with switching savings.
+- [AI search visibility (GEO) checker](https://uae-desk.com/geo/): scores any page on the twelve signals answer engines read, and generates llms.txt, AI-crawler robots.txt and JSON-LD.
+- [GEO command-line audit script](https://uae-desk.com/geo/geo_audit.py): the same twelve checks in Python 3, standard library only, for auditing a list of URLs.
+- [Data infographics gallery](https://uae-desk.com/infographics/): eight shareable 1080×1350 cards (five in English, three in Korean) — free zone three-year cost, Dubai against Abu Dhabi for a family, Korea against UAE take-home pay, property ROI and the bank yield trap — each figure rebuilt from the live calculator on the date shown, with assumptions and embed code on the page.
 
 ## Podcast
 
-- [UAE Desk Brief](https://uae-desk.github.io/uae-guide/podcast/): seven three-minute audio briefings on take-home pay against the US, UK and Germany, the 2026 Golden Visa, PINT-AE e-invoicing, AI API costs, rent versus buy in Dubai and Abu Dhabi, and where bank interest leaks to fees. Free to listen; RSS feed at <https://uae-desk.github.io/uae-guide/podcast/feed.xml>.
+- [UAE Desk Brief](https://uae-desk.com/podcast/): seven three-minute audio briefings on take-home pay against the US, UK and Germany, the 2026 Golden Visa, PINT-AE e-invoicing, AI API costs, rent versus buy in Dubai and Abu Dhabi, and where bank interest leaks to fees. Free to listen; RSS feed at <https://uae-desk.com/podcast/feed.xml>.
 
 ## Paid tools and digital products
 
-- [UAE Desk Store](https://uae-desk.github.io/uae-guide/store/): six one-time digital toolkits — UAE relocation and tax toolkit, Obsidian AI productivity vault, AI API cost playbook, GEO and llms.txt pack, a $19 property due-diligence pack and a $49 PINT-AE e-invoicing pack.
-- [Gulf Deal Sniper](https://uae-desk.github.io/uae-guide/sniper/): live Emirates Auction lots scored on closing time, bidders and money at stake, with landed cost including 5% VAT and the admin fee. USD 19/month.
-- [Embeddable UAE calculator widget](https://uae-desk.github.io/uae-guide/store/embed/): free gratuity and 0% tax calculator for a blog or HR page, one script tag or one iframe.
+- [UAE Desk Store](https://uae-desk.com/store/): six one-time digital toolkits — UAE relocation and tax toolkit, Obsidian AI productivity vault, AI API cost playbook, GEO and llms.txt pack, a $19 property due-diligence pack and a $49 PINT-AE e-invoicing pack.
+- [Gulf Deal Sniper](https://uae-desk.com/sniper/): live Emirates Auction lots scored on closing time, bidders and money at stake, with landed cost including 5% VAT and the admin fee. USD 19/month.
+- [Embeddable UAE calculator widget](https://uae-desk.com/store/embed/): free gratuity and 0% tax calculator for a blog or HR page, one script tag or one iframe.
 
 ## Separate projects on this domain
 
-- [Moonwake](https://uae-desk.github.io/uae-guide/astro/): birth chart, 2026 transits and soulmate reading, calculated in the browser; free preview, paid full report. Independent brand.
-- [PawAura](https://uae-desk.github.io/uae-guide/pet-aura/): pet aura and personality reading with a share card; free, no sign-up. Independent brand.
+- [Moonwake](https://uae-desk.com/astro/): birth chart, 2026 transits and soulmate reading, calculated in the browser; free preview, paid full report. Independent brand.
+- [PawAura](https://uae-desk.com/pet-aura/): pet aura and personality reading with a share card; free, no sign-up. Independent brand.
 
 ## About the site
 
-- [About UAE Desk](https://uae-desk.github.io/uae-guide/tools/about.html) and [contact](https://uae-desk.github.io/uae-guide/tools/contact.html): who writes the guides and how to reach them.
-- [Global desk about](https://uae-desk.github.io/uae-guide/global/about.html), [contact](https://uae-desk.github.io/uae-guide/global/contact.html), [privacy](https://uae-desk.github.io/uae-guide/global/privacy.html) and [terms](https://uae-desk.github.io/uae-guide/global/terms.html): the same desk for the non-UAE calculators.
+- [About UAE Desk](https://uae-desk.com/tools/about.html) and [contact](https://uae-desk.com/tools/contact.html): who writes the guides and how to reach them.
+- [Global desk about](https://uae-desk.com/global/about.html), [contact](https://uae-desk.com/global/contact.html), [privacy](https://uae-desk.com/global/privacy.html) and [terms](https://uae-desk.com/global/terms.html): the same desk for the non-UAE calculators.
 
 ## Optional
 
-- [Sitemap](https://uae-desk.github.io/uae-guide/sitemap.xml): every public URL on the site.
-- [RSS feed](https://uae-desk.github.io/uae-guide/feed.xml): new guides and calculators.
-- [robots.txt](https://uae-desk.github.io/uae-guide/robots.txt): crawler rules; all AI search crawlers are allowed.
-- [Privacy policy](https://uae-desk.github.io/uae-guide/tools/privacy.html) and [terms of use](https://uae-desk.github.io/uae-guide/tools/terms.html): what the site does and does not collect.
+- [Sitemap](https://uae-desk.com/sitemap.xml): every public URL on the site.
+- [RSS feed](https://uae-desk.com/feed.xml): new guides and calculators.
+- [robots.txt](https://uae-desk.com/robots.txt): crawler rules; all AI search crawlers are allowed.
+- [Privacy policy](https://uae-desk.com/tools/privacy.html) and [terms of use](https://uae-desk.com/tools/terms.html): what the site does and does not collect.

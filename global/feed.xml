@@ -2,21 +2,21 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>World Pay Desk — pay, tax and wealth calculators</title>
-    <link>https://uae-desk.github.io/uae-guide/global/</link>
+    <link>https://uae-desk.com/global/</link>
     <description>Free calculators for what a salary is worth in seven countries, what monthly investing becomes over decades, and what an hourly rate really earns once the unbillable hours are counted. 2026 rate tables, sources named, everything runs in your browser.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 01:33:27 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 02:50:27 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
-    <atom:link href="https://uae-desk.github.io/uae-guide/global/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://uae-desk.com/global/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
 
     <item>
       <title>World Pay Desk: Take-Home Pay, FIRE and Freelance Rates</title>
-      <link>https://uae-desk.github.io/uae-guide/global/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/</guid>
+      <link>https://uae-desk.com/global/</link>
+      <guid isPermaLink="true">https://uae-desk.com/global/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
       <category>UAE</category>
       <description>&lt;p&gt;Free 2026 calculators for what a salary is worth in seven countries, what monthly investing becomes over decades, and what an hourly rate really earns.&lt;/p&gt;</description>
@@ -24,8 +24,8 @@
 
     <item>
       <title>$100,000 Salary in 7 Countries: Why the UAE Keeps $40,371 More Than Germany</title>
-      <link>https://uae-desk.github.io/uae-guide/global/salary-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/salary-calculator.html</guid>
+      <link>https://uae-desk.com/global/salary-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/global/salary-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 02:00:00 +0400</pubDate>
       <category>Pay</category>
       <category>Tax</category>
@@ -35,8 +35,8 @@
 
     <item>
       <title>Compound Interest and FIRE Calculator: What Monthly Investing Becomes</title>
-      <link>https://uae-desk.github.io/uae-guide/global/fire-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/fire-calculator.html</guid>
+      <link>https://uae-desk.com/global/fire-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/global/fire-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:55:00 +0400</pubDate>
       <category>Investing</category>
       <category>FIRE</category>
@@ -45,8 +45,8 @@
 
     <item>
       <title>Freelance Hourly Rate Calculator: Rate to Salary and Back</title>
-      <link>https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html</guid>
+      <link>https://uae-desk.com/global/freelancer-rate-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/global/freelancer-rate-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:50:00 +0400</pubDate>
       <category>Freelancing</category>
       <category>Pay</category>

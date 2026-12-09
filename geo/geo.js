@@ -996,7 +996,7 @@
     });
     $("btnAll").addEventListener("click", function () {
       var bundle = "GEO setup pack — " + (siteBase() || "your site") + "\n" +
-        "Generated " + new Date().toISOString().slice(0, 10) + " by uae-desk.github.io/uae-guide/geo/\n\n" +
+        "Generated " + new Date().toISOString().slice(0, 10) + " by uae-desk.com/geo/\n\n" +
         "1) Save the block below as llms.txt at your domain root.\n" +
         "2) Merge the robots.txt block into your existing robots.txt (or save it as robots.txt if you have none).\n" +
         "3) Paste the JSON-LD block inside <head>, in a script tag with type=\"application/ld+json\".\n\n" +

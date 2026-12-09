@@ -2,21 +2,21 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>UAE Desk — UAE guides and calculators</title>
-    <link>https://uae-desk.github.io/uae-guide/</link>
+    <link>https://uae-desk.com/</link>
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 01:33:27 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 02:50:27 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
-    <atom:link href="https://uae-desk.github.io/uae-guide/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
 
     <item>
       <title>UAE 데이터 인포그래픽 8종 | 프리존 3년 비용·두바이 vs 아부다비·무세금 연봉 (2026)</title>
-      <link>https://uae-desk.github.io/uae-guide/infographics/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/infographics/</guid>
+      <link>https://uae-desk.com/infographics/</link>
+      <guid isPermaLink="true">https://uae-desk.com/infographics/</guid>
       <pubDate>Wed, 09 Dec 2026 08:01:00 +0400</pubDate>
       <category>한국어</category>
       <category>인포그래픽</category>
@@ -26,8 +26,8 @@
 
     <item>
       <title>UAE living cost 2026: Dubai vs Abu Dhabi budget calculator</title>
-      <link>https://uae-desk.github.io/uae-guide/living-cost/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/living-cost/</guid>
+      <link>https://uae-desk.com/living-cost/</link>
+      <guid isPermaLink="true">https://uae-desk.com/living-cost/</guid>
       <pubDate>Wed, 09 Dec 2026 07:43:00 +0400</pubDate>
       <category>Cost of living</category>
       <category>Budget</category>
@@ -37,8 +37,8 @@
 
     <item>
       <title>Holiday Home vs Annual Lease Calculator — Dubai &amp; Abu Dhabi</title>
-      <link>https://uae-desk.github.io/uae-guide/holiday-home/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/holiday-home/</guid>
+      <link>https://uae-desk.com/holiday-home/</link>
+      <guid isPermaLink="true">https://uae-desk.com/holiday-home/</guid>
       <pubDate>Wed, 09 Dec 2026 07:19:00 +0400</pubDate>
       <category>Property</category>
       <category>Short-let</category>
@@ -48,8 +48,8 @@
 
     <item>
       <title>UAE Family Visa Cost 2026: Spouse, Children, Parents</title>
-      <link>https://uae-desk.github.io/uae-guide/family-visa/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/family-visa/</guid>
+      <link>https://uae-desk.com/family-visa/</link>
+      <guid isPermaLink="true">https://uae-desk.com/family-visa/</guid>
       <pubDate>Wed, 09 Dec 2026 07:01:00 +0400</pubDate>
       <category>Immigration</category>
       <category>Residency</category>
@@ -59,8 +59,8 @@
 
     <item>
       <title>Rent vs Buy in Dubai &amp; Abu Dhabi: Break-Even Year</title>
-      <link>https://uae-desk.github.io/uae-guide/rent-vs-buy/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/rent-vs-buy/</guid>
+      <link>https://uae-desk.com/rent-vs-buy/</link>
+      <guid isPermaLink="true">https://uae-desk.com/rent-vs-buy/</guid>
       <pubDate>Wed, 09 Dec 2026 06:46:00 +0400</pubDate>
       <category>Property</category>
       <category>Mortgages</category>
@@ -70,8 +70,8 @@
 
     <item>
       <title>Dubai &amp; Abu Dhabi Car Cost: Buy vs Rent vs Lease</title>
-      <link>https://uae-desk.github.io/uae-guide/car-cost/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/car-cost/</guid>
+      <link>https://uae-desk.com/car-cost/</link>
+      <guid isPermaLink="true">https://uae-desk.com/car-cost/</guid>
       <pubDate>Wed, 09 Dec 2026 06:44:00 +0400</pubDate>
       <category>Motoring</category>
       <category>Cost of living</category>
@@ -80,8 +80,8 @@
 
     <item>
       <title>UAE School Fees: 5-Year Cost &amp; Allowance Calculator</title>
-      <link>https://uae-desk.github.io/uae-guide/school-cost/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/school-cost/</guid>
+      <link>https://uae-desk.com/school-cost/</link>
+      <guid isPermaLink="true">https://uae-desk.com/school-cost/</guid>
       <pubDate>Wed, 09 Dec 2026 06:42:00 +0400</pubDate>
       <category>Schools</category>
       <category>Family</category>
@@ -91,8 +91,8 @@
 
     <item>
       <title>UAE Bank Interest, Salary Bonus &amp; Fee-Leakage Calculator (2026)</title>
-      <link>https://uae-desk.github.io/uae-guide/bank-yield/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/bank-yield/</guid>
+      <link>https://uae-desk.com/bank-yield/</link>
+      <guid isPermaLink="true">https://uae-desk.com/bank-yield/</guid>
       <pubDate>Wed, 09 Dec 2026 06:42:00 +0400</pubDate>
       <category>Banking</category>
       <category>Savings</category>
@@ -102,8 +102,8 @@
 
     <item>
       <title>UAE Tax Residency (TRC) 183-Day &amp; 90-Day Eligibility Calculator (2026)</title>
-      <link>https://uae-desk.github.io/uae-guide/tax-residency/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tax-residency/</guid>
+      <link>https://uae-desk.com/tax-residency/</link>
+      <guid isPermaLink="true">https://uae-desk.com/tax-residency/</guid>
       <pubDate>Wed, 09 Dec 2026 06:00:00 +0400</pubDate>
       <category>Tax</category>
       <category>Residency</category>
@@ -113,8 +113,8 @@
 
     <item>
       <title>Free Zone Cost Calculator 2026: IFZA vs SHAMS vs DMCC</title>
-      <link>https://uae-desk.github.io/uae-guide/freezone/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/freezone/</guid>
+      <link>https://uae-desk.com/freezone/</link>
+      <guid isPermaLink="true">https://uae-desk.com/freezone/</guid>
       <pubDate>Wed, 09 Dec 2026 05:11:56 +0400</pubDate>
       <category>Company setup</category>
       <category>UAE</category>
@@ -123,8 +123,8 @@
 
     <item>
       <title>UAE Desk Brief — the Gulf in numbers | Podcast</title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/podcast/</guid>
+      <link>https://uae-desk.com/podcast/</link>
+      <guid isPermaLink="true">https://uae-desk.com/podcast/</guid>
       <pubDate>Wed, 09 Dec 2026 05:08:52 +0400</pubDate>
       <category>Podcast</category>
       <category>UAE</category>
@@ -133,8 +133,8 @@
 
     <item>
       <title>Dubai &amp; Abu Dhabi Property Net ROI &amp; Golden Visa Calculator (2026)</title>
-      <link>https://uae-desk.github.io/uae-guide/roi/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/roi/</guid>
+      <link>https://uae-desk.com/roi/</link>
+      <guid isPermaLink="true">https://uae-desk.com/roi/</guid>
       <pubDate>Wed, 09 Dec 2026 04:42:06 +0400</pubDate>
       <category>Property</category>
       <category>UAE</category>
@@ -143,8 +143,8 @@
 
     <item>
       <title>UAE e-Invoicing (PINT-AE) Readiness Checker &amp; XML Sample Builder — 2027 Deadlines</title>
-      <link>https://uae-desk.github.io/uae-guide/e-invoice/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/e-invoice/</guid>
+      <link>https://uae-desk.com/e-invoice/</link>
+      <guid isPermaLink="true">https://uae-desk.com/e-invoice/</guid>
       <pubDate>Wed, 09 Dec 2026 04:28:22 +0400</pubDate>
       <category>Invoicing</category>
       <category>UAE</category>
@@ -153,8 +153,8 @@
 
     <item>
       <title>UAE Desk Store — digital tools for moving to the UAE</title>
-      <link>https://uae-desk.github.io/uae-guide/store/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/store/</guid>
+      <link>https://uae-desk.com/store/</link>
+      <guid isPermaLink="true">https://uae-desk.com/store/</guid>
       <pubDate>Wed, 09 Dec 2026 04:26:03 +0400</pubDate>
       <category>UAE</category>
       <description>&lt;p&gt;Six one-time-purchase tools for the Gulf move: a UAE relocation &amp; tax toolkit ($19), an Obsidian AI productivity vault ($15), an AI API cost playbook ($9), a GEO / llms.txt pack ($29), a $19 property due-diligence pack and a $49 PINT-AE e-invoicing pack. Instant download, free updates.&lt;/p&gt;</description>
@@ -162,8 +162,8 @@
 
     <item>
       <title>AI Search Visibility Checker — Is ChatGPT Quoting You?</title>
-      <link>https://uae-desk.github.io/uae-guide/geo/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/geo/</guid>
+      <link>https://uae-desk.com/geo/</link>
+      <guid isPermaLink="true">https://uae-desk.com/geo/</guid>
       <pubDate>Wed, 09 Dec 2026 04:06:19 +0400</pubDate>
       <category>SEO</category>
       <category>UAE</category>
@@ -172,8 +172,8 @@
 
     <item>
       <title>AI API Cost Calculator — GPT vs Claude vs Gemini vs Grok vs DeepSeek (Dec 2026 Prices)</title>
-      <link>https://uae-desk.github.io/uae-guide/ai-cost/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/ai-cost/</guid>
+      <link>https://uae-desk.com/ai-cost/</link>
+      <guid isPermaLink="true">https://uae-desk.com/ai-cost/</guid>
       <pubDate>Wed, 09 Dec 2026 04:03:51 +0400</pubDate>
       <category>Cost of living</category>
       <category>AI</category>
@@ -183,8 +183,8 @@
 
     <item>
       <title>Gulf Deal Sniper — UAE auction alerts, priced down to the landed cost</title>
-      <link>https://uae-desk.github.io/uae-guide/sniper/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/sniper/</guid>
+      <link>https://uae-desk.com/sniper/</link>
+      <guid isPermaLink="true">https://uae-desk.com/sniper/</guid>
       <pubDate>Wed, 09 Dec 2026 03:57:00 +0400</pubDate>
       <category>Auctions</category>
       <category>UAE</category>
@@ -193,8 +193,8 @@
 
     <item>
       <title>Dubai Salary Simulator — What Your Salary Is Worth Tax-Free | UAE Desk</title>
-      <link>https://uae-desk.github.io/uae-guide/sim/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/sim/</guid>
+      <link>https://uae-desk.com/sim/</link>
+      <guid isPermaLink="true">https://uae-desk.com/sim/</guid>
       <pubDate>Wed, 09 Dec 2026 03:19:42 +0400</pubDate>
       <category>Pay</category>
       <category>UAE</category>
@@ -203,8 +203,8 @@
 
     <item>
       <title>UAE Calculators 2026: Tax, Visas, Cars, Schools, Banks</title>
-      <link>https://uae-desk.github.io/uae-guide/tools/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/</guid>
+      <link>https://uae-desk.com/tools/</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
       <category>UAE</category>
       <description>&lt;p&gt;Thirteen free UAE calculators on 2026 rules: tax, fines, gratuity, visas, tolls, residency, banks, cars, property, schools, holiday lets and living costs.&lt;/p&gt;</description>
@@ -212,8 +212,8 @@
 
     <item>
       <title>World Pay Desk: Take-Home Pay, FIRE and Freelance Rates</title>
-      <link>https://uae-desk.github.io/uae-guide/global/</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/</guid>
+      <link>https://uae-desk.com/global/</link>
+      <guid isPermaLink="true">https://uae-desk.com/global/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
       <category>UAE</category>
       <description>&lt;p&gt;Free 2026 calculators for what a salary is worth in seven countries, what monthly investing becomes over decades, and what an hourly rate really earns.&lt;/p&gt;</description>
@@ -221,8 +221,8 @@
 
     <item>
       <title>UAE Corporate Tax in 2026: 9% Above AED 375,000, and Small Business Relief Extended to 2029</title>
-      <link>https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html</guid>
+      <link>https://uae-desk.com/tools/corporate-tax-uae.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/corporate-tax-uae.html</guid>
       <pubDate>Wed, 09 Dec 2026 02:20:00 +0400</pubDate>
       <category>Tax</category>
       <category>Small business</category>
@@ -232,8 +232,8 @@
 
     <item>
       <title>UAE Overstay and Emirates ID Fines in 2026: AED 50 a Day, and How the Grace Period Works</title>
-      <link>https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html</guid>
+      <link>https://uae-desk.com/tools/uae-fines-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/uae-fines-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 02:15:00 +0400</pubDate>
       <category>Immigration</category>
       <category>Fines</category>
@@ -243,8 +243,8 @@
 
     <item>
       <title>$100,000 Salary in 7 Countries: Why the UAE Keeps $40,371 More Than Germany</title>
-      <link>https://uae-desk.github.io/uae-guide/global/salary-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/salary-calculator.html</guid>
+      <link>https://uae-desk.com/global/salary-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/global/salary-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 02:00:00 +0400</pubDate>
       <category>Pay</category>
       <category>Tax</category>
@@ -254,8 +254,8 @@
 
     <item>
       <title>Compound Interest and FIRE Calculator: What Monthly Investing Becomes</title>
-      <link>https://uae-desk.github.io/uae-guide/global/fire-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/fire-calculator.html</guid>
+      <link>https://uae-desk.com/global/fire-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/global/fire-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:55:00 +0400</pubDate>
       <category>Investing</category>
       <category>FIRE</category>
@@ -264,8 +264,8 @@
 
     <item>
       <title>Freelance Hourly Rate Calculator: Rate to Salary and Back</title>
-      <link>https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/global/freelancer-rate-calculator.html</guid>
+      <link>https://uae-desk.com/global/freelancer-rate-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/global/freelancer-rate-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:50:00 +0400</pubDate>
       <category>Freelancing</category>
       <category>Pay</category>
@@ -274,8 +274,8 @@
 
     <item>
       <title>UAE Gratuity Calculator: 21 Days, Then 30, Capped at Two Years</title>
-      <link>https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/gratuity-calculator.html</guid>
+      <link>https://uae-desk.com/tools/gratuity-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/gratuity-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:40:00 +0400</pubDate>
       <category>Employment</category>
       <category>Gratuity</category>
@@ -284,8 +284,8 @@
 
     <item>
       <title>UAE Golden Visa Checker 2026: AED 30,000 Basic Salary or AED 2 Million Property</title>
-      <link>https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html</guid>
+      <link>https://uae-desk.com/tools/golden-visa-checker.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/golden-visa-checker.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:38:00 +0400</pubDate>
       <category>Residency</category>
       <category>Golden Visa</category>
@@ -294,8 +294,8 @@
 
     <item>
       <title>Salik and Darb Toll Cost 2026: What a Dubai or Abu Dhabi Commute Really Costs</title>
-      <link>https://uae-desk.github.io/uae-guide/tools/toll-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/toll-calculator.html</guid>
+      <link>https://uae-desk.com/tools/toll-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/toll-calculator.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:36:00 +0400</pubDate>
       <category>Motoring</category>
       <category>Cost of living</category>
@@ -304,8 +304,8 @@
 
     <item>
       <title>아부다비 가족비자 2026: 한국 서류 MOFA 인증과 체류자격 변경</title>
-      <link>https://uae-desk.github.io/uae-guide/guide-visa.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-visa.html</guid>
+      <link>https://uae-desk.com/guide-visa.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/guide-visa.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:25:00 +0400</pubDate>
       <category>비자</category>
       <category>가족</category>
@@ -315,8 +315,8 @@
 
     <item>
       <title>두바이 프리존 법인설립 2026: 실제 비용과 법인세 0%의 조건</title>
-      <link>https://uae-desk.github.io/uae-guide/guide-business.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-business.html</guid>
+      <link>https://uae-desk.com/guide-business.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/guide-business.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:22:00 +0400</pubDate>
       <category>법인설립</category>
       <category>프리존</category>
@@ -326,8 +326,8 @@
 
     <item>
       <title>아부다비 가족 정착 첫 90일: 빌라 렌트·국제학교·운전기사</title>
-      <link>https://uae-desk.github.io/uae-guide/guide-living.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-living.html</guid>
+      <link>https://uae-desk.com/guide-living.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/guide-living.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:18:00 +0400</pubDate>
       <category>생활</category>
       <category>주거</category>
@@ -337,8 +337,8 @@
 
     <item>
       <title>UAE 중고차 침수·사고차 피하는 법: 사고이력 조회와 검수</title>
-      <link>https://uae-desk.github.io/uae-guide/guide-car.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-car.html</guid>
+      <link>https://uae-desk.com/guide-car.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/guide-car.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:15:00 +0400</pubDate>
       <category>차량</category>
       <category>구매</category>
@@ -348,8 +348,8 @@
 
     <item>
       <title>아부다비·두바이 현지 실사·대행: 전시회 참관부터 매장 유통 조사까지</title>
-      <link>https://uae-desk.github.io/uae-guide/guide-biz-support.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-biz-support.html</guid>
+      <link>https://uae-desk.com/guide-biz-support.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/guide-biz-support.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:12:00 +0400</pubDate>
       <category>실사</category>
       <category>B2B</category>
@@ -359,8 +359,8 @@
 
     <item>
       <title>한국 브랜드 UAE 진출 패키지: 바이어 리스트와 매장 실사</title>
-      <link>https://uae-desk.github.io/uae-guide/guide-buyer.html</link>
-      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/guide-buyer.html</guid>
+      <link>https://uae-desk.com/guide-buyer.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/guide-buyer.html</guid>
       <pubDate>Wed, 09 Dec 2026 01:10:00 +0400</pubDate>
       <category>B2B</category>
       <category>유통</category>

@@ -380,7 +380,7 @@
   function buildICS() {
     var r = compute();
     var stamp = icsStamp();
-    var host = 'uae-desk.github.io';
+    var host = 'uae-desk.com';
     var lines = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UAE Tools Desk//Tax Residency Calculator//EN',
       'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
@@ -408,7 +408,7 @@
       lines.push('END:VEVENT');
     }
 
-    var src = 'Calculated at https://' + host + '/uae-guide/tax-residency/ on ' + fmtD(r.today) + '.';
+    var src = 'Calculated at https://' + host + '/tax-residency/ on ' + fmtD(r.today) + '.';
     if (!r.r90 && r.days < 90) {
       var d90 = r.today + (90 - r.days) * MS;
       event('90', d90, 'UAE 90-day mark reached (estimate)',

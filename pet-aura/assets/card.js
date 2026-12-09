@@ -286,7 +286,7 @@
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0.5px";
     ctx.fillStyle = "rgba(240,230,214,.30)";
     ctx.font = "400 15px 'InterVar', sans-serif";
-    ctx.fillText("uae-desk.github.io/uae-guide/pet-aura", 540, 1286);
+    ctx.fillText("uae-desk.com/pet-aura", 540, 1286);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
     return canvas;

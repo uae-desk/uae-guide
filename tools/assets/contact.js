@@ -42,7 +42,7 @@
     var body = message + '\n\n---\n' +
       'Topic: ' + (labels[topic] || 'general') + '\n' +
       (page ? 'Page: ' + page + '\n' : '') +
-      'Sent from: uae-desk.github.io/uae-guide/tools/contact.html\n';
+      'Sent from: uae-desk.com/tools/contact.html\n';
 
     var url = REPO + '?title=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     status.innerHTML = 'Opening your browser’s GitHub page. If nothing happens, <a href="' + url + '" rel="noopener" target="_blank">open the request directly</a>.';

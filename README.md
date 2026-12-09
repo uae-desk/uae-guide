@@ -3,7 +3,7 @@
 한국에서 아부다비·두바이로 이주·창업을 준비하는 분을 위한 실무 정리(비자·주거·프리존 법인)를
 한 페이지로 담은 정적 사이트입니다.
 
-- 공개 주소: https://uae-desk.github.io/uae-guide/
+- 공개 주소: https://uae-desk.com/
 - 배포 방식: GitHub Pages (branch `gh-pages`, path `/`)
 
 ## 문의 폼
@@ -21,9 +21,9 @@
 
 | 피드 | 주소 | 내용 |
 | --- | --- | --- |
-| 사이트 전체 | https://uae-desk.github.io/uae-guide/feed.xml | 계산기 8개 + 한국어 가이드 6개 (14 items) |
-| UAE Tools Desk | https://uae-desk.github.io/uae-guide/tools/feed.xml | 영문 UAE 계산기 5개 |
-| World Pay Desk | https://uae-desk.github.io/uae-guide/global/feed.xml | 글로벌 계산기 3개 |
+| 사이트 전체 | https://uae-desk.com/feed.xml | 계산기 8개 + 한국어 가이드 6개 (14 items) |
+| UAE Tools Desk | https://uae-desk.com/tools/feed.xml | 영문 UAE 계산기 5개 |
+| World Pay Desk | https://uae-desk.com/global/feed.xml | 글로벌 계산기 3개 |
 
 `build-feed.py`가 RSS 2.0 XML을 생성합니다. 새 페이지를 추가하면 스크립트의 `TOOLS_ITEMS` /
 `GLOBAL_ITEMS` / `GUIDE_ITEMS`에 항목을 넣고 `BUILD` 날짜를 올린 뒤 다시 실행하세요.
@@ -39,7 +39,7 @@ type="application/rss+xml">` 한 줄씩을 넣어 뉴스 리더·봇이 피드�
 ## Dubai wealth simulator (`/sim/`)
 
 A single-page interactive piece built for social sharing rather than for search:
-<https://uae-desk.github.io/uae-guide/sim/>. One salary is converted into tax-free
+<https://uae-desk.com/sim/>. One salary is converted into tax-free
 take-home pay in Dubai and compared with six other countries, then priced against cars,
 property, yachts and aircraft. All maths comes from `global/assets/tax-engine.js`, so the
 figures match the calculators.
@@ -54,7 +54,7 @@ figures match the calculators.
 
 ## Property ROI & golden visa calculator (`/roi/`)
 
-<https://uae-desk.github.io/uae-guide/roi/> — an English calculator for global buyers
+<https://uae-desk.com/roi/> — an English calculator for global buyers
 taking a Dubai or Abu Dhabi unit from gross yield to what the owner actually keeps.
 
 - Inputs: emirate, price, size, rent, service charge, vacancy, management, maintenance,

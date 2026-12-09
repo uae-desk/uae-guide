@@ -5,8 +5,8 @@
      xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>UAE Desk Brief</title>
-    <link>https://uae-desk.github.io/uae-guide/podcast/</link>
-    <atom:link href="https://uae-desk.github.io/uae-guide/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <link>https://uae-desk.com/podcast/</link>
+    <atom:link href="https://uae-desk.com/podcast/feed.xml" rel="self" type="application/rss+xml"/>
     <description><![CDATA[Short audio briefings on the money and paperwork of living and building in the UAE: 0% income tax against the US, UK and Germany; the 2026 Golden Visa on AED 30,000 basic or AED 2 million of property; the PINT-AE e-invoicing deadline that fines you for waiting; how to cut an AI API bill by 80% across 23 models; what a UAE free zone really costs over three years; why a 6% Dubai property yield nets 4.1%; which year buying beats renting in Dubai and Abu Dhabi; and what a 4.5% savings account pays once a AED 588 minimum-balance fee lands. Each episode names its sources and ends on the free calculator that runs your own numbers. In English.]]></description>
     <language>en</language>
     <copyright>© 2026 UAE Desk</copyright>
@@ -16,11 +16,11 @@
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <image>
-      <url>https://uae-desk.github.io/uae-guide/podcast/cover.jpg</url>
+      <url>https://uae-desk.com/podcast/cover.jpg</url>
       <title>UAE Desk Brief</title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/</link>
+      <link>https://uae-desk.com/podcast/</link>
     </image>
-    <itunes:image href="https://uae-desk.github.io/uae-guide/podcast/cover.jpg"/>
+    <itunes:image href="https://uae-desk.com/podcast/cover.jpg"/>
     <itunes:author>UAE Desk</itunes:author>
     <itunes:summary>Short briefings on take-home pay, visas, e-invoicing, AI costs, free zone set-up, property net yield, rent-versus-buy break-even and bank interest leakage in the UAE — with the numbers checked and the free calculator linked.</itunes:summary>
     <itunes:owner>
@@ -37,7 +37,7 @@
     <itunes:block>No</itunes:block>
     <item>
       <title><![CDATA[0% Income Tax vs UK/US/Germany — The Real Dubai Take-Home Math]]></title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/#ep1</link>
+      <link>https://uae-desk.com/podcast/#ep1</link>
       <guid isPermaLink="false">uae-desk-brief-ep1</guid>
       <pubDate>Wed, 09 Dec 2026 04:20:00 +0400</pubDate>
       <description><![CDATA[<p>One salary — $120,000 a year, about AED 440,000 at the pegged rate of 3.6725 — priced in four countries, with the arithmetic shown.</p>
@@ -48,8 +48,8 @@
 <li><strong>Germany</strong>, single and childless: €27,718 income tax and solidarity surcharge, €18,526 social insurance — $30,118 and $20,130. Kept €64,193, which is $69,752 (58.1%).</li>
 </ul>
 <p>Caveats in the episode: this is take-home pay, not purchasing power; rent and school fees in Dubai are real; no US state tax, no German church tax, no children.</p>
-<p>Run it with your own salary: <a href="https://uae-desk.github.io/uae-guide/sim/">Dubai salary simulator — what your salary is worth tax-free</a>. 2026 rates, checked 9 December 2026. Estimates, not financial advice.</p>]]></description>
-      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep1-dubai-tax-math.mp3" length="2526393" type="audio/mpeg"/>
+<p>Run it with your own salary: <a href="https://uae-desk.com/sim/">Dubai salary simulator — what your salary is worth tax-free</a>. 2026 rates, checked 9 December 2026. Estimates, not financial advice.</p>]]></description>
+      <enclosure url="https://uae-desk.com/podcast/ep1-dubai-tax-math.mp3" length="2526393" type="audio/mpeg"/>
       <itunes:title><![CDATA[0% Income Tax vs UK/US/Germany — The Real Dubai Take-Home Math]]></itunes:title>
       <itunes:episode>1</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -60,15 +60,15 @@
     </item>
     <item>
       <title><![CDATA[UAE 2026 Golden Visa & PINT-AE e-Invoicing: What Expats and Founders Need to Know]]></title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/#ep2</link>
+      <link>https://uae-desk.com/podcast/#ep2</link>
       <guid isPermaLink="false">uae-desk-brief-ep2</guid>
       <pubDate>Wed, 09 Dec 2026 04:25:00 +0400</pubDate>
       <description><![CDATA[<p>Two dates this winter: a ten-year visa assessed on basic salary, and a tax invoice that has to be structured XML.</p>
 <p><strong>Golden Visa.</strong> Skilled professionals: a basic salary of at least AED 30,000 a month (basic pay, not the full package), shown on the contract or salary certificate and by salary credits in six months of bank statements. Property owners: AED 2 million of UAE real estate, several units combinable, a joint share in Dubai counting only at AED 2 million on its own; a local-bank mortgage is accepted once AED 2 million has been paid, with a lien registered. Ten years, renewable on the same conditions — if the salary falls or the property is sold, the file can be reviewed. Family: spouse, children of any age and parents, about AED 5,775 each. Government fees from about AED 4,300 through GDRFA Dubai (salary route) to AED 9,884.75 on the property route, including the AED 4,020 DLD fee. Health insurance separate.</p>
 <p><strong>e-Invoicing (PINT-AE).</strong> From 1 January 2027, businesses with revenue of AED 50 million or more must send B2B invoices as structured XML through a single Accredited Service Provider, reported to the FTA; the provider had to be appointed by 30 October 2026. Businesses below AED 50 million: provider by 31 March 2027, live 1 July 2027. Government entities 1 October 2027. B2C is out of scope for now. A PDF is not an e-invoice, there is no QR code, a TIN is required even without VAT registration, and one provider covers both the invoices you send and receive.</p>
 <p><strong>Penalties</strong> (Cabinet Decision 173/2026): AED 5,000 for failing to implement, AED 5,000 more per month, capped at AED 50,000 in 12 months; AED 100 per invoice not issued or transmitted, capped at AED 5,000 a month.</p>
-<p>Checks: <a href="https://uae-desk.github.io/uae-guide/tools/golden-visa-checker.html">Golden Visa eligibility and fee checker</a> · <a href="https://uae-desk.github.io/uae-guide/e-invoice/">e-invoicing readiness score and PINT-AE sample XML builder</a>. Rules checked 9 December 2026.</p>]]></description>
-      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep2-golden-visa-e-invoicing.mp3" length="2601022" type="audio/mpeg"/>
+<p>Checks: <a href="https://uae-desk.com/tools/golden-visa-checker.html">Golden Visa eligibility and fee checker</a> · <a href="https://uae-desk.com/e-invoice/">e-invoicing readiness score and PINT-AE sample XML builder</a>. Rules checked 9 December 2026.</p>]]></description>
+      <enclosure url="https://uae-desk.com/podcast/ep2-golden-visa-e-invoicing.mp3" length="2601022" type="audio/mpeg"/>
       <itunes:title><![CDATA[UAE 2026 Golden Visa & PINT-AE e-Invoicing: What Expats and Founders Need to Know]]></itunes:title>
       <itunes:episode>2</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -79,7 +79,7 @@
     </item>
     <item>
       <title><![CDATA[How to Cut Your AI API Bill by 80% Across 23 Models]]></title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/#ep3</link>
+      <link>https://uae-desk.com/podcast/#ep3</link>
       <guid isPermaLink="false">uae-desk-brief-ep3</guid>
       <pubDate>Wed, 09 Dec 2026 04:30:00 +0400</pubDate>
       <description><![CDATA[<p>The same workload — 100 million input tokens a month, 20 million output, a 70% cache hit rate — priced three ways, then routed.</p>
@@ -89,8 +89,8 @@
 <li>Route instead of replace — 70% to the budget tier, 30% to the mid tier: about $90 a month, a 91% cut.</li>
 </ul>
 <p>Three levers: prompt caching (a cache hit bills at 2–25% of the input price), batch pricing (about half price for work that can wait hours), and tier routing. Fine print that moves prices: Claude Haiku 5.5 is priced to 100k-token prompts and doubles above; Gemini 3.8 Flash is on introductory pricing until 31 December 2026 ($1.50 / $7.50 after); Grok 4.7 doubles above a 200k-token prompt; DeepSeek is quoted at peak rates and off-peak is half.</p>
-<p>Price your own tokens and hit rate: <a href="https://uae-desk.github.io/uae-guide/ai-cost/">AI API cost calculator — 23 models, 5 providers</a>. Official list prices verified 9 December 2026.</p>]]></description>
-      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep3-ai-api-cost.mp3" length="2468590" type="audio/mpeg"/>
+<p>Price your own tokens and hit rate: <a href="https://uae-desk.com/ai-cost/">AI API cost calculator — 23 models, 5 providers</a>. Official list prices verified 9 December 2026.</p>]]></description>
+      <enclosure url="https://uae-desk.com/podcast/ep3-ai-api-cost.mp3" length="2468590" type="audio/mpeg"/>
       <itunes:title><![CDATA[How to Cut Your AI API Bill by 80% Across 23 Models]]></itunes:title>
       <itunes:episode>3</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -101,7 +101,7 @@
     </item>
     <item>
       <title><![CDATA[UAE Free Zone 3-Year Cost Truth: SHAMS vs RAKEZ vs IFZA vs Meydan vs DMCC]]></title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/#ep4</link>
+      <link>https://uae-desk.com/podcast/#ep4</link>
       <guid isPermaLink="false">uae-desk-brief-ep4</guid>
       <pubDate>Wed, 09 Dec 2026 04:35:00 +0400</pubDate>
       <description><![CDATA[<p>Five zones, the same company in each — one residence visa, one shareholder, a tech licence, a flexi desk, founder outside the UAE — priced to the three-year total on the free zone calculator's figures.</p>
@@ -111,8 +111,8 @@
 <li>Renewal changes the ranking. SHAMS year 2: AED 8,485 (licence 6,885 + allocation 1,600). IFZA year 2: AED 17,100. Year 3 brings the visa again — SHAMS +2,980, IFZA +4,600, Meydan +6,250 per visa. DMCC's renewal of AED 35,564 already includes a two-year visa, so years 2 and 3 are identical.</li>
 </ul>
 <p>Three questions for any quote: the three-year total rather than year one; what the renewal includes and whether the visa renewal sits inside it; and whether the price is a standing rate card or a promotion — SHAMS publishes no static rate card, and its own calculator calls its output an estimate.</p>
-<p>Run your own visa count, activity and workspace: <a href="https://uae-desk.github.io/uae-guide/freezone/">UAE free zone cost calculator — IFZA, Meydan, SHAMS, RAKEZ and DMCC</a>. Prices checked 9 December 2026; estimated lines are labelled.</p>]]></description>
-      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep4-uae-freezone-3yr-cost.mp3" length="2953115" type="audio/mpeg"/>
+<p>Run your own visa count, activity and workspace: <a href="https://uae-desk.com/freezone/">UAE free zone cost calculator — IFZA, Meydan, SHAMS, RAKEZ and DMCC</a>. Prices checked 9 December 2026; estimated lines are labelled.</p>]]></description>
+      <enclosure url="https://uae-desk.com/podcast/ep4-uae-freezone-3yr-cost.mp3" length="2953115" type="audio/mpeg"/>
       <itunes:title><![CDATA[UAE Free Zone 3-Year Cost Truth: SHAMS vs RAKEZ vs IFZA vs Meydan vs DMCC]]></itunes:title>
       <itunes:episode>4</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -123,7 +123,7 @@
     </item>
     <item>
       <title><![CDATA[Dubai vs Abu Dhabi Property Net ROI: Why 6% Gross Often Nets 4.1%]]></title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/#ep5</link>
+      <link>https://uae-desk.com/podcast/#ep5</link>
       <guid isPermaLink="false">uae-desk-brief-ep5</guid>
       <pubDate>Wed, 09 Dec 2026 04:40:00 +0400</pubDate>
       <description><![CDATA[<p>One deal taken apart: AED 1,500,000, 1,000 sqft, AED 90,000 rent a year — 6.0% gross — with a AED 16/sqft service charge, 21 days vacant, 5% management and 3% maintenance.</p>
@@ -134,8 +134,8 @@
 </ul>
 <p>Cost of ownership: Abu Dhabi mid-market service charges AED 10–16/sqft against Dubai's AED 12–20, with Yas at 15–25 and Saadiyat at 20–35. Liquidity goes the other way. Citywide gross yields are about 5.5% (Dubai apartments) and 5.8% (Abu Dhabi); net is typically 1.5–2 points lower.</p>
 <p>Golden visa: AED 2,000,000 of property, fully owned and registered in your name. With a mortgage, Dubai's DLD asks for a bank letter showing AED 2,000,000 paid; Abu Dhabi asks for AED 2,000,000 of your own capital. A AED 2m home at 80% LTV passes the value test and fails the paid test until the loan is paid down.</p>
-<p>Change the service charge to AED 31/sqft and the yield drops a full point: <a href="https://uae-desk.github.io/uae-guide/roi/">Dubai and Abu Dhabi property net ROI and golden visa calculator</a>. Fees are the published 2026 schedules, read 9 December 2026.</p>]]></description>
-      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep5-dubai-abudhabi-property-roi.mp3" length="2815599" type="audio/mpeg"/>
+<p>Change the service charge to AED 31/sqft and the yield drops a full point: <a href="https://uae-desk.com/roi/">Dubai and Abu Dhabi property net ROI and golden visa calculator</a>. Fees are the published 2026 schedules, read 9 December 2026.</p>]]></description>
+      <enclosure url="https://uae-desk.com/podcast/ep5-dubai-abudhabi-property-roi.mp3" length="2815599" type="audio/mpeg"/>
       <itunes:title><![CDATA[Dubai vs Abu Dhabi Property Net ROI: Why 6% Gross Often Nets 4.1%]]></itunes:title>
       <itunes:episode>5</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -146,7 +146,7 @@
     </item>
     <item>
       <title><![CDATA[Rent vs Buy in Dubai & Abu Dhabi: Why Buying Flips in Year 3]]></title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/#ep6</link>
+      <link>https://uae-desk.com/podcast/#ep6</link>
       <guid isPermaLink="false">uae-desk-brief-ep6</guid>
       <pubDate>Wed, 09 Dec 2026 07:30:00 +0400</pubDate>
       <description><![CDATA[<p>One AED 2,000,000 apartment, AED 135,000 of rent a year — bought or rented, and counted for five years, not one.</p>
@@ -158,8 +158,8 @@
 <li>Price growth decides it. At the 4% default the crossing is year 3; at 2%, year 4; at 6%, year 2; at 0% it slips to year 7, and renting wins.</li>
 <li>Golden visa trap: AED 2,000,000 of property is the threshold and a mortgage is allowed, but Dubai's DLD asks for a bank letter showing AED 2,000,000 paid. A 20% deposit fails that reading for years; 50% passes it on day one.</li>
 </ul>
-<p>Put in your own price, rent, rate and growth: <a href="https://uae-desk.github.io/uae-guide/rent-vs-buy/">rent vs buy break-even calculator — Dubai and Abu Dhabi</a>. Assumptions in the episode: 20% down, 4.49% over 25 years, AED 18/sqft service charge, 0.5% upkeep, 5% rent growth, 5.25% on invested cash. Fees read 9 December 2026. Estimates, not advice.</p>]]></description>
-      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep6-rent-vs-buy-year3.mp3" length="2862405" type="audio/mpeg"/>
+<p>Put in your own price, rent, rate and growth: <a href="https://uae-desk.com/rent-vs-buy/">rent vs buy break-even calculator — Dubai and Abu Dhabi</a>. Assumptions in the episode: 20% down, 4.49% over 25 years, AED 18/sqft service charge, 0.5% upkeep, 5% rent growth, 5.25% on invested cash. Fees read 9 December 2026. Estimates, not advice.</p>]]></description>
+      <enclosure url="https://uae-desk.com/podcast/ep6-rent-vs-buy-year3.mp3" length="2862405" type="audio/mpeg"/>
       <itunes:title><![CDATA[Rent vs Buy in Dubai & Abu Dhabi: Why Buying Flips in Year 3]]></itunes:title>
       <itunes:episode>6</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -170,7 +170,7 @@
     </item>
     <item>
       <title><![CDATA[UAE 6% Bank Interest vs the AED 588 Fee Trap]]></title>
-      <link>https://uae-desk.github.io/uae-guide/podcast/#ep7</link>
+      <link>https://uae-desk.com/podcast/#ep7</link>
       <guid isPermaLink="false">uae-desk-brief-ep7</guid>
       <pubDate>Wed, 09 Dec 2026 07:35:00 +0400</pubDate>
       <description><![CDATA[<p>Eleven accounts, seven banks, one year — and the gap between the headline rate and the money still there after twelve months.</p>
@@ -182,8 +182,8 @@
 <li><strong>ADCB:</strong> 12-month fixed deposit 5.25% from AED 5,000, no salary condition, no fee; Super Saver 5.50% only on new money from AED 50,000, and 0.01% below that.</li>
 <li>Same AED 20,000: AED 312 in Wio Plus, AED 1,200 in Wio's salary plan, AED 1,250 in Mashreq with a salary, AED 1,050 in the ADCB deposit that asks for nothing.</li>
 </ul>
-<p>Run your salary, cash and card spend through all eleven: <a href="https://uae-desk.github.io/uae-guide/bank-yield/">UAE bank interest, salary bonus and fee-leakage calculator</a>. Rates read from the banks' own pages on 9 December 2026; one year of simple interest on an average balance, untaxed in the UAE. A comparison, not an offer.</p>]]></description>
-      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep7-bank-interest-fee-traps.mp3" length="2882503" type="audio/mpeg"/>
+<p>Run your salary, cash and card spend through all eleven: <a href="https://uae-desk.com/bank-yield/">UAE bank interest, salary bonus and fee-leakage calculator</a>. Rates read from the banks' own pages on 9 December 2026; one year of simple interest on an average balance, untaxed in the UAE. A comparison, not an offer.</p>]]></description>
+      <enclosure url="https://uae-desk.com/podcast/ep7-bank-interest-fee-traps.mp3" length="2882503" type="audio/mpeg"/>
       <itunes:title><![CDATA[UAE 6% Bank Interest vs the AED 588 Fee Trap]]></itunes:title>
       <itunes:episode>7</itunes:episode>
       <itunes:season>1</itunes:season>

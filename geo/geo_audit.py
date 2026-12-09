@@ -3,7 +3,7 @@
 geo_audit.py — AI search visibility (GEO/AEO) audit for a list of URLs.
 
 Same twelve checks, same weights and the same 0-100 scale as the browser tool at
-https://uae-desk.github.io/uae-guide/geo/ . Standard library only, so it runs on any
+https://uae-desk.com/geo/ . Standard library only, so it runs on any
 machine with Python 3.8+ and no pip install.
 
     python3 geo_audit.py https://example.com
@@ -30,7 +30,7 @@ import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
-UA = "UAEDeskGeoAudit/1.0 (+https://uae-desk.github.io/uae-guide/geo/)"
+UA = "UAEDeskGeoAudit/1.0 (+https://uae-desk.com/geo/)"
 TIMEOUT = 20
 
 CHECKS = [
@@ -558,7 +558,7 @@ def print_report(rep):
 
 def to_markdown(reps):
     out = ["# GEO / AEO audit report\n",
-           "Rubric v1.0 — same twelve checks as https://uae-desk.github.io/uae-guide/geo/\n"]
+           "Rubric v1.0 — same twelve checks as https://uae-desk.com/geo/\n"]
     for rep in reps:
         out.append("\n## %s\n" % rep["url"])
         out.append("- **Score:** %s / 100 — %s" % (rep["score"] if rep["score"] is not None else "–", rep["grade"]))
