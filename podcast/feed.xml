@@ -7,10 +7,10 @@
     <title>UAE Desk Brief</title>
     <link>https://uae-desk.github.io/uae-guide/podcast/</link>
     <atom:link href="https://uae-desk.github.io/uae-guide/podcast/feed.xml" rel="self" type="application/rss+xml"/>
-    <description><![CDATA[Three-minute audio briefings on the money and paperwork of living and building in the UAE: 0% income tax against the US, UK and Germany; the 2026 Golden Visa on AED 30,000 basic or AED 2 million of property; the PINT-AE e-invoicing deadline that fines you for waiting; and how to cut an AI API bill by 80% across 23 models. Each episode names its sources and ends on the free calculator that runs your own numbers. In English.]]></description>
+    <description><![CDATA[Short audio briefings on the money and paperwork of living and building in the UAE: 0% income tax against the US, UK and Germany; the 2026 Golden Visa on AED 30,000 basic or AED 2 million of property; the PINT-AE e-invoicing deadline that fines you for waiting; how to cut an AI API bill by 80% across 23 models; what a UAE free zone really costs over three years; and why a 6% Dubai property yield nets 4.1%. Each episode names its sources and ends on the free calculator that runs your own numbers. In English.]]></description>
     <language>en</language>
     <copyright>© 2026 UAE Desk</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 04:45:00 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 05:55:00 +0400</lastBuildDate>
     <pubDate>Wed, 09 Dec 2026 04:20:00 +0400</pubDate>
     <generator>UAE Desk static podcast builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
@@ -22,7 +22,7 @@
     </image>
     <itunes:image href="https://uae-desk.github.io/uae-guide/podcast/cover.jpg"/>
     <itunes:author>UAE Desk</itunes:author>
-    <itunes:summary>Three-minute briefings on take-home pay, visas, e-invoicing and AI costs in the UAE — with the numbers checked and the free calculator linked.</itunes:summary>
+    <itunes:summary>Short briefings on take-home pay, visas, e-invoicing, AI costs, free zone set-up and property net yield in the UAE — with the numbers checked and the free calculator linked.</itunes:summary>
     <itunes:owner>
       <itunes:name>UAE Desk</itunes:name>
       <itunes:email>podcast@uae-desk.github.io</itunes:email>
@@ -33,7 +33,7 @@
       <itunes:category text="Entrepreneurship"/>
     </itunes:category>
     <itunes:category text="Technology"/>
-    <itunes:keywords>UAE, Dubai, Abu Dhabi, income tax, take-home pay, Golden Visa, e-invoicing, PINT-AE, AI API pricing, expat</itunes:keywords>
+    <itunes:keywords>UAE, Dubai, Abu Dhabi, income tax, take-home pay, Golden Visa, e-invoicing, PINT-AE, AI API pricing, free zone, SHAMS, RAKEZ, IFZA, Meydan, DMCC, property, net yield, ROI, expat</itunes:keywords>
     <itunes:block>No</itunes:block>
     <item>
       <title><![CDATA[0% Income Tax vs UK/US/Germany — The Real Dubai Take-Home Math]]></title>
@@ -96,6 +96,51 @@
       <itunes:season>1</itunes:season>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:duration>2:56</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>UAE Desk</itunes:author>
+    </item>
+    <item>
+      <title><![CDATA[UAE Free Zone 3-Year Cost Truth: SHAMS vs RAKEZ vs IFZA vs Meydan vs DMCC]]></title>
+      <link>https://uae-desk.github.io/uae-guide/podcast/#ep4</link>
+      <guid isPermaLink="false">uae-desk-brief-ep4</guid>
+      <pubDate>Wed, 09 Dec 2026 04:35:00 +0400</pubDate>
+      <description><![CDATA[<p>Five zones, the same company in each — one residence visa, one shareholder, a tech licence, a flexi desk, founder outside the UAE — priced to the three-year total on the free zone calculator's figures.</p>
+<ul>
+<li>Three-year totals: <strong>SHAMS AED 34,335</strong> · RAKEZ AED 42,000 · IFZA AED 60,300 · Meydan AED 61,950 · DMCC AED 110,821. Spread AED 76,486; DMCC costs 3.2× SHAMS.</li>
+<li>Year one is never the headline. IFZA AED 12,900 becomes AED 21,500 with one visa (allocation AED 2,000, establishment card AED 2,000, residence visa AED 3,750, medical and Emirates ID ~AED 850). Meydan AED 12,500 becomes AED 22,600. RAKEZ's AED 14,000 is all-inclusive: the visa process sits inside the price.</li>
+<li>Renewal changes the ranking. SHAMS year 2: AED 8,485 (licence 6,885 + allocation 1,600). IFZA year 2: AED 17,100. Year 3 brings the visa again — SHAMS +2,980, IFZA +4,600, Meydan +6,250 per visa. DMCC's renewal of AED 35,564 already includes a two-year visa, so years 2 and 3 are identical.</li>
+</ul>
+<p>Three questions for any quote: the three-year total rather than year one; what the renewal includes and whether the visa renewal sits inside it; and whether the price is a standing rate card or a promotion — SHAMS publishes no static rate card, and its own calculator calls its output an estimate.</p>
+<p>Run your own visa count, activity and workspace: <a href="https://uae-desk.github.io/uae-guide/freezone/">UAE free zone cost calculator — IFZA, Meydan, SHAMS, RAKEZ and DMCC</a>. Prices checked 9 December 2026; estimated lines are labelled.</p>]]></description>
+      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep4-uae-freezone-3yr-cost.mp3" length="2953115" type="audio/mpeg"/>
+      <itunes:title><![CDATA[UAE Free Zone 3-Year Cost Truth: SHAMS vs RAKEZ vs IFZA vs Meydan vs DMCC]]></itunes:title>
+      <itunes:episode>4</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>3:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>UAE Desk</itunes:author>
+    </item>
+    <item>
+      <title><![CDATA[Dubai vs Abu Dhabi Property Net ROI: Why 6% Gross Often Nets 4.1%]]></title>
+      <link>https://uae-desk.github.io/uae-guide/podcast/#ep5</link>
+      <guid isPermaLink="false">uae-desk-brief-ep5</guid>
+      <pubDate>Wed, 09 Dec 2026 04:40:00 +0400</pubDate>
+      <description><![CDATA[<p>One deal taken apart: AED 1,500,000, 1,000 sqft, AED 90,000 rent a year — 6.0% gross — with a AED 16/sqft service charge, 21 days vacant, 5% management and 3% maintenance.</p>
+<ul>
+<li>Costs: service charge AED 16,000 (1.07 points), vacancy AED 5,178, management AED 4,241, maintenance and insurance AED 2,545. Total AED 27,964 a year — 1.9 points of the price.</li>
+<li>Net operating income AED 62,036: <strong>4.1% net</strong>, not 6%.</li>
+<li>Buying costs: Dubai 4% DLD (AED 60,000) + trustee AED 4,200 + title deed AED 580 + broker 2% + VAT (AED 31,500) ≈ AED 96,280, about 6.4%. Abu Dhabi 2% registration (AED 30,000) + DARI e-service AED 875 + broker ≈ AED 62,375, about 4.2%. Yield on total capital: 3.9% Dubai against 4.0% Abu Dhabi on identical rent and price.</li>
+</ul>
+<p>Cost of ownership: Abu Dhabi mid-market service charges AED 10–16/sqft against Dubai's AED 12–20, with Yas at 15–25 and Saadiyat at 20–35. Liquidity goes the other way. Citywide gross yields are about 5.5% (Dubai apartments) and 5.8% (Abu Dhabi); net is typically 1.5–2 points lower.</p>
+<p>Golden visa: AED 2,000,000 of property, fully owned and registered in your name. With a mortgage, Dubai's DLD asks for a bank letter showing AED 2,000,000 paid; Abu Dhabi asks for AED 2,000,000 of your own capital. A AED 2m home at 80% LTV passes the value test and fails the paid test until the loan is paid down.</p>
+<p>Change the service charge to AED 31/sqft and the yield drops a full point: <a href="https://uae-desk.github.io/uae-guide/roi/">Dubai and Abu Dhabi property net ROI and golden visa calculator</a>. Fees are the published 2026 schedules, read 9 December 2026.</p>]]></description>
+      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep5-dubai-abudhabi-property-roi.mp3" length="2815599" type="audio/mpeg"/>
+      <itunes:title><![CDATA[Dubai vs Abu Dhabi Property Net ROI: Why 6% Gross Often Nets 4.1%]]></itunes:title>
+      <itunes:episode>5</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>3:21</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:author>UAE Desk</itunes:author>
     </item>
