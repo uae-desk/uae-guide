@@ -1,0 +1,23 @@
+# UAE Desk — AI Search Visibility (GEO) Checker & Generator
+
+> A free browser tool that scores a web page 0–100 on the twelve signals generative search engines read, and writes a matching llms.txt, AI-crawler robots.txt and Schema.org JSON-LD.
+
+Base URL: https://uae-desk.github.io/uae-guide/geo/
+
+The page runs the whole audit client-side: nothing pasted into it is uploaded, stored or measured. It also ships a command-line version of the same rubric for scanning a list of URLs without a browser.
+
+## Tool
+
+- [AI search visibility checker](index.html): paste a page, get the score and the ranked fix list
+- [The 12-point rubric](index.html#method): what each point is awarded for, published in full
+- [Command-line audit script](geo_audit.py): Python 3, standard library only, same checks as the page
+
+## Related
+
+- [UAE Desk home](https://uae-desk.github.io/uae-guide/): guides for moving to and living in the UAE
+- [UAE tools](https://uae-desk.github.io/uae-guide/tools/): gratuity, Golden Visa, fines and toll calculators
+- [Dubai salary simulator](https://uae-desk.github.io/uae-guide/sim/): what a salary is worth tax-free in Dubai
+
+## Optional
+
+- [Site robots.txt](https://uae-desk.github.io/uae-guide/robots.txt): crawler rules for the whole site
