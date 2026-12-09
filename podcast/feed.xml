@@ -7,10 +7,10 @@
     <title>UAE Desk Brief</title>
     <link>https://uae-desk.github.io/uae-guide/podcast/</link>
     <atom:link href="https://uae-desk.github.io/uae-guide/podcast/feed.xml" rel="self" type="application/rss+xml"/>
-    <description><![CDATA[Short audio briefings on the money and paperwork of living and building in the UAE: 0% income tax against the US, UK and Germany; the 2026 Golden Visa on AED 30,000 basic or AED 2 million of property; the PINT-AE e-invoicing deadline that fines you for waiting; how to cut an AI API bill by 80% across 23 models; what a UAE free zone really costs over three years; and why a 6% Dubai property yield nets 4.1%. Each episode names its sources and ends on the free calculator that runs your own numbers. In English.]]></description>
+    <description><![CDATA[Short audio briefings on the money and paperwork of living and building in the UAE: 0% income tax against the US, UK and Germany; the 2026 Golden Visa on AED 30,000 basic or AED 2 million of property; the PINT-AE e-invoicing deadline that fines you for waiting; how to cut an AI API bill by 80% across 23 models; what a UAE free zone really costs over three years; why a 6% Dubai property yield nets 4.1%; which year buying beats renting in Dubai and Abu Dhabi; and what a 4.5% savings account pays once a AED 588 minimum-balance fee lands. Each episode names its sources and ends on the free calculator that runs your own numbers. In English.]]></description>
     <language>en</language>
     <copyright>© 2026 UAE Desk</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 05:55:00 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 07:40:00 +0400</lastBuildDate>
     <pubDate>Wed, 09 Dec 2026 04:20:00 +0400</pubDate>
     <generator>UAE Desk static podcast builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
@@ -22,7 +22,7 @@
     </image>
     <itunes:image href="https://uae-desk.github.io/uae-guide/podcast/cover.jpg"/>
     <itunes:author>UAE Desk</itunes:author>
-    <itunes:summary>Short briefings on take-home pay, visas, e-invoicing, AI costs, free zone set-up and property net yield in the UAE — with the numbers checked and the free calculator linked.</itunes:summary>
+    <itunes:summary>Short briefings on take-home pay, visas, e-invoicing, AI costs, free zone set-up, property net yield, rent-versus-buy break-even and bank interest leakage in the UAE — with the numbers checked and the free calculator linked.</itunes:summary>
     <itunes:owner>
       <itunes:name>UAE Desk</itunes:name>
       <itunes:email>podcast@uae-desk.github.io</itunes:email>
@@ -33,7 +33,7 @@
       <itunes:category text="Entrepreneurship"/>
     </itunes:category>
     <itunes:category text="Technology"/>
-    <itunes:keywords>UAE, Dubai, Abu Dhabi, income tax, take-home pay, Golden Visa, e-invoicing, PINT-AE, AI API pricing, free zone, SHAMS, RAKEZ, IFZA, Meydan, DMCC, property, net yield, ROI, expat</itunes:keywords>
+    <itunes:keywords>UAE, Dubai, Abu Dhabi, income tax, take-home pay, Golden Visa, e-invoicing, PINT-AE, AI API pricing, free zone, SHAMS, RAKEZ, IFZA, Meydan, DMCC, property, net yield, ROI, rent vs buy, break-even, savings rate, salary transfer, minimum balance fee, Wio, Mashreq, FAB, ADCB, expat</itunes:keywords>
     <itunes:block>No</itunes:block>
     <item>
       <title><![CDATA[0% Income Tax vs UK/US/Germany — The Real Dubai Take-Home Math]]></title>
@@ -141,6 +141,54 @@
       <itunes:season>1</itunes:season>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:duration>3:21</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>UAE Desk</itunes:author>
+    </item>
+    <item>
+      <title><![CDATA[Rent vs Buy in Dubai & Abu Dhabi: Why Buying Flips in Year 3]]></title>
+      <link>https://uae-desk.github.io/uae-guide/podcast/#ep6</link>
+      <guid isPermaLink="false">uae-desk-brief-ep6</guid>
+      <pubDate>Wed, 09 Dec 2026 07:30:00 +0400</pubDate>
+      <description><![CDATA[<p>One AED 2,000,000 apartment, AED 135,000 of rent a year — bought or rented, and counted for five years, not one.</p>
+<ul>
+<li>Entry cost on day one: <strong>Dubai AED 150,070</strong> (7.5% of the price — 4% DLD, title deed, trustee, agent at 2% plus VAT, mortgage registration, bank fees) against <strong>Abu Dhabi AED 103,348</strong> (5.2%, DARI registration at 2%), nearly AED 47,000 less.</li>
+<li>Year one, buying looks like a mistake: about AED 216,000 of unrecoverable money against AED 113,000 for the renter, because AED 71,115 of the first year's payments is interest and only about AED 35,500 repays the loan.</li>
+<li>The lines cross in <strong>year 3 in Dubai</strong> and <strong>year 2 in Abu Dhabi</strong>. Five-year cumulative net cost: about AED 264,000 buying against AED 630,000 renting.</li>
+<li>After year five and a sale at 2.1% plus VAT, the buyer's net worth is <strong>AED 976,716</strong> against <strong>AED 611,377</strong> for the renter: a gap of AED 365,339.</li>
+<li>Price growth decides it. At the 4% default the crossing is year 3; at 2%, year 4; at 6%, year 2; at 0% it slips to year 7, and renting wins.</li>
+<li>Golden visa trap: AED 2,000,000 of property is the threshold and a mortgage is allowed, but Dubai's DLD asks for a bank letter showing AED 2,000,000 paid. A 20% deposit fails that reading for years; 50% passes it on day one.</li>
+</ul>
+<p>Put in your own price, rent, rate and growth: <a href="https://uae-desk.github.io/uae-guide/rent-vs-buy/">rent vs buy break-even calculator — Dubai and Abu Dhabi</a>. Assumptions in the episode: 20% down, 4.49% over 25 years, AED 18/sqft service charge, 0.5% upkeep, 5% rent growth, 5.25% on invested cash. Fees read 9 December 2026. Estimates, not advice.</p>]]></description>
+      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep6-rent-vs-buy-year3.mp3" length="2862405" type="audio/mpeg"/>
+      <itunes:title><![CDATA[Rent vs Buy in Dubai & Abu Dhabi: Why Buying Flips in Year 3]]></itunes:title>
+      <itunes:episode>6</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>3:24</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>UAE Desk</itunes:author>
+    </item>
+    <item>
+      <title><![CDATA[UAE 6% Bank Interest vs the AED 588 Fee Trap]]></title>
+      <link>https://uae-desk.github.io/uae-guide/podcast/#ep7</link>
+      <guid isPermaLink="false">uae-desk-brief-ep7</guid>
+      <pubDate>Wed, 09 Dec 2026 07:35:00 +0400</pubDate>
+      <description><![CDATA[<p>Eleven accounts, seven banks, one year — and the gap between the headline rate and the money still there after twelve months.</p>
+<ul>
+<li><strong>Wio Plus:</strong> 4.50% at 12 months (3.75% at 1–3), but AED 49 a month below a AED 35,000 average balance is <strong>AED 588 a year</strong>. On AED 20,000 that leaves AED 312 — 1.56%, not 4.50% — and the fee takes 65% of the interest.</li>
+<li><strong>Wio Salary Plan:</strong> 6% on the first AED 1 million (4% above), only with a AED 15,000 salary and AED 5,000 of monthly card spend; spend AED 4,900 and the same space pays 5%. The rate sits in a one-month Fixed Saving Space rolled every month.</li>
+<li><strong>Mashreq NEO PLUS Saver:</strong> 6.25% with a AED 10,000 salary, on the first <strong>AED 500,000</strong> only and nothing above; without the salary it needs a AED 50,000 balance at 5%.</li>
+<li><strong>FAB:</strong> 5.60% fresh funds ends 31 December 2026, standing rate 2.465%; salary cashback 1.67% of salary, capped at AED 750 a month and AED 9,000 a year, with 20% of salary saved at FAB.</li>
+<li><strong>ADCB:</strong> 12-month fixed deposit 5.25% from AED 5,000, no salary condition, no fee; Super Saver 5.50% only on new money from AED 50,000, and 0.01% below that.</li>
+<li>Same AED 20,000: AED 312 in Wio Plus, AED 1,200 in Wio's salary plan, AED 1,250 in Mashreq with a salary, AED 1,050 in the ADCB deposit that asks for nothing.</li>
+</ul>
+<p>Run your salary, cash and card spend through all eleven: <a href="https://uae-desk.github.io/uae-guide/bank-yield/">UAE bank interest, salary bonus and fee-leakage calculator</a>. Rates read from the banks' own pages on 9 December 2026; one year of simple interest on an average balance, untaxed in the UAE. A comparison, not an offer.</p>]]></description>
+      <enclosure url="https://uae-desk.github.io/uae-guide/podcast/ep7-bank-interest-fee-traps.mp3" length="2882503" type="audio/mpeg"/>
+      <itunes:title><![CDATA[UAE 6% Bank Interest vs the AED 588 Fee Trap]]></itunes:title>
+      <itunes:episode>7</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>3:26</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:author>UAE Desk</itunes:author>
     </item>
