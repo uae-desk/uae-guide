@@ -1,9 +1,9 @@
 /* UAE Desk Store — checkout config and waitlist.
  *
  * ══ CHECKOUT CONFIG ══════════════════════════════════════════════════
- * Paste each Polar.sh checkout URL between the quotes when the account is
- * verified. While a value is empty, that product's button opens the
- * waitlist form instead of a dead payment page.
+ * Paste each product's checkout URL between the quotes (live links are
+ * Gumroad, uaedesk.gumroad.com/l/<slug>). While a value is empty, that
+ * product's button opens the waitlist form instead of a dead payment page.
  *
  *   toolkit  https://buy.polar.sh/polar_cl_...   (UAE Expat Master Toolkit, $19)
  *   obsidian https://buy.polar.sh/polar_cl_...   (Obsidian AI & Productivity Vault, $15)
