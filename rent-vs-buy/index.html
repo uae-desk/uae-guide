@@ -392,7 +392,7 @@
         </div>
 
         <div class="chart-wrap">
-          <svg id="lineChart" viewBox="0 0 720 260" role="img" aria-labelledby="lineTitle"><title id="lineTitle">Cumulative net cost of buying and renting, by year</title></svg>
+          <svg id="lineChart" viewBox="0 0 720 260" role="img" aria-label="Cumulative net cost of buying and renting, by year"></svg>
         </div>
         <div class="legend">
           <span><i style="background:#f5c26b"></i>Buying, cumulative net cost</span>
@@ -434,7 +434,7 @@
     </div>
 
     <div class="chart-wrap" style="margin-bottom:14px">
-      <svg id="barChart" viewBox="0 0 720 240" role="img" aria-labelledby="barTitle"><title id="barTitle">Cash paid each year: buying versus renting</title></svg>
+      <svg id="barChart" viewBox="0 0 720 240" role="img" aria-label="Cash paid each year: buying versus renting"></svg>
     </div>
     <div class="legend" style="margin-bottom:16px">
       <span><i style="background:#f5c26b"></i>Buying: mortgage payment + service charge + upkeep</span>
@@ -818,8 +818,7 @@
       beMark = '<line x1="'+bx.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y1="'+T+'" y2="'+(T+ih)+'" stroke="#6f8598" stroke-width="1" stroke-dasharray="4 4"/>'
              + '<text x="'+(Math.min(bx+4, W-64)).toFixed(1)+'" y="'+(T+11)+'" font-size="10" fill="#9db0c0">break-even Y'+be+'</text>';
     }
-    svg.innerHTML = '<title id="lineTitle">Cumulative net cost of buying and renting, by year</title>'
-      + '<g>'+g.join("")+'</g>'+beMark
+    svg.innerHTML = '<g>'+g.join("")+'</g>'+beMark
       + '<path d="'+path("rentNC")+'" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linejoin="round"/>'
       + '<path d="'+path("buyNC")+'" fill="none" stroke="#f5c26b" stroke-width="2.4" stroke-linejoin="round"/>'
       + dots("rentNC","#5eead4") + dots("buyNC","#f5c26b") + marks
@@ -850,8 +849,7 @@
       bars += '<rect x="'+(cx+1).toFixed(1)+'" y="'+(T+ih-hr).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hr.toFixed(1)+'" rx="2" fill="#5eead4" opacity=".9"><title>Y'+r.y+' renting: AED '+nf.format(Math.round(r.rentOut))+'</title></rect>';
       if (n <= 10 || i % 2 === 0) marks += '<text x="'+cx.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#6f8598">Y'+r.y+'</text>';
     });
-    svg.innerHTML = '<title id="barTitle">Cash paid each year: buying versus renting</title>'
-      + g.join("") + bars + marks
+    svg.innerHTML = g.join("") + bars + marks
       + '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ih)+'" y2="'+(T+ih)+'" stroke="#2b3d4d"/>';
   }
 
