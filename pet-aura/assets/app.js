@@ -354,8 +354,8 @@
     $("#modalBody").innerHTML = html;
     m.classList.add("open");
     m.setAttribute("aria-hidden", "false");
-    var close = $("#modalClose");
-    if (close) close.focus();
+    var box = $(".modal-box");
+    if (box) box.focus();
   }
   function closeModal() {
     var m = $("#modal");
