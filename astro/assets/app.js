@@ -11,6 +11,14 @@
   const PRICE = cfg.PRICE || "$4.99";
   const isPlaceholder = u => !u || /REPLACE|YOUR_|example\.com/i.test(u);
 
+  /* A buyer can land on /astro/?unlock=1 or ?checkout_id=… (any page).
+     The report lives on reading.html, so send them there with the query intact. */
+  (function routePaidReturn() {
+    const qp = new URLSearchParams(location.search);
+    const paid = qp.has("checkout_id") || qp.get("checkout") === "success" || qp.get("paid") === "1" || qp.get("unlock") === "1";
+    if (paid && !document.getElementById("birthForm")) location.replace("reading.html" + location.search);
+  })();
+
   /* ---------------- shared chrome ---------------- */
   const yr = $("yr"); if (yr) yr.textContent = new Date().getFullYear();
   const toggle = document.querySelector(".nav-toggle");
