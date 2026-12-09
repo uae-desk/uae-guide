@@ -6,11 +6,109 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 02:50:00 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 08:10:00 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.github.io/uae-guide/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>UAE 데이터 인포그래픽 8종 | 프리존 3년 비용·두바이 vs 아부다비·무세금 연봉 (2026)</title>
+      <link>https://uae-desk.github.io/uae-guide/infographics/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/infographics/</guid>
+      <pubDate>Wed, 09 Dec 2026 08:01:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>인포그래픽</category>
+      <category>데이터</category>
+      <description>&lt;p&gt;UAE Desk가 라이브 계산기로 다시 계산한 데이터 인포그래픽 8종. 프리존 3년 총비용, 두바이 vs 아부다비 가족 5년, 한국 vs UAE 실수령, 순수익률, 은행 금리 함정. 1080×1350 카드 한 장씩.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE living cost 2026: Dubai vs Abu Dhabi budget calculator</title>
+      <link>https://uae-desk.github.io/uae-guide/living-cost/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/living-cost/</guid>
+      <pubDate>Wed, 09 Dec 2026 07:43:00 +0400</pubDate>
+      <category>Cost of living</category>
+      <category>Budget</category>
+      <category>Relocation</category>
+      <description>&lt;p&gt;What a household really spends in Dubai or Abu Dhabi: rent, 5% housing fee, DEWA or TAQA bills, cooling, schools, cars and help — and what is left.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Holiday Home vs Annual Lease Calculator — Dubai &amp; Abu Dhabi</title>
+      <link>https://uae-desk.github.io/uae-guide/holiday-home/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/holiday-home/</guid>
+      <pubDate>Wed, 09 Dec 2026 07:19:00 +0400</pubDate>
+      <category>Property</category>
+      <category>Short-let</category>
+      <category>Rental</category>
+      <description>&lt;p&gt;What a Dubai or Abu Dhabi flat keeps as a short-let after DET permit, Tourism Dirham, Airbnb's 15.5% fee, management and furniture — against a 12-month lease.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Family Visa Cost 2026: Spouse, Children, Parents</title>
+      <link>https://uae-desk.github.io/uae-guide/family-visa/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/family-visa/</guid>
+      <pubDate>Wed, 09 Dec 2026 07:01:00 +0400</pubDate>
+      <category>Immigration</category>
+      <category>Residency</category>
+      <category>Family</category>
+      <description>&lt;p&gt;Family visa cost in Dubai and Abu Dhabi for 2026: every fee per person, the salary you need, the documents, and the 60-day deadline after landing.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Rent vs Buy in Dubai &amp; Abu Dhabi: Break-Even Year</title>
+      <link>https://uae-desk.github.io/uae-guide/rent-vs-buy/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/rent-vs-buy/</guid>
+      <pubDate>Wed, 09 Dec 2026 06:46:00 +0400</pubDate>
+      <category>Property</category>
+      <category>Mortgages</category>
+      <category>Cost of living</category>
+      <description>&lt;p&gt;See the year buying overtakes renting in Dubai or Abu Dhabi: DLD 4% or DARI 2% fees, mortgage interest, service charges and the return you give up.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Dubai &amp; Abu Dhabi Car Cost: Buy vs Rent vs Lease</title>
+      <link>https://uae-desk.github.io/uae-guide/car-cost/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/car-cost/</guid>
+      <pubDate>Wed, 09 Dec 2026 06:44:00 +0400</pubDate>
+      <category>Motoring</category>
+      <category>Cost of living</category>
+      <description>&lt;p&gt;Three years of a car in Dubai or Abu Dhabi: depreciation, flat-rate loan interest, insurance, RTA or TAMM fees, servicing, fuel and Salik, side by side.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE School Fees: 5-Year Cost &amp; Allowance Calculator</title>
+      <link>https://uae-desk.github.io/uae-guide/school-cost/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/school-cost/</guid>
+      <pubDate>Wed, 09 Dec 2026 06:42:00 +0400</pubDate>
+      <category>Schools</category>
+      <category>Family</category>
+      <category>Cost of living</category>
+      <description>&lt;p&gt;Five years of school fees in Dubai or Abu Dhabi: KHDA and ADEK fee ladders, sibling discounts, bus and joining costs — and the allowance that covers only part.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Bank Interest, Salary Bonus &amp; Fee-Leakage Calculator (2026)</title>
+      <link>https://uae-desk.github.io/uae-guide/bank-yield/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/bank-yield/</guid>
+      <pubDate>Wed, 09 Dec 2026 06:42:00 +0400</pubDate>
+      <category>Banking</category>
+      <category>Savings</category>
+      <category>Pay</category>
+      <description>&lt;p&gt;Compare UAE bank savings rates, salary-transfer cashback and minimum-balance fees on your own salary and savings. See the year-one net gain for Wio, Mashreq, ADIB, RAKBANK, FAB, Emirates NBD and ADCB — including the fee that silently eats the interest.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Tax Residency (TRC) 183-Day &amp; 90-Day Eligibility Calculator (2026)</title>
+      <link>https://uae-desk.github.io/uae-guide/tax-residency/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tax-residency/</guid>
+      <pubDate>Wed, 09 Dec 2026 06:00:00 +0400</pubDate>
+      <category>Tax</category>
+      <category>Residency</category>
+      <category>TRC</category>
+      <description>&lt;p&gt;Test the UAE 183-day and 90-day tax residency rules, count your days abroad, and see the FTA TRC fee and the documents you need. Free, browser-only.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>UAE Corporate Tax in 2026: 9% Above AED 375,000, and Small Business Relief Extended to 2029</title>
