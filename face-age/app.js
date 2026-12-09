@@ -410,26 +410,33 @@ function buildAfterCanvas() {
   const ctx = out.getContext('2d');
 
   // 기본 톤: 맑게
-  ctx.filter = 'brightness(1.055) saturate(1.05) contrast(1.015)';
+  ctx.filter = 'brightness(1.075) saturate(1.06) contrast(1.01)';
   ctx.drawImage(src, 0, 0);
   ctx.filter = 'none';
 
   // 1) 피부 전체 부드럽게 (마스크 적용)
   const softBlur = mkCanvas(W, H, true);
   const sb = softBlur.getContext('2d');
-  sb.filter = `blur(${Math.max(1.4, W * 0.0045)}px)`;
+  sb.filter = `blur(${Math.max(2.0, W * 0.0065)}px)`;
   sb.drawImage(out, 0, 0);
   sb.filter = 'none';
   sb.globalCompositeOperation = 'destination-in';
   sb.drawImage(S.mask.canvas, 0, 0);
-  ctx.globalAlpha = 0.5;
+  ctx.globalAlpha = 0.62;
   ctx.drawImage(softBlur, 0, 0);
   ctx.globalAlpha = 1;
+
+  // 은은한 광채 (윤기)
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha = 0.16;
+  ctx.drawImage(softBlur, 0, 0);
+  ctx.restore();
 
   // 2) 부위 집중 보정 (강한 블러 + 페더 마스크)
   const roiBlur = mkCanvas(W, H, true);
   const rb = roiBlur.getContext('2d');
-  rb.filter = `blur(${Math.max(2.6, W * 0.011)}px) brightness(1.015)`;
+  rb.filter = `blur(${Math.max(3.6, W * 0.016)}px) brightness(1.02)`;
   rb.drawImage(out, 0, 0);
   rb.filter = 'none';
   rb.globalCompositeOperation = 'destination-in';
@@ -486,17 +493,25 @@ function buildAfterCanvas() {
     const glow = (r) => {
       if (!r) return;
       const cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2;
-      const rx = (r.x1 - r.x0) * 0.95, ry = (r.y1 - r.y0) * 1.45;
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry));
-      g.addColorStop(0, 'rgba(255,244,238,.9)');
-      g.addColorStop(.5, 'rgba(255,242,236,.45)');
-      g.addColorStop(1, 'rgba(255,240,235,0)');
+      const rx = (r.x1 - r.x0) * 1.05, ry = (r.y1 - r.y0) * 1.7;
       ctx.save();
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry));
+      g.addColorStop(0, 'rgba(255,246,240,1)');
+      g.addColorStop(.45, 'rgba(255,242,236,.62)');
+      g.addColorStop(1, 'rgba(255,240,235,0)');
       ctx.globalCompositeOperation = 'soft-light';
-      ctx.globalAlpha = 1;
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // 한 번 더 밝게 (screen)
+      const g2 = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry) * 0.85);
+      g2.addColorStop(0, 'rgba(255,248,243,.34)');
+      g2.addColorStop(1, 'rgba(255,248,243,0)');
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 0.9, ry * 0.9, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     };
@@ -516,7 +531,7 @@ function buildAfterCanvas() {
   const inJaw = (x, y) =>
     (x > jL.x0 && x < jL.x1 && y > jL.y0 && y < jL.y1) ||
     (x > jR.x0 && x < jR.x1 && y > jR.y0 && y < jR.y1);
-  const sharpAmt = S.toggles.lifting ? 0.5 : 0.18;
+  const sharpAmt = S.toggles.lifting ? 0.62 : 0.22;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
@@ -525,9 +540,9 @@ function buildAfterCanvas() {
       const p = i * 4;
       let r = d[p], g = d[p + 1], b = d[p + 2];
       const m2 = (g + b) / 2;
-      if (r > m2) r -= (r - m2) * 0.32 * a;          // 붉은기 완화
+      if (r > m2) r -= (r - m2) * 0.44 * a;          // 붉은기·홍조 완화
       const l = 0.299 * r + 0.587 * g + 0.114 * b;
-      const lift = 1 + 0.06 * a * (1 - l / 255);      // 중간톤 밝게
+      const lift = 1 + 0.085 * a * (1 - l / 255);     // 중간톤 맑게
       r *= lift; g *= lift; b *= lift;
       if (S.toggles.lifting && inJaw(x, y)) {         // 턱선 윤곽 선명
         const rl = 0.299 * ref[p] + 0.587 * ref[p + 1] + 0.114 * ref[p + 2];
@@ -548,7 +563,7 @@ function buildAfterCanvas() {
     warp.getContext('2d').drawImage(out, 0, 0);
     const y0 = clamp(band.y0, 0, H - 2), y1 = clamp(band.y1, y0 + 10, H);
     const bandH = y1 - y0;
-    const maxShift = bandH * 0.075;
+    const maxShift = bandH * 0.095;
     const cx = S.face.cx, fw = S.face.w;
     const sw = Math.min(fw * 1.3, W);
     const step = 2;
@@ -556,7 +571,7 @@ function buildAfterCanvas() {
       const t = (yy - y0) / bandH;
       const taper = Math.pow(Math.sin(Math.PI * clamp(t, 0, 1)), 0.75);
       const dy = -maxShift * taper;
-      const squeeze = 1 + 0.03 * taper;
+      const squeeze = 1 + 0.042 * taper;
       const sh = Math.min(step, y1 - yy);
       const srcW = sw / squeeze;
       const srcX = clamp(cx - srcW / 2, 0, W - 4);
@@ -636,8 +651,8 @@ function applyClip() {
   els.cvAfter.style.clipPath = `inset(0 0 0 ${100 - v}%)`;
   els.compareHandle.style.left = v + '%';
   els.compareHandle.style.opacity = (v > 2 && v < 98) ? 1 : 0;
-  els.tagLeft.style.opacity = v > 55 ? 1 : 0.35;
-  els.tagRight.style.opacity = v < 45 ? 1 : 0.35;
+  els.tagLeft.style.opacity = v < 45 ? 1 : 0.3;
+  els.tagRight.style.opacity = v > 55 ? 1 : 0.3;
   els.compareRange.value = String(Math.round(v));
   els.viewChip.textContent = v >= 98 ? '시술 후 (시뮬레이션)' : v <= 2 ? '원본 사진' : '비포 · 애프터';
   els.viewChip.classList.toggle('show', true);
