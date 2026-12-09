@@ -1,0 +1,151 @@
+/* UAE Bank Yield Calculator — page styles (extends ../tools/assets/style.css) */
+
+.by-hero{padding-bottom:36px}
+.by-hero h1{max-width:920px}
+.by-hero .lead{max-width:790px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-width:480px){.hero-actions{display:grid}.hero-actions .btn{width:100%}}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.83rem;color:var(--muted)}
+.hero-facts span{display:inline-flex;align-items:center;gap:6px}
+.hero-facts span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal-2);flex:none}
+
+/* ---------- inputs ---------- */
+.presets{display:flex;flex-wrap:wrap;gap:7px}
+.preset{border:1px solid var(--line-2);background:#fff;color:var(--ink-2);border-radius:999px;padding:7px 12px;font-size:.78rem;font-family:inherit;cursor:pointer;line-height:1.3;text-align:left}
+.preset:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+
+/* ---------- results ---------- */
+.results-panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.results-panel>*{min-width:0;max-width:100%}
+.result-card .result-amount{font-size:clamp(1.9rem,4.4vw,2.55rem)}
+.result-card .result-sub{font-size:.95rem;font-weight:600}
+.verdict-strip{border:1px solid var(--line-2);background:#fff;color:var(--ink-2);border-radius:12px;padding:13px 15px;font-size:.88rem;line-height:1.55}
+.verdict-strip strong{color:var(--ink)}
+.verdict-strip.ok{border-color:#cbe6d5;background:var(--green-soft);color:var(--green)}
+.mini-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mini-summary div{background:#fff;padding:12px 14px}
+.mini-summary span{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.mini-summary strong{font-size:1rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+@media (max-width:520px){.mini-summary{grid-template-columns:1fr}.mini-summary div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mini-summary span{margin:0}}
+
+/* ---------- comparison table ---------- */
+.table-wrap{overflow-x:auto;overflow-y:hidden;max-width:100%;-webkit-overflow-scrolling:touch}
+table.cmp{min-width:720px}
+table.cmp th,table.cmp td{padding:10px 12px}
+table.cmp td:first-child{color:var(--muted);font-variant-numeric:tabular-nums;width:28px}
+table.cmp .acct{display:flex;flex-direction:column;gap:2px;min-width:190px}
+table.cmp .acct b{font-weight:650;color:var(--ink)}
+table.cmp .acct small{color:var(--muted);font-size:.78rem;line-height:1.4}
+table.cmp .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+table.cmp .m-detail{display:none}
+table.cmp tr.top td{background:#f2faf7}
+table.cmp tr.base td{color:var(--muted)}
+table.cmp td.net{font-weight:700;white-space:nowrap}
+table.cmp td.neg{color:var(--red)}
+table.cmp .rate-sub{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px;max-width:230px}
+table.cmp .hl{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.badge-salary{background:var(--teal-soft);color:var(--teal)}
+.badge-promo{background:var(--amber-soft);color:var(--amber)}
+.badge-lock{background:#eef1f4;color:#4a5d68}
+.badge-new{background:#f3eefc;color:#6b4aa8}
+.badge-in{background:var(--green-soft);color:var(--green)}
+.legend{font-size:.8rem;color:var(--muted);line-height:1.9;margin-top:4px}
+.legend .badge{vertical-align:1px}
+
+/* ---------- bar chart ---------- */
+.chart-block{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 12px;box-shadow:var(--shadow-sm)}
+.chart-block h3{font-size:1rem;margin-bottom:4px}
+.chart-sub{font-size:.8rem;color:var(--muted);margin-bottom:16px}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:190px 1fr 104px;gap:12px;align-items:center;font-size:.84rem}
+.bar-row .bl{color:var(--ink-2);line-height:1.3}
+.bar-row .bl small{display:block;color:var(--muted);font-size:.72rem}
+.bar-track{background:var(--sand-2);border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--teal-2));width:0;transition:width .35s ease}
+.bar-fill.top{background:linear-gradient(90deg,#0c6f4f,#1c9b6a)}
+.bar-fill.zero{background:var(--line-2)}
+.bar-row .bv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.bar-row .bv.neg{color:var(--red)}
+@media (max-width:640px){
+  .bar-row{grid-template-columns:1fr 78px;grid-template-areas:"lab val" "bar bar";gap:4px 10px}
+  .bar-row .bl{grid-area:lab}
+  .bar-row .bv{grid-area:val}
+  .bar-track{grid-area:bar;height:12px}
+}
+
+/* ---------- leakage ---------- */
+.leak-card{background:linear-gradient(165deg,#2b1c0c,#3d2a12);color:#f6ecdd;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.leak-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.leak-head h3{color:#f6ecdd;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8;font-weight:700}
+.leak-amount{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;letter-spacing:-.03em;color:#ffcf8a;font-variant-numeric:tabular-nums}
+.leak-line{font-size:1rem;line-height:1.6;margin-top:10px;max-width:760px}
+.leak-fix{font-size:.9rem;line-height:1.6;margin-top:10px;color:#ffd9a8;max-width:760px}
+.leak-all{margin-top:20px;border-top:1px solid rgba(255,255,255,.16);padding-top:6px}
+.leak-all:empty{display:none}
+.leak-all .leak-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.88rem;line-height:1.5}
+.leak-all .leak-item:last-child{border-bottom:0}
+.leak-all .leak-item strong{color:#ffcf8a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.leak-all .leak-item span{display:block;color:#d8c6ae;font-size:.82rem;margin-top:2px}
+.threshold-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+@media (max-width:760px){.threshold-grid{grid-template-columns:1fr}}
+.threshold{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;box-shadow:var(--shadow-sm)}
+.threshold h4{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.threshold p{font-size:.87rem;color:var(--ink-2);line-height:1.6}
+.threshold strong{color:var(--ink)}
+
+/* ---------- combination ---------- */
+.combo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.combo-grid{grid-template-columns:1fr}}
+.combo-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px}
+.combo-card.accent{border-color:#bfe3d7;background:linear-gradient(170deg,#f3fbf8,#fff)}
+.combo-kicker{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.combo-card h3{font-size:1rem;line-height:1.35;min-height:2.7em}
+.combo-value{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--teal)}
+.combo-card p{font-size:.85rem;color:var(--ink-2);line-height:1.6;margin-top:2px}
+
+/* ---------- editorial bits ---------- */
+.sources{list-style:none;padding:0;margin:14px 0 0;font-size:.86rem;color:var(--ink-2)}
+.sources li{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.55}
+.sources li:last-child{border-bottom:0}
+.sources a{word-break:break-word}
+.sources b{color:var(--ink);font-weight:600}
+.stamp{font-size:.78rem;color:var(--muted);margin-top:16px;line-height:1.6}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.cta-grid{grid-template-columns:1fr}}
+.cta-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.cta-card h3{font-size:1.05rem}
+.cta-card p{font-size:.9rem;color:var(--ink-2)}
+.cta-card .btn{align-self:flex-start;margin-top:auto}
+.cta-card.gold{background:linear-gradient(160deg,#fdf8ec,#fbf1dc);border-color:#eadcbf}
+.cta-card.gold .price{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:#7c5616}
+.cta-card.gold ul{margin:0;padding-left:18px;font-size:.86rem;color:var(--ink-2)}
+.cta-card.gold li{margin-bottom:3px}
+.soon{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a6220}
+.cta-card .disclosure{font-size:.76rem;color:var(--muted);line-height:1.5}
+
+/* ---------- ads ---------- */
+.ad-slot{border:1px dashed var(--line-2);border-radius:12px;min-height:96px;display:flex;align-items:center;justify-content:center;color:#8c9aa2;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;background:var(--sand);margin:26px 0}
+.ad-slot-bottom{margin:30px 0 20px}
+@media (max-width:640px){.ad-slot{min-height:80px}}
+
+@media (max-width:960px){
+  table.cmp{display:block;min-width:0;border:0}
+  table.cmp thead{display:none}
+  table.cmp tbody{display:block}
+  table.cmp tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:start}
+  table.cmp tr:last-child{border-bottom:0}
+  table.cmp td{display:none;border:0;padding:0}
+  table.cmp td:nth-child(2){display:block;grid-column:1}
+  table.cmp td:nth-child(7){display:block;grid-column:2;grid-row:1;text-align:right;font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums}
+  table.cmp td:nth-child(7).neg{color:var(--red)}
+  table.cmp .acct{min-width:0}
+  table.cmp .m-detail{display:block;margin-top:5px;color:var(--muted);font-size:.74rem;line-height:1.5}
+  table.cmp tr.top{background:#f2faf7}
+  table.cmp tr.top td{padding:0}
+  .table-wrap{border:0;background:transparent}
+}
+
+@media print{
+  .site-header,.site-footer,.ad-slot,.presets{display:none}
+}
