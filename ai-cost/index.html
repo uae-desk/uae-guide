@@ -747,7 +747,7 @@
     $("kCheapCost").innerHTML = fmt(cheapest.monthly) + "/mo · " + esc(cheapest.vendor);
     $("kSaveMo").textContent = (saveMo >= 0 ? "" : "−") + fmt(Math.abs(saveMo));
     $("kSavePct").innerHTML = saveMo >= 0
-      ? "<b>" + pct(Math.max(0, savePct)) + "</b> lower than today"
+      ? (curMo > 0 ? "<b>" + pct(Math.max(0, savePct)) + "</b> lower than today" : "<b>0</b> spend on this workload")
       : "<b>" + pct(Math.max(0, -savePct)) + "</b> more than the cheapest";
     $("kSaveYr").textContent = (saveMo >= 0 ? "" : "−") + fmt(Math.abs(saveMo*12));
     var perK = state.req > 0 ? curMo / (state.req/1000) : 0;
@@ -823,8 +823,11 @@
     $("lblFlag").textContent = f.name + " " + fmt(mf) + "/mo";
     $("hybCost").textContent = fmt(blend) + "/mo";
     var d = blend - curMo;
+    var baseH = curMo > 0 ? curMo : 1;
     $("hybCmp").innerHTML = d <= 0
-      ? 'Saves <b style="color:var(--acc)">' + fmt(Math.abs(d)) + '/mo</b> (' + pct(Math.abs(d)/curMo) + ') vs ' + esc(cur.name)
+      ? (curMo > 0
+          ? 'Saves <b style="color:var(--acc)">' + fmt(Math.abs(d)) + '/mo</b> (' + pct(Math.abs(d)/baseH) + ') vs ' + esc(cur.name)
+          : 'No spend recorded for ' + esc(cur.name) + ' yet — add tokens or prices above.')
       : 'Costs <b style="color:var(--red)">' + fmt(d) + '/mo</b> more than ' + esc(cur.name);
     $("hybYear").innerHTML = 'Annual: <b>' + fmt(blend*12) + '</b> · per 1,000 requests ' + fmtReq(state.req > 0 ? blend/(state.req/1000) : 0);
     $("hybHint").innerHTML = 'Tip: keep the flagship share as low as your quality checks allow. At ' + state.share + '% cheap / ' + (100-state.share) + "% flagship the blend is " + fmt(blend) + "/mo, and the cheap leg alone is " + fmt(mc) + "/mo.";
@@ -842,7 +845,7 @@
     $("sHyb").textContent = fmt(hyb*mult); $("sHybM").textContent = "blend " + state.share + "/" + (100-state.share);
     var sd = curMo - hyb;
     $("sSave").textContent = (sd >= 0 ? "" : "−") + fmt(Math.abs(sd*mult));
-    $("sSaveM").textContent = (sd >= 0 ? pct(sd/curMo) + " cut " : "") + label;
+    $("sSaveM").textContent = (sd >= 0 && curMo > 0 ? pct(sd/curMo) + " cut " : "") + label;
     Array.prototype.forEach.call(document.querySelectorAll("#simBtns .simbtn"), function(b){
       b.classList.toggle("on", b.getAttribute("data-period") === state.period);
     });
