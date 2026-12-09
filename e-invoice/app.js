@@ -290,19 +290,35 @@
   /* ------------------------------------------------------------------ */
   /* XML builder                                                         */
   /* ------------------------------------------------------------------ */
-  var EMIRATES = { AZ: "Abu Dhabi", DU: "Dubai", SH: "Sharjah", AJ: "Ajman", UQ: "Umm Al Quwain", RK: "Ras Al Khaimah", FU: "Fujairah" };
-  var UNITS = [["PCE", "PCE — piece"], ["EA", "EA — each"], ["HUR", "HUR — hour"], ["DAY", "DAY — day"], ["KGM", "KGM — kilogram"], ["LTR", "LTR — litre"], ["MTR", "MTR — metre"], ["SET", "SET — set"], ["BOX", "BOX — box"], ["TNE", "TNE — tonne"]];
-  var CATS = [["S", "S · 5%"], ["Z", "Z · 0%"], ["E", "E · exempt"], ["O", "O · out of scope"], ["AE", "AE · reverse charge"]];
-  var RATE = { S: 5, Z: 0, E: 0, O: 0, AE: 0 };
+  var EMIRATES = { AUH: "Abu Dhabi", DXB: "Dubai", SHJ: "Sharjah", UAQ: "Umm Al Quwain", FUJ: "Fujairah", AJM: "Ajman", RAK: "Ras Al Khaimah" };
+  var UNITS = [["H87", "H87 — piece"], ["EA", "EA — each"], ["HUR", "HUR — hour"], ["DAY", "DAY — day"], ["KGM", "KGM — kilogram"], ["LTR", "LTR — litre"], ["MTR", "MTR — metre"], ["SET", "SET — set"], ["MON", "MON — month"], ["WEE", "WEE — week"], ["ANN", "ANN — year"], ["TNE", "TNE — tonne"]];
+  var CATS = [["S", "S · 5%"], ["Z", "Z · 0%"], ["E", "E · exempt"], ["O", "O · out of scope"], ["AE", "AE · reverse charge"], ["N", "N · additional VAT base"]];
+  var RATE = { S: 5, Z: 0, E: 0, O: 0, AE: 5, N: 5 };
+  /* VAT actually charged on the document (reverse charge: rate stated, tax 0). */
+  var CHARGES_VAT = { S: true, Z: false, E: false, O: false, AE: false, N: false };
+  /* Categories that must carry no rate at all (ibrp-o-05, ibrp-e-05, ibr-121). */
+  var HAS_RATE = { S: true, Z: true, E: false, O: false, AE: true, N: true };
+  var REASONS = [
+    ["DL8.46.1", "Financial services (exempt)"],
+    ["DL8.46.2", "Residential unit, lease or sale (exempt)"],
+    ["DL8.46.3", "Bare land (exempt)"],
+    ["DL8.46.4", "Local passenger transport (exempt)"],
+    ["DL8.48.8.1", "Gold and diamonds (reverse charge)"],
+    ["DL8.48.8.2", "Electronic devices (reverse charge)"],
+    ["DL8.48.8.3", "Metal scrap trading (reverse charge)"],
+    ["DL8.48.3.1", "Crude or refined oil (reverse charge)"],
+    ["DL8.48.3.2", "Natural gas (reverse charge)"],
+    ["DL8.48.3.3", "Pure hydrocarbons (reverse charge)"]
+  ];
   var SCENARIO_WARN = {
-    "10000000": "Free trade zone: the flag needs a beneficiary ID — the TRN or TIN of the party the supply is for. Not included in this sample.",
-    "01000000": "Deemed supply: where no invoice is issued to a recipient, the buyer endpoint must be the FTA placeholder 0235:9900000097.",
-    "00100000": "Margin scheme: the VAT amount on the document is 0 and the line category is the margin-scheme mapping, not S.",
-    "00010000": "Summary invoice: an invoicing period (start and end date) is mandatory and is not in this sample.",
+    "10000000": "Free trade zone: the beneficiary identifier (BTAE-01) is written from the beneficiary field. Leave it empty and the document is held back, because the rule requires it.",
+    "01000000": "Deemed supply: there may be no buyer to deliver to. Confirm the recipient endpoint with your ASP before you send it.",
+    "00100000": "Margin scheme: every line must be category N and the VAT amount on the document is 0; the margin and its VAT are reported outside the invoice.",
+    "00010000": "Summary invoice: the invoicing period is written from the issue date to the due date - widen it to the real period you are summarising.",
     "00001000": "Continuous supply: add the billing frequency and period with your ASP.",
-    "00000100": "Disclosed agent billing: the principal's TRN must appear in the seller-side party block.",
-    "00000010": "E-commerce supply: the delivery address block is mandatory and is not in this sample.",
-    "00000001": "Exports: add the delivery address, mark the lines zero-rated (Z) and carry the customs reference if you have one."
+    "00000100": "Disclosed agent billing: the principal identifier is written from the principal field, and it must differ from the seller VAT TRN.",
+    "00000010": "E-commerce supply: the delivery address block is written from the buyer address; change it if the goods ship elsewhere.",
+    "00000001": "Exports: the delivery address block (ibr-152) is written from the buyer address; mark the lines zero-rated (Z) and carry the customs reference if you have one."
   };
 
   var currentUuid = makeUuid();
@@ -325,8 +341,8 @@
   }
 
   var LINE_DEFAULT = [
-    { name: "ERP integration — consulting", qty: "40", unit: "HUR", price: "350.00", cat: "S" },
-    { name: "Software licence — annual", qty: "1", unit: "EA", price: "2400.00", cat: "S" }
+    { name: "ERP integration — consulting", qty: "40", unit: "HUR", price: "350.00", cat: "S", reason: "", gtin: "" },
+    { name: "Software licence — annual", qty: "1", unit: "EA", price: "2400.00", cat: "S", reason: "", gtin: "" }
   ];
 
   function addLineRow(data) {
@@ -338,6 +354,9 @@
     var units = UNITS.map(function (u) {
       return '<option value="' + u[0] + '"' + (data.unit === u[0] ? " selected" : "") + ">" + u[0] + "</option>";
     }).join("");
+    var reasons = '<option value="">— none —</option>' + REASONS.map(function (r) {
+      return '<option value="' + r[0] + '"' + (data.reason === r[0] ? " selected" : "") + ">" + r[0] + " · " + r[1] + "</option>";
+    }).join("");
     card.innerHTML =
       '<div class="line-top"><input type="text" class="li-name" value="' + esc(data.name) + '" aria-label="Item name" placeholder="Goods or service">' +
       '<button type="button" class="rm" aria-label="Remove line">×</button></div>' +
@@ -346,6 +365,8 @@
       '<label class="lf"><span>Unit</span><select class="li-unit">' + units + "</select></label>" +
       '<label class="lf"><span>Unit price (AED)</span><input type="number" class="li-price" value="' + esc(data.price) + '" min="0" step="0.01" inputmode="decimal"></label>' +
       '<label class="lf"><span>VAT</span><select class="li-cat">' + cats + "</select></label>" +
+      '<label class="lf wide2"><span>Reason (E) / RCM type (AE)</span><select class="li-reason">' + reasons + "</select></label>" +
+      '<label class="lf"><span>Item GTIN (AE)</span><input type="text" class="li-gtin" value="' + esc(data.gtin || "") + '" placeholder="GTIN" spellcheck="false"></label>' +
       "</div>";
     card.querySelector(".rm").addEventListener("click", function () {
       if ($("lineBody").children.length > 1) { card.remove(); updateXml(); }
@@ -363,7 +384,9 @@
         qty: Number(card.querySelector(".li-qty").value) || 0,
         unit: card.querySelector(".li-unit").value,
         price: Number(card.querySelector(".li-price").value) || 0,
-        cat: card.querySelector(".li-cat").value
+        cat: card.querySelector(".li-cat").value,
+        reason: card.querySelector(".li-reason") ? card.querySelector(".li-reason").value : "",
+        gtin: card.querySelector(".li-gtin") ? card.querySelector(".li-gtin").value.trim() : ""
       });
     });
     return out;
@@ -389,7 +412,10 @@
       invDate: $("invDate").value,
       dueDate: $("dueDate").value,
       payMeans: $("payMeans").value,
+      iban: ($("sIban") ? $("sIban").value.replace(/\s/g, "").toUpperCase() : ""),
       buyerRef: $("buyerRef").value.trim(),
+      principal: ($("principalTrn") ? $("principalTrn").value.replace(/\s/g, "") : ""),
+      beneficiary: ($("beneficiaryTrn") ? $("beneficiaryTrn").value.replace(/\s/g, "") : ""),
       flag: $("scenario").value,
       lines: readLines()
     };
@@ -401,7 +427,7 @@
     lines.forEach(function (l) {
       var rate = RATE[l.cat] || 0;
       var ln = Math.round(l.qty * l.price * 100) / 100;
-      var lt = Math.round(ln * rate) / 100;
+      var lt = CHARGES_VAT[l.cat] ? Math.round(ln * rate) / 100 : 0;
       l.net = ln; l.rate = rate; l.vat = lt;
       net += ln; vat += lt;
       var key = l.cat + "|" + rate;
@@ -429,11 +455,21 @@
     if (!parseDate(inv.invDate)) errors.push("Issue date is missing or invalid.");
     var issue = parseDate(inv.invDate), due = parseDate(inv.dueDate);
     if (due && issue && due < issue) errors.push("Payment due date is before the issue date.");
+    var creditTransfer = inv.payMeans === "30" || inv.payMeans === "31";
+    if (creditTransfer && !inv.iban) errors.push("Payment means " + inv.payMeans + " is a credit transfer: enter the seller IBAN, or switch to 1 - not defined.");
+    if (inv.iban && !/^AE\d{21}$/.test(inv.iban)) errors.push("IBAN is not a UAE IBAN: AE + 2 check digits + 19 digits (23 characters).");
+    if (inv.flag.charAt(0) === "1" && !inv.beneficiary) errors.push("Free trade zone (flag 1) needs the beneficiary TRN or TIN in the header.");
+    if (inv.flag.charAt(5) === "1" && !inv.principal) errors.push("Disclosed agent billing (flag 6) needs the principal TRN in the header.");
+    if (inv.flag.charAt(5) === "1" && inv.principal && inv.principal === inv.sTrn) errors.push("The principal TRN must differ from the seller VAT TRN.");
+    if (inv.flag === "00100000" && inv.lines.some(function (l) { return l.cat !== "N"; })) errors.push("Profit margin scheme needs every line on category N (standard rate additional VAT).");
     if (!inv.lines.length) errors.push("Add at least one invoice line.");
     inv.lines.forEach(function (l, i) {
       if (!l.name) errors.push("Line " + (i + 1) + " has no item name.");
       if (!(l.qty > 0)) errors.push("Line " + (i + 1) + " has a quantity of zero.");
       if (!(l.price >= 0)) errors.push("Line " + (i + 1) + " has no unit price.");
+      if (l.cat === "E" && !l.reason) errors.push("Line " + (i + 1) + " is exempt: pick the exemption reason code (IBT-186).");
+      if (l.cat === "AE" && !l.reason) errors.push("Line " + (i + 1) + " is reverse charge: pick the goods or services type (BTAE-09).");
+      if (l.cat === "AE" && !l.gtin) errors.push("Line " + (i + 1) + " is reverse charge: the standard item identifier (IBT-157, scheme 0160) is required.");
     });
     if (SCENARIO_WARN[inv.flag]) warnings.push(SCENARIO_WARN[inv.flag]);
     if (inv.flag === "00000001" && inv.lines.some(function (l) { return l.cat === "S"; })) {
@@ -444,6 +480,7 @@
 
   function buildXml(inv) {
     var t = totals(inv.lines);
+    var creditTransfer = inv.payMeans === "30" || inv.payMeans === "31";
     var L = [];
     var pad = "  ";
     function el(indent, tag, text, attrs) {
@@ -464,10 +501,19 @@
     L.push(el(pad, "cbc:UUID", currentUuid));
     L.push(el(pad, "cbc:IssueDate", inv.invDate));
     L.push(el(pad, "cbc:DueDate", inv.dueDate));
-    L.push(el(pad, "cbc:InvoiceTypeCode", "380"));
+    var exemptOnly = inv.lines.length > 0 && inv.lines.every(function (l) { return l.cat === "E" || l.cat === "O"; });
+    var typeCode = exemptOnly ? "480" : "380";
+    L.push(el(pad, "cbc:InvoiceTypeCode", typeCode));
     L.push(el(pad, "cbc:Note", "Tax invoice"));
     L.push(el(pad, "cbc:DocumentCurrencyCode", "AED"));
     if (inv.buyerRef) L.push(el(pad, "cbc:BuyerReference", inv.buyerRef));
+    if (inv.flag.charAt(3) === "1") {
+      /* Summary invoice (BTAE-02 position 4) needs an invoicing period (ibr-138). Default: issue date to due date. */
+      L.push(pad + "<cac:InvoicePeriod>");
+      L.push(el(pad + pad, "cbc:StartDate", inv.invDate));
+      L.push(el(pad + pad, "cbc:EndDate", inv.dueDate || inv.invDate));
+      L.push(pad + "</cac:InvoicePeriod>");
+    }
 
     L.push(pad + "<cac:AccountingSupplierParty>");
     L.push(pad + pad + "<cac:Party>");
@@ -524,9 +570,49 @@
     L.push(pad + pad + pad + "</cac:PartyLegalEntity>");
     L.push(pad + pad + "</cac:Party>");
     L.push(pad + "</cac:AccountingCustomerParty>");
+    if (inv.flag.charAt(0) === "1" && inv.beneficiary) {
+      /* Free trade zone: beneficiary identifier (BTAE-01) on the buyer side. */
+      L.push(pad + "<cac:BuyerCustomerParty>");
+      L.push(pad + pad + "<cac:Party>");
+      L.push(pad + pad + pad + "<cac:PartyIdentification>");
+      L.push(el(pad + pad + pad + pad, "cbc:ID", inv.beneficiary));
+      L.push(pad + pad + pad + "</cac:PartyIdentification>");
+      L.push(pad + pad + "</cac:Party>");
+      L.push(pad + "</cac:BuyerCustomerParty>");
+    }
+    if (inv.flag.charAt(5) === "1" && inv.principal) {
+      /* Disclosed agent billing: principal identifier (BTAE-14) on the seller side. */
+      L.push(pad + "<cac:SellerSupplierParty>");
+      L.push(pad + pad + "<cac:Party>");
+      L.push(pad + pad + pad + "<cac:PartyIdentification>");
+      L.push(el(pad + pad + pad + pad, "cbc:ID", inv.principal));
+      L.push(pad + pad + pad + "</cac:PartyIdentification>");
+      L.push(pad + pad + "</cac:Party>");
+      L.push(pad + "</cac:SellerSupplierParty>");
+    }
 
+    if (inv.flag && (inv.flag.charAt(7) === "1" || inv.flag.charAt(6) === "1")) {
+      /* Exports (position 8) and e-commerce (position 7) need a delivery address (ibr-152, ibr-142). Default: the buyer address. */
+      L.push(pad + "<cac:Delivery>");
+      L.push(pad + pad + "<cac:DeliveryLocation>");
+      L.push(pad + pad + pad + "<cac:Address>");
+      L.push(el(pad + pad + pad + pad, "cbc:StreetName", inv.bStreet));
+      L.push(el(pad + pad + pad + pad, "cbc:CityName", inv.bCity));
+      L.push(el(pad + pad + pad + pad, "cbc:CountrySubentity", inv.bEmirate));
+      L.push(pad + pad + pad + pad + "<cac:Country>");
+      L.push(el(pad + pad + pad + pad + pad, "cbc:IdentificationCode", "AE"));
+      L.push(pad + pad + pad + pad + "</cac:Country>");
+      L.push(pad + pad + pad + "</cac:Address>");
+      L.push(pad + pad + "</cac:DeliveryLocation>");
+      L.push(pad + "</cac:Delivery>");
+    }
     L.push(pad + "<cac:PaymentMeans>");
     L.push(el(pad + pad, "cbc:PaymentMeansCode", inv.payMeans));
+    if (creditTransfer && inv.iban) {
+      L.push(pad + pad + "<cac:PayeeFinancialAccount>");
+      L.push(el(pad + pad + pad, "cbc:ID", inv.iban));
+      L.push(pad + pad + "</cac:PayeeFinancialAccount>");
+    }
     L.push(pad + "</cac:PaymentMeans>");
 
     L.push(pad + "<cac:TaxTotal>");
@@ -538,7 +624,7 @@
       L.push(el(pad + pad + pad, "cbc:TaxAmount", num2(c.tax), 'currencyID="AED"'));
       L.push(pad + pad + pad + "<cac:TaxCategory>");
       L.push(el(pad + pad + pad + pad, "cbc:ID", c.cat));
-      L.push(el(pad + pad + pad + pad, "cbc:Percent", String(c.rate)));
+      if (HAS_RATE[c.cat]) L.push(el(pad + pad + pad + pad, "cbc:Percent", String(c.rate)));
       L.push(pad + pad + pad + pad + "<cac:TaxScheme>");
       L.push(el(pad + pad + pad + pad + pad, "cbc:ID", "VAT"));
       L.push(pad + pad + pad + pad + "</cac:TaxScheme>");
@@ -559,15 +645,23 @@
       L.push(el(pad + pad, "cbc:ID", String(i + 1)));
       L.push(el(pad + pad, "cbc:InvoicedQuantity", String(l.qty), 'unitCode="' + l.unit + '"'));
       L.push(el(pad + pad, "cbc:LineExtensionAmount", num2(l.net), 'currencyID="AED"'));
-      L.push(pad + pad + "<cac:TaxTotal>");
-      L.push(el(pad + pad + pad, "cbc:TaxAmount", num2(l.vat), 'currencyID="AED"'));
-      L.push(pad + pad + "</cac:TaxTotal>");
       L.push(pad + pad + "<cac:Item>");
       L.push(el(pad + pad + pad, "cbc:Description", l.name));
       L.push(el(pad + pad + pad, "cbc:Name", l.name));
+      if (l.cat === "AE" && l.gtin) {
+        L.push(pad + pad + pad + "<cac:StandardItemIdentification>");
+        L.push(el(pad + pad + pad + pad, "cbc:ID", l.gtin, 'schemeID="0160"'));
+        L.push(pad + pad + pad + "</cac:StandardItemIdentification>");
+      }
+      if (l.cat === "AE" && l.reason) {
+        L.push(pad + pad + pad + "<cac:CommodityClassification>");
+        L.push(el(pad + pad + pad + pad, "cbc:NatureCode", l.reason));
+        L.push(pad + pad + pad + "</cac:CommodityClassification>");
+      }
       L.push(pad + pad + pad + "<cac:ClassifiedTaxCategory>");
       L.push(el(pad + pad + pad + pad, "cbc:ID", l.cat));
-      L.push(el(pad + pad + pad + pad, "cbc:Percent", String(l.rate)));
+      if (HAS_RATE[l.cat]) L.push(el(pad + pad + pad + pad, "cbc:Percent", String(l.rate)));
+      if (l.cat === "E" && l.reason) L.push(el(pad + pad + pad + pad, "cbc:TaxExemptionReasonCode", l.reason));
       L.push(pad + pad + pad + pad + "<cac:TaxScheme>");
       L.push(el(pad + pad + pad + pad + pad, "cbc:ID", "VAT"));
       L.push(pad + pad + pad + pad + "</cac:TaxScheme>");
@@ -576,7 +670,20 @@
       L.push(pad + pad + "<cac:Price>");
       L.push(el(pad + pad + pad, "cbc:PriceAmount", num2(l.price), 'currencyID="AED"'));
       L.push(el(pad + pad + pad, "cbc:BaseQuantity", "1", 'unitCode="' + l.unit + '"'));
+      L.push(pad + pad + pad + "<cac:AllowanceCharge>");
+      L.push(el(pad + pad + pad + pad, "cbc:ChargeIndicator", "false"));
+      L.push(el(pad + pad + pad + pad, "cbc:Amount", "0.00", 'currencyID="AED"'));
+      L.push(el(pad + pad + pad + pad, "cbc:BaseAmount", num2(l.price), 'currencyID="AED"'));
+      L.push(pad + pad + pad + "</cac:AllowanceCharge>");
       L.push(pad + pad + "</cac:Price>");
+      L.push(pad + pad + "<cac:ItemPriceExtension>");
+      L.push(el(pad + pad + pad, "cbc:Amount", num2(l.net + l.vat), 'currencyID="AED"'));
+      if (l.cat !== "E") {
+        L.push(pad + pad + pad + "<cac:TaxTotal>");
+        L.push(el(pad + pad + pad + pad, "cbc:TaxAmount", num2(l.vat), 'currencyID="AED"'));
+        L.push(pad + pad + pad + "</cac:TaxTotal>");
+      }
+      L.push(pad + pad + "</cac:ItemPriceExtension>");
       L.push(pad + "</cac:InvoiceLine>");
     });
 
@@ -606,6 +713,10 @@
     $("totGross").textContent = money(t.gross);
 
     /* preview */
+    if ($("typePill")) {
+      var exemptOnly = inv.lines.length > 0 && inv.lines.every(function (l) { return l.cat === "E" || l.cat === "O"; });
+      $("typePill").textContent = exemptOnly ? "480" : "380";
+    }
     $("xmlOut").innerHTML = highlight(xml);
     $("xmlFile").textContent = "PINT-AE-" + (inv.invNo || "invoice").replace(/[^\w.-]+/g, "-") + ".xml";
     $("xmlSize").textContent = (new Blob([xml]).size / 1024).toFixed(1) + " KB";
@@ -676,20 +787,21 @@
     $("sTrn").value = "100234567800003";
     $("sTin").value = "1002345678";
     $("sLic").value = "CN-1234567";
-    $("sEmirate").value = "AZ";
+    $("sEmirate").value = "AUH";
     $("sStreet").value = "Office 604, Addax Tower, Al Reem Island";
     $("sCity").value = "Abu Dhabi";
     $("bName").value = "Arabian Skyline Contracting LLC";
     $("bTrn").value = "100987654300003";
     $("bTin").value = "1009876543";
     $("bLic").value = "CN-7654321";
-    $("bEmirate").value = "DU";
+    $("bEmirate").value = "DXB";
     $("bStreet").value = "Warehouse 12, Al Quoz Industrial Area 3";
     $("bCity").value = "Dubai";
     $("invNo").value = "INV-2026-0042";
     $("invDate").value = "2026-12-09";
     $("dueDate").value = "2027-01-08";
     $("payMeans").value = "30";
+    if ($("sIban")) $("sIban").value = "AE070331234567890123456";
     $("buyerRef").value = "PO-88421";
     $("scenario").value = "00000000";
     $("lineBody").innerHTML = "";

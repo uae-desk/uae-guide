@@ -393,8 +393,8 @@
             <div class="mini-field"><label for="sLic">Trade licence number</label><input type="text" id="sLic" value="CN-1234567"></div>
             <div class="mini-field"><label for="sEmirate">Emirate</label>
               <select id="sEmirate">
-                <option value="AZ" selected>Abu Dhabi</option><option value="DU">Dubai</option><option value="SH">Sharjah</option>
-                <option value="AJ">Ajman</option><option value="UQ">Umm Al Quwain</option><option value="RK">Ras Al Khaimah</option><option value="FU">Fujairah</option>
+                <option value="AUH" selected>Abu Dhabi</option><option value="DXB">Dubai</option><option value="SHJ">Sharjah</option>
+                <option value="AJM">Ajman</option><option value="UAQ">Umm Al Quwain</option><option value="RAK">Ras Al Khaimah</option><option value="FUJ">Fujairah</option>
               </select>
             </div>
             <div class="mini-field"><label for="sStreet">Address line 1</label><input type="text" id="sStreet" value="Office 604, Addax Tower, Al Reem Island"></div>
@@ -411,8 +411,8 @@
             <div class="mini-field"><label for="bLic">Trade licence number</label><input type="text" id="bLic" value="CN-7654321"></div>
             <div class="mini-field"><label for="bEmirate">Emirate</label>
               <select id="bEmirate">
-                <option value="AZ">Abu Dhabi</option><option value="DU" selected>Dubai</option><option value="SH">Sharjah</option>
-                <option value="AJ">Ajman</option><option value="UQ">Umm Al Quwain</option><option value="RK">Ras Al Khaimah</option><option value="FU">Fujairah</option>
+                <option value="AUH">Abu Dhabi</option><option value="DXB" selected>Dubai</option><option value="SHJ">Sharjah</option>
+                <option value="AJM">Ajman</option><option value="UAQ">Umm Al Quwain</option><option value="RAK">Ras Al Khaimah</option><option value="FUJ">Fujairah</option>
               </select>
             </div>
             <div class="mini-field"><label for="bStreet">Address line 1</label><input type="text" id="bStreet" value="Warehouse 12, Al Quoz Industrial Area 3"></div>
@@ -435,7 +435,10 @@
                 <option value="1">1 — not defined</option>
               </select>
             </div>
+            <div class="mini-field wide"><label for="sIban">Seller IBAN (needed for credit transfer)</label><input type="text" id="sIban" value="AE070331234567890123456" spellcheck="false"></div>
             <div class="mini-field wide"><label for="buyerRef">Buyer reference / PO number (optional)</label><input type="text" id="buyerRef" value="PO-88421"></div>
+            <div class="mini-field"><label for="principalTrn">Principal TRN (disclosed agent only)</label><input type="text" id="principalTrn" placeholder="15 digits" inputmode="numeric" maxlength="15"></div>
+            <div class="mini-field"><label for="beneficiaryTrn">Beneficiary TRN or TIN (free zone only)</label><input type="text" id="beneficiaryTrn" placeholder="TRN or TIN" maxlength="15"></div>
             <div class="mini-field wide"><label for="scenario">Special transaction type</label>
               <select id="scenario">
                 <option value="00000000" selected>None — plain domestic supply (00000000)</option>
@@ -468,7 +471,7 @@
         <div class="xml-head">
           <h2>PINT-AE XML</h2>
           <span class="pill teal">UBL 2.1 · Invoice</span>
-          <span class="pill">380</span>
+          <span class="pill" id="typePill">380</span>
         </div>
         <div class="validation ok" id="validationBox">
           <strong>Ready</strong> — the document below is generated from the fields on the left.
@@ -485,7 +488,7 @@
           <button class="btn btn-ghost" type="button" id="btnDownload">Download .xml</button>
           <button class="btn btn-ghost" type="button" id="btnSample">Load sample</button>
         </div>
-        <p class="xml-meta">This document is a teaching sample, not a submission. The sample data loaded here was checked on 9 December 2026 against the OASIS UBL 2.1 schema and OpenPeppol's PINT-AE 1.0.5 Schematron (PINT rules and UAE rules) with no failed assertions — your own edits can break that. Your ASP still runs the rules, may add fields your contract requires, and is the only route the FTA accepts. Every TRN above is fictional.</p>
+        <p class="xml-meta">This document is a teaching sample, not a submission. Every scenario this form can produce — standard, zero-rated, exempt with a reason code, reverse charge with the item identifier, margin scheme, summary invoice, disclosed agent, e-commerce and export — was generated from this page on 9 December 2026 and validated against the OASIS UBL 2.1 schema and OpenPeppol's PINT-AE 1.0.5 Schematron (PINT rules and UAE rules) with no failed assertions; the form refuses to output a document when a rule needs data it does not have. Your own edits can still break that. Your ASP runs the rules again, may add fields your contract requires, and is the only route the FTA accepts. Every TRN above is fictional.</p>
       </div>
     </div>
   </div>
@@ -507,7 +510,7 @@
           <dt>TIN</dt><dd>first 10 digits of the Corporate Tax TRN</dd>
           <dt>Peppol ID</dt><dd>scheme 0235 + TIN, issued through your ASP</dd>
           <dt>Legal ID</dt><dd>trade licence, with type TL / EID / PAS / CD</dd>
-          <dt>Emirate</dt><dd>country subdivision, e.g. AZ, DU, SH</dd>
+          <dt>Emirate</dt><dd>country subdivision: AUH, DXB, SHJ, AJM, UAQ, RAK, FUJ</dd>
           <dt>UUID</dt><dd>a unique identifier for each document</dd>
           <dt>Spec ID</dt><dd>urn:peppol:pint:billing-1@ae-1</dd>
         </dl>
