@@ -225,6 +225,10 @@
       setText("pBehavior", r.behavior);
       setText("pSecond", r.secondLine);
       setText("pThird", r.thirdLine);
+      ["pSecond", "pThird"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.hidden = !el.textContent.trim();
+      });
       setText("pSoft", "\u201C" + r.signSoft + "\u201D");
       setText("secret", "\u201C" + r.secret + "\u201D");
       setText("pairTitle", r.pairTitle);
