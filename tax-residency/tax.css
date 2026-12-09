@@ -3,6 +3,8 @@
 .tr-hero{padding-bottom:34px}
 .tr-hero h1{max-width:900px}
 .tr-hero .lead{max-width:760px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-width:480px){.hero-actions{display:grid}.hero-actions .btn{width:100%}}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.83rem;color:var(--muted)}
 .hero-facts span{display:inline-flex;align-items:center;gap:6px}
 .hero-facts span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal-2);flex:none}
