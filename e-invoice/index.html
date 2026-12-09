@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE e-Invoicing (PINT-AE) Readiness Checker &amp; XML Sample Builder — 2027 Deadlines</title>
+<meta name="description" content="Free UAE e-invoicing readiness check: enter your revenue, VAT status and systems to see your mandatory PINT-AE go-live date, a 0–100 readiness score and the ten things to fix. Then build a sample PINT-AE (UBL 2.1) tax invoice XML and download it. Deadlines from MD 244/2025 as amended, penalties from Cabinet Decision 173/2026.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/e-invoice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Tools Desk">
+<meta property="og:title" content="UAE e-Invoicing Readiness Checker &amp; PINT-AE XML Builder">
+<meta property="og:description" content="Your PINT-AE go-live date, a 0–100 readiness score, ten fixes, and a sample e-invoice XML you can inspect and download. Rules checked 9 December 2026.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/e-invoice/">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/e-invoice/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UAE e-Invoicing Readiness Checker &amp; PINT-AE XML Builder">
+<meta name="twitter:description" content="Phase 1 goes live 1 January 2027. Check your go-live date, score your readiness and build a sample PINT-AE invoice XML.">
+<meta name="twitter:image" content="https://uae-desk.github.io/uae-guide/e-invoice/og.png">
+<meta name="theme-color" content="#0c2c3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2c3d'/%3E%3Cpath d='M9 10h14M9 16h9M9 22h12' stroke='%235bd7c1' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../tools/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tools/assets/style.css">
+<link rel="stylesheet" href="e-invoice.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UAE e-Invoicing (PINT-AE) Readiness Checker & Sample XML Builder","url":"https://uae-desk.github.io/uae-guide/e-invoice/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"Scores a UAE business against the PINT-AE e-invoicing requirements, shows the mandatory go-live date from Ministerial Decision No. 244 of 2025 as amended, and generates a sample PINT-AE UBL 2.1 tax invoice XML for testing.","featureList":"e-invoicing readiness score, phased deadline lookup, readiness checklist, PINT-AE invoice XML sample generator"} 
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When does e-invoicing become mandatory in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Ministerial Decision No. 244 of 2025, as amended, sets four dates. The pilot and voluntary phase start on 1 July 2026. Businesses with revenue of AED 50 million or more had to appoint an Accredited Service Provider by 30 October 2026 (extended from 31 July 2026 by Ministerial Decision No. 66 of 2026) and must go live on 1 January 2027. Businesses below AED 50 million appoint an ASP by 31 March 2027 and go live on 1 July 2027. Government entities go live on 1 October 2027."}},
+{"@type":"Question","name":"Do I need to be VAT registered to be in scope?","acceptedAnswer":{"@type":"Answer","text":"No. The UAE Electronic Invoicing Guidelines (version 2.1, 25 November 2026) say every Person conducting Business in the UAE is in scope regardless of VAT registration status. What you do need is a Tax Identification Number: the first ten digits of your Corporate Tax TRN, or a TIN issued by the FTA if you are not registered for Corporate Tax."}},
+{"@type":"Question","name":"Are sales to consumers covered?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Business-to-consumer transactions are outside the system until a decision by the Minister. Business-to-business and business-to-government transactions, and intra-group transactions within a VAT group, are in scope."}},
+{"@type":"Question","name":"Is a PDF invoice an e-invoice?","acceptedAnswer":{"@type":"Answer","text":"No. The Ministry of Finance states that unstructured formats such as PDF, Word, images, scans and email are not e-invoices. An e-invoice is structured XML in the PINT-AE format, exchanged through an Accredited Service Provider and reported to the FTA. UAE e-invoices carry no QR code or barcode."}},
+{"@type":"Question","name":"What does PINT-AE mean?","acceptedAnswer":{"@type":"Answer","text":"PINT-AE is Peppol International Invoice, customised for the United Arab Emirates: UBL 2.1 Invoice and CreditNote documents with the specification identifier urn:peppol:pint:billing-1@ae-1 and the business process type urn:peppol:bis:billing, plus UAE fields such as the eight-digit invoice transaction type code."}},
+{"@type":"Question","name":"What fine applies if I miss my e-invoicing date?","acceptedAnswer":{"@type":"Answer","text":"Cabinet Decision No. 173 of 2026 sets AED 5,000 for the first failure to implement the system, including failing to appoint an Accredited Service Provider, plus AED 5,000 for each month the non-compliance continues, capped at AED 50,000 in any 12 consecutive months. Failing to issue and transmit an e-invoice carries AED 100 per invoice, capped at AED 5,000 per calendar month. Voluntary participants are outside the penalty decision."}},
+{"@type":"Question","name":"How many Accredited Service Providers can I use?","acceptedAnswer":{"@type":"Answer","text":"One. A person in scope must appoint a single ASP for both sending (accounts receivable) and receiving (accounts payable) electronic invoices. Onboarding is started by the taxpayer from the e-invoicing tile in EmaraTax, and the Peppol participant identifier is issued through that ASP."}},
+{"@type":"Question","name":"How long must e-invoices be kept?","acceptedAnswer":{"@type":"Answer","text":"Five years following the tax period for a taxable person, five years from the end of the calendar year for everyone else, and seven years for real estate records, plus an extra four years while a dispute or tax audit is open. Records must stay in an electronic system and be producible to the FTA on request."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../"><span class="brand-mark">UT</span><span>UAE Tools Desk<small>Calculators &amp; guides</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">e-Invoicing</a>
+      <a href="../tools/corporate-tax-uae.html">Corporate tax</a>
+      <a href="../tools/gratuity-calculator.html">Gratuity</a>
+      <a href="../tools/toll-calculator.html">Salik &amp; Darb</a>
+      <a href="../tools/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="wrap crumbs"><a href="../">Home</a><span>/</span><a href="../tools/">UAE tools</a><span>/</span>e-Invoicing readiness</div>
+
+<section class="ei-hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">UAE e-Invoicing · PINT-AE · rules checked 9 December 2026</p>
+      <h1>Is your business ready for UAE e-invoicing?</h1>
+      <p class="lead">From 1 January 2027 the largest businesses have to send every B2B invoice as structured XML, through an Accredited Service Provider and reported to the FTA. Two minutes here tells you your own date, your readiness score out of 100, and the ten things standing between you and it. Below that, build and download a sample PINT-AE invoice to see what the format actually looks like.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#checker">Check my readiness</a>
+        <a class="btn btn-ghost" href="#builder">Build a PINT-AE sample</a>
+      </div>
+      <div class="hero-facts">
+        <span>No sign-up · runs in your browser</span>
+        <span>XML, not PDF</span>
+        <span>Deadlines from MD 244/2025 as amended</span>
+      </div>
+    </div>
+    <div class="count-card" aria-labelledby="countLabel">
+      <p class="label" id="countLabel">Phase 1 — revenue of AED 50 million or more</p>
+      <div class="count-num" id="heroDays">—</div>
+      <p class="count-sub" id="heroDaysSub">days until mandatory go-live</p>
+      <div class="count-list">
+        <div><span>Phase 1 go-live</span><span>1 Jan 2027</span></div>
+        <div><span>Phase 1 ASP deadline</span><span>30 Oct 2026</span></div>
+        <div><span>Phase 2 go-live (under AED 50m)</span><span>1 Jul 2027</span></div>
+        <div><span>Government entities</span><span>1 Oct 2027</span></div>
+      </div>
+      <p class="note">ASP deadline for phase 1 moved from 31 July 2026 to 30 October 2026 by Ministerial Decision No. 66 of 2026; the 1 January 2027 go-live did not move.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The calendar</p>
+      <h2>Four dates, and which one is yours</h2>
+      <p>The phase is set by your revenue in the most recent accounting period — gross income as shown in your financial statements — not by your VAT registration date, your headcount or your emirate. Government entities have no threshold.</p>
+    </div>
+    <div class="phase-grid">
+      <div class="phase">
+        <h3>Phase 1 — AED 50m and above</h3>
+        <p class="who">Large businesses, any sector</p>
+        <dl>
+          <dt>Appoint an ASP by</dt><dd>30 October 2026</dd>
+          <dt>Go live by</dt><dd>1 January 2027</dd>
+        </dl>
+      </div>
+      <div class="phase next" id="phaseNext">
+        <span class="tag">Next</span>
+        <h3>Phase 2 — under AED 50m</h3>
+        <p class="who">SMEs, free zone companies, most of the market</p>
+        <dl>
+          <dt>Appoint an ASP by</dt><dd>31 March 2027</dd>
+          <dt>Go live by</dt><dd>1 July 2027</dd>
+        </dl>
+      </div>
+      <div class="phase">
+        <h3>Government entities</h3>
+        <p class="who">Federal and local government bodies</p>
+        <dl>
+          <dt>Appoint an ASP by</dt><dd>31 March 2027</dd>
+          <dt>Go live by</dt><dd>1 October 2027</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:22px">
+      <p><strong>Already in, or want in early?</strong> The pilot programme started on 1 July 2026 for taxpayers invited by the Ministry who agree in writing, and any business can adopt the system voluntarily from the same date. Voluntary users are outside the penalty decision — Cabinet Decision No. 173 of 2026 exempts a person who issues, transmits, shares, exchanges or reports electronic invoices and credit notes voluntarily.</p>
+    </div>
+    <div class="two-col" style="margin-top:26px">
+      <div>
+        <h3 style="margin-bottom:6px">Who is in scope</h3>
+        <ul class="small" style="list-style:none;padding:0;margin:0">
+          <li>✓ B2B, B2G and G2B — every business transaction between businesses or with a government entity</li>
+          <li>✓ Businesses not registered for VAT, and businesses not established in the UAE that must issue UAE tax invoices</li>
+          <li>✓ Intra-group transactions inside a VAT group — with a 24-month grace period from 1 January 2027</li>
+          <li>✗ Sales to consumers — outside the system until the Minister decides otherwise</li>
+          <li>✗ Sovereign government activity, airline e-tickets, VAT-exempt financial services, and imports under the reverse charge</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:6px">What an e-invoice is not</h3>
+        <ul class="small" style="list-style:none;padding:0;margin:0">
+          <li>✗ A PDF, Word file, scan or emailed image — the Ministry is explicit that unstructured formats are not e-invoices</li>
+          <li>✗ A portal download your buyer prints — the document is UBL 2.1 XML in the PINT-AE format</li>
+          <li>✗ A QR code or barcode — UAE e-invoices carry neither</li>
+          <li>✗ Something you can send yourself — it goes through your ASP, and one ASP covers both your sales and your purchases</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+  </div>
+</section>
+
+<section class="section sand" id="checker">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Readiness checker</p>
+      <h2>Your go-live date, your score, and what to fix first</h2>
+      <p>Thirteen questions about the business and how invoices are produced today. Nothing is sent anywhere — the score is calculated in this page and disappears when you close it. It is a self-assessment against the Ministry's own readiness checklist, not an official ruling.</p>
+    </div>
+
+    <div class="checker">
+      <form class="calc-panel" id="checkForm" novalidate autocomplete="off">
+        <h2 style="font-size:1.06rem;margin-bottom:16px">About the business</h2>
+
+        <div class="field">
+          <label>Who is invoicing?</label>
+          <div class="radios" role="radiogroup" aria-label="Entity type">
+            <label><input type="radio" name="entity" value="business" checked> A business</label>
+            <label><input type="radio" name="entity" value="government"> A government entity</label>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="revenue">Annual revenue (AED)</label>
+            <input type="number" id="revenue" name="revenue" value="18000000" min="0" step="100000" inputmode="numeric">
+            <span class="hint">Gross income for your most recent accounting period, from the financial statements. The AED 50 million line decides your phase.</span>
+          </div>
+          <div class="field">
+            <label for="volume">Invoices issued per month</label>
+            <select id="volume" name="volume">
+              <option value="200">Under 500</option>
+              <option value="2000" selected>500 – 5,000</option>
+              <option value="20000">5,000 – 20,000</option>
+              <option value="60000">More than 20,000</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="vat">VAT registration</label>
+            <select id="vat" name="vat">
+              <option value="yes" selected>Registered — TRN issued</option>
+              <option value="progress">Application in progress</option>
+              <option value="no">Not registered</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b2b">Share of sales to businesses or government</label>
+            <select id="b2b" name="b2b">
+              <option value="most" selected>Almost all (over 90%)</option>
+              <option value="high">Half to 90%</option>
+              <option value="some">10 – 50%</option>
+              <option value="few">Under 10%</option>
+              <option value="none">None — consumers only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <h3>Systems and data</h3>
+          <div class="field">
+            <label for="system">Where do invoices come from today?</label>
+            <select id="system" name="system">
+              <option value="erp">ERP with an e-invoicing module (SAP, Oracle, Dynamics)</option>
+              <option value="erp-basic" selected>ERP or accounting system without e-invoicing (Zoho, Tally, QuickBooks, Xero)</option>
+              <option value="custom">Custom or legacy billing software</option>
+              <option value="pos">POS or industry platform</option>
+              <option value="manual">Spreadsheets, Word or a printing house</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fields">Have you mapped the PINT-AE mandatory fields to what your system can output?</label>
+            <select id="fields" name="fields">
+              <option value="yes">Yes — the data points are mapped and tested</option>
+              <option value="partly" selected>Partly — some fields are missing</option>
+              <option value="no">No — not looked at yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="master">Do you hold a 15-digit TRN, trade licence number and emirate address for every B2B buyer?</label>
+            <select id="master" name="master">
+              <option value="yes">Yes, for all of them</option>
+              <option value="some" selected>For some — the rest are name and phone only</option>
+              <option value="no">No — buyer data is not maintained</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <h3>ASP and onboarding</h3>
+          <div class="field">
+            <label for="asp">Accredited Service Provider</label>
+            <select id="asp" name="asp">
+              <option value="onboarded">Contracted and onboarded in EmaraTax</option>
+              <option value="contracted">Contracted, onboarding not finished</option>
+              <option value="shortlisted" selected>Shortlisted or comparing proposals</option>
+              <option value="none">Not started</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="link">How will invoice data reach the ASP?</label>
+            <select id="link" name="link">
+              <option value="api">API integration from our system</option>
+              <option value="file" selected>Structured file export (CSV/XML) or a middleware</option>
+              <option value="portal">Manual entry in the ASP portal</option>
+              <option value="undecided">Not decided</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="peppol">Peppol participant identifier (0235 plus your 10-digit TIN)</label>
+            <select id="peppol" name="peppol">
+              <option value="yes">Obtained through the ASP</option>
+              <option value="soon" selected>TIN confirmed, identifier not issued yet</option>
+              <option value="no">Not yet — no TIN or not sure</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <h3>Testing and ownership</h3>
+          <div class="field">
+            <label for="test">End-to-end test with the ASP, including tax data reported to the FTA</label>
+            <select id="test" name="test">
+              <option value="yes">Completed</option>
+              <option value="scheduled" selected>Scheduled — not run yet</option>
+              <option value="no">Not planned</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="owner">Named owner, plus an error-handling agreement with the ASP</label>
+            <select id="owner" name="owner">
+              <option value="yes">Yes — one owner and a written escalation path</option>
+              <option value="parttime" selected>Someone looks after it part-time</option>
+              <option value="no">No owner yet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <h3>Special scenarios <span style="text-transform:none;letter-spacing:0;font-weight:500">— tick anything that applies</span></h3>
+          <div class="scenario-set">
+            <label><input type="checkbox" name="scenario" value="ftz"> Free zone supply</label>
+            <label><input type="checkbox" name="scenario" value="deemed"> Deemed supply</label>
+            <label><input type="checkbox" name="scenario" value="margin"> Margin scheme</label>
+            <label><input type="checkbox" name="scenario" value="summary"> Summary invoice</label>
+            <label><input type="checkbox" name="scenario" value="continuous"> Continuous supply</label>
+            <label><input type="checkbox" name="scenario" value="agent"> Disclosed agent</label>
+            <label><input type="checkbox" name="scenario" value="ecommerce"> E-commerce</label>
+            <label><input type="checkbox" name="scenario" value="exports"> Exports</label>
+            <label><input type="checkbox" name="scenario" value="group"> VAT group</label>
+            <label><input type="checkbox" name="scenario" value="rcm"> Domestic reverse charge</label>
+          </div>
+        </div>
+      </form>
+
+      <div class="result-stack">
+        <div class="score-card" aria-live="polite">
+          <div class="score-top">
+            <div class="gauge" aria-hidden="true">
+              <svg width="104" height="104" viewBox="0 0 104 104">
+                <circle class="track" cx="52" cy="52" r="45" fill="none" stroke-width="9"></circle>
+                <circle class="bar" id="gaugeBar" cx="52" cy="52" r="45" fill="none" stroke-width="9" stroke-dasharray="282.7" stroke-dashoffset="282.7"></circle>
+              </svg>
+              <span class="val" id="resScore">0</span>
+            </div>
+            <div class="score-meta">
+              <div class="band" id="resBand">Not ready</div>
+              <div class="band-sub" id="resBandSub">Answer the questions to see where you stand.</div>
+            </div>
+          </div>
+          <div class="score-phase">
+            <p class="label">Your mandatory go-live</p>
+            <p class="big" id="resPhase">—</p>
+            <p class="sub" id="resGoLive">—</p>
+            <span class="days-chip" id="resDays">—</span>
+          </div>
+        </div>
+
+        <div class="bars">
+          <h3>Where the points are lost</h3>
+          <div class="bar-row">
+            <div class="bar-top"><span>Identifiers and registration</span><span id="barIdVal">0 / 24</span></div>
+            <div class="bar-track"><div class="bar-fill" id="barId" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-top"><span>ASP and data link</span><span id="barAspVal">0 / 33</span></div>
+            <div class="bar-track"><div class="bar-fill" id="barAsp" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-top"><span>Systems and master data</span><span id="barSysVal">0 / 33</span></div>
+            <div class="bar-track"><div class="bar-fill" id="barSys" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-top"><span>Testing, ownership and controls</span><span id="barOpsVal">0 / 10</span></div>
+            <div class="bar-track"><div class="bar-fill" id="barOps" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="penalty-card" id="penaltyCard">
+          <h3>Exposure if you do nothing</h3>
+          <p id="penaltyLead">Penalties start on your mandatory date, not before.</p>
+          <ul>
+            <li><span class="fine">AED 5,000</span> for the first failure to implement the system (including not appointing an ASP), then <span class="fine">AED 5,000 for each month</span> it continues — capped at AED 50,000 in any 12 consecutive months.</li>
+            <li><span class="fine">AED 100 per e-invoice</span> not issued and transmitted, capped at AED 5,000 per calendar month. Credit notes count separately.</li>
+            <li><span class="fine">AED 250 per day</span> for not telling your ASP about a change to data registered with the FTA, capped at AED 5,000 per month.</li>
+          </ul>
+          <p class="small" style="margin-top:10px">Cabinet Decision No. 173 of 2026, announced by the Ministry in October 2026, replaces Cabinet Decision No. 106 of 2025. Voluntary participants are exempt.</p>
+        </div>
+
+        <div class="actions-card">
+          <h3>Your ten-point action list</h3>
+          <p class="title-note">Derived from the Ministry's own e-invoicing readiness checklist (Guidelines v2.1, Appendix 2).</p>
+          <ol class="checklist" id="resChecklist"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="builder">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Sample XML builder</p>
+      <h2>See what a PINT-AE invoice actually looks like</h2>
+      <p>Fill in seller, buyer and lines and the XML appears as you type: UBL 2.1 with the PINT-AE specification identifier, the eight-digit transaction type code, the seller's 0235 endpoint, the per-line VAT and the tax breakdown. Use the sample data or your own, copy it, download it, and hand it to your ASP or ERP team as a specification of the shape to produce.</p>
+    </div>
+
+    <div class="builder">
+      <form class="builder-form" id="xmlForm" novalidate autocomplete="off">
+        <h2>Invoice details</h2>
+        <p class="form-note">Everything stays in this page. Use fictional TRNs if you prefer — the 15-digit checks still run. Dates show in your browser's format; the XML always writes them as YYYY-MM-DD.</p>
+
+        <fieldset class="block">
+          <legend>Seller</legend>
+          <div class="mini-grid">
+            <div class="mini-field wide"><label for="sName">Registered name</label><input type="text" id="sName" value="Gulf Falcon Trading LLC"></div>
+            <div class="mini-field"><label for="sTrn">VAT TRN (15 digits)</label><input type="text" id="sTrn" value="100234567800003" inputmode="numeric" maxlength="15"></div>
+            <div class="mini-field"><label for="sTin">TIN (first 10 digits)</label><input type="text" id="sTin" value="1002345678" inputmode="numeric" maxlength="10"></div>
+            <div class="mini-field"><label for="sLic">Trade licence number</label><input type="text" id="sLic" value="CN-1234567"></div>
+            <div class="mini-field"><label for="sEmirate">Emirate</label>
+              <select id="sEmirate">
+                <option value="AZ" selected>Abu Dhabi</option><option value="DU">Dubai</option><option value="SH">Sharjah</option>
+                <option value="AJ">Ajman</option><option value="UQ">Umm Al Quwain</option><option value="RK">Ras Al Khaimah</option><option value="FU">Fujairah</option>
+              </select>
+            </div>
+            <div class="mini-field"><label for="sStreet">Address line 1</label><input type="text" id="sStreet" value="Office 604, Addax Tower, Al Reem Island"></div>
+            <div class="mini-field"><label for="sCity">City</label><input type="text" id="sCity" value="Abu Dhabi"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend>Buyer</legend>
+          <div class="mini-grid">
+            <div class="mini-field wide"><label for="bName">Registered name</label><input type="text" id="bName" value="Arabian Skyline Contracting LLC"></div>
+            <div class="mini-field"><label for="bTrn">VAT TRN (15 digits)</label><input type="text" id="bTrn" value="100987654300003" inputmode="numeric" maxlength="15"></div>
+            <div class="mini-field"><label for="bTin">TIN (first 10 digits)</label><input type="text" id="bTin" value="1009876543" inputmode="numeric" maxlength="10"></div>
+            <div class="mini-field"><label for="bLic">Trade licence number</label><input type="text" id="bLic" value="CN-7654321"></div>
+            <div class="mini-field"><label for="bEmirate">Emirate</label>
+              <select id="bEmirate">
+                <option value="AZ">Abu Dhabi</option><option value="DU" selected>Dubai</option><option value="SH">Sharjah</option>
+                <option value="AJ">Ajman</option><option value="UQ">Umm Al Quwain</option><option value="RK">Ras Al Khaimah</option><option value="FU">Fujairah</option>
+              </select>
+            </div>
+            <div class="mini-field"><label for="bStreet">Address line 1</label><input type="text" id="bStreet" value="Warehouse 12, Al Quoz Industrial Area 3"></div>
+            <div class="mini-field"><label for="bCity">City</label><input type="text" id="bCity" value="Dubai"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend>Invoice header</legend>
+          <div class="mini-grid">
+            <div class="mini-field"><label for="invNo">Invoice number</label><input type="text" id="invNo" value="INV-2026-0042"></div>
+            <div class="mini-field"><label for="invDate">Issue date</label><input type="date" id="invDate" value="2026-12-09"></div>
+            <div class="mini-field"><label for="dueDate">Payment due date</label><input type="date" id="dueDate" value="2027-01-08"></div>
+            <div class="mini-field"><label for="payMeans">Payment means</label>
+              <select id="payMeans">
+                <option value="30" selected>30 — credit transfer</option>
+                <option value="20">20 — cheque</option>
+                <option value="10">10 — cash</option>
+                <option value="48">48 — bank card</option>
+                <option value="1">1 — not defined</option>
+              </select>
+            </div>
+            <div class="mini-field wide"><label for="buyerRef">Buyer reference / PO number (optional)</label><input type="text" id="buyerRef" value="PO-88421"></div>
+            <div class="mini-field wide"><label for="scenario">Special transaction type</label>
+              <select id="scenario">
+                <option value="00000000" selected>None — plain domestic supply (00000000)</option>
+                <option value="10000000">Free trade zone (10000000)</option>
+                <option value="01000000">Deemed supply (01000000)</option>
+                <option value="00100000">Margin scheme (00100000)</option>
+                <option value="00010000">Summary invoice (00010000)</option>
+                <option value="00001000">Continuous supply (00001000)</option>
+                <option value="00000100">Disclosed agent billing (00000100)</option>
+                <option value="00000010">Supply through e-commerce (00000010)</option>
+                <option value="00000001">Exports (00000001)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend>Invoice lines</legend>
+          <div id="lineBody"></div>
+          <button type="button" class="add-line" id="addLine">+ Add line</button>
+          <div class="xml-meta" style="margin-top:10px">Line net amounts and VAT are calculated; invoice totals are rounded to two decimals at the total, as the guidelines require.</div>
+        </fieldset>
+
+        <div class="validation ok" id="formTotals" style="background:var(--sand);border:1px solid var(--line);color:var(--ink)">
+          <strong>Totals</strong> — net <span id="totNet">AED 0.00</span> · VAT <span id="totVat">AED 0.00</span> · payable <span id="totGross">AED 0.00</span>
+        </div>
+      </form>
+
+      <div class="xml-pane">
+        <div class="xml-head">
+          <h2>PINT-AE XML</h2>
+          <span class="pill teal">UBL 2.1 · Invoice</span>
+          <span class="pill">380</span>
+        </div>
+        <div class="validation ok" id="validationBox">
+          <strong>Ready</strong> — the document below is generated from the fields on the left.
+        </div>
+        <div class="xml-box">
+          <div class="xml-bar">
+            <span class="file" id="xmlFile">PINT-AE-INV-2026-0042.xml</span>
+            <span class="chip" id="xmlSize">0 KB</span>
+          </div>
+          <pre class="xml" id="xmlOut" tabindex="0" aria-label="Generated PINT-AE invoice XML"></pre>
+        </div>
+        <div class="xml-actions">
+          <button class="btn btn-primary" type="button" id="btnCopy">Copy XML</button>
+          <button class="btn btn-ghost" type="button" id="btnDownload">Download .xml</button>
+          <button class="btn btn-ghost" type="button" id="btnSample">Load sample</button>
+        </div>
+        <p class="xml-meta">This document is a teaching sample, not a submission. The sample data loaded here was checked on 9 December 2026 against the OASIS UBL 2.1 schema and OpenPeppol's PINT-AE 1.0.5 Schematron (PINT rules and UAE rules) with no failed assertions — your own edits can break that. Your ASP still runs the rules, may add fields your contract requires, and is the only route the FTA accepts. Every TRN above is fictional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The format</p>
+      <h2>What PINT-AE asks for, in plain terms</h2>
+      <p>Fifty-one mandatory fields on an electronic tax invoice, per the Ministry's mandatory field requirements (v1.1, 28 October 2026). Most of them you already hold — the work is making the system produce them, cleanly and per line.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Identifiers that trip people up</h3>
+        <dl class="kv">
+          <dt>TRN</dt><dd>15 digits — the VAT registration number</dd>
+          <dt>TIN</dt><dd>first 10 digits of the Corporate Tax TRN</dd>
+          <dt>Peppol ID</dt><dd>scheme 0235 + TIN, issued through your ASP</dd>
+          <dt>Legal ID</dt><dd>trade licence, with type TL / EID / PAS / CD</dd>
+          <dt>Emirate</dt><dd>country subdivision, e.g. AZ, DU, SH</dd>
+          <dt>UUID</dt><dd>a unique identifier for each document</dd>
+          <dt>Spec ID</dt><dd>urn:peppol:pint:billing-1@ae-1</dd>
+        </dl>
+        <p class="small">A seller without a VAT TRN gives the 10-digit TIN as its tax registration identifier. In a VAT group every member has its own TIN and its own Peppol identifier — the group representative's number is not used.</p>
+      </div>
+      <div class="card">
+        <h3>Per-line data the FTA expects</h3>
+        <p>Each line carries its own quantity, unit of measure, net price, gross price, line net amount, tax category, tax rate — and the VAT amount and payable amount in AED even when the invoice itself is in another currency.</p>
+        <p style="margin-top:10px">Rounding is only allowed at invoice level, to two decimals; not at line or tax-category level. A tax invoice needs the buyer's TRN; a commercial invoice (type 480) for exempt or out-of-scope supply does not.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px;margin-bottom:8px">The eight transaction-type flags</h3>
+    <p class="small" style="max-width:760px;margin-bottom:6px">The invoice transaction type code is eight characters, each 0 or 1, in this fixed order. A plain domestic supply is <code>00000000</code>; flags combine, so an export sold through an e-commerce platform is <code>00000011</code>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Flag</th><th>Code alone</th><th>What else it pulls in</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Free trade zone</td><td class="num">10000000</td><td>Beneficiary ID — TRN or TIN of the party the supply is for</td></tr>
+          <tr><td class="num">2</td><td>Deemed supply</td><td class="num">01000000</td><td>Buyer endpoint <code>0235:9900000097</code> when no invoice is issued to a recipient</td></tr>
+          <tr><td class="num">3</td><td>Profit margin scheme</td><td class="num">00100000</td><td>VAT amount shown as 0 while the margin VAT stays internal</td></tr>
+          <tr><td class="num">4</td><td>Summary invoice</td><td class="num">00010000</td><td>Invoicing period — start and end date</td></tr>
+          <tr><td class="num">5</td><td>Continuous supply</td><td class="num">00001000</td><td>Billing frequency and period</td></tr>
+          <tr><td class="num">6</td><td>Disclosed agent billing</td><td class="num">00000100</td><td>Principal's TRN in the seller-side party block</td></tr>
+          <tr><td class="num">7</td><td>Supply through e-commerce</td><td class="num">00000010</td><td>Delivery address block</td></tr>
+          <tr><td class="num">8</td><td>Exports</td><td class="num">00000001</td><td>Delivery address, zero-rated lines, customs reference optional</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <p><strong>Two rules that catch finance teams late.</strong> An e-invoice is not a replacement for the tax invoice your buyer may still need: if they are not onboarded, they may ask for a separate document for input tax recovery. And record retention does not move to your ASP — you must be able to produce the documents and the data behind them for five years (seven for real estate), and longer while a dispute or audit is open.</p>
+    </div>
+
+    <h3 style="margin-top:30px;margin-bottom:8px">Penalties, from Cabinet Decision No. 173 of 2026</h3>
+    <div class="table-wrap">
+      <table class="fine-table">
+        <thead><tr><th>Violation</th><th>Fine</th><th>Ceiling</th></tr></thead>
+        <tbody>
+          <tr><td>Failing to implement the system, including not appointing an ASP (issuer or recipient)</td><td>AED 5,000 first time, then AED 5,000 per month or part month</td><td>AED 50,000 in any 12 consecutive months</td></tr>
+          <tr><td>A recipient that implemented the system failing its obligations as recipient</td><td>Same as above, sharing the same cap</td><td>AED 50,000 in any 12 consecutive months</td></tr>
+          <tr><td>E-invoice not issued and transmitted through the system</td><td>AED 100 per invoice</td><td>AED 5,000 per calendar month</td></tr>
+          <tr><td>E-credit note not issued and transmitted</td><td>AED 100 per credit note</td><td>AED 5,000 per calendar month</td></tr>
+          <tr><td>Not notifying the ASP of a change to data registered with the FTA</td><td>AED 250 per day or part day of delay</td><td>AED 5,000 per calendar month</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Signed 6 October 2026 and announced by the Ministry on 30 October 2026, replacing Cabinet Decision No. 106 of 2025. Where one person is both issuer and recipient for the same violation, only one fine applies. Voluntary participants are outside it.</p>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <div class="pack" id="pack" style="margin-top:6px">
+      <div>
+        <p class="kicker" style="color:#5bd7c1">For the finance team doing this now</p>
+        <h2>The $49 PINT-AE Compliance &amp; Vendor Selection Pack</h2>
+        <p>Everything below in one download, so the ASP sales calls and the ERP ticket start from the same page.</p>
+        <ul>
+          <li>The 51 mandatory fields mapped to PINT-AE XPaths, with worked examples</li>
+          <li>A vendor scorecard: pricing model, Peppol certification, e-invoice receiving, Arabic support, ERP connectors, exit clauses</li>
+          <li>Question set for ASP demos, and the answers that should worry you</li>
+          <li>Two-week implementation plan and an internal readiness checklist in spreadsheet form</li>
+          <li>Sample tax invoice, credit note and the eight special-scenario flags, annotated</li>
+        </ul>
+      </div>
+      <div class="pack-buy">
+        <div class="pack-price">$49 <small>one-off</small></div>
+        <a class="btn btn-primary js-buy" id="buyBtn" href="../tools/contact.html" data-checkout="POLAR_CHECKOUT_URL" aria-disabled="true">Checkout opens shortly</a>
+        <a class="btn btn-ghost" href="../tools/contact.html">Ask a question first</a>
+        <p class="pack-note" id="packNote">The pack is being finalised. The button is already wired to our Polar checkout — until that link is live it opens the contact form, and we will tell you when it does.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Frequently asked</p>
+      <h2>Questions that decide budgets</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I have to use an ASP, or can I connect to Peppol myself?</summary>
+        <div class="answer"><p>You must appoint an Accredited Service Provider. A person in scope appoints one ASP for both sending and receiving electronic invoices, onboards through the e-invoicing tile in EmaraTax, and receives a Peppol participant identifier through that ASP. The Ministry publishes the list of accredited providers and says their status has been updated to full accreditation.</p></div>
+      </details>
+      <details>
+        <summary>We are under AED 50 million. Is there anything to do before 2027?</summary>
+        <div class="answer"><p>Yes: the ASP appointment is due 31 March 2027 and go-live is 1 July 2027, and the work that takes the time is not the contract — it is the buyer master data, the ERP field mapping and the test cycle. A business that starts in June 2027 will be testing in production.</p></div>
+      </details>
+      <details>
+        <summary>Do free zone companies have to comply?</summary>
+        <div class="answer"><p>If they conduct business in the UAE, yes — VAT registration status and free zone status do not take a business out of scope. A supply to or from a free trade zone also sets the first transaction-type flag, which brings a beneficiary identifier with it.</p></div>
+      </details>
+      <details>
+        <summary>What about invoices in dollars or euros?</summary>
+        <div class="answer"><p>Allowed. The document currency is whatever you invoice in, but the tax accounting currency must be AED, the total payable in AED must appear, and each line must carry its VAT and payable amount in AED at the Central Bank rate. Rounding stays at invoice level.</p></div>
+      </details>
+      <details>
+        <summary>Is this page's output a real e-invoice?</summary>
+        <div class="answer"><p>No. It is a correctly shaped PINT-AE sample for education and for briefing a developer or an ASP. It is not validated against the official Schematron, it carries no digital signature or transmission, and the FTA will not accept it from you directly. Your ASP produces the real document.</p></div>
+      </details>
+      <details>
+        <summary>Where do the dates on this page come from?</summary>
+        <div class="answer"><p>Ministerial Decision No. 244 of 2025 as amended by Ministerial Decision No. 66 of 2026 for the timeline, Ministerial Decision No. 243 of 2025 as amended by No. 197 of 2026 for scope, Cabinet Decision No. 173 of 2026 for penalties, the Ministry's Electronic Invoicing Guidelines v2.1 of 25 November 2026 for process and retention, and the mandatory field requirements v1.1 of 28 October 2026 for the field list. Links are in the sources section below, all checked on 9 December 2026.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <h2 style="font-size:1.3rem;margin-bottom:10px">Sources</h2>
+        <div class="sources">
+          <ol>
+            <li>Ministry of Finance, <a href="https://mof.gov.ae/wp-content/uploads/2025/10/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf" rel="noopener">Ministerial Decision No. 244 of 2025</a> — pilot, voluntary and phased mandatory dates.</li>
+            <li>Ministry of Finance, <a href="https://mof.gov.ae/wp-content/uploads/2026/05/Ministerial-Resolution-No.-66-of-2026-Amending-Certain-Provisions-of-Ministerial-Resolution-No.-244-of-2025-Regarding-the-Implementation-of-the-Electronic-Invoicing-System-En-20260514.pdf" rel="noopener">Ministerial Resolution No. 66 of 2026</a> — ASP deadline for phase 1 moved to 30 October 2026.</li>
+            <li>Ministry of Finance, <a href="https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/" rel="noopener">announcement of 10 May 2026</a> — extension confirmed, 1 January 2027 unchanged, 32 ASPs approved at that date.</li>
+            <li>Ministry of Finance, <a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf" rel="noopener">UAE Electronic Invoicing Guidelines, version 2.1, 25 November 2026</a> — scope, exclusions, five-corner model, onboarding via EmaraTax, retention, readiness checklist.</li>
+            <li>Ministry of Finance, <a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoice-Mandatory-Field-Requirements.pdf" rel="noopener">UAE Electronic Invoice Mandatory Fields, version 1.1, 28 October 2026</a> — the 51 mandatory fields, TIN and 0235 rules.</li>
+            <li>Ministry of Finance, <a href="https://mof.gov.ae/wp-content/uploads/2026/10/Cabinet-Decision-No.-173-of-2026-On-the-Violations-and-Administrative-Penalties-Resulting-from-Violation-of-the-Legislation-Regulating-the-Electronic-Invoicing-System_En.pdf" rel="noopener">Cabinet Decision No. 173 of 2026</a> — administrative fines.</li>
+            <li>OpenPeppol, <a href="https://docs.peppol.eu/poac/ae/pint-ae/" rel="noopener">UAE PINT-AE specifications</a> — UBL syntax, transaction-type flags, invoice type codes.</li>
+            <li>Ministry of Finance eInvoicing portal, <a href="https://mof.gov.ae/en/about-us/initiatives/einvoicing/" rel="noopener">mof.gov.ae/eInvoicing</a> — documents and the ASP list.</li>
+          </ol>
+          <p class="asof">All sources read on 9 December 2026. The system is still moving — amendments to the guidelines and to penalties both landed in late 2026 — so re-read the Ministry portal before you commit a budget.</p>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size:1.3rem;margin-bottom:10px">What this page is not</h2>
+        <p class="small">This is a free planning tool built by UAE Tools Desk, an independent site. It is not affiliated with, endorsed by or acting for the Ministry of Finance, the Federal Tax Authority or any Accredited Service Provider. It is not tax, legal or accounting advice, and the readiness score is a self-assessment — it carries no official weight and cannot be used as evidence of compliance.</p>
+        <p class="small" style="margin-top:12px">The XML builder produces a structural sample only. It does not validate against the official PINT-AE Schematron, does not sign or transmit anything, and must not be used as an invoice. TRNs, names and addresses in the sample data are fictional.</p>
+        <p class="small" style="margin-top:12px">Everything you type stays in your browser. No field on this page is sent to us or stored.</p>
+        <p class="small" style="margin-top:12px"><a href="../tools/corporate-tax-uae.html">UAE corporate tax calculator</a> · <a href="../guide-business.html">Setting up a business in Dubai</a> · <a href="../tools/">All UAE tools</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">UT</span> UAE Tools Desk</div>
+        <p class="footer-note">Free, independent calculators and guides for people living and working in the UAE. Every tool runs in your browser — nothing you type is sent to us or stored.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">e-Invoicing readiness</a></li>
+          <li><a href="../tools/corporate-tax-uae.html">Corporate tax 9%</a></li>
+          <li><a href="../tools/gratuity-calculator.html">End-of-service gratuity</a></li>
+          <li><a href="../tools/golden-visa-checker.html">Golden Visa checker</a></li>
+          <li><a href="../tools/toll-calculator.html">Salik &amp; Darb tolls</a></li>
+          <li><a href="../tools/uae-fines-calculator.html">Overstay &amp; Emirates ID fines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../tools/about.html">About</a></li>
+          <li><a href="../tools/privacy.html">Privacy policy</a></li>
+          <li><a href="../tools/terms.html">Terms of use</a></li>
+          <li><a href="../tools/contact.html">Contact</a></li>
+          <li><a href="../">Guides</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> UAE Tools Desk. All rights reserved.</span>
+      <span>General information only — not legal, tax or financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="../tools/assets/site.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
