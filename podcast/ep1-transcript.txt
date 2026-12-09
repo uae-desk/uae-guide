@@ -1,0 +1,19 @@
+Most people moving to Dubai hear one number and stop listening: zero percent personal income tax. It is true. It is also not the whole story. This is UAE Desk Brief, and today we take one salary and price it in four countries.
+
+Take a single person earning a hundred and twenty thousand dollars a year. At the pegged rate of three point six seven two five dirhams to the dollar, that is about four hundred and forty thousand dirhams.
+
+In the UAE, an expatriate employee pays no income tax and no social insurance on salary. What arrives is what you keep: a hundred and twenty thousand dollars. One hundred percent. If you are a founder rather than an employee, remember the other side of the ledger: nine percent corporate tax above three hundred and seventy five thousand dirhams of taxable income, five percent VAT, and no state pension waiting for you.
+
+Now the same salary in the United States, a single filer, federal only. After the standard deduction, federal income tax comes to about seventeen thousand five hundred and seventy dollars. Add Social Security and Medicare of nine thousand one hundred and eighty, and you keep roughly ninety three thousand two hundred and fifty. That is seventy seven point seven percent. And that is with no state income tax at all; California can take another thirteen point three.
+
+The United Kingdom bites harder than most people expect at this level. Forty percent income tax on the upper band, National Insurance at eight and then two percent: you keep about eighty three thousand three hundred and nineteen dollars, sixty nine point four percent. And there is a trap. Between a hundred thousand and a hundred and twenty five thousand pounds the personal allowance is withdrawn, and the effective rate reaches sixty percent.
+
+Germany keeps the least of the four. Income tax under the 2026 tariff, plus pension, health, unemployment and long term care insurance, leave about sixty nine thousand seven hundred and fifty two dollars out of a hundred and twenty thousand. Fifty eight point one percent.
+
+So the gap is real. About twenty seven thousand dollars more in Dubai than in the United States, thirty seven thousand more than Britain, fifty thousand more than Germany. Every year.
+
+Three caveats, because a fair comparison is the whole point. Rent and school fees in Dubai are not free; this is take home pay, not purchasing power. The figures assume a single person with no children, no church tax, and no American state tax. And the same salary is not the same job: Dubai pays a premium in some roles and a discount in others.
+
+Put your own number in and watch it move. The simulator is free at UAE Desk dot GitHub dot io, slash UAE dash guide, slash sim. Rates are for 2026 and were checked on the ninth of December. These are estimates, not financial advice.
+
+This was UAE Desk Brief.
