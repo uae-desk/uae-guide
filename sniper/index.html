@@ -468,8 +468,12 @@ footer a:hover{color:var(--ink)}
   "use strict";
 
   /* ---- the one line to change when the Polar checkout is live ---- */
-  var POLAR_CHECKOUT_URL = "POLAR_CHECKOUT_URL";           // e.g. https://buy.polar.sh/polar_cl_xxx
+  var POLAR_CHECKOUT_URL = "POLAR_CHECKOUT_URL";           // $19/month Pro — e.g. https://buy.polar.sh/polar_cl_xxx
+  var POLAR_CHECKOUT_URL_QUARTER = "POLAR_CHECKOUT_URL_QUARTER";  // $49 / 3 months — its own product link
   var CHECKOUT_LIVE = /^https:\/\//.test(POLAR_CHECKOUT_URL);
+  var checkoutFor = function(a){
+    return a.getAttribute("data-plan") === "Quarter" ? POLAR_CHECKOUT_URL_QUARTER : POLAR_CHECKOUT_URL;
+  };
 
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(n){ return "AED " + Math.round(n).toLocaleString("en-US"); };
@@ -487,8 +491,9 @@ footer a:hover{color:var(--ink)}
 
   /* ---- checkout buttons ---- */
   document.querySelectorAll(".js-buy").forEach(function(a){
-    if (CHECKOUT_LIVE){
-      a.setAttribute("href", POLAR_CHECKOUT_URL);
+    var url = checkoutFor(a);
+    if (/^https:\/\//.test(url)){
+      a.setAttribute("href", url);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener");
     } else {

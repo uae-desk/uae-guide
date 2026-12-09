@@ -1211,9 +1211,15 @@
     });
   }
 
+  /* checkout for the $19 pack — the one line to change when the Polar product is live */
+  var POLAR_CHECKOUT_URL = "POLAR_CHECKOUT_URL";   /* e.g. https://buy.polar.sh/polar_cl_xxx */
+
   function pack(){
     var btn = $("buyBtn"); if (!btn) return;
-    btn.addEventListener("click", function(){ $("buyNotice").classList.add("on"); });
+    btn.addEventListener("click", function(){
+      if (/^https:\/\//.test(POLAR_CHECKOUT_URL)) { window.location.href = POLAR_CHECKOUT_URL; return; }
+      $("buyNotice").classList.add("on");
+    });
   }
 
   function init(){
