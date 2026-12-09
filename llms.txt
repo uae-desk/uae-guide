@@ -28,6 +28,7 @@ All calculators run client-side in plain JavaScript: no account, no upload, no s
 - [Salik and Darb toll calculator](https://uae-desk.github.io/uae-guide/tools/toll-calculator.html): monthly and yearly Dubai and Abu Dhabi commute cost under the 2025 variable tariffs.
 - [Corporate tax 9% calculator](https://uae-desk.github.io/uae-guide/tools/corporate-tax-uae.html): 0% on the first AED 375,000, 9% above, the AED 3 million Small Business Relief test and the free zone 0%/9% split.
 - [Overstay and Emirates ID fines](https://uae-desk.github.io/uae-guide/tools/uae-fines-calculator.html): AED 50 a day after the grace period and AED 20 a day for a late Emirates ID (Cabinet Resolution 89/2022).
+- [UAE free zone cost calculator](https://uae-desk.github.io/uae-guide/freezone/): IFZA, Meydan, SHAMS, RAKEZ and DMCC compared on first-year set-up, second-year renewal and three-year total for a chosen visa count, activity and desk — published zone prices, estimates marked as estimates.
 - [World Pay Desk (global calculator index)](https://uae-desk.github.io/uae-guide/global/): pay, long-term money and freelance pricing outside the UAE.
 - [Take-home pay comparison, 7 countries](https://uae-desk.github.io/uae-guide/global/salary-calculator.html): salary and family situation in, 2026 net pay out for seven countries side by side.
 - [Compound interest and FIRE calculator](https://uae-desk.github.io/uae-guide/global/fire-calculator.html): monthly investing, real returns and the years to financial independence.
@@ -36,6 +37,10 @@ All calculators run client-side in plain JavaScript: no account, no upload, no s
 - [AI API cost calculator](https://uae-desk.github.io/uae-guide/ai-cost/): 23 models across five providers, priced on your monthly input/output tokens and cache hit rate, with switching savings.
 - [AI search visibility (GEO) checker](https://uae-desk.github.io/uae-guide/geo/): scores any page on the twelve signals answer engines read, and generates llms.txt, AI-crawler robots.txt and JSON-LD.
 - [GEO command-line audit script](https://uae-desk.github.io/uae-guide/geo/geo_audit.py): the same twelve checks in Python 3, standard library only, for auditing a list of URLs.
+
+## Podcast
+
+- [UAE Desk Brief](https://uae-desk.github.io/uae-guide/podcast/): three-minute audio briefings on take-home pay against the US, UK and Germany, the 2026 Golden Visa, PINT-AE e-invoicing and AI API costs. Free to listen; RSS feed at <https://uae-desk.github.io/uae-guide/podcast/feed.xml>.
 
 ## Paid tools and digital products
 
