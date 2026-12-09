@@ -17,7 +17,17 @@
     photoName: "",
     reading: null,
     traits: [],
-    ageKnown: true
+    ageKnown: true,
+    unlocked: false,
+    preview: false,
+    report: null
+  };
+
+  /* ---- tiny local store (everything stays on this device) ---- */
+  var store = {
+    get: function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
 
   var els = {
@@ -121,8 +131,27 @@
       els.photoPreview.src = url;
       els.photoPreview.hidden = false;
       els.photoClear.hidden = false;
+      rememberPhoto(img);
       if (state.reading) render(true);
     });
+  }
+
+  /* keep a compressed copy so a paying visitor who leaves for checkout and
+     comes back still has their pet's face — on their own device only */
+  function rememberPhoto(img) {
+    try {
+      var w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+      if (!w || !h) return;
+      var max = 900, scale = Math.min(1, max / Math.max(w, h));
+      var c2 = document.createElement("canvas");
+      c2.width = Math.round(w * scale); c2.height = Math.round(h * scale);
+      c2.getContext("2d").drawImage(img, 0, 0, c2.width, c2.height);
+      var data = c2.toDataURL("image/jpeg", 0.86);
+      if (data.length < 1600000) store.set("pawaura.photo", data);
+    } catch (e) {}
+  }
+  function forgetPhoto() {
+    store.del("pawaura.photo");
   }
 
   els.photoInput.addEventListener("change", function (e) {
@@ -136,6 +165,7 @@
     els.photoPreview.removeAttribute("src");
     els.photoClear.hidden = true;
     els.drop.classList.remove("has-photo");
+    forgetPhoto();
     if (state.reading) render(true);
   });
 
@@ -183,6 +213,14 @@
       ownerBirthday: els.ownerBirthday.value || ""
     };
     state.reading = window.PawAura.reading(input);
+    store.set("pawaura.input", input);
+    /* a sample preview ends at the visitor's own pet */
+    if (!state.unlocked) {
+      state.preview = false;
+      var fr = $("#fullReport");
+      if (fr) fr.hidden = true;
+      document.body.classList.remove("has-full-report");
+    }
     render(false);
   });
 
@@ -297,6 +335,12 @@
       var stale = $("#cardStale");
       if (stale) stale.textContent = state.photo ? "" : "No photo yet — the card uses the aura paw. Add a photo for the full portrait.";
     }
+
+    if (state.unlocked || state.preview) renderDeep();
+    else {
+      var up = $(".upsell"); if (up) up.hidden = false;
+      $$(".ad-slot").forEach(function (a) { a.hidden = false; });
+    }
   }
 
   /* ---------------- card export ---------------- */
@@ -343,6 +387,138 @@
     }
   }
 
+  /* ---------------- the paid deep report ---------------- */
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderDeep() {
+    var r = state.reading;
+    if (!r || !window.PawAuraReport) return;
+    var rep = window.PawAuraReport.build(r);
+    state.report = rep;
+
+    var host = $("#fullReport");
+    var cover = $("#reportCover");
+    var body = $("#reportBody");
+    if (!host || !cover || !body) return;
+
+    var metaBits = [r.speciesLabel, r.sign ? r.sign.name + " · " + r.sign.element : "no birth date", r.age ? r.age.label : "", "soul bond " + r.score];
+    cover.innerHTML =
+      '<p class="eyebrow">The full pet soul report</p>' +
+      '<h2>' + escHtml(r.name) + '</h2>' +
+      '<p class="arche">' + escHtml(r.archetype) + ' · ' + escHtml(r.aura.name) + ' aura</p>' +
+      '<p class="meta-row"><span class="solid">' + escHtml(r.aura.name) + '</span>' + metaBits.slice(1).map(function (m) { return '<span>' + escHtml(m) + '</span>'; }).join("") + '</p>' +
+      '<p class="small muted" style="margin-top:10px">Twelve sections, prepared ' + escHtml(rep.meta.generated) + ' · ' + escHtml(rep.meta.constellation.name) + ' over them</p>' +
+      (state.preview ? '<div class="preview-note"><b>This is the sample report.</b> Same twelve sections a buyer gets, written for a demo pet. <a href="index.html#reader">Read your own pet\u2019s</a> — the free reading takes a minute.</div>' : '');
+
+    body.innerHTML = rep.sections.map(function (s) {
+      return '<section class="report-section" id="rs-' + s.id + '">' +
+        '<span class="snum">Section ' + s.num + '</span>' +
+        '<h3 class="rtitle">' + escHtml(s.title) + '</h3>' +
+        s.html + '</section>';
+    }).join("");
+
+    var ph = $("#reportPrintHead");
+    if (ph) ph.innerHTML = '<div class="ph-brand">PawAura</div><div class="ph-title">' + escHtml(r.name) + ' — The Full Pet Soul Report</div><div class="ph-meta">' + escHtml(r.archetype) + ' · ' + escHtml(r.aura.name) + ' aura · ' + escHtml(r.age ? r.age.label : '') + ' · prepared ' + escHtml(rep.meta.generated) + '</div>';
+
+    host.hidden = false;
+    document.body.classList.add("has-full-report");
+    var up = $(".upsell"); if (up) up.hidden = true;
+    $$(".ad-slot").forEach(function (a) { a.hidden = true; });
+
+    var royalBtn = $("#royalBtn");
+    if (royalBtn) {
+      royalBtn.disabled = false;
+      royalBtn.textContent = "\u2b07 Royal Aura Portrait · 2160 × 2700";
+    }
+    updateCoverArt();
+  }
+
+  /* a small copy of the portrait for the printed PDF's first page */
+  function updateCoverArt() {
+    var img = $("#coverArt");
+    if (!img || !state.reading || !window.PawAuraRoyal) return;
+    try {
+      var full = window.PawAuraRoyal.build(state.reading, state.photo);
+      var c = document.createElement("canvas");
+      c.width = 620; c.height = 775;
+      c.getContext("2d").drawImage(full, 0, 0, 620, 775);
+      img.src = c.toDataURL("image/jpeg", 0.9);
+    } catch (e) {}
+  }
+
+  function downloadRoyal() {
+    if (!state.reading || !window.PawAuraRoyal) { toast("The report is still being prepared — try again in a second."); return; }
+    var btn = $("#royalBtn");
+    var label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Painting the portrait…"; }
+    var finish = function () { if (btn) { btn.disabled = false; btn.textContent = label || "\u2b07 Royal Aura Portrait · 2160 × 2700"; } };
+    try {
+      var go = function () {
+        window.PawAuraRoyal.blob(state.reading, state.photo).then(function (blob) {
+          if (!blob) { toast("Couldn't paint the portrait — try a JPG or PNG photo."); finish(); return; }
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "pawaura-royal-" + fileSlug(state.reading.name) + ".png";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+          toast("Portrait saved — 2160 × 2700 PNG");
+          finish();
+        }, function () { toast("Couldn't paint the portrait — try a JPG or PNG photo."); finish(); });
+      };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go); else go();
+    } catch (e) { toast("Couldn't paint the portrait — try a JPG or PNG photo."); finish(); }
+  }
+
+  $$("[data-royal]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); downloadRoyal(); }); });
+  $$("[data-print-report]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); window.print(); }); });
+  $$("[data-open-report]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (!state.reading) { toast("Read the free reading first — then the full report opens here."); return; }
+      renderDeep();
+      var host = $("#fullReport");
+      if (host) host.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  /* ---------------- restore a buyer's pet ---------------- */
+  function restoreForm(input) {
+    if (!input) return;
+    els.name.value = input.name || "";
+    $$("input[name=species]").forEach(function (rad) { rad.checked = rad.value === (input.species || "dog"); });
+    if (input.birthday) {
+      els.birthday.value = input.birthday;
+      els.unknownToggle.checked = false;
+      state.ageKnown = true;
+      els.dateRow.hidden = false; els.ageRow.hidden = true;
+    } else {
+      els.unknownToggle.checked = true;
+      state.ageKnown = false;
+      els.dateRow.hidden = true; els.ageRow.hidden = false;
+      els.ageBand.value = input.ageBand || "adult";
+    }
+    els.ownerBirthday.value = input.ownerBirthday || "";
+    state.traits = (input.traits || []).slice(0, 3);
+    paintTraits();
+  }
+
+  function restorePhoto(dataUrl) {
+    if (!dataUrl) return;
+    var img = new Image();
+    img.onload = function () {
+      state.photo = img;
+      els.photoPreview.src = dataUrl;
+      els.photoPreview.hidden = false;
+      els.photoClear.hidden = false;
+      els.drop.classList.add("has-photo");
+      if (state.reading) { render(true); updateCoverArt(); }
+    };
+    img.src = dataUrl;
+  }
+
   /* ---------------- upsell ---------------- */
   function checkoutUrl() {
     var u = (cfg.POLAR_CHECKOUT_URL || "").trim();
@@ -378,11 +554,11 @@
       openModal(
         "<h3>Checkout isn't connected yet</h3>" +
         "<p>The full report is <strong>" + (cfg.PRICE || "$9.99") + "</strong> and nothing is on sale today — the payment link is still being set up, so no card is charged and no order is taken.</p>" +
-        "<p style=\"margin-top:10px\">What it will contain, once it's live:</p>" +
-        "<ul><li>A 14-page PDF: the full aura reading, the shadow sections, and a 90-day luck calendar.</li>" +
-        "<li>Three 4K portrait frames of " + (r ? r.name : "your pet") + " in the aura colour — printable, watermark-free.</li>" +
-        "<li>An email copy of everything, yours to keep.</li></ul>" +
-        "<p style=\"margin-top:12px;font-size:.9rem\">The free reading above is complete and yours now — save the card and keep it.</p>"
+        "<p style=\"margin-top:10px\">What it is, the moment the link goes live:</p>" +
+        "<ul><li>A twelve-section deep report, unlocked on this page the second payment clears — printable, saveable as a PDF.</li>" +
+        "<li>A 2160 × 2700 Royal Aura Portrait of " + (r ? escHtml(r.name) : "your pet") + ", photo and all, watermark-free, instantly downloadable.</li>" +
+        "<li>Life stages, the karma between you, four seasons of care and twelve months ahead — all calculated in your browser.</li></ul>" +
+        "<p style=\"margin-top:12px;font-size:.9rem\">The free reading above is complete and yours now — save the card and keep it. You can also <a href=\"?preview=1\">see the full report as a sample</a>.</p>"
       );
     });
   });
@@ -451,7 +627,45 @@
   els.ownerBirthday.max = today;
   els.birthday.value = els.birthday.value || "";
 
-  if (/[?&]sample=1/.test(location.search)) fillSample();
+  /* ---------------- boot: sample, preview, paid return ---------------- */
+  var qs = location.search || "";
+  function q(name) {
+    var m = new RegExp("[?&]" + name + "=([^&]*)").exec(qs);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
+  var paidReturn = /[?&](unlock=1|checkout=success|paid=1|checkout_id=)/.test(qs);
+  if (paidReturn) {
+    state.unlocked = true;
+    store.set("pawaura.unlocked", { at: Date.now(), ref: q("checkout_id") || "return" });
+  } else if (store.get("pawaura.unlocked")) {
+    state.unlocked = true;
+  }
+  if (/[?&]preview=1/.test(qs)) state.preview = true;
+
+  if (state.preview) {
+    fillSample();
+  } else if (state.unlocked) {
+    var savedInput = store.get("pawaura.input");
+    var savedPhoto = store.get("pawaura.photo");
+    if (savedPhoto) restorePhoto(savedPhoto);
+    if (savedInput) {
+      restoreForm(savedInput);
+      state.reading = window.PawAura.reading(savedInput);
+      render(false);
+    } else {
+      var host0 = $("#paidNote");
+      if (host0) host0.hidden = false;
+      els.name.focus();
+    }
+  } else if (/[?&]sample=1/.test(qs)) {
+    fillSample();
+  } else if (store.get("pawaura.input")) {
+    /* prefill a returning visitor's pet without jumping to a result */
+    restoreForm(store.get("pawaura.input"));
+    var sp = store.get("pawaura.photo");
+    if (sp) restorePhoto(sp);
+  }
 
   // fonts ready → redraw card so text uses the loaded faces
   if (document.fonts && document.fonts.ready) {

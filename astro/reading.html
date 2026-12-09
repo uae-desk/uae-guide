@@ -45,6 +45,10 @@
       <p>Your date gives the Sun and planets. Your city gives the rising sign and the houses. Your time, if you know it, sharpens everything. Nothing is sent anywhere — the maths happens on this page.</p>
     </div>
 
+    <div class="note-box hidden" id="paidNote" style="margin-bottom:1.4rem">
+      <b>Payment received — thank you.</b> Enter the birth details below and your unlocked report appears the moment you press the button. It stays unlocked on this device.
+    </div>
+
     <form class="form-card" id="birthForm" novalidate>
       <div class="form-grid">
         <div class="field">
@@ -84,9 +88,11 @@
 
 <section class="section hidden" id="result">
   <div class="wrap">
-    <div id="sampleBanner" class="note-box hidden" style="margin-bottom:1.4rem">
+    <div id="sampleBanner" class="note-box hidden no-print" style="margin-bottom:1.4rem">
       <b>This is a sample chart</b> — a demo birth date, not yours, so you can see exactly what the report looks like before you enter anything. <a href="reading.html#intake">Calculate mine instead</a>.
     </div>
+
+    <div class="print-head" id="printHead" aria-hidden="true"></div>
 
     <div class="result-head">
       <div>
@@ -136,10 +142,11 @@
               <li>Full-year transit timeline with dates</li>
               <li>Eastern four-pillar balance</li>
               <li>Tarot spread for this cycle</li>
-              <li>Printable / save as PDF</li>
+              <li>Printable / PDF + 2160 × 2700 poster</li>
             </ul>
             <button class="btn btn-primary btn-block" id="unlockBtn" type="button">Unlock my full report — <span id="priceLabel2">$4.99</span></button>
             <p class="unlock-note">Card, Apple&nbsp;Pay or Google&nbsp;Pay. You'll come straight back to your unlocked report.</p>
+            <p class="unlock-note"><a class="plain" href="reading.html?sample=1&amp;full=1">See the full report as a sample →</a></p>
             <p class="unlock-note"><a class="plain" href="#" id="alreadyLink">Already paid? Restore my report</a></p>
           </div>
         </div>
@@ -204,6 +211,7 @@
 <script src="assets/engine-core.js"></script>
 <script src="assets/engine-report.js"></script>
 <script src="assets/config.js"></script>
+<script src="assets/poster.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

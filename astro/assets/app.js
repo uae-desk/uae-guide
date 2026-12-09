@@ -76,7 +76,7 @@
   if (!form) return;
 
   const sign = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
-  const state = { chart: null, report: null, profile: null, sample: false };
+  const state = { chart: null, report: null, profile: null, sample: false, preview: false };
 
   const placeSel = $("fPlace");
   const cities = window.MOONWAKE_CITIES || [];
@@ -153,7 +153,7 @@
     const pt = (lon, r) => [cx + r * Math.cos(theta(lon)), cy - r * Math.sin(theta(lon))];
     const f = n => Math.round(n * 100) / 100;
     const elColor = ["#e2653c", "#8fa06a", "#9fb8e0", "#6fa3b8", "#e2653c", "#8fa06a", "#9fb8e0", "#6fa3b8", "#e2653c", "#8fa06a", "#9fb8e0", "#6fa3b8"];
-    let g = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="Natal chart wheel: ${chart.points.sun.signName} Sun, ${chart.points.asc.signName} rising">
+    let g = `<svg viewBox="-10 -10 440 440" role="img" aria-label="Natal chart wheel: ${chart.points.sun.signName} Sun, ${chart.points.asc.signName} rising">
       <defs>
         <radialGradient id="wg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#191029"/><stop offset="1" stop-color="#0a0614"/></radialGradient>
         <linearGradient id="wr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c47c" stop-opacity=".85"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".7"/></linearGradient>
@@ -222,7 +222,7 @@
     opts = opts || {};
     const chart = window.Moonwake.computeChart(profile);
     const report = window.MoonwakeReport.buildReport(chart, {});
-    state.chart = chart; state.report = report; state.profile = profile; state.sample = !!opts.sample;
+    state.chart = chart; state.report = report; state.profile = profile; state.sample = !!opts.sample; state.preview = !!opts.preview;
 
     const pv = report.preview;
     $("resKicker").textContent = opts.sample ? "Sample chart" : "Chart calculated";
@@ -272,7 +272,7 @@
     $("result").classList.add("fade-in");
     if (!opts.noScroll) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
 
-    const unlocked = isUnlocked();
+    const unlocked = isUnlocked() || state.preview;
     if (unlocked) showFull();
     else { $("fullSection").classList.add("hidden"); $("paywall").classList.remove("hidden"); $("lockedZone").classList.remove("hidden"); }
   }
@@ -288,7 +288,18 @@
     $("lockedZone").classList.add("hidden");
     $("fullSection").classList.remove("hidden");
     const banner = $("unlockedBanner");
-    banner.innerHTML = "<b>Unlocked.</b> Your full reading is below. Save it with the print button — it prints clean, without the site around it.";
+    banner.innerHTML = state.preview
+      ? "<b>Sample full report.</b> This is a demo chart, unlocked exactly as a buyer's report appears after payment — nine sections, print/PDF and the 2160 × 2700 poster. <a href=\"reading.html#intake\">Enter your own birth details</a> to get yours."
+      : "<b>Unlocked.</b> Your full reading is below. Print it as a PDF (nine sections, eight pages or so), or download the 2160 × 2700 poster of your chart.";
+
+    /* a print-only cover line so a saved PDF carries who/what it is */
+    const ph = $("printHead");
+    if (ph) {
+      const n = state.profile && state.profile.name ? state.profile.name + " · " : "";
+      ph.innerHTML = `<div class="ph-brand">Moonwake · Natal Chart Report${state.preview ? " · SAMPLE" : ""}</div><div class="ph-title">${n}${state.chart.points.sun.signName} Sun · ${state.chart.points.moon.signName} Moon · ${state.chart.points.asc.signName} Rising</div><div class="ph-meta">${rep.meta.birth} · ${rep.meta.when} · ${rep.meta.place}</div>`;
+    }
+    if (state.profile && state.profile.name) document.title = state.profile.name + " — Natal Chart Report · Moonwake";
+    document.body.classList.add("report-open");
 
     $("reportBody").innerHTML = rep.sections.map(s => `
       <section class="report-section" id="sec-${s.id}">
@@ -299,6 +310,7 @@
 
     const shareText = `${state.chart.points.sun.signName} Sun · ${state.chart.points.moon.signName} Moon · ${state.chart.points.asc.signName} Rising`;
     $("shareRow").innerHTML = `
+      <button class="share-btn primary" id="downloadPoster" type="button">⬇ Natal chart poster (2160 × 2700)</button>
       <button class="share-btn" id="downloadCard" type="button">⬇ Download result card</button>
       <button class="share-btn" id="nativeShare" type="button">↗ Share</button>
       <a class="share-btn" id="xShare" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent("My chart: " + shareText + " — calculated properly at Moonwake")}&url=${encodeURIComponent(location.origin + location.pathname)}">𝕏 Post</a>
@@ -307,6 +319,8 @@
       <button class="share-btn" id="copyLink" type="button">🔗 Copy link</button>`;
 
     $("printBtn").addEventListener("click", () => window.print());
+    const posterBtn = $("downloadPoster");
+    if (posterBtn) posterBtn.addEventListener("click", downloadPoster);
     $("copyLink").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(location.href); toast("Link copied"); } catch (e) { toast("Copy it from the address bar"); }
     });
@@ -386,6 +400,35 @@
     toast("Result card saved");
   }
 
+  /* ---------- 2160 × 2700 poster ---------- */
+  async function downloadPoster() {
+    const btn = $("downloadPoster");
+    if (!btn || !state.chart || !state.report) return;
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Drawing your poster…";
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      if (!window.MoonwakePoster) throw new Error("poster module missing");
+      const blob = await window.MoonwakePoster.blob(state.profile, state.chart, state.report);
+      if (!blob) throw new Error("could not render");
+      const slug = (state.profile && state.profile.name ? state.profile.name : "moonwake")
+        .toLowerCase().replace(/[^a-z0-9\u3131-\uD79D]+/g, "-").replace(/^-|-$/g, "") || "moonwake";
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = slug + "-natal-chart-poster.png";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      toast("Poster saved — 2160 × 2700 PNG");
+    } catch (e) {
+      toast("Couldn't draw the poster — try the print button instead");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }
+
   /* ---------- checkout ---------- */
   function checkout() {
     const url = cfg.POLAR_CHECKOUT_URL;
@@ -411,8 +454,10 @@
 
   form.addEventListener("submit", e => {
     e.preventDefault();
-    const profile = readForm();
+    var profile = readForm();
     if (!profile) return;
+    /* the sample preview ends here — this is the visitor's own chart */
+    state.preview = false;
     const btn = $("calcBtn");
     const label = btn.textContent;
     btn.disabled = true;
@@ -433,17 +478,18 @@
 
   /* ---------- boot ---------- */
   const params = new URLSearchParams(location.search);
-  const paidReturn = params.has("checkout_id") || params.get("checkout") === "success" || params.get("paid") === "1" || params.get("unlock") === "1" || location.hash === "#unlocked";
+  const isSample = params.get("sample") === "1";
+  const paidReturn = !isSample && (params.has("checkout_id") || params.get("checkout") === "success" || params.get("paid") === "1" || params.get("unlock") === "1" || location.hash === "#unlocked");
   if (paidReturn) {
     store.set("moonwake.unlocked", { at: Date.now(), ref: params.get("checkout_id") || "return" });
     history.replaceState({}, "", location.pathname);
   }
 
-  if (params.get("sample") === "1") {
+  if (isSample) {
     const demo = { name: "Ava", y: 1997, mo: 9, d: 23, hh: 7, mi: 42, timeKnown: true, lat: 51.51, lon: -0.13, tz: "Europe/London", cityLabel: "London, UK" };
     fillForm(demo);
     $("sampleBanner").classList.remove("hidden");
-    render(demo, { sample: true, noScroll: true });
+    render(demo, { sample: true, noScroll: true, preview: params.get("full") === "1" });
     return;
   }
 
@@ -469,6 +515,8 @@
     fillForm(saved);
   }
   if (paidReturn && !store.get("moonwake.profile", null)) {
+    const pn = $("paidNote");
+    if (pn) pn.classList.remove("hidden");
     toast("Payment received — enter your birth details to open the report");
   }
 })();
