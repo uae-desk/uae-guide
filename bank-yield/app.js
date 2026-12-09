@@ -678,9 +678,10 @@
     var tk = $('btnToolkit');
     if (tk) {
       tk.addEventListener('click', function () {
-        tk.textContent = 'Checkout not open yet';
+        var url = tk.getAttribute('data-checkout');
+        if (url) { window.open(url, '_blank', 'noopener'); return; }
         var n = $('toolkitNote');
-        if (n) n.textContent = 'No payment is taken. The checkout link goes live when the store\u2019s payment verification clears.';
+        if (n) n.textContent = 'If no tab opened, the checkout is at uaedesk.gumroad.com/l/uae-expat-toolkit \u2014 $19, instant download.';
       });
     }
     render();
