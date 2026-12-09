@@ -439,7 +439,7 @@
 
   /* ---------- checkout ---------- */
   function checkout() {
-    const url = cfg.POLAR_CHECKOUT_URL;
+    const url = cfg.CHECKOUT_URL;
     if (isPlaceholder(url)) {
       modal("Checkout opens shortly", `<p>The report engine is live and your chart is already calculated — the payment link is being connected right now.</p>
         <p style="font-size:.86rem;color:#9a90b3">Your details stay saved in this browser, so when the link goes live you can unlock this exact reading with one tap.</p>`);
@@ -453,9 +453,9 @@
   $("unlockBtn").addEventListener("click", checkout);
   $("alreadyLink").addEventListener("click", e => {
     e.preventDefault();
-    const portal = cfg.POLAR_PORTAL_URL;
+    const portal = cfg.LIBRARY_URL;
     if (isPlaceholder(portal)) {
-      modal("Restore a purchase", `<p>Your report restores automatically when you come back from checkout on this device. If you've lost that link, use the receipt in your email — every order can be reopened from the customer portal.</p>
+      modal("Restore a purchase", `<p>Your report restores automatically when you come back from checkout on this device. If you've lost that link, use the receipt in your email — every order can be reopened from the Gumroad library.</p>
         <p style="font-size:.86rem;color:#9a90b3">Already unlocked on this device? Reload this page with your birth details and the full reading will appear.</p>`);
     } else window.open(portal, "_blank", "noopener");
   });

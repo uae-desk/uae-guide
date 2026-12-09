@@ -527,7 +527,7 @@
 
   /* ---------------- upsell ---------------- */
   function checkoutUrl() {
-    var u = (cfg.POLAR_CHECKOUT_URL || "").trim();
+    var u = (cfg.CHECKOUT_URL || "").trim();
     return /^https?:\/\//i.test(u) && !/REPLACE_WITH/i.test(u) ? u : "";
   }
 

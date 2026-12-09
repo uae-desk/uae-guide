@@ -637,8 +637,8 @@ Unnecessary calls   5–20%           Deterministic first</pre>
 (function(){
   "use strict";
 
-  /* ---------- POLAR CHECKOUT PLACEHOLDER ---------- */
-  var POLAR_CHECKOUT_URL = "https://uaedesk.gumroad.com/l/ai-cost-playbook"; // replace with the Polar checkout link when live
+  /* ---------- CHECKOUT LINK ---------- */
+  var CHECKOUT_URL = "https://uaedesk.gumroad.com/l/ai-cost-playbook"; // Gumroad product link
 
   var MODELS = JSON.parse(document.getElementById("modelData").textContent);
   var byId = {};
@@ -1008,7 +1008,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
     });
 
     $("buyBtn").addEventListener("click", function(){
-      if (/^https?:\/\//i.test(POLAR_CHECKOUT_URL)) { location.href = POLAR_CHECKOUT_URL; return; }
+      if (/^https?:\/\//i.test(CHECKOUT_URL)) { location.href = CHECKOUT_URL; return; }
       $("buyNotice").classList.add("on");
       $("buyNotice").scrollIntoView({block:"nearest", behavior:"smooth"});
     });

@@ -835,12 +835,12 @@
   }
 
   function wireCheckout() {
-    var POLAR_CHECKOUT_URL = "https://uaedesk.gumroad.com/l/pint-ae-compliance-pack";   /* e.g. https://buy.polar.sh/polar_cl_xxx */
-    var live = /^https:\/\//.test(POLAR_CHECKOUT_URL);
+    var CHECKOUT_URL = "https://uaedesk.gumroad.com/l/pint-ae-compliance-pack";   /* Gumroad product link */
+    var live = /^https:\/\//.test(CHECKOUT_URL);
     var btn = $("buyBtn");
     if (!btn) return;
     if (live) {
-      btn.setAttribute("href", POLAR_CHECKOUT_URL);
+      btn.setAttribute("href", CHECKOUT_URL);
       btn.setAttribute("target", "_blank");
       btn.setAttribute("rel", "noopener");
       btn.removeAttribute("aria-disabled");
