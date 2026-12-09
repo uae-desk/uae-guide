@@ -5,17 +5,17 @@
  * Gumroad, uaedesk.gumroad.com/l/<slug>). While a value is empty, that
  * product's button opens the waitlist form instead of a dead payment page.
  *
- *   toolkit  https://buy.polar.sh/polar_cl_...   (UAE Expat Master Toolkit, $19)
- *   obsidian https://buy.polar.sh/polar_cl_...   (Obsidian AI & Productivity Vault, $15)
- *   aicost   https://buy.polar.sh/polar_cl_...   (AI API Cost-Cutting Playbook, $9)
- *   geo      https://buy.polar.sh/polar_cl_...   (GEO & llms.txt Setup Pack, $29)
- *   roi      https://buy.polar.sh/polar_cl_...   (UAE Property Due-Diligence Pack, $19)
- *   einvoice https://buy.polar.sh/polar_cl_...   (UAE PINT-AE e-Invoicing Compliance Pack, $49)
+ *   toolkit  https://uaedesk.gumroad.com/l/uae-expat-toolkit      (UAE Expat Master Toolkit, $19)
+ *   obsidian https://uaedesk.gumroad.com/l/obsidian-ai-vault        (Obsidian AI & Productivity Vault, $15)
+ *   aicost   https://uaedesk.gumroad.com/l/ai-cost-playbook         (AI API Cost-Cutting Playbook, $9)
+ *   geo      https://uaedesk.gumroad.com/l/geo-llms-setup-pack      (GEO & llms.txt Setup Pack, $29)
+ *   roi      https://uaedesk.gumroad.com/l/property-roi-pack        (UAE Property Due-Diligence Pack, $19)
+ *   einvoice https://uaedesk.gumroad.com/l/pint-ae-compliance-pack  (UAE PINT-AE e-Invoicing Compliance Pack, $49)
  *
  * Nothing else needs editing: buttons, labels and the top notice switch over
  * automatically when a URL is present.
  */
-var POLAR_CHECKOUT_URLS = {
+var CHECKOUT_URLS = {
   toolkit:  "https://uaedesk.gumroad.com/l/uae-expat-toolkit",
   obsidian: "https://uaedesk.gumroad.com/l/obsidian-ai-vault",
   aicost:   "https://uaedesk.gumroad.com/l/ai-cost-playbook",
@@ -62,7 +62,7 @@ var POLAR_CHECKOUT_URLS = {
     function wireBuy(btn) {
       var key = btn.getAttribute("data-product");
       var price = btn.getAttribute("data-price");
-      var url = (POLAR_CHECKOUT_URLS[key] || "").trim();
+      var url = (CHECKOUT_URLS[key] || "").trim();
 
       if (url) {
         liveCount++;

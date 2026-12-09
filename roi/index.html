@@ -1271,12 +1271,12 @@ Shortfall to AED 2m AED 850,000</pre>
   }
 
   /* checkout for the $19 pack — the one line to change if the checkout link ever moves */
-  var POLAR_CHECKOUT_URL = "https://uaedesk.gumroad.com/l/property-roi-pack";   /* e.g. https://buy.polar.sh/polar_cl_xxx */
+  var CHECKOUT_URL = "https://uaedesk.gumroad.com/l/property-roi-pack";   /* Gumroad product link */
 
   function pack(){
     var btn = $("buyBtn"); if (!btn) return;
     btn.addEventListener("click", function(){
-      if (/^https:\/\//.test(POLAR_CHECKOUT_URL)) { window.location.href = POLAR_CHECKOUT_URL; return; }
+      if (/^https:\/\//.test(CHECKOUT_URL)) { window.location.href = CHECKOUT_URL; return; }
       $("buyNotice").classList.add("on");
     });
   }

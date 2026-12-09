@@ -46,9 +46,9 @@ figures match the calculators.
 
 - Files: `sim/index.html`, `sim/sim.css`, `sim/sim.js`, `sim/og.png` (1200x630 social image).
 - Nothing is sent anywhere: no analytics, no third-party script; the share card is drawn on a canvas.
-- **Toolkit CTA placeholder**: the `$19` card's button (`#btnToolkit`) opens the Polar checkout
-  only when the button carries a `data-checkout` URL. Once the store clears payment verification,
-  add the URL there: `<button id="btnToolkit" data-checkout="https://buy.polar.sh/polar_cl_...">`.
+- **Toolkit CTA placeholder**: the `$19` card's button (`#btnToolkit`) opens the Gumroad checkout
+  only when the button carries a `data-checkout` URL. To switch it on, put the product link there:
+  `<button id="btnToolkit" data-checkout="https://uaedesk.gumroad.com/l/uae-expat-toolkit">`.
   Until then it explains that checkout is not open yet.
 - Ad slot: the `.ad-slot` block near the CTA is an empty placeholder for the AdSense unit.
 
@@ -67,7 +67,7 @@ taking a Dubai or Abu Dhabi unit from gross yield to what the owner actually kee
   golden visa terms, DLD 2026 service-charge index; sources are listed on the page.
 - Files: `roi/index.html`, `roi/og.png`, `roi/assets/inter.woff2`.
 - Lead capture posts to the same FlowForm alias as the rest of the site; no personal email
-  appears in the source. The `$19` pack button (`#buyBtn`) is a placeholder until a Polar
+  appears in the source. The `$19` pack button (`#buyBtn`) is a placeholder until a Gumroad
   checkout URL exists. Ad slots are `data-ad-slot="roi-top"` and `"roi-bottom"`.
 
 ## 수정할 때

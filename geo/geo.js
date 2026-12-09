@@ -4,7 +4,7 @@
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
-  var PLACEHOLDER = "POLAR_CHECKOUT_URL";
+  var PLACEHOLDER = "GUMROAD_CHECKOUT_URL";
 
   /* ────────────────────────── rubric ────────────────────────── */
   var CHECKS = [
