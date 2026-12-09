@@ -1,5 +1,6 @@
 /* UAE Bank Yield Calculator — page styles (extends ../tools/assets/style.css) */
 
+main section[id],#calculator,#compare,#leaks,#combo{scroll-margin-top:84px}
 .by-hero{padding-bottom:36px}
 .by-hero h1{max-width:920px}
 .by-hero .lead{max-width:790px}
