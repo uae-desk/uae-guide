@@ -105,7 +105,7 @@ canvas{display:block}
 .hero-card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:12px;
   box-shadow:var(--shadow);transform:rotate(-.8deg)}
 .hero-photo{position:relative;border-radius:18px;overflow:hidden;background:#eae2da}
-.hero-photo img{width:100%;height:auto;aspect-ratio:3/3.5;object-fit:cover;object-position:50% 30%}
+.hero-photo img{width:100%;height:auto;aspect-ratio:3/3.15;object-fit:cover;object-position:50% 26%}
 .hero-photo-tag{position:absolute;left:10px;bottom:10px;font-size:10.5px;font-weight:600;
   letter-spacing:.02em;color:#fdf8f4;background:rgba(22,19,21,.55);backdrop-filter:blur(6px);
   padding:4px 9px;border-radius:999px}
@@ -197,7 +197,7 @@ canvas{display:block}
 .regions{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .region-item{padding-bottom:2px;border-bottom:1px solid rgba(234,226,217,.65)}
 .region-item:last-child{border-bottom:0;padding-bottom:0}
-.region{display:grid;grid-template-columns:112px 1fr 54px;gap:12px;align-items:center}
+.region{display:grid;grid-template-columns:112px 1fr 62px;gap:12px;align-items:center}
 .region-name{font-size:13.5px;font-weight:600;letter-spacing:-.03em}
 .region-name small{display:block;font-size:11px;color:var(--muted-2);font-weight:500;margin-top:2px}
 .region-bar{height:9px;border-radius:99px;background:#f2ebe4;overflow:hidden;position:relative}
@@ -206,7 +206,7 @@ canvas{display:block}
 .region-bar i[data-tone="good"]{background:linear-gradient(90deg,#a9c19f,#7d9a72)}
 .region-bar i[data-tone="warn"]{background:linear-gradient(90deg,#e4c08c,#c99a58)}
 .region-score{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-.region-score small{display:block;font-size:10.5px;font-weight:600;color:var(--muted-2);letter-spacing:0}
+.region-score small{display:inline;font-size:10.5px;font-weight:600;color:var(--muted-2);letter-spacing:0;margin-left:1px}
 .region-find{margin:7px 0 0 124px;font-size:12.5px;color:var(--muted);line-height:1.55}
 @media (max-width:600px){
   .region{grid-template-columns:96px 1fr 48px;gap:10px}
