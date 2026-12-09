@@ -633,11 +633,11 @@ function drawPreview() {
 
 function applyClip() {
   const v = S.clip;
-  els.cvAfter.style.clipPath = `inset(0 0 0 ${v}%)`;
+  els.cvAfter.style.clipPath = `inset(0 0 0 ${100 - v}%)`;
   els.compareHandle.style.left = v + '%';
   els.compareHandle.style.opacity = (v > 2 && v < 98) ? 1 : 0;
-  els.tagLeft.style.opacity = v > 55 ? 1 : 0.4;
-  els.tagRight.style.opacity = v < 45 ? 1 : 0.4;
+  els.tagLeft.style.opacity = v > 55 ? 1 : 0.35;
+  els.tagRight.style.opacity = v < 45 ? 1 : 0.35;
   els.compareRange.value = String(Math.round(v));
   els.viewChip.textContent = v >= 98 ? '시술 후 (시뮬레이션)' : v <= 2 ? '원본 사진' : '비포 · 애프터';
   els.viewChip.classList.toggle('show', true);
