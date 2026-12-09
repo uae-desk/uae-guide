@@ -5,14 +5,25 @@ Writes:
   feed.xml          (whole site: English calculators + Korean settlement guides)
   tools/feed.xml    (UAE Tools Desk: English calculators)
   global/feed.xml   (World Pay Desk: English global calculators)
+  feed-items.json   (pubDate memory: path -> first publication date)
 
 Run with no arguments from anywhere; feeds are written next to this file.
 
     python3 build-feed.py
 
-Add an item to the lists below when a new page goes live, bump BUILD, and rerun.
+New pages do not need to be listed by hand: every URL in sitemap.xml that is
+not excluded below becomes an item automatically, taking its title and meta
+description from the page itself and its first publication date from
+git log (then frozen in feed-items.json). So the daily publishing action only
+has to keep sitemap.xml current, rerun this script, and commit the feeds.
+The curated lists below still win for pages where the longer hand-written
+summary reads better.
 """
+import html
+import json
 import os
+import re
+import subprocess
 from datetime import datetime, timezone, timedelta
 from xml.sax.saxutils import escape
 
@@ -21,7 +32,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = ROOT
 DUBAI = timezone(timedelta(hours=4))
 
-BUILD = datetime(2026, 12, 9, 8, 10, 0, tzinfo=DUBAI)
+BUILD = datetime.now(DUBAI).replace(microsecond=0)
 
 
 def rfc822(dt):
@@ -240,7 +251,121 @@ def render(channel):
     return "\n".join(out) + "\n"
 
 
-CHANNELS = [
+# ---------------------------------------------------------------------------
+# Auto-discovery from sitemap.xml
+# ---------------------------------------------------------------------------
+
+STATE_FILE = os.path.join(ROOT, "feed-items.json")
+
+# Not articles: legal and contact boilerplate, and the sub-pages of the two
+# separate products that happen to live in this repository.
+EXCLUDE_SUFFIX = (
+    "about.html", "privacy.html", "terms.html", "contact.html",
+    "refunds.html", "support.html", "how-it-works.html",
+)
+EXCLUDE_PREFIX = ("astro/", "pet-aura/")
+EXCLUDE_EXACT = {"", "store/embed/"}
+
+# The tools feed carries English calculators only.
+TOOLS_EXCLUDE_EXACT = {"infographics/", "podcast/", "store/"}
+TOOLS_EXCLUDE_PREFIX = ("global/",)
+
+CATEGORY_HINTS = [
+    ("gratuity", "Employment"), ("freelance", "Freelancing"),
+    ("invoice", "Invoicing"), ("freezone", "Company setup"),
+    ("golden", "Residency"), ("visa", "Residency"), ("residency", "Tax"),
+    ("fine", "Fines"), ("toll", "Motoring"), ("car", "Motoring"),
+    ("school", "Education"), ("bank", "Banking"), ("yield", "Banking"),
+    ("rent", "Property"), ("roi", "Property"), ("holiday", "Property"),
+    ("salary", "Pay"), ("sim", "Pay"), ("living-cost", "Cost of living"),
+    ("cost", "Cost of living"), ("tax", "Tax"), ("ai-", "AI"),
+    ("geo", "SEO"), ("sniper", "Auctions"), ("podcast", "Podcast"),
+]
+
+
+def load_state():
+    if os.path.exists(STATE_FILE):
+        with open(STATE_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def save_state(state):
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(state.items())), f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def sitemap_paths():
+    with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as f:
+        xml = f.read()
+    return [m[len(BASE):] if m.startswith(BASE) else m
+            for m in re.findall(r"<loc>\s*([^<]+?)\s*</loc>", xml)]
+
+
+def html_file(rel):
+    if rel.endswith(".html"):
+        return os.path.join(ROOT, rel)
+    return os.path.join(ROOT, rel, "index.html")
+
+
+def page_meta(rel):
+    """Title, meta description and <html lang> read from the page itself."""
+    try:
+        with open(html_file(rel), encoding="utf-8", errors="replace") as f:
+            head = f.read(30000)
+    except OSError:
+        return "", "", ""
+    m = re.search(r"<title>(.*?)</title>", head, re.S)
+    title = html.unescape(m.group(1)).strip() if m else ""
+    d = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', head)
+    desc = html.unescape(d.group(1)).strip() if d else ""
+    lang = re.search(r'<html[^>]*\blang="([^"]*)"', head)
+    return title, desc, (lang.group(1) if lang else "")
+
+
+def git_added(rel):
+    """The date the page first entered git, used as its first pubDate."""
+    try:
+        out = subprocess.run(
+            ["git", "log", "--diff-filter=A", "--format=%aI", "--", rel],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        ).stdout.strip().splitlines()
+    except OSError:
+        out = []
+    if out:
+        return out[-1]
+    return BUILD.replace(hour=9, minute=0, second=0).isoformat()
+
+
+def auto_items(state):
+    """One item per sitemap URL that the curated lists do not already cover."""
+    known = {it["path"] for it in NEW_ITEMS + TOOLS_ITEMS + GLOBAL_ITEMS + GUIDE_ITEMS}
+    found = []
+    for rel in sitemap_paths():
+        if rel in known or rel in EXCLUDE_EXACT or rel.startswith(EXCLUDE_PREFIX):
+            continue
+        if rel.endswith(EXCLUDE_SUFFIX):
+            continue
+        title, desc, lang = page_meta(rel)
+        if not title:
+            print("  skip (no page or title):", rel)
+            continue
+        if rel not in state:
+            state[rel] = git_added(rel)
+            print("  new page in feed:", rel, state[rel])
+        dt = datetime.fromisoformat(state[rel])
+        if lang.lower().startswith("ko"):
+            cats = ["한국어", "가이드"]
+        else:
+            cats = list(dict.fromkeys(n for k, n in CATEGORY_HINTS if k in rel))[:3]
+            cats.append("UAE")
+        body = "<p>%s</p>" % desc if desc else "<p>%s</p>" % html.escape(title)
+        found.append(item(title, rel, body, cats, dt))
+    return found
+
+
+CHANNEL_DEFS = [
     {
         "file": "feed.xml",
         "self": BASE + "feed.xml",
@@ -248,7 +373,6 @@ CHANNELS = [
         "link": BASE,
         "description": "Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.",
         "language": "en",
-        "items": NEW_ITEMS + TOOLS_ITEMS + GLOBAL_ITEMS + GUIDE_ITEMS,
     },
     {
         "file": "tools/feed.xml",
@@ -257,7 +381,6 @@ CHANNELS = [
         "link": BASE + "tools/",
         "description": "Free English calculators for the UAE, each with the law or tariff behind it and the date it was checked: 9% corporate tax and Small Business Relief, overstay and Emirates ID fines, end-of-service gratuity, Golden Visa eligibility and fees, Salik and Darb tolls, and — newest — tax residency, bank yield, three-year car cost, rent vs buy, school fees, family visas, holiday homes and household budgets.",
         "language": "en",
-        "items": [it for it in NEW_ITEMS if it["path"] != "infographics/"] + TOOLS_ITEMS,
     },
     {
         "file": "global/feed.xml",
@@ -266,14 +389,32 @@ CHANNELS = [
         "link": BASE + "global/",
         "description": "Free calculators for what a salary is worth in seven countries, what monthly investing becomes over decades, and what an hourly rate really earns once the unbillable hours are counted. 2026 rate tables, sources named, everything runs in your browser.",
         "language": "en",
-        "items": GLOBAL_ITEMS,
     },
 ]
 
+
 if __name__ == "__main__":
-    for ch in CHANNELS:
+    state = load_state()
+    everything = sorted(
+        NEW_ITEMS + TOOLS_ITEMS + GLOBAL_ITEMS + GUIDE_ITEMS + auto_items(state),
+        key=lambda it: it["dt"], reverse=True,
+    )
+    tools_items = [
+        it for it in everything
+        if it["path"] not in TOOLS_EXCLUDE_EXACT
+        and not it["path"].startswith(TOOLS_EXCLUDE_PREFIX)
+        and "한국어" not in it["cats"]
+    ]
+    items_for = {
+        "feed.xml": everything,
+        "tools/feed.xml": tools_items,
+        "global/feed.xml": [it for it in everything if it["path"].startswith("global/")],
+    }
+    save_state(state)
+    for ch in CHANNEL_DEFS:
+        ch = dict(ch, items=items_for[ch["file"]])
         path = os.path.join(REPO, ch["file"])
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(render(ch))
-        print("wrote", path, len(ch["items"]), "items")
+        print("wrote", os.path.relpath(path, REPO), len(ch["items"]), "items")

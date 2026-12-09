@@ -6,7 +6,7 @@
     <description>Free English calculators for the UAE, each with the law or tariff behind it and the date it was checked: 9% corporate tax and Small Business Relief, overstay and Emirates ID fines, end-of-service gratuity, Golden Visa eligibility and fees, Salik and Darb tolls, and — newest — tax residency, bank yield, three-year car cost, rent vs buy, school fees, family visas, holiday homes and household budgets.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 08:10:00 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 01:30:46 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
@@ -97,6 +97,86 @@
       <category>Residency</category>
       <category>TRC</category>
       <description>&lt;p&gt;Test the UAE 183-day and 90-day tax residency rules, count your days abroad, and see the FTA TRC fee and the documents you need. Free, browser-only.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Free Zone Cost Calculator 2026: IFZA vs SHAMS vs DMCC</title>
+      <link>https://uae-desk.github.io/uae-guide/freezone/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/freezone/</guid>
+      <pubDate>Wed, 09 Dec 2026 05:11:56 +0400</pubDate>
+      <category>Company setup</category>
+      <category>UAE</category>
+      <description>&lt;p&gt;Compare IFZA, Meydan, SHAMS, RAKEZ and DMCC on year-one set-up, year-two renewal and three-year total, with every line traced to a published fee.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Dubai &amp; Abu Dhabi Property Net ROI &amp; Golden Visa Calculator (2026)</title>
+      <link>https://uae-desk.github.io/uae-guide/roi/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/roi/</guid>
+      <pubDate>Wed, 09 Dec 2026 04:42:06 +0400</pubDate>
+      <category>Property</category>
+      <category>UAE</category>
+      <description>&lt;p&gt;Free UAE property calculator: net rental yield after DLD 4% or DARI 2% fees, service charges, vacancy and mortgage — plus the AED 2,000,000 golden visa test.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE e-Invoicing (PINT-AE) Readiness Checker &amp; XML Sample Builder — 2027 Deadlines</title>
+      <link>https://uae-desk.github.io/uae-guide/e-invoice/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/e-invoice/</guid>
+      <pubDate>Wed, 09 Dec 2026 04:28:22 +0400</pubDate>
+      <category>Invoicing</category>
+      <category>UAE</category>
+      <description>&lt;p&gt;Free UAE e-invoicing readiness check: enter your revenue, VAT status and systems to see your mandatory PINT-AE go-live date, a 0–100 readiness score and the ten things to fix. Then build a sample PINT-AE (UBL 2.1) tax invoice XML and download it. Deadlines from MD 244/2025 as amended, penalties from Cabinet Decision 173/2026.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>AI Search Visibility Checker — Is ChatGPT Quoting You?</title>
+      <link>https://uae-desk.github.io/uae-guide/geo/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/geo/</guid>
+      <pubDate>Wed, 09 Dec 2026 04:06:19 +0400</pubDate>
+      <category>SEO</category>
+      <category>UAE</category>
+      <description>&lt;p&gt;Free GEO/AEO checker: score a page on the 12 signals ChatGPT, Perplexity and Claude read, then generate llms.txt, robots.txt and JSON-LD. No sign-up.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>AI API Cost Calculator — GPT vs Claude vs Gemini vs Grok vs DeepSeek (Dec 2026 Prices)</title>
+      <link>https://uae-desk.github.io/uae-guide/ai-cost/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/ai-cost/</guid>
+      <pubDate>Wed, 09 Dec 2026 04:03:51 +0400</pubDate>
+      <category>Cost of living</category>
+      <category>AI</category>
+      <category>UAE</category>
+      <description>&lt;p&gt;Free AI API cost calculator. Enter your monthly input/output tokens and cache hit rate to see the cheapest LLM for your workload, monthly and annual savings vs the model you use today, and a hybrid routing blend. 23 models, 5 providers, official prices verified 9 Dec 2026.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Gulf Deal Sniper — UAE auction alerts, priced down to the landed cost</title>
+      <link>https://uae-desk.github.io/uae-guide/sniper/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/sniper/</guid>
+      <pubDate>Wed, 09 Dec 2026 03:57:00 +0400</pubDate>
+      <category>Auctions</category>
+      <category>UAE</category>
+      <description>&lt;p&gt;Every live Emirates Auction lot, scanned continuously and scored on closing time, bidder count and how much money is at stake — with the real landed cost including 5% VAT and the auction's admin fee. $19/mo.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>Dubai Salary Simulator — What Your Salary Is Worth Tax-Free | UAE Desk</title>
+      <link>https://uae-desk.github.io/uae-guide/sim/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/sim/</guid>
+      <pubDate>Wed, 09 Dec 2026 03:19:42 +0400</pubDate>
+      <category>Pay</category>
+      <category>UAE</category>
+      <description>&lt;p&gt;Put in your salary and watch it change: what you keep in Dubai against six other countries, the years to a G-Wagon, a Palm villa or a private jet, and your Dubai wealth score. 2026 tax rates, no sign-up, nothing leaves your browser.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE Calculators 2026: Tax, Visas, Cars, Schools, Banks</title>
+      <link>https://uae-desk.github.io/uae-guide/tools/</link>
+      <guid isPermaLink="true">https://uae-desk.github.io/uae-guide/tools/</guid>
+      <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
+      <category>UAE</category>
+      <description>&lt;p&gt;Thirteen free UAE calculators on 2026 rules: tax, fines, gratuity, visas, tolls, residency, banks, cars, property, schools, holiday lets and living costs.&lt;/p&gt;</description>
     </item>
 
     <item>
