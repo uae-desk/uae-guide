@@ -196,7 +196,7 @@ var CHECKOUT_URLS = {
     }
 
     /* ---------- copy the embed snippet ---------- */
-    var SNIPPET = '<div data-uae-widget></div>\n<script src="https://uae-desk.github.io/uae-guide/store/embed-widget.js" async><\/script>';
+    var SNIPPET = '<div data-uae-widget></div>\n<script src="https://uae-desk.com/store/embed-widget.js" async><\/script>';
 
     function copy(text, btn) {
       var done = function () {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the RSS 2.0 feeds for this site (uae-desk.github.io/uae-guide/).
+"""Build the RSS 2.0 feeds for this site (uae-desk.com/).
 
 Writes:
   feed.xml          (whole site: English calculators + Korean settlement guides)
@@ -27,7 +27,7 @@ import subprocess
 from datetime import datetime, timezone, timedelta
 from xml.sax.saxutils import escape
 
-BASE = "https://uae-desk.github.io/uae-guide/"
+BASE = "https://uae-desk.com/"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # Feed readers and the WebSub hub in work/rss/ping.py use this to hear about

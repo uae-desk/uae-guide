@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://uae-desk.github.io/uae-guide/astro/sitemap.xml
+Sitemap: https://uae-desk.com/astro/sitemap.xml

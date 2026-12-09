@@ -1,14 +1,14 @@
 /*!
  * UAE Desk — free embeddable UAE salary mini-calculators
  * Gratuity (end-of-service benefit) + 0% income tax
- * v1.0.0 · 2026-12-09 · https://uae-desk.github.io/uae-guide/store/
+ * v1.0.0 · 2026-12-09 · https://uae-desk.com/store/
  *
  * Usage (inline):
  *   <div data-uae-widget></div>
- *   <script src="https://uae-desk.github.io/uae-guide/store/embed-widget.js" async></script>
+ *   <script src="https://uae-desk.com/store/embed-widget.js" async></script>
  *
  * Usage (iframe):
- *   <iframe src="https://uae-desk.github.io/uae-guide/store/widget.html"
+ *   <iframe src="https://uae-desk.com/store/widget.html"
  *           style="width:100%;max-width:560px;height:520px;border:0" title="UAE gratuity calculator"></iframe>
  *
  * Options on the container or the script tag:
@@ -20,7 +20,7 @@
 (function () {
   "use strict";
 
-  var SITE = "https://uae-desk.github.io/uae-guide/";
+  var SITE = "https://uae-desk.com/";
   var STORE = SITE + "store/";
   var UTM = "?utm_source=embed_widget&utm_medium=referral&utm_campaign=uae_mini_calculator";
   var VERSION = "1.0.0";

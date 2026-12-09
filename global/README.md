@@ -1,7 +1,7 @@
 # World Pay Desk (`/global/`)
 
 Three calculators for people whose money crosses borders, published as static files under
-`https://uae-desk.github.io/uae-guide/global/`.
+`https://uae-desk.com/global/`.
 
 | Page | What it does |
 | --- | --- |
