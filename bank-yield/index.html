@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UAE Tools Desk">
 <meta property="og:title" content="UAE Bank Yield Calculator 2026 — interest, salary bonus and the fees in between">
-<meta property="og:description" content="Nine UAE accounts modelled on your salary, savings and card spend. Year-one net gain after interest, salary cashback and fall-below fees.">
+<meta property="og:description" content="Ten UAE accounts modelled on your salary, savings and card spend. Year-one net gain after interest, salary cashback and fall-below fees.">
 <meta property="og:url" content="https://uae-desk.github.io/uae-guide/bank-yield/">
 <meta property="og:image" content="https://uae-desk.github.io/uae-guide/bank-yield/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,14 +22,14 @@
 <meta property="og:locale" content="en_AE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="UAE Bank Yield Calculator 2026 — 6.25% vs 6% vs the fee">
-<meta name="twitter:description" content="Your salary, savings and card spend decide which UAE account actually pays. Compare nine accounts and the AED 588 fee leak.">
+<meta name="twitter:description" content="Your salary, savings and card spend decide which UAE account actually pays. Compare ten accounts and the AED 588 fee leak.">
 <meta name="twitter:image" content="https://uae-desk.github.io/uae-guide/bank-yield/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2c3d'/%3E%3Cpath d='M8 22V10h4.6l3.4 6 3.4-6H24v12h-3.4v-6.4L17.2 22h-2.4l-3.4-6.4V22z' fill='%235bd7c1'/%3E%3C/svg%3E">
 <link rel="preload" href="../tools/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../tools/assets/style.css">
 <link rel="stylesheet" href="bank.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"UAE Bank Interest, Salary Bonus & Fee-Leakage Calculator (2026)","url":"https://uae-desk.github.io/uae-guide/bank-yield/","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"Models the year-one net gain of nine UAE personal accounts on the visitor's salary, cash balance and monthly card spend: interest earned, salary-transfer cashback received and monthly minimum-balance fees paid, using rates and fee schedules published by Wio Bank, Mashreq, ADIB, RAKBANK, FAB, Emirates NBD and ADCB in 2026.","featureList":"UAE savings rate comparison, salary transfer cashback, minimum balance fee leakage, fixed deposit comparison, blended promotional rate, year-one net gain, best combination of salary bank and savings account","publisher":{"@type":"Organization","name":"UAE Tools Desk","url":"https://uae-desk.github.io/uae-guide/"},"about":[{"@type":"BankAccount","name":"Wio Personal Salary Plan"},{"@type":"BankAccount","name":"Mashreq NEO PLUS Saver"},{"@type":"BankAccount","name":"ADIB Ghina Salary Account"},{"@type":"BankAccount","name":"RAKBANK Salary Transfer Account"},{"@type":"BankAccount","name":"FAB iSave Account"},{"@type":"BankAccount","name":"Emirates NBD Plus Saver"},{"@type":"BankAccount","name":"ADCB Super Saver Account"}]}
+{"@context":"https://schema.org","@type":"WebApplication","name":"UAE Bank Interest, Salary Bonus & Fee-Leakage Calculator (2026)","url":"https://uae-desk.github.io/uae-guide/bank-yield/","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"Models the year-one net gain of ten UAE personal accounts on the visitor's salary, cash balance and monthly card spend: interest earned, salary-transfer cashback received and monthly minimum-balance fees paid, using rates and fee schedules published by Wio Bank, Mashreq, ADIB, RAKBANK, FAB, Emirates NBD and ADCB in 2026.","featureList":"UAE savings rate comparison, salary transfer cashback, minimum balance fee leakage, fixed deposit comparison, blended promotional rate, year-one net gain, best combination of salary bank and savings account","publisher":{"@type":"Organization","name":"UAE Tools Desk","url":"https://uae-desk.github.io/uae-guide/"},"about":[{"@type":"BankAccount","name":"Wio Personal Salary Plan"},{"@type":"BankAccount","name":"Mashreq NEO PLUS Saver"},{"@type":"BankAccount","name":"ADIB Ghina Salary Account"},{"@type":"BankAccount","name":"RAKBANK Salary Transfer Account"},{"@type":"BankAccount","name":"FAB iSave Account"},{"@type":"BankAccount","name":"Emirates NBD Plus Saver"},{"@type":"BankAccount","name":"ADCB Super Saver Account"},{"@type":"BankAccount","name":"ADCB Millionaire Destiny Savings Account"}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -75,7 +75,7 @@
       <a class="btn btn-ghost" href="#leaks">Show me the fee leaks</a>
     </div>
     <div class="hero-facts">
-      <span>Nine accounts · seven banks</span>
+      <span>Ten accounts · seven banks</span>
       <span>Runs in your browser · nothing stored</span>
       <span>Every rate dated and sourced</span>
     </div>
@@ -156,12 +156,12 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Step 2 — the comparison</p>
-      <h2>Nine accounts, one year, ranked by what is left</h2>
+      <h2>Ten accounts, one year, ranked by what is left</h2>
       <p>Net = interest + salary cashback − fees, and that is the ranking. “Headline rate” is what the bank advertises; “interest yield” is what your cash actually earns after caps and promotion end-dates, so a 6.25% headline that stops at AED 500,000 shows up lower. Rows marked <em>salary route</em> need your salary at that bank; without it they are shown at their fallback.</p>
     </div>
     <div class="table-wrap">
       <table class="cmp" id="cmpTable">
-        <caption class="sr-only">Year-one net gain of nine UAE accounts on the salary, cash and card spend entered above</caption>
+        <caption class="sr-only">Year-one net gain of ten UAE accounts on the salary, cash and card spend entered above</caption>
         <thead>
           <tr>
             <th scope="col">#</th>
@@ -272,8 +272,9 @@ promotional part = cash × (promo rate − product rate) × 22 / 365</div>
         <li><strong>Salary cashback is counted once, at face value,</strong> assuming the conditions are met for the whole year: FAB's 20%-saved-each-month rule, RAKBANK's three months of salary, Mashreq's twelve instalments. Miss a month and the real figure is lower.</li>
         <li><strong>Caps are respected.</strong> Mashreq pays nothing above AED 500,000; Wio's 6% covers up to AED 1 million and pays 4% above it; RAKBANK's bonus rate needs AED 100,000 and stops after three months.</li>
         <li><strong>Wio Plus is assumed to count Fixed Saving Spaces in the AED 35,000 average balance.</strong> Wio's key facts statement lists the current account, Saving Spaces and Wio Invest in that average; if the bank excludes a fixed space, the AED 588 fee applies.</li>
-        <li><strong>Not counted:</strong> prize draws, air miles, card cashback on your spending, account-opening gifts, and the tax you would pay in your home country.</li>
+        <li><strong>Not counted:</strong> prize draws (including ADCB Millionaire Destiny, modelled at its declared 0.01% only), air miles, card cashback on your spending, account-opening gifts, and the tax you would pay in your home country.</li>
       </ul>
+      <p><strong>HSBC Live+ is not in the table on purpose.</strong> It is a credit card, not a deposit account: it pays 6% back on dining and 5% on fuel up to monthly caps, which is a reward for spending rather than a rate on savings. Card cashback on spending is outside this comparison.</p>
       <p class="callout warn">The calculator is a comparison, not an offer. Banks change rates without notice, promotions close early, and eligibility depends on your Emirates ID, residency and employer. Confirm the current rate and fee on the bank's page before you move a salary or open a deposit.</p>
     </div>
   </div>
@@ -380,6 +381,7 @@ promotional part = cash × (promo rate − product rate) × 22 / 365</div>
         <li><b>Emirates NBD key facts statement (01/2026)</b>: AED 3,000 minimum balance on the Classic package, AED 26.25 a month fall-below fee, waived for salary-variant customers except Classic. <a href="https://www.emiratesnbd.com/-/media/enbd/files/accounts/kfs_accounts_current_and_savings_accounts.pdf" target="_blank" rel="noopener">Emirates NBD savings KFS (PDF)</a></li>
         <li><b>ADCB Super Saver Account</b>: base 0.01% below AED 50,000, 2.25% from AED 50,000 to AED 20 million, 1.00% above; +3.25% bonus on new-to-bank funds (benchmark March 2026) from 1 September 2026. <a href="https://www.adcb.com/en/personal/accounts/current-savings-account/super-saver-account" target="_blank" rel="noopener">adcb.com Super Saver</a></li>
         <li><b>ADCB Fixed Deposit Account</b>: AED 5,000 minimum; 12-month AED rate 5.25% a year; early closure pays 1% a year less than the applicable rate; no interest if redeemed in under 30 days. <a href="https://www.adcb.com/en/personal/accounts/fixed-deposits/fixed-deposit-account" target="_blank" rel="noopener">adcb.com Fixed Deposit</a></li>
+        <li><b>ADCB Millionaire Destiny Savings Account</b>: 0.01% declared profit (Q3 2026), paid quarterly on the average balance; AED 5,000 monthly average to enter the prize draws; AED 25 a month on a standalone account below AED 3,000. <a href="https://www.adcb.com/en/personal/accounts/current-savings-account/millionaire-destiny-savings-account" target="_blank" rel="noopener">adcb.com Millionaire Destiny</a></li>
         <li><b>Central Bank of the UAE base rate</b>: raised 25 basis points to 3.90% effective 17 September 2026, the reference the savings rates follow. <a href="https://centralbank.ae/media/dv3bo3ed/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf" target="_blank" rel="noopener">CBUAE press release (PDF)</a></li>
       </ol>
       <p class="stamp">Rates, fees and promotion dates checked on 9 December 2026. This page is general information, not financial advice. Rates are variable, eligibility depends on the bank's own checks, and the product terms control any figure here.</p>
