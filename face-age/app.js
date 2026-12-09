@@ -16,13 +16,13 @@ const MAX_SRC = 900;         // 분석/미리보기 원본 최대 변
 
 /* 지표 → 0..1 정규화 구간 (사진 크기·조명 편차를 줄이기 위한 캘리브레이션) */
 const CAL = {
-  wrForehead: [6.0, 28],
-  wrGlabella: [5.0, 24],
-  dark:       [0.95, 0.75],
-  crow:       [5.0, 20],
-  fold:       [5.5, 22],
-  tex:        [6.5, 18],
-  jawSharp:   [4.5, 17],
+  wrForehead: [3.2, 22],
+  wrGlabella: [4.0, 20],
+  dark:       [0.95, 0.72],
+  crow:       [6.0, 24],
+  fold:       [6.0, 22],
+  tex:        [8.0, 20],
+  jawSharp:   [3.0, 14],
   jowl:       [0.90, 1.05]
 };
 
@@ -227,8 +227,8 @@ function roisFromLandmarks(lm, W, H, face) {
     glabella: rect(P(168).x, noseY - fh * 0.045, fw * 0.085, fh * 0.075),
     eyeL: rect(lidL.x, lidL.y + fh * 0.055, fw * 0.14, fh * 0.040),
     eyeR: rect(lidR.x, lidR.y + fh * 0.055, fw * 0.14, fh * 0.040),
-    crowL: rect(eyeLc.x + outL * fw * 0.135, eyeLc.y + fh * 0.012, fw * 0.07, fh * 0.05),
-    crowR: rect(eyeRc.x + outR * fw * 0.135, eyeRc.y + fh * 0.012, fw * 0.07, fh * 0.05),
+    crowL: rect(eyeLc.x + outL * fw * 0.155, eyeLc.y + fh * 0.020, fw * 0.06, fh * 0.05),
+    crowR: rect(eyeRc.x + outR * fw * 0.155, eyeRc.y + fh * 0.020, fw * 0.06, fh * 0.05),
     cheekL: rect(eyeLc.x + outL * fw * 0.07, lerp(noseY, mouthY, 0.42), fw * 0.15, fh * 0.10),
     cheekR: rect(eyeRc.x + outR * fw * 0.07, lerp(noseY, mouthY, 0.42), fw * 0.15, fh * 0.10),
     nasoL: midRect(P(129), P(61), fw * 0.09, fh * 0.11),
@@ -384,10 +384,10 @@ function measure(px, rois) {
 
 function scoresFromMetrics(m) {
   return {
-    forehead: clamp(100 - 82 * norm(m.wrinkle, CAL.wrForehead), 15, 98),
-    eye:      clamp(100 - 62 * norm(m.dark, CAL.dark) - 38 * norm(m.crow, CAL.crow), 15, 98),
-    cheek:    clamp(100 - 54 * norm(m.fold, CAL.fold) - 46 * norm(m.tex, CAL.tex), 15, 98),
-    jaw:      clamp(46 + 48 * norm(m.jawSharp, CAL.jawSharp) - 26 * norm(m.jowl, CAL.jowl), 15, 98)
+    forehead: clamp(100 - 78 * norm(m.wrinkle, CAL.wrForehead), 15, 98),
+    eye:      clamp(100 - 60 * norm(m.dark, CAL.dark) - 40 * norm(m.crow, CAL.crow), 15, 98),
+    cheek:    clamp(100 - 55 * norm(m.fold, CAL.fold) - 55 * norm(m.tex, CAL.tex), 15, 98),
+    jaw:      clamp(56 + 30 * norm(m.jawSharp, CAL.jawSharp) - 18 * norm(m.jowl, CAL.jowl), 15, 98)
   };
 }
 const overall = (s) =>
@@ -395,7 +395,7 @@ const overall = (s) =>
 
 function ageFrom(score) {
   const t = clamp((100 - score) / 100, 0, 1);
-  return Math.round(clamp(17 + 59.3 * Math.pow(t, 0.761), 18, 78));
+  return Math.round(clamp(20 + 62 * Math.pow(t, 0.72), 19, 78));
 }
 
 /* ── 6. 시뮬레이션 필터 ── */
