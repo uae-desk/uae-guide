@@ -1,0 +1,104 @@
+/* UAE Desk — "Inside the deliverable" sample-preview blocks.
+ *
+ * One stylesheet for every paying page. Each block sets its own palette with
+ * inline custom properties on the .sampleblock element, so the same markup sits
+ * correctly on the light pages (store, geo, roi, e-invoice) and the dark ones
+ * (astro, pet-aura, ai-cost, sniper).
+ *
+ *   --sb-bg --sb-bg2 --sb-ink --sb-dim --sb-line --sb-accent --sb-pre-bg --sb-pre-ink
+ */
+
+.sampleblock{
+  --sb-bg:#ffffff;
+  --sb-bg2:#f7f9fa;
+  --sb-ink:#10222d;
+  --sb-dim:#5b6f7a;
+  --sb-line:#dde6ea;
+  --sb-accent:#0f7e74;
+  --sb-pre-bg:#0e2230;
+  --sb-pre-ink:#d7f2ec;
+  border:1px solid var(--sb-line);
+  border-radius:18px;
+  background:var(--sb-bg);
+  color:var(--sb-ink);
+  padding:clamp(20px,3.2vw,34px);
+}
+.sampleblock *,.sampleblock *::before,.sampleblock *::after{box-sizing:border-box}
+.sampleblock h2{
+  margin:.3rem 0 .55rem;line-height:1.2;font-size:clamp(1.28rem,2.4vw,1.68rem);
+  color:var(--sb-ink);letter-spacing:-.02em;
+}
+.sampleblock h3{margin:0 0 6px;font-size:.98rem;line-height:1.3;color:var(--sb-ink)}
+.sampleblock p{margin:0}
+.sampleblock a{color:var(--sb-accent)}
+
+.sb-kicker{
+  display:inline-block;margin:0;font-size:.7rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--sb-accent);
+}
+.sb-lead{margin:0 0 1.15rem !important;font-size:.94rem;line-height:1.6;color:var(--sb-dim);max-width:74ch}
+
+.sb-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.sb-card{
+  background:var(--sb-bg2);border:1px solid var(--sb-line);border-radius:12px;
+  padding:16px 16px 15px;min-width:0;
+}
+.sb-card > p{font-size:.87rem;line-height:1.58;color:var(--sb-dim);margin:0 0 8px}
+.sb-card > p:last-child{margin-bottom:0}
+
+.sb-file{
+  display:inline-block;max-width:100%;margin:0 0 10px;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--sb-line);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.7rem;line-height:1.45;color:var(--sb-dim);word-break:normal;overflow-wrap:anywhere;
+}
+
+.sb-list{margin:0;padding-left:18px;list-style:disc;font-size:.86rem;line-height:1.62;color:var(--sb-ink)}
+.sb-list li{margin:2px 0}
+.sb-list li::marker{color:var(--sb-accent)}
+.sb-list code,.sb-card code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em}
+
+.sb-kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:.82rem;line-height:1.55}
+.sb-kv dt{color:var(--sb-dim)}
+.sb-kv dd{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;word-break:break-word}
+
+.sb-pre{
+  margin:10px 0 0;padding:12px 13px;border-radius:10px;background:var(--sb-pre-bg);color:var(--sb-pre-ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;line-height:1.55;
+  overflow:auto;white-space:pre;max-width:100%;
+}
+
+.sb-cases{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:16px}
+.sb-case{border-left:2px solid var(--sb-accent);padding:1px 0 1px 12px;min-width:0}
+.sb-case span{
+  display:block;font-size:.68rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--sb-accent);margin-bottom:3px;
+}
+.sb-case p{margin:0;font-size:.86rem;line-height:1.55;color:var(--sb-dim)}
+.sb-case p b{color:var(--sb-ink);font-weight:600}
+
+.sb-note{
+  margin:16px 0 0 !important;padding-top:10px;border-top:1px solid var(--sb-line);
+  font-size:.75rem;line-height:1.55;color:var(--sb-dim);
+}
+.sb-link{display:inline-block;margin-top:12px;font-size:.86rem;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.sb-link:hover{opacity:.8}
+
+/* compact strip used inside a product card / small cross-sell box */
+.sb-strip{margin-top:2px;padding-top:10px;border-top:1px dashed var(--sb-line,#dde6ea);font-size:.79rem;line-height:1.55;color:inherit}
+.sb-strip .sb-label{
+  display:block;font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;
+  opacity:.72;margin-bottom:3px;
+}
+.sb-strip .sb-files{
+  display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;
+  opacity:.86;word-break:normal;overflow-wrap:anywhere;
+}
+.sb-strip .sb-sample{display:block;margin-top:5px;opacity:.95}
+
+@media (max-width:520px){
+  .sb-grid,.sb-cases{grid-template-columns:1fr}
+  .sb-pre{font-size:.68rem}
+}
+@media print{
+  .sampleblock{break-inside:avoid}
+}

@@ -23,6 +23,7 @@
 <link rel="preload" href="../tools/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../tools/assets/style.css">
 <link rel="stylesheet" href="e-invoice.css">
+<link rel="stylesheet" href="../assets/sample-preview.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"UAE e-Invoicing (PINT-AE) Readiness Checker & Sample XML Builder","url":"https://uae-desk.github.io/uae-guide/e-invoice/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"Scores a UAE business against the PINT-AE e-invoicing requirements, shows the mandatory go-live date from Ministerial Decision No. 244 of 2025 as amended, and generates a sample PINT-AE UBL 2.1 tax invoice XML for testing.","featureList":"e-invoicing readiness score, phased deadline lookup, readiness checklist, PINT-AE invoice XML sample generator"} 
 </script>
@@ -581,6 +582,62 @@
         <a class="btn btn-ghost" href="../tools/contact.html">Ask a question first</a>
         <p class="pack-note" id="packNote">The pack is being finalised. The button is already wired to our Polar checkout — until that link is live it opens the contact form, and we will tell you when it does.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE THE PACK -->
+<section class="section" id="inside">
+  <div class="wrap">
+    <div class="sampleblock" style="--sb-bg:#fff;--sb-bg2:#f6f8f7;--sb-ink:#14262c;--sb-dim:#5c6f76;--sb-line:#dfe6e4;--sb-accent:#0f7e74;--sb-pre-bg:#0c2c3d;--sb-pre-ink:#c9f0e7">
+      <p class="sb-kicker">Inside the deliverable</p>
+      <h2>Sample preview &amp; use cases</h2>
+      <p class="sb-lead">The mapping, the vendor sheet, the two-week plan and four XMLs that were run through the UBL 2.1 XSD and the PINT-AE 1.0.5 plus UAE rule sets. The row and the snippet below are copied from those files.</p>
+      <div class="sb-grid">
+        <div class="sb-card">
+          <span class="sb-file">01_Mandatory_51_Fields_Mapping.csv · 51 rows</span>
+          <h3>Field 1 of 51, as written</h3>
+          <pre class="sb-pre">1 · Invoice details · Invoice number
+PINT-AE     IBT-001
+UBL 2.1     cbc:ID   (under /Invoice)
+Card.       1..1
+Example     FRIS-2026-0042
+If wrong    buyer rejects; a duplicate ID breaks
+            Peppol duplicate detection</pre>
+          <p style="margin-top:9px">Each row also gives the ERP source field, the owner and the failure mode — which is what makes the mapping a build ticket rather than a list.</p>
+        </div>
+        <div class="sb-card">
+          <span class="sb-file">04_Verified_Sample_XMLs/01_standard_b2b_tax_invoice.xml</span>
+          <h3>The document itself</h3>
+          <pre class="sb-pre" style="white-space:pre-wrap">&lt;Invoice
+  xmlns="urn:oasis:…:Invoice-2"&gt;
+  &lt;cbc:CustomizationID&gt;
+    urn:peppol:pint:billing-1@ae-1
+  &lt;cbc:ID&gt;FRIS-2026-0042&lt;/cbc:ID&gt;
+  &lt;cbc:IssueDate&gt;2026-12-09
+  &lt;cbc:InvoiceTypeCode&gt;380
+  &lt;cbc:DocumentCurrencyCode&gt;AED
+  &lt;cac:AccountingSupplierParty&gt;
+    &lt;cac:Party&gt;…</pre>
+          <p style="margin-top:9px">Four documents in total: standard B2B (380), zero-rated export, digital services, and a credit note (381).</p>
+        </div>
+        <div class="sb-card">
+          <span class="sb-file">04_Verified_Sample_XMLs/VALIDATION_REPORT.txt</span>
+          <h3>How they were checked</h3>
+          <ul class="sb-list">
+            <li>UBL 2.1 XSD (OASIS) — <b>PASS</b> on all four</li>
+            <li>PINT rules (OpenPeppol 1.0.5) — <b>0 failed assertions</b></li>
+            <li>UAE jurisdiction rules — <b>0 failed assertions</b></li>
+            <li>Also inside: 24-criteria vendor scorecard with 3-year TCO and cost per invoice, 41-task readiness tracker, 34 provider questions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sb-cases">
+        <div class="sb-case"><span>Use case · ERP ticket</span><p>Hand the CSV to the ERP partner: every one of the 51 fields arrives with its UBL path and its owner, so the integration estimate is a line count, not a workshop.</p></div>
+        <div class="sb-case"><span>Use case · choosing an ASP</span><p>Score three providers on the same 24 criteria and compare cost per invoice at your own volume — the sheet does not care which salesperson is more convincing.</p></div>
+        <div class="sb-case"><span>Use case · ten weeks out</span><p>Work the 41 tasks backwards from the go-live date and prove readiness with the 12 acceptance tests before the first real invoice is sent.</p></div>
+      </div>
+      <p class="sb-note">The sample XMLs use fictitious companies, TRNs and IBANs, and say so inside each file. They pass the schema and rule sets; they carry no digital signature or transmission, so they are for briefing a developer or an ASP — the real invoice is produced by your provider.</p>
     </div>
   </div>
 </section>

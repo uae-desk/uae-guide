@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="AI API Cost Calculator & Model Price Matrix">
 <meta name="twitter:description" content="Compare GPT-6, Claude, Gemini 4, Grok and DeepSeek API prices and calculate your monthly savings in one second.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M16 44 L28 24 L38 38 L48 20' stroke='%236ee7a8' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/sample-preview.css">
 <style>
   :root{
     --bg:#0b0f14; --bg2:#0f151d; --card:#121a24; --card2:#16202c;
@@ -501,6 +502,52 @@
         <div class="notice" id="buyNotice">Checkout is being connected. The download link will appear here as soon as it is live.</div>
         <div class="fineprint">Pays for itself if it removes $1 of monthly spend.</div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ INSIDE THE PLAYBOOK ============ -->
+  <section id="inside">
+    <div class="sampleblock" style="--sb-bg:#121a24;--sb-bg2:#16202c;--sb-ink:#e8eef5;--sb-dim:#a7b6c7;--sb-line:#22303f;--sb-accent:#6ee7a8;--sb-pre-bg:#0b0f14;--sb-pre-ink:#b9f3d0">
+      <p class="sb-kicker">Inside the deliverable</p>
+      <h2>Sample preview &amp; use cases</h2>
+      <p class="sb-lead">Thirteen pages, a four-tab cost model and ten prompt files. Below is the actual structure and two passages from the finished PDF — the same text a buyer gets, not a mock-up.</p>
+      <div class="sb-grid">
+        <div class="sb-card">
+          <span class="sb-file">AI-API-Cost-Cutting-Playbook.pdf · 13 pages</span>
+          <h3>Every chapter, named</h3>
+          <ul class="sb-list">
+            <li>01 Where the money actually goes</li>
+            <li>02 Lever 1: caching · 03 Lever 2: routing</li>
+            <li>04 Lever 3: the token diet · 05 batching · 06 output control</li>
+            <li>07 The quality guard · 08 The 14-day plan</li>
+            <li>09 Worked example · 10 Vendor leverage · 11 Monitoring</li>
+            <li>12 Prompt pack index</li>
+          </ul>
+        </div>
+        <div class="sb-card">
+          <span class="sb-file">Page 3 · the five cost buckets</span>
+          <h3>Where the money goes</h3>
+          <pre class="sb-pre">Bucket              Typical share   Lever
+Stable prefix       25–45%          Caching
+Volatile context    15–35%          Trim + caching
+Output              20–40%          Output control
+Retries             5–25%           Schema + routing
+Unnecessary calls   5–20%           Deterministic first</pre>
+          <p style="margin-top:9px">Then the six fields to log per request — <code>model, feature_tag, input_tokens, cached_tokens, output_tokens, request_hash</code> — and why cost per token misleads.</p>
+        </div>
+        <div class="sb-card">
+          <span class="sb-file">Chapter 09 · worked example</span>
+          <h3>The arithmetic, done twice</h3>
+          <p><b>$620</b> spend, 480 accepted answers → <b>$1.29</b> per accepted output.<br>After routing + caching: <b>$295</b> spend, 470 accepted → <b>$0.63</b>.</p>
+          <p>Chapter 08 turns that into a 14-day plan; the model spreadsheet in the download holds the same calculation with your own usage log pasted in.</p>
+        </div>
+      </div>
+      <div class="sb-cases">
+        <div class="sb-case"><span>Use case · support bot</span><p>A product team with a long system prompt finds the stable 30% of every request, caches it, and cuts the bill before changing a single model.</p></div>
+        <div class="sb-case"><span>Use case · runaway agent</span><p>Export a month of usage, group by <code>feature_tag</code>, and the loop that eats half the spend shows up in ten minutes.</p></div>
+        <div class="sb-case"><span>Use case · renewal</span><p>Walk into the vendor call with the negotiation brief and the committed-volume maths, instead of asking for “a discount”.</p></div>
+      </div>
+      <p class="sb-note">Figures quoted are the playbook's own worked example, dated December 2026. What you save depends on your request mix — the model measures it on your log rather than promising a percentage.</p>
     </div>
   </section>
 
