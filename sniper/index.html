@@ -495,8 +495,11 @@ footer a:hover{color:var(--ink)}
       a.addEventListener("click", function(){ /* falls through to #waitlist */ });
     }
   });
-  if (!CHECKOUT_LIVE && $("waitTitle")){
-    $("waitTitle").textContent = "Checkout is not live yet — get the first alerts free";
+  if ($("waitTitle")){
+    $("waitTitle").textContent = CHECKOUT_LIVE
+      ? "Rather try it first? The first week is free"
+      : "Checkout is not live yet — get the first alerts free";
+    $("waitBtn").textContent = CHECKOUT_LIVE ? "Send me the free week" : "Send me the scan digest";
   }
 
   /* ---- today's scan from the engine ---- */
