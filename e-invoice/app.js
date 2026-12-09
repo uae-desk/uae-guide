@@ -677,7 +677,7 @@
       L.push(pad + pad + pad + "</cac:AllowanceCharge>");
       L.push(pad + pad + "</cac:Price>");
       L.push(pad + pad + "<cac:ItemPriceExtension>");
-      L.push(el(pad + pad + pad, "cbc:Amount", num2(l.net + l.vat), 'currencyID="AED"'));
+      L.push(el(pad + pad + pad, "cbc:Amount", num2(l.net), 'currencyID="AED"'));
       if (l.cat !== "E") {
         L.push(pad + pad + pad + "<cac:TaxTotal>");
         L.push(el(pad + pad + pad + pad, "cbc:TaxAmount", num2(l.vat), 'currencyID="AED"'));
