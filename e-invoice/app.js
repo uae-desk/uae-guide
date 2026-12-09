@@ -835,7 +835,7 @@
   }
 
   function wireCheckout() {
-    var POLAR_CHECKOUT_URL = "POLAR_CHECKOUT_URL";   /* e.g. https://buy.polar.sh/polar_cl_xxx */
+    var POLAR_CHECKOUT_URL = "https://uaedesk.gumroad.com/l/pint-ae-compliance-pack";   /* e.g. https://buy.polar.sh/polar_cl_xxx */
     var live = /^https:\/\//.test(POLAR_CHECKOUT_URL);
     var btn = $("buyBtn");
     if (!btn) return;
