@@ -116,6 +116,9 @@
 
     <div class="form-shell">
       <div class="form-col" id="formCol">
+        <div class="note-box paid-note" id="paidNote" hidden>
+          <b>Payment received — thank you.</b> Add your pet's details below and the full report and royal portrait appear here the moment you press the button. Everything stays on this device.
+        </div>
         <div class="pet-summary" id="petSummary" hidden>
           <span class="who"><strong>Reading ready.</strong> <span id="petSummaryText"></span></span>
           <button type="button" id="editBtn">Edit details</button>
@@ -308,19 +311,47 @@
 
         <div class="upsell">
           <span class="tag">Deeper reading</span>
-          <h3>Full Pet Soul Report &amp; 4K Royal Portrait Pack</h3>
+          <h3>Full Pet Soul Report &amp; Royal Aura Portrait</h3>
           <p class="price" id="priceLabel">$9.99</p>
           <ul>
-            <li>A 14-page PDF: the complete reading, the shadow side, and a 90-day luck calendar</li>
-            <li>Three 4K printable portrait frames of your pet in their aura colour</li>
-            <li>An email copy of everything — yours to keep</li>
+            <li>A twelve-section deep report — life stages, the karma between you, four seasons of care, twelve months ahead — unlocked on this page the second you pay</li>
+            <li>A 2160 × 2700 Royal Aura Portrait: their photo in a gold and velvet frame, with a constellation over them and their name engraved</li>
+            <li>Print it or save it as a PDF — yours to keep, no email needed, nothing uploaded</li>
           </ul>
           <button class="btn btn-primary" type="button" data-upsell>Get the full report — <span id="priceLabel2">$9.99</span></button>
-          <p class="small" id="upsellNote">Checkout is being connected — this button will tell you if it isn't live yet. Nothing is charged today.</p>
+          <p class="small" id="upsellNote">Nothing charged today if checkout isn't live yet. <a href="?preview=1">See the full report as a sample →</a></p>
         </div>
 
         <div class="ad-slot" aria-hidden="true">Advertisement</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="report-shell" id="fullReport" hidden aria-labelledby="reportTitle">
+  <div class="wrap">
+    <div class="report-toolbar no-print">
+      <button class="btn btn-primary btn-sm" type="button" data-royal id="royalBtn">⬇ Royal Aura Portrait · 2160 × 2700</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-print-report>🖨 Save as PDF</button>
+      <a class="btn btn-ghost btn-sm" href="#reader">↑ Back to the reading</a>
+    </div>
+
+    <div class="print-head no-screen" id="reportPrintHead" aria-hidden="true"></div>
+
+    <div id="printCover">
+      <img id="coverArt" alt="Royal aura portrait">
+      <p class="pc-cap">Royal Aura Portrait</p>
+    </div>
+
+    <header class="report-cover" id="reportCover">
+      <h2 id="reportTitle">The Full Pet Soul Report</h2>
+    </header>
+
+    <div class="report" id="reportBody"></div>
+
+    <div class="report-foot no-print">
+      <p class="small muted">Twelve sections, the portrait, and nothing sent anywhere. Keep this page bookmarked — it reopens on this device.</p>
+      <button class="btn btn-primary btn-sm" type="button" data-royal>⬇ Download the portrait again</button>
     </div>
   </div>
 </section>
@@ -371,7 +402,7 @@
     </details>
     <details>
       <summary>Do I have to pay for the reading?</summary>
-      <p>No. The whole reading and the full-resolution card are free, with no email wall. The $9.99 product is a longer PDF plus printable 4K portraits for people who want the keepsake version.</p>
+      <p>No. The whole reading and the full-resolution card are free, with no email wall. The $9.99 product is the twelve-section deep report plus a 2160 × 2700 royal portrait — for people who want the keepsake version. It unlocks on this page the moment payment clears; there is nothing to wait for in an inbox.</p>
     </details>
     <details>
       <summary>My pet was adopted — I don't know their birthday.</summary>
@@ -433,7 +464,9 @@
 
 <script src="assets/config.js"></script>
 <script src="assets/engine.js"></script>
+<script src="assets/fullreport.js"></script>
 <script src="assets/card.js"></script>
+<script src="assets/royal.js"></script>
 <script src="assets/app.js"></script>
 <script>
 (function(){
