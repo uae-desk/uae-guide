@@ -302,7 +302,7 @@
             var day = pickDay(R) + " " + dayNumber(R);
             var theme = MONTH_THEMES[(i + seed) % 12];
             var carry = MONTH_LUCK[(i * 5 + seed) % 12];
-            return "<tr><td><b>" + m.name + "</b><span class=\"muted small block\">" + m.year + "</span></td><td>" + esc(theme) + "</td><td>" + esc(day) + "</td><td>" + esc(carry) + "</td></tr>";
+            return "<tr><td><b>" + m.name + "</b><span class=\"sub\">" + m.year + "</span></td><td>" + esc(theme) + "</td><td>" + esc(day) + "</td><td>" + esc(carry) + "</td></tr>";
           }).join("");
         })() +
         "</tbody></table>" +
@@ -425,10 +425,10 @@
     var rows = parts.map(function (p, i) {
       var wobble = Math.round((R() * 2 - 1) * 2);
       var v = Math.max(60, Math.min(100, base + wobble + (i === 0 ? 2 : 0)));
-      return "<tr><td>" + p[0] + "<span class=\"muted small block\">" + p[1] + "</span></td><td class=\"num\">" + v + "</td><td>" + bar(v) + "</td></tr>";
+      return "<tr><td>" + p[0] + "<span class=\"sub\">" + p[1] + "</span></td><td class=\"num\">" + v + "</td><td>" + bar(v) + "</td></tr>";
     });
     return "<table class=\"score-table\"><thead><tr><th></th><th>/100</th><th></th></tr></thead><tbody>" + rows.join("") +
-      "<tr class=\"total\"><td><b>Soul bond</b><span class=\"muted small block\">the average, roughly, and it has never been a competition</span></td><td class=\"num\"><b>" + base + "</b></td><td>" + bar(base) + "</td></tr>" +
+      "<tr class=\"total\"><td><b>Soul bond</b><span class=\"sub\">the average, roughly, and it has never been a competition</span></td><td class=\"num\"><b>" + base + "</b></td><td>" + bar(base) + "</td></tr>" +
       "</tbody></table>";
   }
   function bar(v) {
