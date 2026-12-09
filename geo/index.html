@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Search Visibility Checker — Is ChatGPT &amp; Perplexity Recommending Your Brand? | UAE Desk</title>
+<meta name="description" content="Free GEO/AEO checker: paste your page and get a 0–100 AI-readiness score on the 12 things ChatGPT, Perplexity, Claude and Gemini read. Then generate llms.txt, AI-crawler robots.txt rules and Schema.org JSON-LD in one click. No sign-up, nothing leaves your browser.">
+<link rel="canonical" href="https://uae-desk.github.io/uae-guide/geo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE Desk">
+<meta property="og:title" content="Is ChatGPT recommending your brand? Score your site, then generate the files AI crawlers look for.">
+<meta property="og:description" content="A 12-check AI-readiness audit plus a one-click llms.txt, robots.txt and JSON-LD generator. Free, in your browser.">
+<meta property="og:url" content="https://uae-desk.github.io/uae-guide/geo/">
+<meta property="og:image" content="https://uae-desk.github.io/uae-guide/geo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is ChatGPT &amp; Perplexity recommending your brand?">
+<meta name="twitter:description" content="Score your page for AI search visibility, then generate llms.txt, AI robots.txt and JSON-LD. Free, no sign-up.">
+<meta name="twitter:image" content="https://uae-desk.github.io/uae-guide/geo/og.png">
+<meta name="theme-color" content="#081d29">
+<link rel="preload" href="../global/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../global/assets/style.css">
+<link rel="stylesheet" href="geo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://uae-desk.github.io/uae-guide/geo/#app","name":"AI Search Visibility (GEO) Checker & Generator","url":"https://uae-desk.github.io/uae-guide/geo/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"An in-browser audit that scores a web page 0-100 on the twelve signals generative search engines read, and generates a matching llms.txt, AI-crawler robots.txt rules and Schema.org JSON-LD.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://uae-desk.github.io/uae-guide/#org"},"inLanguage":"en","featureList":["AI-readiness score out of 100","llms.txt generator","AI crawler robots.txt generator","Schema.org JSON-LD generator"]},
+{"@type":"FAQPage","@id":"https://uae-desk.github.io/uae-guide/geo/#faq","mainEntity":[
+{"@type":"Question","name":"Does this checker tell me whether ChatGPT actually cites my site?","acceptedAnswer":{"@type":"Answer","text":"No, and no page can. It measures whether your site is machine-readable enough to be a candidate: crawlable by AI search bots, described in llms.txt, marked up with JSON-LD, and answerable in plain HTML. Whether you get quoted also depends on your content, your authority and who links to you. To see real citations, ask ChatGPT or Perplexity your brand question yourself in a private window and log the answer."}},
+{"@type":"Question","name":"What is llms.txt and does it actually work?","acceptedAnswer":{"@type":"Answer","text":"llms.txt is a Markdown file at your site root that gives language models a short, structured summary of your site and links to the pages that matter. It is a proposal (version 2.1), not a standard that every engine is obliged to read. Adoption is broad enough that documentation platforms generate it automatically, and it costs about twenty minutes to write, so the downside is small and the upside is being the clean source an agent picks."}},
+{"@type":"Question","name":"Should I block GPTBot in robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Be careful which bot you block. GPTBot is OpenAI's training crawler; OAI-SearchBot is what puts pages into ChatGPT search answers. Blocking GPTBot opts you out of training without removing you from search results, which is why the generator has a mode for exactly that split."}},
+{"@type":"Question","name":"Why can the checker not fetch my website?","acceptedAnswer":{"@type":"Answer","text":"Browsers block cross-origin reads unless the server sends an Access-Control-Allow-Origin header. Static hosts such as GitHub Pages, Netlify and Cloudflare Pages send it, many older servers do not. In that case paste your HTML and files into the boxes, or run the downloadable Python script on your own machine."}},
+{"@type":"Question","name":"Is GEO just SEO with a new name?","acceptedAnswer":{"@type":"Answer","text":"They overlap on crawling and structured data, but AI answers read differently: they lift self-contained passages, prefer clear entities and dates, and quote sources they can verify. A page that ranks well can still be useless to an assistant if its answer sits inside a JavaScript widget or behind a vague heading."}},
+{"@type":"Question","name":"Is my page sent anywhere when I use this tool?","acceptedAnswer":{"@type":"Answer","text":"No. The audit runs in your browser and nothing you paste is uploaded or stored. The only network request is the live fetch you trigger yourself when you press Check live on a URL."}}]}
+]}
+</script>
+</head>
+<body class="geo-body">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../"><span class="brand-mark">UAE</span><span>UAE Desk<small>Money, visas &amp; the move</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <a href="#audit" aria-current="page">GEO checker</a>
+      <a href="../sim/">Salary simulator</a>
+      <a href="../tools/">UAE tools</a>
+      <a href="../">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="geo-hero">
+  <div class="wrap">
+    <p class="eyebrow">GEO / AEO audit · 12 checks · runs in your browser</p>
+    <h1>Is ChatGPT &amp; Perplexity<br><span class="gold">recommending your brand?</span></h1>
+    <p class="lead">AI answers don't rank ten blue links. They pick a handful of sources, lift a paragraph and name a brand — and the picking is decided long before anyone types the question, by what your site lets a machine read. This page scores that in about a minute, then writes the three files most sites are missing.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#audit">Run the free audit</a>
+      <a class="btn btn-ghost" href="#generator">Generate llms.txt &amp; schema</a>
+    </div>
+    <div class="hero-facts">
+      <span>✅ 12 checks, 100 points</span>
+      <span>⚡ 3 files written for you</span>
+      <span>🔒 Nothing you paste leaves this page</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── AUDIT ─────────────────────────── -->
+<section class="section" id="audit">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Step 1 — the audit</p>
+      <h2>Paste your page. Get a score you can argue with.</h2>
+      <p>Drop in the HTML of the page you care about (View source → select all → copy) and, if you have them, your <code>robots.txt</code> and <code>llms.txt</code>. Every check below runs on what you paste — no account, no upload, no analytics.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-panel audit-input">
+        <div class="field">
+          <label for="siteUrl">Your URL <span class="opt">optional</span></label>
+          <div class="url-row">
+            <input type="text" id="siteUrl" inputmode="url" autocomplete="url" placeholder="https://example.com">
+            <button class="btn btn-ghost btn-sm" type="button" id="btnFetch">Check live</button>
+          </div>
+          <span class="hint">Tries to read the page and your files directly. Static hosts (GitHub Pages, Netlify, Cloudflare Pages) usually allow it; plenty of servers don't. If it fails, it's their CORS policy — paste instead, or use the script below.</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="What to paste">
+          <button class="tab is-on" role="tab" aria-selected="true" aria-controls="paneHtml" id="tabHtml" type="button">Page HTML <span class="tab-state" data-for="html"></span></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="paneRobots" id="tabRobots" type="button">robots.txt <span class="tab-state" data-for="robots"></span></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="paneLlms" id="tabLlms" type="button">llms.txt <span class="tab-state" data-for="llms"></span></button>
+        </div>
+
+        <div class="panes">
+          <div class="pane" id="paneHtml" role="tabpanel" aria-labelledby="tabHtml">
+            <textarea id="inHtml" spellcheck="false" placeholder="&lt;!doctype html&gt;… paste the full source of one page"></textarea>
+            <p class="field-note">One page is enough. Paste the page you want an AI to quote — usually a service page, a product page or your home page.</p>
+          </div>
+          <div class="pane" id="paneRobots" role="tabpanel" aria-labelledby="tabRobots" hidden>
+            <textarea id="inRobots" spellcheck="false" placeholder="User-agent: *&#10;Allow: /"></textarea>
+            <p class="field-note">Leave empty if you don't have one — the check will say “not provided” instead of guessing.</p>
+          </div>
+          <div class="pane" id="paneLlms" role="tabpanel" aria-labelledby="tabLlms" hidden>
+            <textarea id="inLlms" spellcheck="false" placeholder="# Your brand&#10;&#10;&gt; One line about what you do.&#10;&#10;## Pages&#10;- [Services](https://example.com/services): what it covers"></textarea>
+            <p class="field-note">Most sites don't have this file yet. That's exactly what the generator below fixes.</p>
+          </div>
+        </div>
+
+        <div class="audit-actions">
+          <button class="btn btn-primary" type="button" id="btnAnalyze">Run the audit</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnSample">Load a sample page</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnClear">Clear</button>
+        </div>
+        <div class="notice" id="fetchNotice" hidden></div>
+      </div>
+
+      <aside class="calc-panel score-panel" aria-live="polite">
+        <div id="scoreEmpty">
+          <p class="kicker">AI readiness</p>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+              <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+            </svg>
+            <div class="gauge-num"><span id="scoreNum">–</span><small>/ 100</small></div>
+          </div>
+          <p class="score-blurb" id="scoreBlurb">Your score appears here. Each check is worth points; checks you didn't give us a file for are marked “not provided” and left out of the average, so the number never punishes you for a file you simply didn't paste.</p>
+          <ul class="score-bars" id="scoreBars" hidden></ul>
+        </div>
+        <div id="scoreResult" hidden>
+          <p class="kicker">AI readiness</p>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+              <circle class="gauge-fill" id="gaugeFill2" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+            </svg>
+            <div class="gauge-num"><span id="scoreNum2">0</span><small>/ 100</small></div>
+          </div>
+          <p class="grade" id="grade"></p>
+          <p class="score-blurb" id="scoreSummary"></p>
+          <ul class="score-bars" id="scoreBars2"></ul>
+          <p class="score-foot" id="scoreFoot"></p>
+        </div>
+      </aside>
+    </div>
+
+    <div id="auditDetail" class="audit-detail" hidden>
+      <div class="detail-head">
+        <h3>Every check, in order of what to fix first</h3>
+        <button class="btn btn-ghost btn-sm" type="button" id="btnGoGenerator">Fix these in the generator →</button>
+      </div>
+      <div id="checkList" class="check-groups"></div>
+      <p class="field-note">Scored with our own published rubric (below). It is a reading of what current AI crawlers and answer engines can parse — not an official ranking factor from OpenAI, Anthropic, Google or Perplexity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── GENERATOR ─────────────────────────── -->
+<section class="section sand" id="generator">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Step 2 — the files</p>
+      <h2>Three files, written while you watch</h2>
+      <p>Fill this in once. You get a spec-shaped <code>llms.txt</code>, a <code>robots.txt</code> that welcomes AI search without handing over your content for training, and validated Schema.org JSON-LD for your organisation, your site and your most-asked questions.</p>
+    </div>
+
+    <div class="gen-grid">
+      <form class="calc-panel gen-form" id="genForm" autocomplete="off" onsubmit="return false">
+        <div class="field-row">
+          <div class="field">
+            <label for="gName">Brand or site name</label>
+            <input type="text" id="gName" placeholder="Gulf Decoded">
+          </div>
+          <div class="field">
+            <label for="gUrl">Website URL</label>
+            <input type="text" id="gUrl" inputmode="url" placeholder="https://example.com">
+          </div>
+        </div>
+        <div class="field">
+          <label for="gDesc">What it is, in one or two sentences</label>
+          <textarea id="gDesc" rows="2" placeholder="Plain-English guide to moving to the UAE, with free calculators for gratuity, visas and rentals."></textarea>
+          <span class="hint">This becomes the blockquote summary AI assistants read first. Write it the way you'd explain the site to a customer.</span>
+        </div>
+        <div class="field">
+          <label for="gFacts">Key facts, one per line</label>
+          <textarea id="gFacts" rows="4" placeholder="Based in Abu Dhabi, serving clients across the UAE&#10;Prices in AED and USD&#10;Reports delivered in 3 business days&#10;English and Korean"></textarea>
+          <span class="hint">Numbers, locations, prices, opening hours, what you don't do — the concrete facts an assistant can quote without getting you wrong.</span>
+        </div>
+        <div class="field">
+          <label for="gEmail">Contact email <span class="opt">optional, published anyway</span></label>
+          <input type="email" id="gEmail" placeholder="hello@example.com">
+          <span class="hint">Only put an address you already publish. Leave blank and it is left out of the schema.</span>
+        </div>
+        <div class="field">
+          <label for="gSameAs">Profiles, one URL per line <span class="opt">optional</span></label>
+          <textarea id="gSameAs" rows="2" placeholder="https://www.linkedin.com/company/example&#10;https://www.youtube.com/@example"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Main pages</label>
+          <div id="pageRows" class="rep-rows"></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnAddPage">+ another page</button>
+          <span class="hint">The pages you actually want quoted: services, pricing, guides, contact. Paths are fine (<code>/services</code>) — they resolve against your URL.</span>
+        </div>
+
+        <div class="field">
+          <label>Questions customers actually ask <span class="opt">optional</span></label>
+          <div id="faqRows" class="rep-rows"></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnAddFaq">+ another question</button>
+          <span class="hint">Two to five is plenty. Answers of 25–60 words are lifted most often, and they power the FAQPage schema.</span>
+        </div>
+
+        <div class="field">
+          <label for="gRobots">AI crawler policy</label>
+          <select id="gRobots">
+            <option value="search">Welcome AI search, opt out of training (recommended)</option>
+            <option value="all">Welcome everything, training included</option>
+            <option value="block">Block all AI crawlers</option>
+          </select>
+          <span class="hint">Blocking training crawlers does not remove you from ChatGPT search — those are separate bots. Blocking everything usually removes you from AI answers too.</span>
+        </div>
+
+        <div class="field">
+          <label for="gLang">Page language</label>
+          <select id="gLang">
+            <option value="en">English</option>
+            <option value="ko">Korean</option>
+            <option value="ar">Arabic</option>
+            <option value="hi">Hindi</option>
+            <option value="ur">Urdu</option>
+            <option value="ru">Russian</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="calc-panel gen-out">
+        <div class="out-head">
+          <div class="tabs tabs-out" role="tablist" aria-label="Generated files">
+            <button class="tab is-on" role="tab" aria-selected="true" data-out="llms" type="button">llms.txt</button>
+            <button class="tab" role="tab" aria-selected="false" data-out="robots" type="button">robots.txt</button>
+            <button class="tab" role="tab" aria-selected="false" data-out="schema" type="button">JSON-LD</button>
+          </div>
+        </div>
+        <div class="out-meta" id="outMeta"></div>
+        <pre class="code" id="outCode"><code id="outCodeInner"></code></pre>
+        <div class="out-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="btnCopy">Copy file</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnDownload">Download</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnAll">Download all three</button>
+          <span class="copy-flag" id="copyFlag" role="status"></span>
+        </div>
+        <div class="out-help" id="outHelp"></div>
+      </div>
+    </div>
+
+    <div class="deploy">
+      <h3>Where each file goes</h3>
+      <ol class="deploy-list">
+        <li><strong>llms.txt</strong> → the root of your domain, so <code>https://yoursite.com/llms.txt</code> returns plain text. Under a sub-path (<code>/docs/llms.txt</code>) it only describes that path.</li>
+        <li><strong>robots.txt</strong> → also the root. If you already have one, merge the AI crawler groups into it instead of replacing it — and remember a bot that finds a group naming it follows <em>only</em> that group, so repeat any <code>Allow</code>/<code>Disallow</code> you still want.</li>
+        <li><strong>JSON-LD</strong> → inside <code>&lt;head&gt;</code> of every page, or at least your home page, service pages and any page with a FAQ. It must survive a JSON parser before Google or an assistant will read it.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── METHOD ─────────────────────────── -->
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The rubric</p>
+      <h2>12 checks, 100 points, nothing hidden</h2>
+      <p>Every point is accounted for below. Partial credit exists because most sites sit in between: two social tags out of four, an <code>llms.txt</code> without its required title, a robots file that half-blocks.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Check</th><th>Points</th><th>What earns them</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>robots.txt published</td><td class="num">8</td><td>A real text file at the root, not a 404 rendered as HTML.</td></tr>
+          <tr><td class="num">2</td><td>AI search crawlers allowed</td><td class="num">12</td><td>OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot, GPTBot and Googlebot each checked against the group that applies to them.</td></tr>
+          <tr><td class="num">3</td><td>llms.txt follows the spec</td><td class="num">14</td><td>H1 title, blockquote summary, at least one H2 section with real markdown links.</td></tr>
+          <tr><td class="num">4</td><td>Sitemap declared</td><td class="num">6</td><td>A <code>Sitemap:</code> line in robots.txt pointing at a live XML sitemap.</td></tr>
+          <tr><td class="num">5</td><td>One clear semantic H1</td><td class="num">10</td><td>Exactly one <code>&lt;h1&gt;</code>, in words a reader would use, not “Welcome”.</td></tr>
+          <tr><td class="num">6</td><td>JSON-LD structured data</td><td class="num">10</td><td>Valid <code>application/ld+json</code> on schema.org with a real type (Organization, LocalBusiness, Service, Product, Article…).</td></tr>
+          <tr><td class="num">7</td><td>FAQ / Q&amp;A markup</td><td class="num">8</td><td>FAQPage schema with two or more questions, or visible question-and-answer blocks that match it.</td></tr>
+          <tr><td class="num">8</td><td>Title &amp; description tuned</td><td class="num">8</td><td>Title 15–60 characters, description 50–160, both specific rather than keyword soup.</td></tr>
+          <tr><td class="num">9</td><td>Open Graph &amp; Twitter cards</td><td class="num">6</td><td>og:title, og:description, og:image, twitter:card — the preview an assistant shows when it links you.</td></tr>
+          <tr><td class="num">10</td><td>Canonical + language</td><td class="num">5</td><td>A canonical link and a non-empty <code>lang</code> attribute.</td></tr>
+          <tr><td class="num">11</td><td>Answer text in the HTML</td><td class="num">7</td><td>300+ words of body copy a parser can read without running JavaScript.</td></tr>
+          <tr><td class="num">12</td><td>Freshness signal</td><td class="num">6</td><td>dateModified or datePublished in the markup, a modified meta tag, or a visible “updated” date.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <p><strong>What this cannot tell you.</strong> No page can promise you a citation in ChatGPT, Perplexity, Claude, Gemini or Copilot. This measures whether you are <em>readable and quotable</em> — the part that is on your side of the line. Whether an engine picks you also depends on your content, your authority and who links to you, and that still takes work a checker can't do for you. Anyone selling “guaranteed AI mentions” is selling you a screenshot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── WHAT MOVES ANSWERS ─────────────────────────── -->
+<section class="section sand" id="beyond">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Beyond the files</p>
+      <h2>What actually changes an AI answer</h2>
+      <p>The files get you parsed. These five get you chosen — and none of them can be generated by a button.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon-badge">01</div>
+        <h3>Answer in the first 60 words</h3>
+        <p>Assistants lift a self-contained passage, not a page. Open with the answer, then explain it. A page that makes a reader scroll to paragraph six makes an assistant guess.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">02</div>
+        <h3>Name the entity, everywhere</h3>
+        <p>Same brand name, same description, same address, in the schema, the footer, llms.txt and every profile. Ambiguity is the easiest reason to leave you out.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">03</div>
+        <h3>Be the source with numbers</h3>
+        <p>Prices, dates, hours, thresholds, lead times. Answers that quote a figure need a page that states one, and they name the page they took it from.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">04</div>
+        <h3>Show your dates</h3>
+        <p>“Updated 9 December 2026” beats an undated page on every question about the present. Stale pages are skipped, not corrected.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">05</div>
+        <h3>Earn mentions off-site</h3>
+        <p>Directories, forums, reviews, partner pages. Engines cross-check you against sources they already trust; a brand with one page and no mentions reads as a risk.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">06</div>
+        <h3>Test it yourself, monthly</h3>
+        <p>Ask the engines five questions your buyers ask, in a private window, logged in or not. Note who gets named and whether it's you. That log is the only honest citation metric.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── OFFER + AD ─────────────────────────── -->
+<section class="section" id="done-for-you">
+  <div class="wrap offer-grid">
+    <div class="offer-copy">
+      <p class="kicker">If you'd rather not touch it</p>
+      <h2>Done-for-you GEO &amp; llms.txt setup — $29</h2>
+      <p>You send the URL and a list of pages. You get back the files written for your site, not a template:</p>
+      <ul class="offer-list">
+        <li><strong>llms.txt</strong> written for up to 60 pages, in your voice, with the descriptions agents quote</li>
+        <li><strong>robots.txt</strong> merged into your existing file — AI search allowed, training off — without breaking what you have</li>
+        <li><strong>Organization + WebSite + FAQPage JSON-LD</strong>, validated, plus the exact snippet positions</li>
+        <li><strong>A 12-point audit report</strong> before and after, with the remaining content fixes ranked</li>
+        <li>Delivered in 3 business days, one revision included</li>
+      </ul>
+      <p class="offer-fine">Fixed price, no subscription. If your site already scores 85+, tell us first — we'll say if you don't need it.</p>
+      <div class="offer-actions">
+        <button class="btn btn-primary" type="button" id="btnBuy" data-checkout="POLAR_CHECKOUT_URL">Get the $29 setup pack</button>
+        <a class="btn btn-ghost" href="../global/contact.html">Ask a question first</a>
+      </div>
+      <p class="offer-flag" id="buyFlag" role="status"></p>
+    </div>
+    <div class="offer-side">
+      <div class="ad-slot" aria-hidden="true">Advertisement</div>
+      <div class="mini-card">
+        <h3>Prefer the command line?</h3>
+        <p>The same 12 checks, runnable on a list of URLs with no browser involved. Python 3, standard library only, no dependencies.</p>
+        <a class="btn btn-ghost btn-sm" href="geo_audit.py" download>Download geo_audit.py</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── FAQ ─────────────────────────── -->
+<section class="section sand" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Questions</p>
+      <h2>The things people ask before they trust this</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Does this tell me whether ChatGPT actually cites my site?</summary>
+        <div class="answer"><p>No — and no web page can. It measures whether your site is readable enough to be a candidate: crawlable by AI search bots, described in <code>llms.txt</code>, marked up with JSON-LD, and answerable in plain HTML.</p><p>Whether you get quoted also depends on your content, your authority and who links to you. To see real citations, ask ChatGPT and Perplexity your own five buyer questions in a private window and write down who gets named. Do it monthly; the trend is the signal.</p></div>
+      </details>
+      <details>
+        <summary>What is llms.txt, and does it actually work?</summary>
+        <div class="answer"><p>It's a Markdown file at your site root that gives a model a short, structured summary of your site plus links to the pages that matter. The format is a proposal (v2.1), not a standard every engine must honour — the only required part is an H1 with your name, and a blockquote summary is what most agents actually read.</p><p>Adoption is wide enough that documentation platforms generate one automatically and browsers audit for it. Writing one takes about twenty minutes. The downside is that small; the upside is being the clean source an agent reaches for.</p></div>
+      </details>
+      <details>
+        <summary>Should I block GPTBot?</summary>
+        <div class="answer"><p>Know which bot you're blocking. <code>GPTBot</code> is OpenAI's training crawler. <code>OAI-SearchBot</code> is what puts pages into ChatGPT's search answers. Blocking the first opts you out of training without removing you from the answers; blocking the second quietly deletes you from them.</p><p>The generator's default splits exactly there: training crawlers disallowed, search and user-fetch bots allowed. Google-Extended and Applebot-Extended are policy switches rather than crawlers — blocking them doesn't change your normal search ranking.</p></div>
+      </details>
+      <details>
+        <summary>Is GEO just SEO with a new name?</summary>
+        <div class="answer"><p>They overlap on crawling, titles and structured data, so a solid SEO foundation does most of the work. What differs is how answers are assembled: a self-contained passage gets lifted, an entity gets named, a date decides whether you're current.</p><p>Plenty of pages that rank well are useless to an assistant — the answer sits inside a JavaScript widget, the heading says “Solutions”, the price is an image. That gap is what this audit is aimed at.</p></div>
+      </details>
+      <details>
+        <summary>Why couldn't the checker fetch my website?</summary>
+        <div class="answer"><p>Browsers refuse to read another domain unless that server sends an <code>Access-Control-Allow-Origin</code> header. Static hosts such as GitHub Pages, Netlify and Cloudflare Pages send it; many older servers and most WordPress installs don't.</p><p>Paste the source instead — it's the same analysis — or download the Python script and point it at a list of URLs. That route has no browser in the way.</p></div>
+      </details>
+      <details>
+        <summary>Is anything I paste sent somewhere?</summary>
+        <div class="answer"><p>No. The audit runs entirely in your browser, in this tab. Nothing is uploaded, stored or measured, and there is no cookie or tracking script on this page. The only network request is the one you trigger yourself with <em>Check live</em>.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><span class="brand-mark">UAE</span>UAE Desk</div>
+      <p class="footer-note">Guides and free tools for people moving to the UAE, built on published 2026 rules. This checker is illustrative: it reads what you paste, scores it against a published rubric and writes files you can edit. Not a promise of rankings or citations.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="../sim/">Dubai salary simulator</a></li>
+        <li><a href="../tools/gratuity-calculator.html">End-of-service gratuity</a></li>
+        <li><a href="../tools/golden-visa-checker.html">Golden Visa checker</a></li>
+        <li><a href="../tools/">All UAE tools</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="../">Guides</a></li>
+        <li><a href="../global/about.html">About &amp; method</a></li>
+        <li><a href="../global/privacy.html">Privacy</a></li>
+        <li><a href="../global/terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span data-year>2026</span> UAE Desk. Rubric v1.0, reviewed 9 December 2026.</span>
+    <span>Runs in your browser · no upload · no tracking</span>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap"><p class="noscript-note">This checker needs JavaScript because it parses your page on your own device rather than uploading it. With JavaScript off, you can still download <a href="geo_audit.py">geo_audit.py</a> and run the same twelve checks from a terminal.</p></div>
+</noscript>
+<script src="geo.js"></script>
+<script>document.querySelectorAll('[data-year]').forEach(function(n){n.textContent=String(new Date().getFullYear())});</script>
+</body>
+</html>
