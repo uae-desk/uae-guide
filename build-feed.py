@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = ROOT
 DUBAI = timezone(timedelta(hours=4))
 
-BUILD = datetime(2026, 12, 9, 2, 50, 0, tzinfo=DUBAI)
+BUILD = datetime(2026, 12, 9, 8, 10, 0, tzinfo=DUBAI)
 
 
 def rfc822(dt):
@@ -31,6 +31,74 @@ def rfc822(dt):
 def item(title, path, desc_html, cats, dt):
     return {"title": title, "path": path, "desc": desc_html, "cats": cats, "dt": dt}
 
+
+# Pages deployed through 2026-12-09. Kept in a separate list because they come first in the
+# feeds, and the tools feed carries all of them except the Korean infographics gallery.
+NEW_ITEMS = [
+    item(
+        "UAE 데이터 인포그래픽 8종 | 프리존 3년 비용·두바이 vs 아부다비·무세금 연봉 (2026)",
+        "infographics/",
+        "<p>UAE Desk가 라이브 계산기로 다시 계산한 데이터 인포그래픽 8종. 프리존 3년 총비용, 두바이 vs 아부다비 가족 5년, 한국 vs UAE 실수령, 순수익률, 은행 금리 함정. 1080×1350 카드 한 장씩.</p>",
+        ["한국어", "인포그래픽", "데이터"],
+        datetime(2026, 12, 9, 8, 1, tzinfo=DUBAI),
+    ),
+    item(
+        "UAE living cost 2026: Dubai vs Abu Dhabi budget calculator",
+        "living-cost/",
+        "<p>What a household really spends in Dubai or Abu Dhabi: rent, 5% housing fee, DEWA or TAQA bills, cooling, schools, cars and help — and what is left.</p>",
+        ["Cost of living", "Budget", "Relocation"],
+        datetime(2026, 12, 9, 7, 43, tzinfo=DUBAI),
+    ),
+    item(
+        "Holiday Home vs Annual Lease Calculator — Dubai & Abu Dhabi",
+        "holiday-home/",
+        "<p>What a Dubai or Abu Dhabi flat keeps as a short-let after DET permit, Tourism Dirham, Airbnb's 15.5% fee, management and furniture — against a 12-month lease.</p>",
+        ["Property", "Short-let", "Rental"],
+        datetime(2026, 12, 9, 7, 19, tzinfo=DUBAI),
+    ),
+    item(
+        "UAE Family Visa Cost 2026: Spouse, Children, Parents",
+        "family-visa/",
+        "<p>Family visa cost in Dubai and Abu Dhabi for 2026: every fee per person, the salary you need, the documents, and the 60-day deadline after landing.</p>",
+        ["Immigration", "Residency", "Family"],
+        datetime(2026, 12, 9, 7, 1, tzinfo=DUBAI),
+    ),
+    item(
+        "Rent vs Buy in Dubai & Abu Dhabi: Break-Even Year",
+        "rent-vs-buy/",
+        "<p>See the year buying overtakes renting in Dubai or Abu Dhabi: DLD 4% or DARI 2% fees, mortgage interest, service charges and the return you give up.</p>",
+        ["Property", "Mortgages", "Cost of living"],
+        datetime(2026, 12, 9, 6, 46, tzinfo=DUBAI),
+    ),
+    item(
+        "Dubai & Abu Dhabi Car Cost: Buy vs Rent vs Lease",
+        "car-cost/",
+        "<p>Three years of a car in Dubai or Abu Dhabi: depreciation, flat-rate loan interest, insurance, RTA or TAMM fees, servicing, fuel and Salik, side by side.</p>",
+        ["Motoring", "Cost of living"],
+        datetime(2026, 12, 9, 6, 44, tzinfo=DUBAI),
+    ),
+    item(
+        "UAE School Fees: 5-Year Cost & Allowance Calculator",
+        "school-cost/",
+        "<p>Five years of school fees in Dubai or Abu Dhabi: KHDA and ADEK fee ladders, sibling discounts, bus and joining costs — and the allowance that covers only part.</p>",
+        ["Schools", "Family", "Cost of living"],
+        datetime(2026, 12, 9, 6, 42, tzinfo=DUBAI),
+    ),
+    item(
+        "UAE Bank Interest, Salary Bonus & Fee-Leakage Calculator (2026)",
+        "bank-yield/",
+        "<p>Compare UAE bank savings rates, salary-transfer cashback and minimum-balance fees on your own salary and savings. See the year-one net gain for Wio, Mashreq, ADIB, RAKBANK, FAB, Emirates NBD and ADCB — including the fee that silently eats the interest.</p>",
+        ["Banking", "Savings", "Pay"],
+        datetime(2026, 12, 9, 6, 42, tzinfo=DUBAI),
+    ),
+    item(
+        "UAE Tax Residency (TRC) 183-Day & 90-Day Eligibility Calculator (2026)",
+        "tax-residency/",
+        "<p>Test the UAE 183-day and 90-day tax residency rules, count your days abroad, and see the FTA TRC fee and the documents you need. Free, browser-only.</p>",
+        ["Tax", "Residency", "TRC"],
+        datetime(2026, 12, 9, 6, 0, tzinfo=DUBAI),
+    ),
+]
 
 TOOLS_ITEMS = [
     item(
@@ -178,18 +246,18 @@ CHANNELS = [
         "self": BASE + "feed.xml",
         "title": "UAE Desk — UAE guides and calculators",
         "link": BASE,
-        "description": "Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai.",
+        "description": "Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.",
         "language": "en",
-        "items": TOOLS_ITEMS + GLOBAL_ITEMS + GUIDE_ITEMS,
+        "items": NEW_ITEMS + TOOLS_ITEMS + GLOBAL_ITEMS + GUIDE_ITEMS,
     },
     {
         "file": "tools/feed.xml",
         "self": BASE + "tools/feed.xml",
         "title": "UAE Tools Desk — UAE tax, fines, visa and pay calculators",
         "link": BASE + "tools/",
-        "description": "Free English calculators for the UAE, each with the law or tariff behind it and the date it was checked: 9% corporate tax and Small Business Relief, overstay and Emirates ID fines, end-of-service gratuity, Golden Visa eligibility and fees, and Salik and Darb toll costs.",
+        "description": "Free English calculators for the UAE, each with the law or tariff behind it and the date it was checked: 9% corporate tax and Small Business Relief, overstay and Emirates ID fines, end-of-service gratuity, Golden Visa eligibility and fees, Salik and Darb tolls, and — newest — tax residency, bank yield, three-year car cost, rent vs buy, school fees, family visas, holiday homes and household budgets.",
         "language": "en",
-        "items": TOOLS_ITEMS,
+        "items": [it for it in NEW_ITEMS if it["path"] != "infographics/"] + TOOLS_ITEMS,
     },
     {
         "file": "global/feed.xml",
