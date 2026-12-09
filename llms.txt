@@ -62,6 +62,11 @@ All calculators run client-side in plain JavaScript: no account, no upload, no s
 - [Moonwake](https://uae-desk.github.io/uae-guide/astro/): birth chart, 2026 transits and soulmate reading, calculated in the browser; free preview, paid full report. Independent brand.
 - [PawAura](https://uae-desk.github.io/uae-guide/pet-aura/): pet aura and personality reading with a share card; free, no sign-up. Independent brand.
 
+## About the site
+
+- [About UAE Desk](https://uae-desk.github.io/uae-guide/tools/about.html) and [contact](https://uae-desk.github.io/uae-guide/tools/contact.html): who writes the guides and how to reach them.
+- [Global desk about](https://uae-desk.github.io/uae-guide/global/about.html), [contact](https://uae-desk.github.io/uae-guide/global/contact.html), [privacy](https://uae-desk.github.io/uae-guide/global/privacy.html) and [terms](https://uae-desk.github.io/uae-guide/global/terms.html): the same desk for the non-UAE calculators.
+
 ## Optional
 
 - [Sitemap](https://uae-desk.github.io/uae-guide/sitemap.xml): every public URL on the site.
