@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 02:49:44 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 09:08:16 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>아부다비 카스르 알 호슨 야경 무료 코스 | 입장료 31.5디르함·주차·5인 가족 실비 (2026년 12월)</title>
+      <link>https://uae-desk.com/abu-dhabi-night/</link>
+      <guid isPermaLink="true">https://uae-desk.com/abu-dhabi-night/</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;카스르 알 호슨 야경은 광장에서 무료입니다. 성인 입장료 AED 31.5(18세 미만 무료), 광장·문화재단·House of Artisans 무료, 주차 시간당 AED 2, 택시 기본 AED 5, 루브르 AED 70, 그랜드 모스크는 2026년 9월부터 유료(AED 5~10). 5인 가족 1박2일 실비 AED 232(약 8.3만 원)를 공식 요금표로 계산했습니다.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>UAE 데이터 인포그래픽 8종 | 프리존 3년 비용·두바이 vs 아부다비·무세금 연봉 (2026)</title>
