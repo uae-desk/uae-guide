@@ -882,10 +882,10 @@ function simulate(order,startAt,ds,from){
   var km=cur?roadKm(cur,p):0,mins=cur?driveMin(km):0;
   var st={p:p,from:cur,km:km,mins:mins,dep:clock,arr:clock+mins,wait:0,alerts:[],bad:false,warn:false};
   if(cur){sumKm+=km;st.fare=km<0.4?0:taxi(cur.city,km,!!cur.airport,clock);sumFare+=st.fare;}
-  if(!inSeason(p,ds)){st.bad=true;st.alerts.push({hard:true,text:'이 날짜는 운영 시즌이 아닙니다('+p.season.from+'~'+p.season.to+').'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;return;}
+  if(!inSeason(p,ds)){st.bad=true;st.alerts.push({hard:true,text:'이 날짜는 운영 시즌이 아닙니다('+p.season.from+'~'+p.season.to+').'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;busy+=40+(mins||0);return;}
   var ws=windows(p,dow),pick=null;
   for(var i=0;i<ws.length;i++){if(st.arr<ws[i][1]){pick={s:ws[i][0],e:ws[i][1]};break;}}
-  if(!pick){st.bad=true;st.alerts.push({hard:true,text:(ws.length?'이 요일·시간에는 이미 닫혀 있습니다(운영 '+ws.map(function(w){return tm(w[0])+'~'+tm(w[1]);}).join(', ')+').':'이 요일은 정기 휴무입니다.')+' 순서를 바꾸거나 다음 날로 옮기세요.'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;return;}
+  if(!pick){st.bad=true;st.alerts.push({hard:true,text:(ws.length?'이 요일·시간에는 이미 닫혀 있습니다(운영 '+ws.map(function(w){return tm(w[0])+'~'+tm(w[1]);}).join(', ')+').':'이 요일은 정기 휴무입니다.')+' 순서를 바꾸거나 다음 날로 옮기세요.'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;busy+=40+(mins||0);return;}
   st.start=Math.max(st.arr,pick.s);st.wait=st.start-st.arr;st.galClose=p.gal?(p.gal[dow]||p.gal['def']):null;
   var end=st.start+p.visit;
   if(st.wait>=15)st.alerts.push({hard:false,text:'개장 전 도착 — '+st.wait+'분 대기(운영 시작 '+tm(pick.s)+').'});
@@ -933,6 +933,10 @@ function buildPlan(){
 /* ---------- warnings ---------- */
 function warnings(plan){
  var w=[],ids=S.picked;
+ plan.days.forEach(function(d){d.res.stops.forEach(function(st){
+  if(st.bad){var first=st.alerts&&st.alerts[0]?st.alerts[0].text:'선택한 날짜·시간에는 운영하지 않습니다.';
+   w.unshift({big:true,kind:'bad',text:'⚠️ '+st.p.name+' — '+first});}
+ });});
  plan.days.forEach(function(d,i){
   var dur=d.res.busy, n=d.res.stops.length;
   if(dur>540||n>=5){
@@ -1096,7 +1100,7 @@ function kakao(plan,short){
  });
  L.push('');
  L.push('입장료 합계 AED '+(plan.totA+plan.totC)+' · 택시 약 AED '+plan.fare+' · 이동 '+plan.km+'km');
- var w=warnings(plan).filter(function(x){return x.big;});
+ var w=warnings(plan).filter(function(x){return x.big&&x.kind!=='bad';});
  if(w.length)L.push('⚠ 하루에 빡빡합니다 — 2일로 나누거나 1~2곳 줄이기 권장');
  L.push('출처: uae-desk.com/travel/planner.html (2026-12-14 확인, 이동·택시는 추정)');
  return L.join('\n');
