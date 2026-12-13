@@ -291,7 +291,14 @@ paintStar(); apply();
         if(!rows[s]) rows[s] = {store:s, goods:0, have:0, missing:[], firstUrl:o.u};
         rows[s].goods += o.p * qty; rows[s].have += 1;
       });
-      Object.keys(rows).forEach(s=>{ if(!perStore[s]) rows[s].missing.push(it.name); });
+
+    });
+    picked.forEach(id=>{
+      const it = ITEMS[id];
+      Object.values(rows).forEach(r=>{
+        const has = it.offers.some(o=>o.s===r.store && o.p!=null);
+        if(!has) r.missing.push(it.name);
+      });
     });
     const list = Object.values(rows).map(r=>{
       const f = FEES[r.store] || {fee:null, free:null, min:0, note:"배송비 별도 확인"};
