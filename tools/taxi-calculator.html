@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18XVWGRM7C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-18XVWGRM7C');
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두바이·아부다비 택시비 계산기 2026 — 기본료·km·야간·살릭·공항 요금</title>
+<meta name="description" content="두바이 RTA·아부다비 모빌리티 2026년 요금표로 택시비를 바로 계산합니다. 기본료 5디르함, km 2.45·1.82, 야간 5.50, 공항 20, 살릭 6.30/4.20, 샤르자 20디르함, 메트로·버스·에티하드레일과 비교까지.">
+<link rel="canonical" href="https://uae-desk.com/tools/taxi-calculator.html">
+<link rel="alternate" type="application/rss+xml" title="UAE 계산기 데스크 — 계산기 모음" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="UAE 데스크 — 전체 가이드와 계산기" href="../feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAE 계산기 데스크">
+<meta property="og:title" content="두바이·아부다비 택시비 계산기 — 기본료·km·살릭·공항">
+<meta property="og:description" content="2026년 RTA·아부다비 요금표 그대로. 거리와 시간을 넣으면 기본료·거리요금·대기·살릭까지 계산합니다.">
+<meta property="og:url" content="https://uae-desk.com/tools/taxi-calculator.html">
+<meta property="og:image" content="https://uae-desk.com/tools/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://uae-desk.com/tools/og.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:2px;background:#fff;margin-bottom:12px;flex-wrap:wrap}
+  .seg label{position:relative;margin:0;cursor:pointer}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg span{display:block;padding:7px 14px;border-radius:999px;font-size:.87rem;font-weight:600;color:var(--ink-2)}
+  .seg input:checked + span{background:var(--navy);color:#fff}
+  .seg input:focus-visible + span{outline:2px solid var(--teal);outline-offset:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .chip{border:1px solid var(--line-2);background:#fff;color:var(--ink-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;text-align:left}
+  .chip:hover{border-color:var(--teal);color:var(--teal)}
+  .chip b{font-weight:700}
+  .switch{display:flex;align-items:center;gap:9px;font-size:.9rem;color:var(--ink-2);margin:0 0 14px}
+  .switch input{width:18px;height:18px;accent-color:#0f6e66}
+  .fare-note{font-size:.78rem;color:var(--muted);line-height:1.55;margin-top:10px}
+  .alt-list{margin-top:18px;border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
+  .alt-list div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.86rem;border-bottom:1px solid rgba(255,255,255,.08)}
+  .alt-list div:last-child{border-bottom:0}
+  .alt-list span:first-child{opacity:.78}
+  .alt-list span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+  .assume{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:680px){.assume{grid-template-columns:1fr 1fr}}
+  .assume .field{margin:0}
+  .assume input,.assume select{padding:9px 10px;font-size:.95rem}
+  @media (max-width:420px){
+    .field-row{gap:20px 12px}
+    .field-row .field{margin-bottom:0}
+    .field .hint{margin-top:6px}
+  }
+  @media (max-width:560px){
+    .seg{display:grid;width:100%;border-radius:12px;gap:3px}
+    .seg.seg2{grid-template-columns:1fr 1fr}
+    .seg.seg3{grid-template-columns:repeat(3,1fr)}
+    .seg span{padding:9px 2px;text-align:center;font-size:.76rem;border-radius:9px;white-space:nowrap}
+  }
+  .tm{font-variant-numeric:tabular-nums}
+  .section.tight{padding:26px 0 30px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"두바이·아부다비 택시비 계산기","url":"https://uae-desk.com/tools/taxi-calculator.html","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"두바이 RTA와 아부다비 모빌리티가 공표한 2026년 요금표로 택시비를 계산합니다. 기본료·거리요금·대기요금·살릭·샤르자 진입료와 공항 픽업 요금을 반영합니다."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","mainEntity":[
+{"@type":"Question","name":"살릭 요금은 누가 내나요?","acceptedAnswer":{"@type":"Answer","text":"승객입니다. RTA는 택시 요금 공식을 기본료+거리+대기+샤르자 진입료+포트라시드 진입료+살릭+다르브로 명시하고, 앱 호출의 경우 통행료가 고객에게 청구된다고 안내합니다. 2026년 12월 기준 게이트 1회당 첨두 6.30디르함, 비첨두 4.20디르함, 새벽 1시~6시는 무료입니다."}},
+{"@type":"Question","name":"두바이 택시로 아부다비까지 갈 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"두바이에서 출발하는 다른 에미레이트 행은 가능합니다. 반대로 다른 에미레이트에서 출발하는 두바이 행은 두바이 택시가 받지 않습니다(RTA 안내). 장거리는 미터기 요금에 살릭이 붙고, 기사와 귀환 조건을 협의하는 경우가 많아 버스·에티하드레일과 비교하는 게 좋습니다."}},
+{"@type":"Question","name":"앱으로 부르면 왜 더 비싼가요?","acceptedAnswer":{"@type":"Answer","text":"기본료 자체가 다릅니다. 길에서 잡는 택시는 5디르함(밤 5.50), 앱 호출은 시간대에 따라 9·10·13디르함입니다. 최소요금도 길에서 잡으면 12디르함, 앱은 13디르함입니다."}},
+{"@type":"Question","name":"아부다비 택시에 다르브 통행료가 붙나요?","acceptedAnswer":{"@type":"Answer","text":"붙지 않습니다. 아부다비 모빌리티의 다르브 면제 목록에 허가받은 아부다비 택시가 들어 있습니다. 두바이 살릭은 택시 요금 공식에 포함되어 승객이 냅니다."}},
+{"@type":"Question","name":"최소요금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"두바이는 길에서 잡으면 12디르함, 앱 호출은 13디르함입니다. 아부다비는 시내 택시 12디르함입니다. 짧게 타도 이 금액 아래로는 나오지 않습니다."}}
+]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">계산기로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><span class="brand-mark">UT</span><span>UAE 계산기 데스크<small>세금·비자·차량 계산기</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
+      <a href="taxi-calculator.html" aria-current="page">택시비</a>
+      <a href="tax-refund.html">택스리펀</a>
+      <a href="golden-visa-checker.html">골든비자</a>
+      <a href="toll-calculator.html">살릭 &amp; 다르브</a>
+      <a href="corporate-tax-uae.html">법인세</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">홈</a><span>/</span>택시비 계산기</div>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>두바이·아부다비 택시비 계산기</h1>
+    <p>거리와 시간을 넣으면 <strong>미터기에 찍히는 금액</strong>을 그대로 계산합니다. 기본료·거리요금·대기요금에 살릭 게이트와 샤르자 진입료까지 더하고, 공항 픽업은 별도 기본료를 씁니다. 아래 요금표는 2026년 12월 14일 RTA와 아부다비 모빌리티 공표값입니다.</p>
+    <div class="updated"><span>요금 확인: 2026년 12월 14일</span><span>두바이 RTA · 아부다비 모빌리티</span><span>계산은 브라우저에서만</span></div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-panel" id="taxi-form" novalidate>
+        <h2>어디서 어디로, 언제</h2>
+
+        <div class="seg seg2" role="radiogroup" aria-label="도시">
+          <label><input type="radio" name="city" value="dxb" checked><span>두바이 (RTA)</span></label>
+          <label><input type="radio" name="city" value="auh"><span>아부다비 (AD Mobility)</span></label>
+        </div>
+        <p class="fare-note" id="city-note" style="margin:-4px 0 14px">RTA 요금표 — 살릭·샤르자 진입료가 붙습니다.</p>
+
+        <div class="seg seg3" role="radiogroup" aria-label="타는 방법">
+          <label><input type="radio" name="channel" value="road"><span>길에서 잡기</span></label>
+          <label><input type="radio" name="channel" value="app"><span>앱 호출</span></label>
+          <label><input type="radio" name="channel" value="airport" checked><span>공항 픽업</span></label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="day">요일</label>
+            <select id="day" name="day">
+              <option value="weekday" selected>월–목</option>
+              <option value="friday">금요일</option>
+              <option value="weekend">토–일</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hour">출발 시각 (0–23)</label>
+            <input type="number" id="hour" name="hour" min="0" max="23" step="1" value="14" inputmode="numeric">
+            <span class="hint" id="hour-hint">지금 두바이 시각으로 채웠습니다. 바꿔 보세요.</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="km">거리 (km)</label>
+            <input type="number" id="km" name="km" min="0" max="400" step="0.1" value="16.1" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="wait">대기 (분)</label>
+            <input type="number" id="wait" name="wait" min="0" max="120" step="1" value="0" inputmode="numeric">
+            <span class="hint">분당 0.50디르함. 정체도 여기에 들어갑니다.</span>
+          </div>
+        </div>
+
+        <div id="dxb-only">
+          <div class="field-row">
+            <div class="field">
+              <label for="salik">살릭 게이트 수</label>
+              <input type="number" id="salik" name="salik" min="0" max="6" step="1" value="1" inputmode="numeric">
+              <span class="hint">지나는 게이트마다 부과됩니다. 앱 예상 요금에서 확인하세요.</span>
+            </div>
+            <div class="field">
+              <label>샤르자 통과</label>
+              <label class="switch" for="sharjah"><input type="checkbox" id="sharjah" name="sharjah"> 진입료 +AED 20</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="chips" id="presets" aria-label="주요 구간"></div>
+
+        <details style="margin-top:16px">
+          <summary style="cursor:pointer;font-size:.88rem;font-weight:600;color:var(--teal)">요금 가정값 직접 바꾸기</summary>
+          <div class="assume" style="margin-top:14px">
+            <div class="field">
+              <label for="rate">km당 요금</label>
+              <input type="number" id="rate" name="rate" min="0.5" max="5" step="0.01" value="2.45" inputmode="decimal">
+              <span class="hint" id="rate-hint">두바이 도로 픽업·앱 2.45 / 공항 2.62 / 아부다비 1.82</span>
+            </div>
+            <div class="field">
+              <label for="minfare">최소요금</label>
+              <input type="number" id="minfare" name="minfare" min="0" max="60" step="0.5" value="12" inputmode="decimal">
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end">
+              <button type="button" class="btn btn-ghost btn-sm" id="cfg-reset">요금표 초기화</button>
+            </div>
+          </div>
+          <p class="fare-note">두바이 km당 요금은 RTA 서비스 페이지에 2.23디르함, 두바이택시공사(DTC) 안내에 2.45디르함으로 <strong>두 곳이 다르게 표시</strong>돼 있습니다. 월별 유류비에 연동된다고 안내되므로, 실제 청구는 미터기 값입니다. 계산기는 기본 2.45로 두고 바꿀 수 있게 했습니다.</p>
+        </details>
+      </form>
+
+      <div>
+        <div class="result-card">
+          <div class="label">예상 택시비</div>
+          <div class="result-amount" id="total">AED 66.38</div>
+          <div class="result-sub" id="total-krw">약 24,000원 · 16.1 km · 평일 14시</div>
+          <div class="detail-list" id="breakdown"></div>
+          <div class="result-note" id="result-note"></div>
+          <div class="alt-list" id="alt-list"></div>
+        </div>
+        <p class="fare-note">환율 1 AED ≈ 361원(2026년 12월 13일 기준)으로 환산한 참고값입니다. 대기·정체·우회, 이벤트·연말 요금 변동은 반영되지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <div class="prose">
+      <h2>두바이 택시 요금표 (RTA, 2026년 12월)</h2>
+      <p>두바이는 <strong>타는 방법</strong>과 <strong>시간대</strong>로 기본료가 갈립니다. 같은 거리라도 길에서 잡으면 5디르함, 앱으로 부르면 9~13디르함에서 시작합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>항목</th><th>금액</th><th>적용 조건</th></tr></thead>
+          <tbody>
+            <tr><td>기본료 — 길에서 잡기</td><td class="num">AED 5.00</td><td>06:00–22:00</td></tr>
+            <tr><td>기본료 — 길에서 잡기(야간)</td><td class="num">AED 5.50</td><td>22:00–06:00</td></tr>
+            <tr><td>기본료 — 앱 호출(S'hail·Careem·Bolt)</td><td class="num">AED 9 / 10 / 13</td><td>월–목 6–8시 9, 8–10시 13, 10–16시 9, 16–20시 13, 20–22시 9, 22–6시 10</td></tr>
+            <tr><td>기본료 — 금요일 앱</td><td class="num">AED 9 / 10 / 13</td><td>6–8시 9, 8–10시 13, 10–16시 9, 16–24시 13, 0–6시 10</td></tr>
+            <tr><td>기본료 — 토·일 앱</td><td class="num">AED 9 / 10 / 13</td><td>6–16시 9, 16–24시 13, 0–6시 10</td></tr>
+            <tr><td>기본료 — 공항 픽업</td><td class="num">AED 20 / 25</td><td>일반 세단 20, 밴 25. 시간 무관</td></tr>
+            <tr><td>기본료 — 포트라시드</td><td class="num">AED 25</td><td>크루즈 터미널 출발</td></tr>
+            <tr><td>거리요금</td><td class="num">AED 2.45/km</td><td>DTC 안내. RTA 서비스 페이지는 2.23으로 표시(불일치)</td></tr>
+            <tr><td>공항·항구 거리요금</td><td class="num">AED 2.62/km</td><td>DTC 안내</td></tr>
+            <tr><td>대기요금</td><td class="num">AED 0.50/분</td><td>모든 차종</td></tr>
+            <tr><td>최소요금</td><td class="num">AED 12 / 13</td><td>길에서 12, 앱 호출 13</td></tr>
+            <tr><td>샤르자 진입료</td><td class="num">+AED 20</td><td>샤르자로 들어가는 주행</td></tr>
+            <tr><td>살릭</td><td class="num">AED 6.30 / 4.20 / 0</td><td>첨두 6.30, 비첨두·일요일 4.20, 01:00–06:00 무료 (5% VAT 포함)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">출처: RTA 「Taxi Fare in Dubai」·택시 서비스 안내(2026년 11월 24일 갱신), 두바이택시공사 요금 안내, 살릭 변동요금·VAT 안내. 공항 요금은 두바이공항 자체 안내가 25디르함으로 적힌 경우가 있어, 탑승 전 미터기 시작 금액을 확인하는 편이 정확합니다.</p>
+
+      <h2>두바이 vs 아부다비 — 한눈에 다른 점</h2>
+      <p>두 도시 모두 미터기 택시를 쓰지만, 규제기관·요금·통행료·대중교통이 다릅니다. 계산기 위에서 도시를 바꾸면 각 도시 요금표로 다시 계산합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>항목</th><th>두바이</th><th>아부다비</th></tr></thead>
+          <tbody>
+            <tr><td>규제기관</td><td>RTA(도로교통청)</td><td>아부다비 모빌리티(ITC·옛 TransAD)</td></tr>
+            <tr><td>택시 구분</td><td>빨간 지붕 일반택시(DTC), 패밀리·여성·공항택시</td><td>은색 차체에 <strong>노란 지붕등</strong> 공용택시, 흰 지붕등 패밀리택시</td></tr>
+            <tr><td>기본료</td><td>AED 5 (낮) / 5.50 (밤)</td><td>AED 5 (낮) / 5.50 (밤)</td></tr>
+            <tr><td>km당</td><td>AED 2.45 (RTA 페이지 2.23)</td><td><strong>AED 1.82</strong></td></tr>
+            <tr><td>공항 픽업</td><td>AED 20 (밴 25)</td><td>AED 20</td></tr>
+            <tr><td>최소요금</td><td>AED 12 (앱 13)</td><td>AED 12</td></tr>
+            <tr><td>통행료</td><td>살릭 10개 게이트, 승객 부담</td><td>다르브 6개 게이트, <strong>택시 면제</strong></td></tr>
+            <tr><td>대중교통</td><td>메트로·트램·버스 (nol 카드)</td><td><strong>메트로·트램 없음</strong>, 버스만 (하필라트 카드)</td></tr>
+            <tr><td>호출 앱·전화</td><td>S'hail · Careem · Bolt (앱 기본료 9~13)</td><td>아부다비 택시 앱 · 전화 600 53 53 53 (예약료 4~5)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">두바이 택시는 두바이 출발만 받고, 아부다비 택시는 아부다비에서 출발합니다. nol 카드는 아부다비 버스에서, 하필라트 카드는 RTA 버스에서 쓸 수 없습니다.</p>
+
+      <h2>아부다비 택시 요금표 (아부다비 모빌리티)</h2>
+      <p>아부다비는 에미레이트 전체에 <strong>한 가지 요금</strong>을 씁니다. 낮과 밤에 달라지는 건 기본료와 예약 수수료뿐이고, km당 1.82디르함은 24시간 같습니다. 두바이보다 km당 요금이 26%가량 쌉니다. 요금을 정하는 곳은 아부다비 모빌리티(통합교통센터·ITC)이고, 예전 이름인 <strong>TransAD</strong>로 검색하는 분도 많습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>항목</th><th>낮 (06:00–22:00)</th><th>밤 (22:00–06:00)</th></tr></thead>
+          <tbody>
+            <tr><td>기본료(실버 택시)</td><td class="num">AED 5.00</td><td class="num">AED 5.50</td></tr>
+            <tr><td>km당</td><td class="num">AED 1.82</td><td class="num">AED 1.82</td></tr>
+            <tr><td>대기 (분당)</td><td class="num">AED 0.50</td><td class="num">AED 0.50</td></tr>
+            <tr><td>최소요금</td><td class="num">AED 12</td><td class="num">AED 12</td></tr>
+            <tr><td>예약 수수료(앱·전화 600 53 53 53)</td><td class="num">AED 4.00</td><td class="num">AED 5.00</td></tr>
+            <tr><td>공항 픽업 기본료(일반·비토)</td><td class="num">AED 20.00</td><td class="num">AED 20.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>아부다비 택시는 <strong>다르브 통행료가 면제</strong>됩니다. 아부다비 모빌리티의 다르브 면제 대상에 허가받은 택시가 들어 있기 때문입니다. 그래서 공항에서 시내로 갈 때 통행료가 붙지 않습니다.</p>
+      <p class="disclaimer">출처: 아부다비 모빌리티 「Taxi Fares」(2026년 12월 확인). 요금 체계는 2017년 아부다비 집행위원회 결정 제44호에서 시작해 지금까지 유지되고 있습니다.</p>
+
+      <h2>계산 공식</h2>
+      <div class="formula">택시비 = 기본료 + (거리 km × km당 요금) + (대기 분 × 0.50)
+        + 살릭(두바이, 게이트 수 × 시간대 요금) + 샤르자 진입료(해당 시)
+최소요금보다 적게 나오면 최소요금이 적용됩니다.</div>
+
+      <h2>실제로 얼마 나오나 — 주요 구간</h2>
+      <p>아래 거리는 2026년 12월 14일 구글 지도 주행 경로 기준입니다. 요금은 계산기 기본값(낮, 길에서 잡기, 대기 0분)으로 계산한 값입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구간</th><th>거리</th><th>두바이 요금</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>두바이공항 T3 → 다운타운(부르즈 할리파)</td><td class="num">16.1 km</td><td class="num">AED 66.38</td><td>공항 기본료 20 + 2.62/km + 살릭 1게이트</td></tr>
+            <tr><td>두바이공항 T3 → 두바이 마리나</td><td class="num">34.8 km</td><td class="num">AED 123.78</td><td>살릭 3게이트 가정</td></tr>
+            <tr><td>두바이공항 T3 → 데이라(골드 수크)</td><td class="num">9.1 km</td><td class="num">AED 43.84</td><td>통행료 없음</td></tr>
+            <tr><td>마리나 → 다운타운</td><td class="num">22.2 km</td><td class="num">AED 67.79</td><td>살릭 2게이트 가정</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">살릭 게이트 수는 경로에 따라 달라집니다. 위 값은 같은 경로를 지날 때 흔히 지나는 게이트 수를 넣은 추정이고, 실제 부과는 그 주행이 지난 게이트 수대로 이뤄집니다. 앱 호출 예상 요금에 게이트 수가 반영돼 나옵니다.</p>
+
+      <h2>택시 말고 다른 방법 — 같은 구간 비교</h2>
+      <p>두바이↔아부다비는 택시가 가장 비쌉니다. 2026년 9월 30일 에티하드레일 여객 서비스가 열리면서 선택지가 하나 늘었습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>수단</th><th>요금</th><th>시간</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td>에티하드레일 (알얄라이스 ↔ 모하메드 빈 자예드)</td><td class="num">AED 39~ (컴포트)</td><td class="num">약 64분</td><td>프리미엄 109디르함. 하루 편도 5회</td></tr>
+            <tr><td>E101 버스 (이븐 바투타 ↔ 아부다비 중앙</td><td class="num">AED 25</td><td class="num">약 1시간 45분</td><td>nol 카드. 20분 간격</td></tr>
+            <tr><td>E100 버스 (알구바이바 ↔ 아부다비 중앙)</td><td class="num">AED 30</td><td class="num">약 2시간 10분</td><td>RTA 여정계획 기준</td></tr>
+            <tr><td>택시 (다운타운 → 아부다비 코르니시)</td><td class="num">약 AED 364</td><td class="num">약 80분</td><td>139.5 km, 살릭 포함. 짐·인원 많으면 유리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">출처: 에티하드레일 요금·시간(2026년 9월 30일 개통 보도), RTA 여정계획 요금(2026년 11월 14일 확인). E100 요금은 아부다비 모빌리티가 25디르함으로 적은 자료도 있어, 탑승 전 결제 화면 금액을 확인하세요.</p>
+
+      <h2>메트로·버스 요금 (참고)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>요금</th></tr></thead>
+          <tbody>
+            <tr><td>두바이 메트로·트램·버스 — 실버 nol</td><td class="num">AED 3 / 5 / 7.50 (1존 / 인접 2존 / 3존 이상)</td></tr>
+            <tr><td>두바이 — 레드 티켓(종이)</td><td class="num">AED 4 / 6 / 8.50</td></tr>
+            <tr><td>두바이 — 1일권(레드 티켓)</td><td class="num">AED 20 (골드 40)</td></tr>
+            <tr><td>아부다비 시내버스</td><td class="num">AED 2 + 5필스/km, 1회 최대 AED 5</td></tr>
+            <tr><td>아부다비 정기권</td><td class="num">7일 AED 35 · 30일 AED 95</td></tr>
+            <tr><td>아부다비 하필라트 카드</td><td class="num">AED 10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>두바이 nol 실버는 1존 3디르함, 인접 2존 5디르함, 3존 이상 7.50디르함입니다. 메트로에서 30분 안에 버스로 갈아타면 한 번의 여정으로 계산합니다. 1회 여정은 환승 3회, 180분까지입니다. <strong>아부다비에는 메트로·트램이 없습니다.</strong> 버스와 택시가 전부이고, 버스는 하필라트 카드로 탑니다.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details><summary>살릭 요금은 누가 내나요?</summary><div class="answer"><p>승객입니다. RTA는 택시 요금 공식을 기본료+거리+대기+샤르자 진입료+포트라시드 진입료+살릭+다르브로 명시하고, 앱 호출은 통행료가 고객에게 청구된다고 안내합니다. 2026년 12월 기준 게이트 1회당 첨두 6.30디르함, 비첨두·일요일 4.20디르함, 새벽 1시~6시는 무료입니다(5% VAT 포함).</p></div></details>
+        <details><summary>두바이 택시로 아부다비까지 갈 수 있나요?</summary><div class="answer"><p>두바이에서 출발하는 다른 에미레이트 행은 가능합니다. 반대로 다른 에미레이트에서 출발하는 두바이 행은 두바이 택시가 받지 않습니다(RTA 안내). 장거리는 미터기 요금에 살릭이 붙고, 기사와 귀환 조건을 협의하는 경우가 많아 버스·에티하드레일과 비교하는 게 좋습니다.</p></div></details>
+        <details><summary>앱으로 부르면 왜 더 비싼가요?</summary><div class="answer"><p>기본료 자체가 다릅니다. 길에서 잡는 택시는 5디르함(밤 5.50), 앱 호출은 시간대에 따라 9·10·13디르함입니다. 최소요금도 길에서 잡으면 12디르함, 앱은 13디르함입니다.</p></div></details>
+        <details><summary>아부다비 택시에 다르브 통행료가 붙나요?</summary><div class="answer"><p>붙지 않습니다. 아부다비 모빌리티의 다르브 면제 목록에 허가받은 아부다비 택시가 들어 있습니다.</p></div></details>
+        <details><summary>최소요금은 얼마인가요?</summary><div class="answer"><p>두바이는 길에서 잡으면 12디르함, 앱 호출은 13디르함입니다. 아부다비는 시내 택시 12디르함입니다. 짧게 타도 이 금액 아래로는 나오지 않습니다.</p></div></details>
+        <details><summary>공항 택시는 20디르함인가요, 25디르함인가요?</summary><div class="answer"><p>RTA 표는 일반 세단 20디르함, 밴 25디르함입니다. 두바이공항 자체 안내 페이지에는 25디르함으로 적힌 곳도 있어, 탑승 직후 미터기 시작 금액을 보는 게 가장 정확합니다. 공항 요금은 기본료일 뿐 정액 이송료가 아닙니다.</p></div></details>
+        <details><summary>계산기가 실제 요금과 다른 이유는?</summary><div class="answer"><p>대기·정체, 우회 경로, 행사장·연말 특별 요금, 살릭 게이트 수 때문입니다. RTA는 행사장과 연말에는 요금이 달라질 수 있다고 안내합니다. 앱 예상 요금과 미터기 값이 최종 기준입니다.</p></div></details>
+      </div>
+
+      <div class="callout warn" style="margin-top:24px">
+        <p><strong>참고용입니다.</strong> 이 계산기는 RTA와 아부다비 모빌리티가 공표한 요금표를 그대로 옮겨 계산하는 도구이며, 실제 청구액은 미터기·앱 견적이 기준입니다. 제휴 링크나 광고성 문구 없이 일반 정보만 담았고, 특정 앱 가입을 권하지 않습니다.</p>
+      </div>
+
+      <h2>출처</h2>
+      <ul>
+        <li>RTA — Taxi Fare in Dubai: 기본료 표(도로 5/5.50, 앱 9·10·13, 공항 20/25, 포트라시드 25), 요금 계산식 (2026년 12월 확인)</li>
+        <li>RTA — Transport Using Taxi Vehicles(2026년 11월 24일 갱신): 최소요금 12/13, 샤르자 20디르함, 대기 0.50, 다른 에미레이트 출발 불가</li>
+        <li>두바이택시공사(DTC) — Regular Taxi 요금: km 2.45, 공항 2.62, 앱 시간대별 기본료</li>
+        <li>살릭 — 변동요금(첨두 6, 비첨두 4, 새벽 무료)과 2026년 6월 1일부터의 5% VAT</li>
+        <li>아부다비 모빌리티 — Taxi Fares: 실버·공항·비토 요금, 예약 수수료, 다르브 면제</li>
+        <li>RTA — nol Fares: 존별 요금, 1일권, 정기권</li>
+        <li>아부다비 모빌리티 — Hafilat fares·passes, E100/E101 요금</li>
+        <li>에티하드레일 — 두바이(알얄라이스)↔아부다비(모하메드 빈 자예드) 여객 개통(2026년 9월 30일), 컴포트 39디르함부터</li>
+      </ul>
+
+      <h2>관련 페이지</h2>
+      <div class="grid grid-2" style="margin-top:18px">
+        <a class="card tool-card" href="tax-refund.html" style="text-decoration:none">
+          <span class="icon">VAT</span>
+          <h3>택스리펀 &amp; 면세 한도</h3>
+          <p>공항에서 돌려받는 5% VAT 계산과 입국 금지 약품, UAE·한국 면세 한도.</p>
+          <div class="meta"><span class="pill teal">환급</span><span>열기 →</span></div>
+        </a>
+        <a class="card tool-card" href="../travel-checklist/" style="text-decoration:none">
+          <span class="icon">LIST</span>
+          <h3>여행 필수 체크리스트</h3>
+          <p>콘센트·팁·복장·금요일 운영시간·응급번호를 한 화면에.</p>
+          <div class="meta"><span class="pill teal">준비</span><span>열기 →</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">UT</span> UAE 계산기 데스크</div>
+        <p class="footer-note">UAE에서 살고 일하는 사람을 위한 무료·독립 계산기 모음입니다. 모든 계산은 브라우저에서 돌아가고, 입력한 값은 저희에게 전송되거나 저장되지 않습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="taxi-calculator.html">택시비</a></li>
+          <li><a href="tax-refund.html">택스리펀</a></li>
+          <li><a href="exchange-calculator.html">환율·환전</a></li>
+          <li><a href="toll-calculator.html">살릭·다르브 통행료</a></li>
+          <li><a href="corporate-tax-uae.html">법인세 9%</a></li>
+          <li><a href="uae-fines-calculator.html">초과체류·에미리트 ID 과태료</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관</a></li>
+          <li><a href="contact.html">문의</a></li>
+          <li><a href="../travel-checklist/">여행 체크리스트</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> UAE 계산기 데스크. 모든 권리 보유.</span><span>일반 정보이며 법률·세무·금융 자문이 아닙니다.</span></div>
+  </div>
+<p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">사이트 개인정보·쿠키 방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+<script>
+(function(){
+  var f = document.getElementById('taxi-form');
+  if(!f) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var KRW = 361;
+
+  var DUBAI = {
+    road: function(h){
+      return (h >= 6 && h < 22) ? 5 : 5.5;
+    },
+    app: function(h, day){
+      if(day === 'weekend'){
+        if(h >= 6 && h < 16) return 9;
+        if(h >= 16) return 13;
+        return 10;
+      }
+      if(day === 'friday'){
+        if(h >= 6 && h < 8) return 9;
+        if(h >= 8 && h < 10) return 13;
+        if(h >= 10 && h < 16) return 9;
+        if(h >= 16) return 13;
+        return 10;
+      }
+      /* Mon–Thu */
+      if(h >= 6 && h < 8) return 9;
+      if(h >= 8 && h < 10) return 13;
+      if(h >= 10 && h < 16) return 9;
+      if(h >= 16 && h < 20) return 13;
+      if(h >= 20 && h < 22) return 9;
+      return 10;
+    }
+  };
+
+  function salikRate(hour, day){
+    if(hour >= 1 && hour < 6) return 0;
+    if(day === 'weekend') return 4.20;
+    if(hour >= 6 && hour < 10) return 6.30;
+    if(hour >= 16 && hour < 20) return 6.30;
+    return 4.20;
+  }
+
+  function money(n){ return 'AED ' + n.toFixed(2); }
+
+  function defaults(){
+    var city = f.querySelector('input[name=city]:checked').value;
+    var channel = f.querySelector('input[name=channel]:checked').value;
+    $('rate').value = (city === 'auh') ? '1.82' : (channel === 'airport' ? '2.62' : '2.45');
+    $('minfare').value = (city === 'dxb' && channel === 'app') ? '13' : '12';
+    $('rate-hint').textContent = (city === 'auh')
+      ? '아부다비는 24시간 1.82디르함입니다.'
+      : (channel === 'airport' ? '공항·항구는 2.62디르함으로 안내됩니다.' : '도로 픽업·앱 2.45 / RTA 페이지 표시는 2.23');
+  }
+
+  function calc(){
+    var city = f.querySelector('input[name=city]:checked').value;
+    var channel = f.querySelector('input[name=channel]:checked').value;
+    var day = $('day').value;
+    var hour = Math.min(23, Math.max(0, parseInt($('hour').value || '0', 10)));
+    var km = Math.max(0, parseFloat($('km').value || '0'));
+    var wait = Math.max(0, parseFloat($('wait').value || '0'));
+    var rate = Math.max(0, parseFloat($('rate').value || '0'));
+    var minfare = Math.max(0, parseFloat($('minfare').value || '0'));
+    var gates = Math.max(0, parseInt($('salik').value || '0', 10));
+    var sharjah = $('sharjah').checked ? 20 : 0;
+
+    var base, salikTotal = 0, booking = 0, label;
+
+    if(city === 'dxb'){
+      if(channel === 'airport'){
+        base = 20;
+        label = '공항 픽업';
+      }else if(channel === 'app'){
+        base = DUBAI.app(hour, day);
+        label = '앱 호출';
+      }else{
+        base = DUBAI.road(hour);
+        label = '길에서 잡기';
+      }
+      salikTotal = gates * salikRate(hour, day);
+    }else{
+      var night = (hour >= 22 || hour < 6);
+      if(channel === 'airport'){
+        base = 20;
+        label = '공항 픽업';
+      }else if(channel === 'app'){
+        base = night ? 5.5 : 5;
+        booking = night ? 5 : 4;
+        label = '예약 호출';
+      }else{
+        base = night ? 5.5 : 5;
+        label = '길에서 잡기';
+      }
+    }
+
+    var distance = km * rate;
+    var waitFee = wait * 0.5;
+    var subtotal = base + distance + waitFee + salikTotal + sharjah + booking;
+    var appliedMin = false;
+    var total = subtotal;
+    if(city === 'auh' && channel === 'airport'){
+      /* airport start replaces the flag fall; no listed minimum */
+    }else if(total < minfare){
+      total = minfare;
+      appliedMin = true;
+    }
+
+    $('total').textContent = money(total);
+    var dayName = {weekday:'평일', friday:'금요일', weekend:'주말'}[day];
+    $('total-krw').textContent = '약 ' + Math.round(total * KRW).toLocaleString('ko-KR') + '원 · ' + km.toFixed(1) + ' km · ' + dayName + ' ' + hour + '시';
+
+    var rows = [
+      ['기본료 (' + label + ')', base],
+      ['거리요금 ' + km.toFixed(1) + 'km × ' + rate.toFixed(2), distance]
+    ];
+    if(waitFee > 0) rows.push(['대기 ' + wait + '분 × 0.50', waitFee]);
+    if(booking > 0) rows.push(['예약 수수료', booking]);
+    if(city === 'dxb' && gates > 0) rows.push(['살릭 ' + gates + '게이트 × ' + salikRate(hour, day).toFixed(2), salikTotal]);
+    if(city === 'dxb' && sharjah) rows.push(['샤르자 진입료', sharjah]);
+    if(appliedMin) rows.push(['최소요금 적용', total]);
+
+    $('breakdown').innerHTML = rows.map(function(r){
+      return '<div><span>' + r[0] + '</span><span>' + money(r[1]) + '</span></div>';
+    }).join('') + '<div class="strong"><span>합계</span><span>' + money(total) + '</span></div>';
+
+    var notes = [];
+    if(city === 'dxb'){
+      if(hour >= 22 || hour < 6) notes.push('야간 기본료(22:00–06:00)가 적용됐습니다.');
+      if(gates > 0){
+        var sr = salikRate(hour, day);
+        notes.push(sr === 0 ? '새벽 1–6시는 살릭이 무료입니다.' : '살릭 1게이트 ' + sr.toFixed(2) + '디르함(5% VAT 포함)이 적용됐습니다.');
+      }
+    }else{
+      notes.push('아부다비 택시는 다르브 통행료가 면제됩니다.');
+    }
+    if(appliedMin) notes.push('계산값이 최소요금보다 낮아 최소요금을 적용했습니다.');
+    $('result-note').textContent = notes.join(' ');
+
+    var alts = [];
+    if(city === 'dxb'){
+      alts.push(['메트로(실버, 3존 이상)', 'AED 7.50']);
+      alts.push(['메트로 1일권(레드)', 'AED 20']);
+    }else{
+      alts.push(['시내버스(하필라트)', 'AED 2~5']);
+      alts.push(['30일 정기권', 'AED 95']);
+    }
+    if(km > 80){
+      alts.push(['E101 버스 두바이↔아부다비', 'AED 25']);
+      alts.push(['에티하드레일 컴포트', 'AED 39~']);
+    }
+    $('alt-list').innerHTML = alts.map(function(a){
+      return '<div><span>' + a[0] + '</span><span>' + a[1] + '</span></div>';
+    }).join('');
+  }
+
+  var PRESETS = [
+    {t:'공항T3 → 다운타운', city:'dxb', ch:'airport', km:16.1, gates:1},
+    {t:'공항T3 → 마리나', city:'dxb', ch:'airport', km:34.8, gates:3},
+    {t:'공항T3 → 데이라', city:'dxb', ch:'airport', km:9.1, gates:0},
+    {t:'마리나 → 다운타운', city:'dxb', ch:'road', km:22.2, gates:2},
+    {t:'아부다비공항 → 코르니시', city:'auh', ch:'airport', km:30.8, gates:0},
+    {t:'아부다비공항 → 야스', city:'auh', ch:'airport', km:9.2, gates:0},
+    {t:'아부다비공항 → 웨스트야스', city:'auh', ch:'airport', km:12.8, gates:0},
+    {t:'두바이 → 아부다비', city:'dxb', ch:'road', km:139.5, gates:4}
+  ];
+
+  $('presets').innerHTML = PRESETS.map(function(p, i){
+    return '<button type="button" class="chip" data-i="' + i + '"><b>' + p.t + '</b> ' + p.km + 'km</button>';
+  }).join('');
+
+  $('presets').addEventListener('click', function(e){
+    var b = e.target.closest('.chip');
+    if(!b) return;
+    var p = PRESETS[+b.getAttribute('data-i')];
+    f.querySelector('input[name=city][value=' + p.city + ']').checked = true;
+    f.querySelector('input[name=channel][value=' + p.ch + ']').checked = true;
+    $('km').value = p.km;
+    $('salik').value = p.gates;
+    $('wait').value = 0;
+    toggleCity();
+    defaults();
+    calc();
+  });
+
+  function toggleCity(){
+    var city = f.querySelector('input[name=city]:checked').value;
+    $('dxb-only').style.display = (city === 'dxb') ? '' : 'none';
+    $('city-note').textContent = (city === 'dxb')
+      ? 'RTA 요금표 — 살릭·샤르자 진입료가 붙습니다.'
+      : '아부다비 모빌리티 요금표 — 다르브는 택시 면제, 예약료 4~5디르함이 붙습니다.';
+  }
+
+  f.addEventListener('input', function(){ calc(); });
+  f.addEventListener('change', function(){ toggleCity(); defaults(); calc(); });
+  $('cfg-reset').addEventListener('click', function(){ defaults(); calc(); });
+
+  /* default to now in Dubai */
+  try{
+    var now = new Date();
+    var dubaiHour = parseInt(now.toLocaleString('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', hour12: false }), 10);
+    var wd = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Dubai' })).getDay();
+    $('hour').value = dubaiHour;
+    $('day').value = (wd === 5) ? 'friday' : ((wd === 0 || wd === 6) ? 'weekend' : 'weekday');
+    $('hour-hint').textContent = '지금 두바이 시각(' + dubaiHour + '시)으로 채웠습니다.';
+  }catch(e){}
+
+  toggleCity();
+  defaults();
+  calc();
+})();
+</script>
+</body>
+</html>
