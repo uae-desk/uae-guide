@@ -6,7 +6,7 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Sun, 13 Dec 2026 09:11:52 +0400</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 23:47:04 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
@@ -14,13 +14,43 @@
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
 
     <item>
-      <title>두바이 전기·수도(DEWA) 요금 — 보증금 2,000·4,000, 매달 임대료 5% 주거세, 2027년 하수도료 40% 인상 | 2026</title>
+      <title>UAE 한국인 커뮤니티 | 아부다비·두바이 생활 질문·중고나눔 (가입 없이)</title>
+      <link>https://uae-desk.com/community/</link>
+      <guid isPermaLink="true">https://uae-desk.com/community/</guid>
+      <pubDate>Sun, 13 Dec 2026 23:09:57 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;아부다비·두바이에 사는 한국인이 가입 없이 바로 글을 쓰고 답하는 커뮤니티. 질문 Q&amp;A, 중고·귀국나눔, 육아·캠프, 생활 꿀팁을 닉네임만으로 나눕니다. 이메일·전화번호 입력 없음.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE 한국 장바구니 최저가</title>
+      <link>https://uae-desk.com/kr-price/</link>
+      <guid isPermaLink="true">https://uae-desk.com/kr-price/</guid>
+      <pubDate>Sun, 13 Dec 2026 11:54:55 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 한국 장바구니 최저가&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>AED 환율·환전 계산기 2026 — 디르함 ↔ 원화 ↔ 달러, 환전 경로별 손실 비교</title>
+      <link>https://uae-desk.com/tools/exchange-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/exchange-calculator.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;디르함(AED)과 원화·달러를 오늘 환율로 바로 계산합니다. 같은 돈을 트래블카드·달러 현찰·한국 은행·UAE 공항 환전소에서 바꿀 때 실제 수령액과 손실 차이까지 한 화면에서 비교합니다.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>두바이 전기·수도(DEWA) — 보증금 2,000·4,000, 임대료 5% 주거세, 2027년 하수도료 인상</title>
       <link>https://uae-desk.com/dewa-bill/</link>
       <guid isPermaLink="true">https://uae-desk.com/dewa-bill/</guid>
       <pubDate>Sun, 13 Dec 2026 09:00:00 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;두바이는 Ejari 등록만으로 DEWA 계정이 열립니다. 보증금은 아파트 2,000·빌라 4,000디르함(환불)에 활성화 155디르함. 요금은 전기 23/28/32/38필스 + 연료할증 6필스/kWh, 수도 7.70/8.80/10.12디르함/m³ + 1.10디르함, 여기에 임대료 5% 주거세와 2026년 2필스/갤런(2027년 2.8필스) 하수도료가 붙습니다. 2베드룸 실례 월 1,359디르함.&lt;/p&gt;</description>
+      <description>&lt;p&gt;두바이는 Ejari만 나오면 DEWA 계정이 자동 개설됩니다. 보증금 아파트 2,000·빌라 4,000디르함 + 활성화 155. 전기 23~38필스 + 연료 6필스, 수도 7.70~10.12디르함/m³, 임대료 5% 주거세, 하수도 2026년 2필스 → 2027년 2.8필스/갤런.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -172,13 +202,13 @@
     </item>
 
     <item>
-      <title>Free Zone Cost Calculator 2026: IFZA vs SHAMS vs DMCC</title>
+      <title>UAE 프리존 비용 계산기 2026 — IFZA·메이단·SHAMS·RAKEZ·DMCC</title>
       <link>https://uae-desk.com/freezone/</link>
       <guid isPermaLink="true">https://uae-desk.com/freezone/</guid>
       <pubDate>Wed, 09 Dec 2026 05:11:56 +0400</pubDate>
-      <category>Company setup</category>
-      <category>UAE</category>
-      <description>&lt;p&gt;Compare IFZA, Meydan, SHAMS, RAKEZ and DMCC on year-one set-up, year-two renewal and three-year total, with every line traced to a published fee.&lt;/p&gt;</description>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;IFZA, 메이단, SHAMS, RAKEZ, DMCC의 1년차 설립비, 2년차 갱신, 3년 합계를 비교합니다. 모든 항목은 공개 요율 기준.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -192,32 +222,33 @@
     </item>
 
     <item>
-      <title>Dubai &amp; Abu Dhabi Property Net ROI &amp; Golden Visa Calculator (2026)</title>
+      <title>두바이·아부다비 부동산 순수익률·골든비자 계산기 2026</title>
       <link>https://uae-desk.com/roi/</link>
       <guid isPermaLink="true">https://uae-desk.com/roi/</guid>
       <pubDate>Wed, 09 Dec 2026 04:42:06 +0400</pubDate>
-      <category>Property</category>
-      <category>UAE</category>
-      <description>&lt;p&gt;Free UAE property calculator: net rental yield after DLD 4% or DARI 2% fees, service charges, vacancy and mortgage — plus the AED 2,000,000 golden visa test.&lt;/p&gt;</description>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 부동산 무료 계산기: DLD 4%·DARI 2% 이전세, 서비스차지, 공실, 대출을 뺀 순 임대수익률과 AED 200만 골든비자 판정.&lt;/p&gt;</description>
     </item>
 
     <item>
-      <title>UAE e-Invoicing (PINT-AE) Readiness Checker &amp; XML Sample Builder — 2027 Deadlines</title>
+      <title>UAE 전자세금계산서(PINT-AE) 준비도 점검·XML 샘플 2027</title>
       <link>https://uae-desk.com/e-invoice/</link>
       <guid isPermaLink="true">https://uae-desk.com/e-invoice/</guid>
       <pubDate>Wed, 09 Dec 2026 04:28:22 +0400</pubDate>
-      <category>Invoicing</category>
-      <category>UAE</category>
-      <description>&lt;p&gt;Free UAE e-invoicing readiness check: enter your revenue, VAT status and systems to see your mandatory PINT-AE go-live date, a 0–100 readiness score and the ten things to fix. Then build a sample PINT-AE (UBL 2.1) tax invoice XML and download it. Deadlines from MD 244/2025 as amended, penalties from Cabinet Decision 173/2026.&lt;/p&gt;</description>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;매출·VAT 상태·시스템을 넣으면 의무 시행일, 0~100 준비도 점수, 고칠 점 열 가지가 나옵니다. PINT-AE(UBL 2.1) 샘플 인보이스 XML도 만들어 내려받으세요.&lt;/p&gt;</description>
     </item>
 
     <item>
-      <title>UAE Desk Store — digital tools for moving to the UAE</title>
+      <title>무료 도구 모음 — UAE 데스크</title>
       <link>https://uae-desk.com/store/</link>
       <guid isPermaLink="true">https://uae-desk.com/store/</guid>
       <pubDate>Wed, 09 Dec 2026 04:26:03 +0400</pubDate>
-      <category>UAE</category>
-      <description>&lt;p&gt;Six one-time-purchase tools for the Gulf move: a UAE relocation &amp; tax toolkit ($19), an Obsidian AI productivity vault ($15), an AI API cost playbook ($9), a GEO / llms.txt pack ($29), a $19 property due-diligence pack and a $49 PINT-AE e-invoicing pack. Instant download, free updates.&lt;/p&gt;</description>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 이주·비용 계산기와 가이드를 모두 무료로 제공합니다. 판매·구독·결제 없이 브라우저에서 바로 쓰는 도구 모음.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -231,42 +262,43 @@
     </item>
 
     <item>
-      <title>AI API Cost Calculator — GPT vs Claude vs Gemini vs Grok vs DeepSeek (Dec 2026 Prices)</title>
+      <title>AI API 비용 계산기 2026 — 모델별 가격표·절감액</title>
       <link>https://uae-desk.com/ai-cost/</link>
       <guid isPermaLink="true">https://uae-desk.com/ai-cost/</guid>
       <pubDate>Wed, 09 Dec 2026 04:03:51 +0400</pubDate>
-      <category>Cost of living</category>
-      <category>AI</category>
-      <category>UAE</category>
-      <description>&lt;p&gt;Free AI API cost calculator. Enter your monthly input/output tokens and cache hit rate to see the cheapest LLM for your workload, monthly and annual savings vs the model you use today, and a hybrid routing blend. 23 models, 5 providers, official prices verified 9 Dec 2026.&lt;/p&gt;</description>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;입력·출력 토큰과 캐시 적중률을 넣으면 내 업무량에 가장 싼 LLM, 지금 모델 대비 월·연 절감액, 하이브리드 라우팅 혼합 비용이 나옵니다. 모델 23개·제공사 5곳, 2026년 12월 9일 공식 가격.&lt;/p&gt;</description>
     </item>
 
     <item>
-      <title>Dubai Salary Simulator — What Your Salary Is Worth Tax-Free | UAE Desk</title>
+      <title>두바이 월급 시뮬레이터 2026 — 소득세 0, 같은 월급으로 남는 돈</title>
       <link>https://uae-desk.com/sim/</link>
       <guid isPermaLink="true">https://uae-desk.com/sim/</guid>
       <pubDate>Wed, 09 Dec 2026 03:19:42 +0400</pubDate>
-      <category>Pay</category>
-      <category>UAE</category>
-      <description>&lt;p&gt;Put in your salary and watch it change: what you keep in Dubai against six other countries, the years to a G-Wagon, a Palm villa or a private jet, and your Dubai wealth score. 2026 tax rates, no sign-up, nothing leaves your browser.&lt;/p&gt;</description>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;월급을 넣으면 두바이 실수령액과 고국 6개국 실수령액, 그 차이가 G63·팜 빌라·전용기까지 걸리는 해, 두바이 자산 점수를 계산합니다. 2026년 세율, 가입 없음.&lt;/p&gt;</description>
     </item>
 
     <item>
-      <title>UAE Calculators 2026: Tax, Visas, Cars, Schools, Banks</title>
+      <title>UAE 계산기 2026 — 세금·비자·급여·운전·환전 계산기 14종 | UAE 계산기 데스크</title>
       <link>https://uae-desk.com/tools/</link>
       <guid isPermaLink="true">https://uae-desk.com/tools/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
-      <category>UAE</category>
-      <description>&lt;p&gt;Thirteen free UAE calculators on 2026 rules: tax, fines, gratuity, visas, tolls, residency, banks, cars, property, schools, holiday lets and living costs.&lt;/p&gt;</description>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;2026년 기준 무료 UAE 계산기 14종: 환율·환전, 법인세, 과태료, 퇴직금, 비자, 통행료, 세무상 거주, 은행, 차량, 부동산, 학교, 홀리데이 렌트, 생활비.&lt;/p&gt;</description>
     </item>
 
     <item>
-      <title>World Pay Desk: Take-Home Pay, FIRE and Freelance Rates</title>
+      <title>월드 페이 데스크 — 실수령액·복리·프리랜서 단가 계산기 2026</title>
       <link>https://uae-desk.com/global/</link>
       <guid isPermaLink="true">https://uae-desk.com/global/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
-      <category>UAE</category>
-      <description>&lt;p&gt;Free 2026 calculators for what a salary is worth in seven countries, what monthly investing becomes over decades, and what an hourly rate really earns.&lt;/p&gt;</description>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;2026년 무료 계산기: 7개국 월급의 실수령액, 월 적립 투자의 수십 년 후 가치, 시급이 실제로 벌어 주는 금액.&lt;/p&gt;</description>
     </item>
 
     <item>
