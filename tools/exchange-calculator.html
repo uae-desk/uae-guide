@@ -13,7 +13,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AED 환율·환전 계산기 2026 — 디르함 ↔ 원화 ↔ 달러, 환전 경로별 손실 비교</title>
-<meta name="description" content="디르함(AED)과 원화·달러를 오늘 환율로 바로 계산합니다. 같은 돈을 트래블카드·달러 현찰·한국 은행·UAE 공항 환전소에서 바꿀 때 실제 수령액과 손실 차이까지 한 화면에서 비교합니다.">
+<meta name="description" content="디르함(AED)과 원화·달러를 오늘 환율로 바로 계산합니다. 같은 돈을 트래블카드·달러 현찰·한국 은행·UAE 공항 환전소에서 바꿀 때 실제 수령액과 손실 차이까지 비교하고, 두바이·아부다비 공항·시내 환전 동선과 고액 송금(OUR/SHA), 코인 송금의 김프 손익까지 정리했습니다.">
 <link rel="canonical" href="https://uae-desk.com/tools/exchange-calculator.html">
 <link rel="alternate" type="application/rss+xml" title="UAE 계산기 데스크 — 계산기 모음" href="feed.xml">
 <link rel="alternate" type="application/rss+xml" title="UAE 데스크 — 전체 가이드와 계산기" href="../feed.xml">
@@ -83,17 +83,50 @@
   .note-list li{margin-bottom:6px}
   .section.tight{padding:26px 0 30px}
   #compare{padding-top:34px}
+
+  /* 실전 매뉴얼: tabs, step lists, fact tables */
+  .xman{margin-top:8px}
+  .xman-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+  .xman-tab{flex:1 1 220px;display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line-2);background:#fff;border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;color:var(--ink)}
+  .xman-tab b{font-size:.98rem;letter-spacing:-.01em}
+  .xman-tab span{font-size:.78rem;color:var(--muted);line-height:1.45}
+  .xman-tab[aria-selected="true"]{border-color:var(--navy);box-shadow:0 0 0 2px rgba(17,38,68,.10);background:var(--sand)}
+  .xman-tab:hover{border-color:var(--teal)}
+  .xman-panel{display:block;margin-top:24px}
+  .xman[data-js="on"] .xman-panel{display:none}
+  .xman[data-js="on"] .xman-panel.is-active{display:block}
+  .step-list{counter-reset:step;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .step-list li{position:relative;padding:12px 14px 12px 46px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.92rem;line-height:1.65}
+  .step-list li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:.74rem;font-weight:700;display:grid;place-items:center}
+  .step-list li strong{display:block;margin-bottom:2px}
+  .fact-table{min-width:620px}
+  .fact-table th,.fact-table td{font-size:.86rem;vertical-align:top;line-height:1.6}
+  .fact-table td b{font-variant-numeric:tabular-nums}
+  .fact-table td.num{font-weight:700;white-space:nowrap}
+  .xsub{margin-top:34px}
+  .xsub:first-child{margin-top:0}
+  .xsub h3{margin:0 0 6px;font-size:1.08rem;letter-spacing:-.01em}
+  .xsub .lead{font-size:.9rem;color:var(--ink-2);line-height:1.75;margin:0}
+  .kv{display:grid;gap:8px;margin:14px 0 0}
+  .kv div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:.88rem}
+  .kv b{font-variant-numeric:tabular-nums;text-align:right}
+  .callout p + p{margin-top:9px}
+  .no-list,.check-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:9px}
+  .no-list li,.check-list li{position:relative;padding-left:24px;font-size:.9rem;line-height:1.65}
+  .no-list li::before{content:"\2715";position:absolute;left:0;top:0;color:#b42318;font-weight:700}
+  .check-list li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--green);font-weight:700}
+  @media (max-width:680px){
+    .xman-tab{flex:1 1 100%}
+    .fact-table{min-width:560px}
+    .kv div{font-size:.84rem;flex-direction:column;gap:2px}
+    .kv b{text-align:left}
+  }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"AED 환율·환전 계산기","url":"https://uae-desk.com/tools/exchange-calculator.html","inLanguage":"ko","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"description":"디르함(AED)·원화(KRW)·달러(USD)를 오늘 환율로 계산하고, 트래블카드·달러 현찰·한국 은행·UAE 공항 환전 경로의 예상 수령액과 손실 차이를 비교합니다."}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","mainEntity":[
-{"@type":"Question","name":"환율은 어디서 가져오나요?","acceptedAnswer":{"@type":"Answer","text":"open.er-api.com(ExchangeRate-API)의 AED 기준 환율을 브라우저에서 직접 받아 씁니다. 키가 필요 없고 하루 한 번 갱신됩니다. 환율을 받지 못하면 2026년 12월 13일 기준값(1 AED = 360.94원)으로 계산하고, 화면에 그 사실을 표시합니다."}},
-{"@type":"Question","name":"계산기 환율과 은행 창구 환율이 다른 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"은행은 매매기준율에 현찰 스프레드를 붙여 살 때·팔 때 환율을 정합니다. 신한은행 기준 달러·엔 1.75%, 유로 1.98%이고 디르함 같은 비주요 통화는 이보다 높습니다. 카드사와 환전소도 각자의 마진과 수수료를 더합니다."}},
-{"@type":"Question","name":"디르함 환율은 왜 거의 움직이지 않나요?","acceptedAnswer":{"@type":"Answer","text":"디르함은 1997년부터 1달러 = 3.6725디르함에 고정된 페그 통화입니다. 그래서 디르함 대 원화 환율은 사실상 원·달러 환율을 그대로 따라 움직입니다."}},
-{"@type":"Question","name":"트래블카드로 바꾸는 게 항상 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"충전과 결제에서는 기준환율에 가까운 환율이 적용되지만, 현지 ATM 기기 수수료와 월 인출 한도, 남은 잔액 환불 수수료가 따로 붙습니다. 목돈을 현금으로 오래 들고 있어야 한다면 달러 현찰 경로가 나을 수 있습니다. 이 페이지는 특정 카드 가입을 권하지 않습니다."}}
-]}
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"두바이와 아부다비, 환전은 어디가 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"큰 금액이면 두바이 데이라(알라스·골드수크)가 유리합니다. 환전소가 밀집해 하루 종일 견적을 깎기 때문입니다. 아부다비는 함단 스트리트·마디나트 자예드 수크의 알 안사리 지점이 무난합니다. 공항은 두 곳 모두 은행 ATM이 카운터보다 낫습니다. 두바이 DXB는 도착홀 Emirates NBD(외국 카드 수수료 0), 아부다비 AUH는 FAB·ADCB ATM이 게이트별로 있습니다."}},{"@type":"Question","name":"공항에서 환전하지 않고 나올 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 공항 무료 Wi-Fi로 Careem이나 Uber를 불러 카드로 결제하고, 숙소에 짐을 푼 뒤 시내 환전소에서 바꾸면 됩니다. 도착층 환전소는 달러→디르함 스프레드가 5~10%로 시내보다 비쌉니다. 두바이 DXB T3 도착홀에는 Travelex가 7곳, 아부다비 AUH Terminal A에는 2곳이 있지만 계산 없이 지나가면 됩니다."}},{"@type":"Question","name":"결제할 때 원화와 디르함 중 무엇을 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"디르함(AED)입니다. 단말이 원화 결제(DCC)를 제안하면 가맹점 쪽 환전업체가 3~8% 마진을 붙입니다. 금융감독원이 공개한 수치이고, 원화 승인을 아예 차단하는 서비스도 카드사 앱에서 켤 수 있습니다. ATM도 conversion을 거절하고 AED로 인출하세요."}},{"@type":"Question","name":"UAE ATM 수수료는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"기기와 카드 종류에 따라 0~26.25디르함입니다. Emirates NBD·Emirates Islamic·RAKBank·Citibank·HSBC는 외국 카드에 0을 받고, ADCB 0~7, FAB 0~22, ADIB 0~25, Mashreq 26, Dubai Islamic Bank 26.25디르함입니다. 중앙은행의 AED 2 상한은 자국 고객에게만 적용됩니다."}},{"@type":"Question","name":"UAE에서 한국으로 보낼 때 OUR와 SHA 중 뭐가 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"받는 사람이 전액 받아야 한다면 OUR가 유리한 경우가 많습니다. Wio 기준 OUR는 AED 63을 내면 전액이 도착하지만, SHA는 Wio 자체 수수료가 0인 대신 수취인 쪽에서 USD 25(약 AED 92)가 빠집니다. 은행·통화·금액별로 다르므로 앱에 표시되는 수취인 도착액으로 비교하세요."}},{"@type":"Question","name":"Wise가 은행보다 항상 싼가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 2026년 12월 기준 AED 10,000 송금은 Wise 수수료가 AED 80.54였고, 개인 수취인 1건 한도는 640만 원(약 AED 17,700), 연간 5만 달러입니다. 그 안에서는 유리하지만 한도를 넘는 고액은 은행 송금과 함께 계산해야 합니다."}},{"@type":"Question","name":"두바이와 아부다비의 코인 규제는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"관할 기관이 다릅니다. 두바이는 VARA가 맡아 2026년 12월 13일 기준 활성 인가 63건(38곳 개인 응대)이고, 아부다비 금융자유구역은 ADGM FSRA가 맡아 가상자산 인가 22곳 중 14곳이 개인투자자 응대를 못 합니다. 인가가 사는 지역을 제한하지는 않으므로 가입한 법인이 어느 등록부에 어떤 활동으로 올라 있는지 확인하면 됩니다."}},{"@type":"Question","name":"코인으로 보내면 수수료가 싸지 않나요?","acceptedAnswer":{"@type":"Answer","text":"한국→UAE 방향은 대개 손해입니다. 2026년 12월 김치프리미엄이 테더 기준 +2% 안팎이라, 한국에서 비싸게 사서 UAE에서 글로벌 가격으로 팔면 그만큼 손실이 납니다. UAE→한국처럼 프리미엄을 받는 방향이거나 소액·역프 구간일 때만 구조적으로 유리합니다. 비거주자는 한국 거래소 고객확인이 막힙니다."}},{"@type":"Question","name":"M2 아부다비 거래소를 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"일반 거주자에게는 사실상 닫혔습니다. ADGM 등록부에서 M2 Limited의 거래시설 인가가 2025년 8월 26일 철회됐고, m2.com은 USD 100,000 미만 잔액에 경고를 띄우며 자산가·기관만 받습니다. VARA 등록부에도 없습니다."}},{"@type":"Question","name":"2027년 트래블룰이 바뀌면 무엇이 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"2027년 2월 19일부터 금액과 관계없이 모든 가상자산 이전에 송·수신인 정보가 넘어갑니다. 2026년 8월 18일 공포된 개정 시행령이 제10조의10의 시행을 6개월 뒤로 미뤄 지금은 100만 원 이상에만 적용됩니다."}},{"@type":"Question","name":"트래블카드로 바꾸는 게 항상 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"충전과 결제에서는 기준환율에 가까운 환율이 적용되지만, 현지 ATM 기기 수수료와 월 인출 한도, 남은 잔액 환불 수수료가 따로 붙습니다. 목돈을 현금으로 오래 들고 있어야 한다면 달러 현찰 경로가 나을 수 있습니다. 이 페이지는 특정 카드 가입을 권하지 않습니다."}}]}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 </head>
@@ -121,7 +154,7 @@
   <div class="wrap">
     <h1>AED 환율·환전 계산기</h1>
     <p>디르함 ↔ 원화 ↔ 달러를 오늘 환율로 계산하고, 같은 돈을 <strong>어디서 바꾸면 얼마나 남는지</strong> 네 가지 경로로 비교합니다. 디르함은 1997년부터 1달러 = 3.6725디르함에 고정돼 있어서, 실제로 움직이는 건 원화 환율뿐입니다.</p>
-    <div class="updated"><span>환율: open.er-api.com 실시간</span><span>가정값 확인: 2026년 12월 13일</span><span>계산은 브라우저에서만</span></div>
+    <div class="updated"><span>환율: open.er-api.com 실시간</span><span>가정값 확인: 2026년 12월 13일</span><span>매뉴얼 팩트 확인: 2026년 12월 14일</span><span>계산은 브라우저에서만</span></div>
   </div>
 </div>
 
@@ -263,59 +296,375 @@
   </div>
 </section>
 
-<section class="section sand">
+<section class="section sand" id="manual">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">체크포인트</p>
-      <h2>여행자와 거주자, 환전·송금에서 갈리는 지점</h2>
-      <p>같은 디르함이라도 여행자는 한 번 바꾸고, 거주자는 매달 급여를 옮깁니다. 확인할 항목이 다릅니다.</p>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th style="width:88px">구분</th><th>확인할 것</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>여행자</strong></td>
-            <td>한국에서 디르함 현찰을 사려면 취급 은행을 먼저 확인하세요. 우대율이 낮고 수령 지점도 제한됩니다. 공항 점포는 수수료가 더 높습니다.</td>
-          </tr>
-          <tr>
-            <td><strong>여행자</strong></td>
-            <td>결제는 외화 충전형 카드가 기준환율에 가깝습니다. 다만 카드가 디르함(AED)을 지원하는지, ATM 인출 한도와 기기 수수료가 얼마인지 앱에서 확인하세요.</td>
-          </tr>
-          <tr>
-            <td><strong>여행자</strong></td>
-            <td>현금이 필요하면 100달러 신권을 준비해 시내 환전소에서 바꾸는 편이 공항보다 낫습니다. 환전소는 두 곳 이상 견적을 비교하고, 수수료를 따로 받는지 물으세요.</td>
-          </tr>
-          <tr>
-            <td><strong>거주자</strong></td>
-            <td>급여(AED)를 한국으로 보낼 때는 대개 달러를 거칩니다. 보내는 쪽 수수료, 중개은행 수수료, 받는 은행 수수료가 각각 붙으므로 앱에 표시되는 최종 차감액을 기준으로 비교하세요.</td>
-          </tr>
-          <tr>
-            <td><strong>거주자</strong></td>
-            <td>Wio 개인계좌는 은행 자체 해외송금 수수료가 0이고, 달러로 보낼 때 중개은행 수수료가 AED 63입니다(수수료 모두 부담 선택 시, 2026년 9월 요금표). 거래 전 앱에 뜨는 금액이 최종 기준입니다.</td>
-          </tr>
-          <tr>
-            <td><strong>거주자</strong></td>
-            <td>한국에 들어갈 때 남은 디르함을 원화로 바꾸면 스프레드가 큽니다. 카드 결제나 ATM 인출이 낫고, 다시 올 일이 있으면 다음 방문까지 들고 있는 편이 낫습니다.</td>
-          </tr>
-        </tbody>
-      </table>
+      <p class="kicker">실전 실행 매뉴얼</p>
+      <h2>환전·송금, 실제로는 이렇게 움직입니다</h2>
+      <p>계산기로 손실 크기를 봤다면 다음은 순서입니다. 여행자·거주자·코인 세 갈래로 나누고, 두바이와 아부다비는 따로 적었습니다. 2026년 12월에 직접 확인한 요금표와 규정만 썼고, 숫자마다 확인한 날짜와 출처를 붙였습니다. 특정 상품 가입은 권하지 않습니다.</p>
     </div>
 
-    <div class="prose" style="margin-top:34px">
+    <div class="xman" id="xman">
+      <div class="xman-tabs" role="tablist" aria-label="실전 매뉴얼 갈래">
+        <button class="xman-tab" type="button" role="tab" id="tab-travel" aria-controls="panel-travel" aria-selected="true">
+          <b>여행자 · 도착 후 순서</b>
+          <span>두바이/아부다비 공항, DCC, ATM, 신권</span>
+        </button>
+        <button class="xman-tab" type="button" role="tab" id="tab-remit" aria-controls="panel-remit" aria-selected="false" tabindex="-1">
+          <b>거주자 · 고액 송금</b>
+          <span>OUR/SHA, 은행별 요금, 외환 한도</span>
+        </button>
+        <button class="xman-tab" type="button" role="tab" id="tab-coin" aria-controls="panel-coin" aria-selected="false" tabindex="-1">
+          <b>코인 · 냉정한 비교</b>
+          <span>VARA vs ADGM, 김프, 계좌 동결</span>
+        </button>
+      </div>
+
+      <!-- ================= 여행자 ================= -->
+      <div class="xman-panel is-active" id="panel-travel" role="tabpanel" aria-labelledby="tab-travel">
+        <div class="xsub">
+          <h3>① 두바이와 아부다비 — 공항도 시내도 다릅니다</h3>
+          <p class="lead">같은 UAE지만 도착 공항과 사는 동네에 따라 쓸 카운터·ATM이 다릅니다. 두바이는 데이라에 환전소가 몰려 있어 시내 경쟁이 세고, 아부다비는 알 안사리 지점이 넓게 퍼져 있어 접근성이 좋은 대신 데이라만큼 가격이 깎이지는 않습니다.</p>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th></th><th>두바이 (DXB)</th><th>아부다비 (AUH)</th></tr></thead>
+              <tbody>
+                <tr><td><b>공항</b></td><td>두바이국제공항 T1·T2·T3. T3는 에미레이트, T1은 대부분 국제선, T2는 flydubai</td><td>자이드국제공항 Terminal A 단일 건물. 시내까지 약 30km</td></tr>
+                <tr><td><b>공항 환전 카운터</b></td><td>Travelex가 전 터미널 주력. T3 도착홀 7곳(2번 출구 근처), T1 도착·출발과 D게이트, T2 3곳. 대부분 24시간. Al Ansari는 T1 출발층 키오스크</td><td>Travelex 7곳 — 수하물 찾는 곳 1곳, 도착홀 2곳, 체크인 2곳, 출발 라운지 2곳. 모두 24시간. LuLu Exchange는 출발층 Gate 4</td></tr>
+                <tr><td><b>공항 ATM</b></td><td>도착홀(세관 통과 후)에 Emirates NBD ATM. 외국 카드 인출 수수료 0</td><td>도착홀 ATM은 디르함만 나옴. FAB·ADCB ATM이 게이트별로 분산(FAB은 카드 종류에 따라 0~22디르함). 출발층 Travelex ATM은 USD·EUR·GBP도</td></tr>
+                <tr><td><b>시내 최저가 구역</b></td><td><b>데이라 알라스·골드수크.</b> 환전소가 붙어 있어 하루 종일 서로 견적을 깎음. 4자리 이상이면 이동할 값어치</td><td><b>함단 스트리트·마디나트 자예드 수크.</b> 알 안사리 지점이 밀집(아부다비 55개 지점). 데이라 같은 초경쟁 구역은 없음</td></tr>
+                <tr><td><b>몰 지점</b></td><td>몰 안 지점(두바이몰 등)은 기준환율 대비 3~6% 높음. 편의성 위주</td><td>야스몰(2곳)·알와흐다몰·갤러리아 알마리야도 편의성 위주. 시내 지점보다 불리</td></tr>
+                <tr><td><b>이동</b></td><td>지하철 Nol 카드, 역 발매기에서 카드 충전 가능. 공항→데이라 20~30분</td><td>버스·택시 중심. 카드 결제 가능, 현금은 소액만</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lead" style="margin-top:12px"><b>두바이 도착</b> — T3 수하물 찾는 곳에서 Travelex가 먼저 보여도 지나치고, 세관을 나온 뒤 도착홀 Emirates NBD ATM에서 디르함을 뽑습니다(수수료 0). 환전 카운터는 계산 없이 통과. <b>아부다비 도착</b> — Terminal A 도착홀 Travelex 2곳보다 FAB·ADCB ATM이 낫습니다. 야스 아일랜드에 산다면 시내까지 나가지 말고 야스몰 알 안사리(09:00~24:00)를 쓰면 됩니다.</p>
+        </div>
+
+        <div class="xsub">
+          <h3>② 공항에서 한 푼도 안 쓰고 나오는 루트</h3>
+          <p class="lead">도착층 환전소는 달러→디르함 스프레드가 5~10% 붙습니다. 공항에서는 돈을 바꾸지 않고, 이동과 첫날 결제를 카드로 끝내는 게 요점입니다.</p>
+          <ol class="step-list">
+            <li><strong>출국 전 — 카드 두 장과 100달러 신권</strong>비자·마스터 각 한 장씩, 서로 다른 은행 카드면 한쪽이 막혀도 됩니다. 한국에서 바꾼 100달러 신권 2~3장은 비상용입니다. 원화 현찰은 UAE 환전소가 받지 않습니다.</li>
+            <li><strong>착륙 직후 — 무료 Wi-Fi + 앱 호출</strong>공항 무료 Wi-Fi에 붙고 Careem 또는 Uber로 차량을 부릅니다. 앱에 카드를 미리 등록하면 결제는 앱에서 끝납니다. 공항 택시 승강장에는 카드 결제가 안 되는 차량이 섞여 있어 앱 호출이 확실합니다.</li>
+            <li><strong>숙소 도착 후 — 시내 환전소 2~3곳 비교</strong>알 안사리(Al Ansari), 알 파르단(Al Fardan), 루루(LuLu), 트래블렉스(Travelex)는 UAE 중앙은행에 등록된 환전회사입니다(2026년 9월 등록부). "이 돈으로 디르함 얼마를 주나"를 세 곳에서 물어 <b>실수령액</b>으로 고릅니다.</li>
+            <li><strong>생활 결제는 카드로</strong>식당·마트·택시·주유는 카드가 됩니다. 현금은 팁·노점·소액 결제용으로 그날 쓸 만큼만 들고 다니세요.</li>
+          </ol>
+          <div class="callout">
+            <p><strong>환전소 수수료는 따로 있습니다.</strong> 알 안사리 현금 환전은 서비스 수수료 AED 3~5에 5% VAT가 붙습니다(2026년 확인). "수수료 없는 환율"처럼 보여도 스프레드에 이미 들어 있으니, 결국 <b>받는 디르함 숫자</b>만 비교하면 됩니다.</p>
+          </div>
+        </div>
+
+        <div class="xsub">
+          <h3>③ DCC(원화결제) — 3~8%를 그냥 내는 자리</h3>
+          <p class="lead">결제 단말과 ATM이 "원화(KRW)로 결제할까요?" 하고 물으면 그 순간 3~8%가 붙습니다. 금융감독원이 공개한 수치이고, 카드사 앱에서 미리 차단할 수 있습니다.</p>
+          <ul class="check-list">
+            <li>단말에 두 금액이 뜨면 <b>AED(현지통화)</b>를 고릅니다. 원화를 고르면 가맹점 쪽 환전업체가 자기 환율에 마진을 얹습니다.</li>
+            <li>ATM은 "With conversion / 원화로 결제"에서 <b>거절(Decline)</b>하고 "Continue in AED"를 누릅니다.</li>
+            <li>영수증에 KRW만 찍혔다면 결제를 취소하고 AED로 다시 긁어 달라고 요청하세요. 단말 조작은 손님이 고르는 게 원칙입니다.</li>
+            <li>출국 전 카드사 앱에서 <b>해외원화결제(DCC) 차단</b>을 켜 두면 원화 승인 자체가 거절됩니다.</li>
+            <li>DCC를 피해도 카드사 해외이용 수수료(보통 1~2%)는 따로 붙습니다. 두 비용은 별개입니다.</li>
+          </ul>
+        </div>
+
+        <div class="xsub">
+          <h3>④ ATM 기기 수수료 — 같은 거리에서도 0~26디르함</h3>
+          <p class="lead">UAE 은행이 <b>외국 발급 카드</b>에 붙이는 인출 수수료는 공시 의무가 없습니다. 중앙은행의 AED 2 상한은 자국 은행 고객이 다른 은행 기기를 쓸 때 이야기라, 방문객에게는 적용되지 않습니다. 결국 기기 화면에 뜨는 금액이 기준입니다.</p>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th>은행 ATM</th><th>외국 카드 인출 수수료</th><th>메모</th></tr></thead>
+              <tbody>
+                <tr><td>Emirates NBD</td><td><b>AED 0</b></td><td>1회 AED 5,000 한도 · DXB 도착홀에 있음</td></tr>
+                <tr><td>Emirates Islamic</td><td><b>AED 0</b></td><td>1회 AED 5,000 한도</td></tr>
+                <tr><td>RAKBank</td><td><b>AED 0</b></td><td>1회 AED 5,000 한도</td></tr>
+                <tr><td>Citibank</td><td><b>AED 0</b></td><td>1회 AED 5,000 한도</td></tr>
+                <tr><td>HSBC</td><td><b>AED 0</b></td><td>1회 AED 1,000 한도</td></tr>
+                <tr><td>ADCB</td><td>AED 0 또는 7</td><td>카드 종류에 따라 · AUH 게이트별 설치</td></tr>
+                <tr><td>FAB</td><td>AED 0 또는 22</td><td>카드 종류에 따라 · AUH 게이트별 설치</td></tr>
+                <tr><td>ADIB</td><td>AED 0 또는 25</td><td>카드 종류에 따라</td></tr>
+                <tr><td>Mashreq</td><td>AED 26</td><td>외국 카드 대부분</td></tr>
+                <tr><td>Dubai Islamic Bank</td><td>AED 26.25</td><td>직불 기준, 일부 신용카드는 정률</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lead" style="margin-top:12px">브랜드가 없는 독립 기기(호텔 로비·몰 복도·환전 키오스크)는 AED 25~50에 DCC까지 붙입니다. <b>은행 지점이나 몰 안 은행 ATM</b>을 쓰고, 화면에 수수료가 뜨면 확인한 뒤 진행하세요. 인출할 때마다 한국 카드사의 해외 ATM 수수료가 별도로 붙으니, 소액을 여러 번 뽑는 게 가장 비쌉니다.</p>
+        </div>
+
+        <div class="xsub">
+          <h3>⑤ 100달러 신권과 소액권, 그리고 남은 디르함</h3>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th>지폐</th><th>시내 환전소 반응</th><th>실전 처리</th></tr></thead>
+              <tbody>
+                <tr><td>100달러 신권(2026년 발행 파란 지폐)</td><td>가장 좋은 환율. 액면이 클수록 처리비용이 낮아 우대</td><td>큰 금액은 신권 100달러로 준비</td></tr>
+                <tr><td>1996년 이전 구권</td><td>0.5~1% 낮은 환율 또는 거절</td><td>가져가지 말고 한국에서 교환</td></tr>
+                <tr><td>접힌·찢긴·낙서 있는 지폐</td><td>깎이거나 거절</td><td>깨끗한 지폐만</td></tr>
+                <tr><td>1·5·20달러 소액권</td><td>환율이 불리하고 취급을 꺼리는 곳도 있음</td><td>팁·공항 카트용 소량만</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lead" style="margin-top:12px">남은 디르함을 한국에 가서 원화로 다시 바꾸면 스프레드를 두 번 냅니다. 두바이는 출국 전 체크인홀 Travelex(보안구역 전)에서 되팔 수 있고, 아부다비는 출국장 입장 전 Travelex 매장·다중통화 ATM이 마지막 지점입니다. 그냥 다음 방문까지 두는 편이 나을 때가 많습니다. 환전소에서 디르함을 세어 받고 영수증은 보관하세요. 길에서 "더 좋은 환율"로 접근하는 사람은 면허가 없습니다.</p>
+        </div>
+      </div>
+
+      <!-- ================= 거주자 ================= -->
+      <div class="xman-panel" id="panel-remit" role="tabpanel" aria-labelledby="tab-remit">
+        <div class="xsub">
+          <h3>① AED → 한국, 비용은 세 곳에서 따로 붙습니다</h3>
+          <p class="lead">디르함을 원화로 옮기는 길은 사실상 <b>AED → USD → KRW</b>입니다. ① 보내는 은행 수수료 ② 중계(코레스)은행 수수료 ③ 받는 은행의 입금 수수료와 달러→원화 스프레드, 세 곳에서 각각 나옵니다. 앱의 "최종 차감액"과 "수취인 도착액"을 같이 봐야 합니다.</p>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th>보내는 곳</th><th>자체 송금 수수료</th><th>중계·추가 수수료</th><th>기준 문서</th></tr></thead>
+              <tbody>
+                <tr><td>Wio (개인)</td><td><b>AED 0</b></td><td>OUR 선택 시 AED 계좌→USD 송금에 코레스 <b>AED 63</b></td><td>Wio 요금표 2026년 9월</td></tr>
+                <tr><td>Wio (SHARED 선택)</td><td><b>AED 0</b></td><td>수취인 쪽에서 <b>USD 25</b> 차감(1,000달러 초과 건)</td><td>같은 요금표</td></tr>
+                <tr><td>Emirates NBD</td><td>온라인 SHARED <b>0원</b>, 지점 AED 78.75</td><td>AED 해외송금 OUR 시 AED 105</td><td>ENBD 요금표 2026년 7월</td></tr>
+                <tr><td>ADCB</td><td>온라인 AED 21, 지점 AED 78.75</td><td>OUR 시 AED 105</td><td>ADCB 요금표 2026년 9월 1일</td></tr>
+                <tr><td>FAB</td><td>온라인 최대 AED 52.50, 지점 USD 송금 AED 105</td><td>"Pay in full" 선택 시 AED 105 추가</td><td>FAB 요금표 2026년 4월 갱신</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lead" style="margin-top:12px">두바이·아부다비 모두 같은 요금표를 씁니다. 급여 계좌가 FAB(아부다비 본사)든 ENBD(두바이 본사)든, 차이는 수수료가 아니라 <b>지점 방문 여부</b>입니다. 온라인이 지점보다 항상 쌉니다.</p>
+        </div>
+
+        <div class="xsub">
+          <h3>② OUR · SHA · BEN — 결정은 하나입니다</h3>
+          <p class="lead">코드 이름은 세 개지만 실제 결정은 "중계은행 몫을 누가 내느냐" 하나입니다. 수취인이 약속한 금액을 그대로 받아야 하면 OUR입니다.</p>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th>코드</th><th>보내는 은행 수수료</th><th>중계은행 수수료</th><th>수취인 도착액</th></tr></thead>
+              <tbody>
+                <tr><td>SHA (shared)</td><td>송신자</td><td>수취인 쪽에서 차감</td><td>차감된 금액</td></tr>
+                <tr><td><b>OUR</b> (sender pays)</td><td>송신자</td><td>송신자</td><td><b>전액</b></td></tr>
+                <tr><td>BEN (receiver pays)</td><td>수취인</td><td>수취인</td><td>차감된 금액</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin-top:16px">
+            <p><strong>Wio 기준으로는 OUR가 더 쌉니다.</strong> SHA는 Wio 자체 수수료가 0이지만 수취인 쪽에서 USD 25(약 AED 92)가 빠지고, OUR는 AED 63만 내면 전액이 도착합니다. "수수료 0"과 "전액 도착"은 같은 말이 아닙니다.</p>
+          </div>
+          <div class="table-wrap" style="margin-top:16px">
+            <table class="fact-table">
+              <thead><tr><th>AED 10,000(≈USD 2,723, 약 361만 원) 송금</th><th>송신 수수료</th><th>중계·수취 차감</th><th>수취 은행 달러→원화 스프레드(1% 가정)</th><th>합계</th></tr></thead>
+              <tbody>
+                <tr><td>Wio → 한국 외화통장(USD), OUR</td><td>AED 63</td><td>0</td><td>약 AED 100</td><td><b>약 AED 163 (1.6%)</b></td></tr>
+                <tr><td>Wio, SHA</td><td>0</td><td>USD 25 ≈ AED 92</td><td>약 AED 100</td><td>약 AED 192 (1.9%)</td></tr>
+                <tr><td>Emirates NBD 온라인, SHARED</td><td>0</td><td>USD 25 ≈ AED 92</td><td>약 AED 100</td><td>약 AED 192 (1.9%)</td></tr>
+                <tr><td>ADCB 온라인, OUR</td><td>AED 21 + 105</td><td>0</td><td>약 AED 100</td><td>약 AED 226 (2.3%)</td></tr>
+                <tr><td>FAB 온라인, Pay in full</td><td>AED 52.50 + 105</td><td>0</td><td>약 AED 100</td><td>약 AED 258 (2.6%)</td></tr>
+                <tr><td>Wise → 한국 원화 직접</td><td>AED 80.54</td><td>0</td><td>없음(중간환율)</td><td><b>약 AED 81 (0.8%)</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lead" style="margin-top:12px">스프레드는 은행과 우대율에 따라 0.5~1.7%로 달라집니다. 우대 환율을 받는 주거래 은행이면 표의 순서가 뒤집힐 수 있으니, 같은 날 각 앱의 <b>수취인 도착액</b>으로 다시 비교하세요. 이 표의 1%는 계산을 위한 가정값입니다.</p>
+        </div>
+
+        <div class="xsub">
+          <h3>③ Wise를 쓸 수 있는 금액과 없는 금액</h3>
+          <div class="kv">
+            <div><span>AED 10,000 → 원화</span><b>수수료 AED 80.54 · 도착 몇 분~당일</b></div>
+            <div><span>AED 100,000 → 원화</span><b>수수료 AED 684.22 (0.68%)</b></div>
+            <div><span>개인 수취인 1건 한도</span><b>6,400,000원 (약 AED 17,700)</b></div>
+            <div><span>개인 수취인 연간 한도</span><b>USD 50,000</b></div>
+            <div><span>95만 원 초과 송금</span><b>수취인 본인확인(카카오톡·문자, PayGate)</b></div>
+          </div>
+          <p class="lead" style="margin-top:12px">2026년 12월 Wise 견적입니다. 640만 원이 넘으면 한 번에 보낼 수 없어, 큰 금액은 여러 건으로 나누거나 은행 송금과 나란히 비교해야 합니다. "핀테크가 항상 싸다"는 것도, "은행이 고액에 유리하다"는 것도 금액대에 따라 달라집니다.</p>
+        </div>
+
+        <div class="xsub">
+          <h3>④ 한국 → UAE, 현찰 대신 송금이 정답인 이유</h3>
+          <p class="lead">국내 은행은 디르함(AED)을 취급합니다. 하나은행은 UAE 현지 라이선스를 가진 국내 은행이고 아부다비 알 바틴에 지점(CI Tower, KOEXAEAD)이 있습니다. 하나은행 2026년 12월 11일 고시 기준 AED <b>송금환율 마진은 1.00%</b>, 현찰 살 때는 5.50%, 팔 때는 6.90%였습니다. 같은 돈을 현찰로 들고 가면 4.5%p를 더 내는 셈입니다.</p>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th>보내는 방법</th><th>환율·수수료</th><th>도착</th></tr></thead>
+              <tbody>
+                <tr><td>원화 → AED 직접 송금</td><td>송금환율 마진 1% 안팎 + 송금수수료 3,000~10,000원 + 전신료 5,000~8,000원</td><td>AED로 입금</td></tr>
+                <tr><td>원화 → USD 송금 후 UAE에서 AED 전환</td><td>USD 송금 마진 + AED 3.6725 고정 페그</td><td>환차 리스크 없음, 수수료만</td></tr>
+                <tr><td>원화 → AED 현찰</td><td>현찰 살 때 마진 5.50%</td><td>취급 지점 수령, 지점 제한</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table class="fact-table">
+              <thead><tr><th>국내 은행 (비대면)</th><th>송금수수료</th><th>전신료</th><th>메모</th></tr></thead>
+              <tbody>
+                <tr><td>KB국민</td><td>3,000원(5,000달러 이하) / 5,000원</td><td>5,000원</td><td>등급별 면제·할인</td></tr>
+                <tr><td>하나</td><td>3,000원(5,000달러 이하) / 5,000원</td><td>5,000원</td><td>UAE 현지 지점 보유</td></tr>
+                <tr><td>신한</td><td>5,000원</td><td>8,000원</td><td>1,000달러 기준 총 1만 3,000원</td></tr>
+                <tr><td>우리</td><td>2,500~10,000원</td><td>비대면 면제</td><td>등급 우대 있음</td></tr>
+                <tr><td>카카오뱅크</td><td>4,900원 + 0.5%</td><td>없음</td><td>변동수수료 별도</td></tr>
+                <tr><td>케이뱅크</td><td>3,500원</td><td>없음</td><td>—</td></tr>
+                <tr><td>토스뱅크</td><td>3,900원</td><td>없음</td><td>2027년 1월부터 부과</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn" style="margin-top:16px">
+            <p><strong>UAE 발급 카드를 한국에서 쓸 때.</strong> Wio 직불카드는 AED 계좌에서 나가는 비AED 결제에 2% 수수료가 붙습니다(2026년 9월 요금표). FAB·ENBD도 국제거래 수수료가 2% 안팎입니다. 한국에서 쓸 돈은 원화로 바꿔 가거나, 수수료 0% 조건의 카드를 따로 확인하세요.</p>
+          </div>
+        </div>
+
+        <div class="xsub">
+          <h3>⑤ 외환 규정 — 한도와 통보, 그리고 형사처벌</h3>
+          <ul class="check-list">
+            <li>2026년 1월 1일부터 무증빙 해외송금은 업권 합산 <b>연 10만 달러</b>입니다. 거래외국환은행을 하나로 지정하던 제도는 폐지됐습니다.</li>
+            <li>연 10만 달러를 넘으면 창구에서 <b>건당 5,000달러 이내</b>만 증빙 없이 가능하고, 그 이상은 지급 사유·금액 증빙을 냅니다.</li>
+            <li>연 1만 달러를 넘는 무증빙 지급은 <b>국세청</b>에, 건당 5,000달러를 넘는 증빙 없는 지급은 <b>금융감독원</b>에 통보됩니다.</li>
+            <li>2026년 12월 3일부터 <b>부당이득 목적의 지급절차 위반</b>은 1년 이하 징역 또는 1억 원 이하 벌금입니다(외국환거래법 개정).</li>
+            <li>부동산 취득·투자·대여 같은 자본거래는 별도 신고 대상입니다. 생활비·증여와 섞으면 나중에 문제가 됩니다.</li>
+          </ul>
+          <div class="callout" style="margin-top:16px">
+            <p>이름을 나눠 보내 한도를 피하는 방식은 대표적인 위반 사례입니다. 은행과 당국은 실제 송금인을 기준으로 봅니다. 급여·저축에서 나온 돈이라는 서류를 갖춰 두면 고액 송금이 훨씬 매끄럽습니다.</p>
+          </div>
+        </div>
+
+        <div class="xsub">
+          <h3>⑥ 실행 순서 6단계</h3>
+          <ol class="step-list">
+            <li><strong>수취 정보 확인</strong>영문 이름, 은행명, 계좌번호(IBAN), SWIFT 코드를 받아 적습니다. 이름 한 글자만 달라도 반송됩니다.</li>
+            <li><strong>최종 차감액 확인</strong>같은 날 송신 은행 앱에서 수수료 포함 최종 차감액을 봅니다.</li>
+            <li><strong>OUR / SHA 결정</strong>받는 사람이 전액 받아야 하면 OUR, 수취인이 차감을 감수해도 되면 SHA.</li>
+            <li><strong>중계은행 확인</strong>추가 차감이 있는지 앱이나 상담으로 확인합니다.</li>
+            <li><strong>도착액 대조</strong>수취 은행 앱에서 입금액을 확인하고, 예상과 다르면 바로 문의합니다.</li>
+            <li><strong>서류 보관</strong>송금 확인서와 영수증을 보관합니다. 다음 송금과 자금출처 확인에 쓰입니다.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- ================= 코인 ================= -->
+      <div class="xman-panel" id="panel-coin" role="tabpanel" aria-labelledby="tab-coin">
+        <div class="xsub">
+          <h3>① 작동 원리 — 세 단계, 두 개의 벽</h3>
+          <p class="lead">코인 송금은 "한국 거래소에서 매수 → 본인 명의 해외 거래소로 전송 → AED로 매도·출금"입니다. 기술적으로는 10분이면 끝나지만, 실제로는 두 곳에서 막힙니다.</p>
+          <ol class="step-list">
+            <li><strong>매수</strong>한국 거래소 원화 마켓에서 USDT를 삽니다. 매수 수수료는 0.05% 수준입니다.</li>
+            <li><strong>전송</strong>100만 원 이상이면 트래블룰이 적용됩니다. 받는 거래소와 받는 사람 이름을 입력하고, 양쪽 계정의 이름·생년월일이 일치해야 출금됩니다(2026년 12월 14일 기준).</li>
+            <li><strong>매도·출금</strong>UAE 인가 거래소에 입금해 USDT를 팔고, AED를 <b>본인 명의</b> 은행 계좌로 출금합니다.</li>
+          </ol>
+          <div class="callout warn" style="margin-top:16px">
+            <p><strong>벽 1 — 트래블룰.</strong> 2027년 2월 19일부터는 금액과 관계없이 모든 이전에 송·수신인 정보가 넘어갑니다(개정 시행령 2026년 8월 18일 공포, 제10조의10). 지금은 100만 원 미만이면 법령상 정보 제공 의무가 없지만, 거래소 자체 기준으로 출금주소 등록은 필요합니다. 업비트도 100만 원 미만은 입금처가 확인된 주소만 허용합니다.</p>
+            <p><strong>벽 2 — 거주지.</strong> 업비트 고객확인 정책은 비거주 내국인의 고객확인을 불가로 두고, 거주지·직장 주소가 해외로 확인되면 거래를 제한합니다. UAE로 이주한 뒤 한국 거래소 원화 계좌를 그대로 쓰는 것은 약관 위반 소지가 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="xsub">
+          <h3>② 관할이 다릅니다 — 두바이는 VARA, 아부다비는 ADGM FSRA</h3>
+          <p class="lead">UAE는 가상자산 규제기관이 지역별로 나뉩니다. 두바이(자유무역지대·본토, DIFC 제외)는 <b>VARA</b>, 아부다비 알 마르야 섬 금융자유구역은 <b>ADGM FSRA</b>, DIFC는 <b>DFSA</b>, 그 밖의 지역은 연방 <b>CMA</b>입니다. 등록부도 따로 봐야 합니다.</p>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th></th><th>두바이 — VARA</th><th>아부다비 — ADGM FSRA</th></tr></thead>
+              <tbody>
+                <tr><td><b>등록 현황</b></td><td>2026년 12월 13일 기준 활성 63건, 이 중 38곳이 개인투자자 응대 허용</td><td>2026년 12월 7일 기준 가상자산 인가 22곳, 이 중 14곳은 개인투자자 응대 불가</td></tr>
+                <tr><td><b>개인 거주자가 쓸 만한 곳</b></td><td>Binance FZE(VL/24/04/001), OKX Middle East(VL/23/12/003), BitOasis(VL/2024/11/001), Bybit(VL/26/10/003), Rain MENA(VL/26/10/001)</td><td>Rain Trading Limited(FSP 210063), eToro (ME)(FSP 220073), Ousoul(190014, MTF), BurjX MENA(240022), Klickl(220070), Changer.ae(220142, 커스터디)</td></tr>
+                <tr><td><b>라이선스 성격</b></td><td>Exchange(거래소 운영) / Broker-Dealer(중개)를 따로 인가. BitOasis는 <b>Broker-Dealer만</b></td><td>FSP에 허용 활동을 적음. Rain은 "Dealing as Agent + Custody", Paxos는 "Agent + Custody"로 거래소 운영이 아님</td></tr>
+                <tr><td><b>AED 입출금</b></td><td>Binance FZE는 ADCB 연동 AED 입금, AED 출금 AED 10. BitOasis는 AED 25(2.5만 미만)·65(이상)</td><td>Rain은 AED 은행 입금 가능, 거래 수수료 0%를 표방하지만 <b>호가에 자체 마진이 포함</b></td></tr>
+                <tr><td><b>주의</b></td><td>이름이 같아도 법인이 다르면 다른 회사. 계약서의 법인명이 VARA 등록부와 일치하는지 확인</td><td>M2는 거래시설 인가가 2025년 8월 26일 철회됐고 최소 USD 100,000. 커스터디 법인 상태도 2026년 12월 등록부 표기가 자료마다 갈리므로 직접 조회</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin-top:16px">
+            <p><strong>인가가 사는 지역을 제한하지는 않습니다.</strong> 두바이 거주자와 아부다비 거주자가 서로의 거래소를 쓸 수 있고, Rain처럼 두 곳에 법인을 따로 두는 회사도 있습니다. 중요한 건 "내가 가입한 법인"이 어느 등록부에, 어떤 활동으로 올라 있는지입니다. 확인은 vara.ae 공개등록부와 adgm.com FSRA 등록부에서 법인명으로 검색하면 됩니다.</p>
+          </div>
+        </div>
+
+        <div class="xsub">
+          <h3>③ 김치프리미엄 — 방향이 반대면 손해입니다</h3>
+          <p class="lead">2026년 12월 14일 05:10(KST) 기준 김치프리미엄은 비트코인 +1.75~1.95%, 테더 +1.69~1.97%였습니다. 12월 테더 프리미엄 평균은 +2.54%, 최고 +5.85%(12월 5일)까지 갔습니다. 이 숫자가 코인 송금의 유불리를 거의 다 설명합니다.</p>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th>방향</th><th>계산</th><th>결과 (AED 10,000 ≈ 361만 원 기준)</th></tr></thead>
+              <tbody>
+                <tr><td>한국 → UAE</td><td>한국에서 김프 +1.9% 붙은 값에 사서 UAE에서 글로벌 가격으로 매도</td><td><b>약 -2.0%(약 7만 원) 손실</b> + 전송·출금 수수료</td></tr>
+                <tr><td>UAE → 한국</td><td>UAE에서 글로벌 가격에 사서 한국에서 김프 +1.9%에 매도</td><td><b>약 +1.9%(약 6.8만 원) 이득</b> - 수수료</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lead" style="margin-top:12px">은행 송금 총비용이 1.6~2.6%인 것과 비교하면, 한국→UAE 코인 경로는 "수수료를 아끼는" 게 아니라 <b>프리미엄을 얹어 내는</b> 구조입니다. 다만 김프는 상시가 아니고 12월에도 +0.61%까지 떨어졌습니다. 그날 시세로 다시 계산해야 합니다.</p>
+          <div class="kv">
+            <div><span>한국 거래소 매수 수수료</span><b>0.05%(원화 마켓)</b></div>
+            <div><span>USDT 출금(TRC20)</span><b>업비트·빗썸 0 USDT</b></div>
+            <div><span>UAE 거래소 매도 수수료</span><b>0.1% 안팎</b></div>
+            <div><span>AED 출금</span><b>Binance FZE AED 10 / BitOasis AED 25(2.5만 미만), 65(이상)</b></div>
+          </div>
+        </div>
+
+        <div class="xsub">
+          <h3>④ 무허가 P2P는 "싼 송금"이 아니라 계좌 동결 위험입니다</h3>
+          <p class="lead">UAE 중앙은행은 2023년 2월 지침에서 인가 금융기관이 무허가 가상자산사업자와 거래하는 것을 금지하고, P2P 패턴을 적신호로 지정했습니다. 2025년 연방법(Decree-Law No. 10 of 2025)은 자금세탁 규율을 더 강화했습니다.</p>
+          <ul class="no-list">
+            <li>무허가 P2P·개인 간 현금/계좌 거래로 디르함을 받지 않습니다. 상대 계좌에서 온 돈이 사기 피해금이면 내 계좌가 먼저 묶입니다.</li>
+            <li>제3자 명의 계좌로 입금·출금하지 않습니다. 이름이 다르면 거래소가 거절합니다.</li>
+            <li>100만 원 미만으로 쪼개 보내지 않습니다. 규제 회피로 의심받고, 2027년 2월부터는 쪼개도 의미가 없습니다.</li>
+            <li>출처를 설명할 수 없는 지갑·믹서·프라이버시 코인을 거치지 않습니다.</li>
+          </ul>
+          <ul class="check-list">
+            <li>VARA·ADGM·DFSA·CMA 인가 거래소만, 본인 명의 계좌만 씁니다.</li>
+            <li>거래내역·입금 출처·지갑 주소 기록을 보관합니다. 은행이 자금출처를 물으면 바로 낼 수 있어야 합니다.</li>
+            <li>큰 금액은 은행에 미리 알리고, 급여·저축에서 출발한 자금임을 증명할 서류를 준비합니다.</li>
+          </ul>
+          <div class="callout warn" style="margin-top:16px">
+            <p><strong>투자 권유가 아닙니다.</strong> 이 페이지는 특정 코인·거래소 매수를 권하지 않습니다. 가상자산은 가격 변동, 거래소 출금 중단, 규제 변경 위험이 있고 원금을 잃을 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="xsub">
+          <h3>⑤ 코인 경로, 쓸지 말지 판단 기준</h3>
+          <div class="table-wrap">
+            <table class="fact-table">
+              <thead><tr><th>상황</th><th>판단</th><th>이유</th></tr></thead>
+              <tbody>
+                <tr><td>본인 명의 양쪽 계좌, 소액(수백만 원), 김프 0~역프</td><td class="num">쓸 만함</td><td>빠르고 전송 수수료가 낮음</td></tr>
+                <tr><td>급여·목돈 송금, 김프 +2% 이상</td><td class="num">권하지 않음</td><td>프리미엄 손실이 은행 수수료보다 큼</td></tr>
+                <tr><td>한국 거래소 계정이 없는 비거주자</td><td class="num">불가</td><td>고객확인 단계에서 막힘</td></tr>
+                <tr><td>P2P만 가능한 상황</td><td class="num">하지 말 것</td><td>계좌 동결·사기 피해 위험</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:40px">
       <h2>자주 묻는 질문</h2>
       <div class="faq">
         <details>
-          <summary>환율은 어디서 가져오나요?</summary>
-          <div class="answer"><p>open.er-api.com(ExchangeRate-API)의 AED 기준 환율을 브라우저에서 직접 받아 씁니다. 키가 필요 없고 하루 한 번 갱신됩니다. 환율을 받지 못하면 2026년 12월 13일 기준값(1 AED = 360.94원)으로 계산하고, 화면에 그 사실을 표시합니다.</p></div>
+          <summary>두바이와 아부다비, 환전은 어디가 유리한가요?</summary>
+          <div class="answer"><p>큰 금액이면 두바이 데이라(알라스·골드수크)가 유리합니다. 환전소가 밀집해 하루 종일 견적을 깎기 때문입니다. 아부다비는 함단 스트리트·마디나트 자예드 수크의 알 안사리 지점이 무난하지만 초경쟁 구역은 아닙니다. 공항은 두 곳 모두 은행 ATM이 카운터보다 낫습니다. 두바이 DXB는 도착홀 Emirates NBD(외국 카드 수수료 0), 아부다비 AUH는 FAB·ADCB ATM이 게이트별로 있습니다.</p></div>
         </details>
         <details>
-          <summary>계산기 환율과 은행 창구 환율이 다른 이유는 무엇인가요?</summary>
-          <div class="answer"><p>은행은 매매기준율에 현찰 스프레드를 붙여 살 때·팔 때 환율을 정합니다. 신한은행 기준 달러·엔 1.75%, 유로 1.98%이고 디르함 같은 비주요 통화는 이보다 높습니다. 카드사와 환전소도 각자의 마진과 수수료를 더합니다.</p></div>
+          <summary>공항에서 환전하지 않고 나올 수 있나요?</summary>
+          <div class="answer"><p>가능합니다. 공항 무료 Wi-Fi로 Careem이나 Uber를 불러 카드로 결제하고, 숙소에 짐을 푼 뒤 시내 환전소에서 바꾸면 됩니다. 도착층 환전소는 달러→디르함 스프레드가 5~10%로 시내보다 확실히 비쌉니다. 두바이 DXB T3 도착홀에는 Travelex가 7곳, 아부다비 AUH Terminal A에는 2곳이 있지만 계산 없이 지나가면 됩니다.</p></div>
         </details>
         <details>
-          <summary>디르함 환율은 왜 거의 움직이지 않나요?</summary>
-          <div class="answer"><p>디르함은 1997년부터 1달러 = 3.6725디르함에 고정된 페그 통화입니다. 그래서 디르함 대 원화 환율은 사실상 원·달러 환율을 그대로 따라 움직입니다.</p></div>
+          <summary>결제할 때 원화와 디르함 중 무엇을 골라야 하나요?</summary>
+          <div class="answer"><p>디르함(AED)입니다. 단말이 원화 결제(DCC)를 제안하면 가맹점 쪽 환전업체가 3~8% 마진을 붙입니다. 금융감독원이 공개한 수치이고, 원화 승인을 아예 차단하는 서비스도 카드사 앱에서 켤 수 있습니다. ATM도 "conversion"을 거절하고 AED로 인출하세요.</p></div>
+        </details>
+        <details>
+          <summary>UAE ATM 수수료는 얼마인가요?</summary>
+          <div class="answer"><p>기기와 카드 종류에 따라 0~26.25디르함입니다. Emirates NBD·Emirates Islamic·RAKBank·Citibank·HSBC는 외국 카드에 0을 받고, ADCB 0~7, FAB 0~22, ADIB 0~25, Mashreq 26, Dubai Islamic Bank 26.25디르함입니다. 중앙은행의 AED 2 상한은 자국 고객에게만 적용되므로, 화면에 뜨는 금액을 확인하고 진행해야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>UAE에서 한국으로 보낼 때 OUR와 SHA 중 뭐가 유리한가요?</summary>
+          <div class="answer"><p>받는 사람이 전액 받아야 한다면 OUR가 유리한 경우가 많습니다. Wio 기준 OUR는 AED 63을 내면 전액이 도착하지만, SHA는 Wio 자체 수수료가 0인 대신 수취인 쪽에서 USD 25(약 AED 92)가 빠집니다. 다만 은행·통화·금액별로 다르므로 앱에 표시되는 수취인 도착액으로 비교하세요.</p></div>
+        </details>
+        <details>
+          <summary>Wise가 은행보다 항상 싼가요?</summary>
+          <div class="answer"><p>아닙니다. 2026년 12월 기준 AED 10,000 송금은 Wise 수수료가 AED 80.54였고, 개인 수취인 1건 한도는 640만 원(약 AED 17,700), 연간 5만 달러입니다. 그 안에서는 유리하지만, 한도를 넘는 고액은 은행 송금과 나눠 보내는 방식을 함께 계산해야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>두바이와 아부다비의 코인 규제는 어떻게 다른가요?</summary>
+          <div class="answer"><p>관할 기관이 다릅니다. 두바이는 VARA가 맡아 2026년 12월 13일 기준 활성 인가 63건(38곳 개인 응대)이고, 아부다비 금융자유구역은 ADGM FSRA가 맡아 가상자산 인가 22곳 중 14곳이 개인투자자 응대를 못 합니다. 인가가 사는 지역을 제한하지는 않으므로, 가입한 법인이 어느 등록부에 어떤 활동으로 올라 있는지 확인하면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>코인으로 보내면 수수료가 싸지 않나요?</summary>
+          <div class="answer"><p>한국→UAE 방향은 대개 손해입니다. 2026년 12월 김치프리미엄이 테더 기준 +2% 안팎이라, 한국에서 비싸게 사서 UAE에서 글로벌 가격으로 팔면 그만큼 손실이 납니다. UAE→한국처럼 프리미엄을 받는 방향이거나 소액·역프 구간일 때만 구조적으로 유리합니다. 게다가 비거주자는 한국 거래소 고객확인이 막힙니다.</p></div>
+        </details>
+        <details>
+          <summary>M2 아부다비 거래소를 쓸 수 있나요?</summary>
+          <div class="answer"><p>일반 거주자에게는 사실상 닫혔습니다. ADGM 등록부에서 M2 Limited의 거래시설 인가가 2025년 8월 26일 철회됐고, m2.com은 USD 100,000 미만 잔액에 경고를 띄우며 자산가·기관만 받습니다. VARA 등록부에도 없습니다. 아부다비에서 개인이 쓸 수 있는 ADGM 인가사는 Rain Trading Limited, eToro (ME) 등록부에서 직접 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>2027년 트래블룰이 바뀌면 무엇이 달라지나요?</summary>
+          <div class="answer"><p>2027년 2월 19일부터 금액과 관계없이 모든 가상자산 이전에 송·수신인 정보가 넘어갑니다. 2026년 8월 18일 공포된 개정 시행령이 제10조의10의 시행을 6개월 뒤로 미뤄 지금은 100만 원 이상에만 적용됩니다. 100만 원 미만으로 쪼개 보내는 방식은 그때부터 의미가 없어집니다.</p></div>
         </details>
         <details>
           <summary>트래블카드로 바꾸는 게 항상 유리한가요?</summary>
@@ -324,11 +673,11 @@
       </div>
 
       <div class="callout warn" style="margin-top:24px">
-        <p><strong>참고용입니다.</strong> 본 계산기는 참고용이며 실제 적용 환율 및 수수료는 각 금융사·환전소 정책에 따라 다릅니다. 이 페이지는 제휴 링크나 광고성 문구 없이 일반 정보만 담았고, 특정 금융상품 가입을 권하지 않습니다.</p>
+        <p><strong>참고용입니다.</strong> 본 계산기와 매뉴얼은 참고용이며 실제 적용 환율 및 수수료는 각 금융사·환전소·거래소 정책에 따라 다릅니다. 이 페이지는 제휴 링크나 광고성 문구 없이 일반 정보만 담았고, 특정 금융상품 가입을 권하지 않습니다. 가상자산 관련 내용은 투자 권유가 아닙니다.</p>
       </div>
 
       <div class="callout">
-        <p><strong>출처.</strong> 환율 open.er-api.com(ExchangeRate-API), 디르함 페그 1 USD = 3.6725 AED(1997년 이후 고정), 한국 은행 현찰 스프레드·환율 우대 신한은행 쏠편한 환전 안내, 공항 점포 수수료 은행연합회 외환길잡이 공시(2026년 8~9월), 트래블카드 수수료 하나카드 트래블로그·트래블월렛 안내(2026년 12월), Wio 개인 요금표(2026년 9월). 이 페이지는 일반 정보이며 금융·투자 자문이 아닙니다.</p>
+        <p><strong>출처.</strong> 환율 open.er-api.com(ExchangeRate-API), 디르함 페그 1 USD = 3.6725 AED, Wio 개인 요금표(2026년 9월, 코레스 AED 63·USD 25), Emirates NBD 요금표(2026년 7월), ADCB 요금표(2026년 9월 1일), FAB 요금표(2026년 4월 갱신), 하나은행 AED 고시 환율(2026년 12월 11일), 국내 은행 해외송금 수수료(2026년 12월 보도·은행 공시), 무증빙 해외송금 연 10만 달러(2026년 1월 시행, 기획재정부), 외국환거래법 개정(2026년 12월 3일 시행), 특정금융정보법 시행령 제10조의10(2026년 8월 18일 공포, 2027년 2월 19일 시행), 업비트 고객확인·출금 정책(2026년 12월), 두바이공항공사 환전·ATM 안내와 Travelex UAE 지점 목록(2026년 10~11월), 자이드국제공항 환전 안내(2026년 10~11월), 알 안사리 아부다비 지점 목록(2026년 12월), UAE 중앙은행 환전회사 등록부(2026년 9월), VARA 공개등록부(2026년 12월 13일), ADGM FSRA 가상자산 등록부(2026년 12월 7일), UAE 중앙은행 가상자산 지침(2023년 2월)·연방법 Decree-Law No. 10 of 2025, 김치프리미엄 기록(2026년 12월 14일 05:10 KST). 이 페이지는 일반 정보이며 금융·투자·법률 자문이 아닙니다.</p>
       </div>
 
       <h2>관련 계산기</h2>
@@ -384,6 +733,35 @@
   </div>
 <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">사이트 개인정보·쿠키 방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
 </footer>
+<script>
+(function(){
+  var box=document.getElementById('xman');
+  if(!box){return;}
+  box.setAttribute('data-js','on');
+  var tabs=[].slice.call(box.querySelectorAll('.xman-tab'));
+  var panels=[].slice.call(box.querySelectorAll('.xman-panel'));
+  function pick(id){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+    });
+    panels.forEach(function(p){p.classList.toggle('is-active',p.id===id);});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t.getAttribute('aria-controls'));});
+    t.addEventListener('keydown',function(e){
+      var k=e.key,n=null;
+      if(k==='ArrowRight'||k==='ArrowDown'){n=(i+1)%tabs.length;}
+      if(k==='ArrowLeft'||k==='ArrowUp'){n=(i-1+tabs.length)%tabs.length;}
+      if(k==='Home'){n=0;}
+      if(k==='End'){n=tabs.length-1;}
+      if(n!==null){e.preventDefault();tabs[n].focus();pick(tabs[n].getAttribute('aria-controls'));}
+    });
+  });
+  pick(tabs[0].getAttribute('aria-controls'));
+})();
+</script>
 <script src="assets/site.js" defer></script>
 <script src="assets/exchange.js" defer></script>
 </body>
