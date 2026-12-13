@@ -303,7 +303,7 @@ paintStar(); apply();
       const it = ITEMS[id];
       Object.values(rows).forEach(r=>{
         const has = it.offers.some(o=>o.s===r.store && o.p!=null);
-        if(!has) r.missing.push(it.name);
+        if(!has) r.missing.push(it.t || "품목");
       });
     });
     const list = Object.values(rows).map(r=>{
