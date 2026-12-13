@@ -679,7 +679,7 @@ function buildPlan(){
  var dow=dowOf(S.date),starts=m(S.start);
  var groups,days=[];
  if(S.days===1){
-  groups=[{label:(origin.city==='dubai'?'두바이':'아부다비')+' 출발',city:origin.city,list:picked}];
+  groups=[{label:(picked.length&&picked.every(function(p){return p.city==='dubai';})?'두바이 출발':(picked.length&&picked.every(function(p){return p.city==='auh';})?'아부다비 출발':'전체 일정')),city:origin.city,list:picked}];
   groups[0].stops=orderStops(picked,origin,S.date,starts);
  } else {
   var dxb=picked.filter(function(p){return p.city==='dubai';}),auh=picked.filter(function(p){return p.city==='auh';});
@@ -712,7 +712,11 @@ function globalWarnings(plan){
  var w=[],dow=plan.dow,ids=S.picked;
  if(ids.indexOf('gv')>=0&&S.date>='2026-12-11'&&S.date<='2027-01-11')w.push('글로벌 빌리지 주중권(25디르함)은 12월 11일~1월 11일에 쓸 수 없습니다. 이 기간에는 Any Day(30디르함)만 유효합니다.');
  if(ids.indexOf('gv')>=0&&dow===2)w.push('화요일 글로벌 빌리지는 여성·가족·커플 전용입니다. 혼자 가는 남성 일정이면 화요일을 피하세요.');
- if(ids.indexOf('mosque')>=0&&dow===5)w.push('금요일 그랜드 모스크는 11:30~14:30에 방문할 수 없습니다. 오전 9~11:30 또는 오후 2:30 이후로 잡으세요.');
+ if(ids.indexOf('mosque')>=0&&dow===5){
+  var clash=false;
+  plan.days.forEach(function(d){d.res.stops.forEach(function(st){if(st.p.id==='mosque'&&st.start<870&&st.end>690)clash=true;});});
+  if(clash)w.push('금요일 그랜드 모스크는 11:30~14:30에 방문할 수 없습니다. 오전 9~11:30 또는 오후 2:30 이후로 잡으세요.');
+ }
  if(ids.indexOf('hosn')>=0&&dow===5)w.push('금요일 카스르 알 호슨은 14:00에 문을 엽니다.');
  if(ids.indexOf('watan')>=0)w.push('카스르 알 와탄은 17:00에 닫습니다. 늦게 도착하면 내부 관람이 불가능합니다.');
  if(ids.indexOf('louvre')>=0)w.push('루브르 갤러리는 월~목 18:30, 금~일 20:30에 닫습니다. 돔과 광장은 24:00까지 무료입니다.');
@@ -723,7 +727,7 @@ function globalWarnings(plan){
  if(plan.endMax>m('24:00'))w.push('일정이 자정을 넘습니다. 마지막 장소를 다음 날로 옮기거나 2일 일정으로 나누세요.');
  plan.days.forEach(function(d,i){
   var dur=d.res.end-plan.start;
-  if(dur>10*60)w.push((plan.days.length>1?(i+1)+'일차': '이 일정')+'가 '+hm(dur)+'입니다. 관광지를 1~2곳 줄이거나 2일로 나누는 편이 실제로 가능합니다.');
+  if(dur>10*60)w.push((plan.days.length>1?(i+1)+'일차': '이 일정이')+(plan.days.length>1?'가':'')+' '+hm(dur)+'입니다. 관광지를 1~2곳 줄이거나 2일로 나누는 편이 실제로 가능합니다.');
  });
  return w;
 }
@@ -852,7 +856,7 @@ function renderPlaces(){
   });
  });
  box.innerHTML=h;
- box.addEventListener('change',function(){render();});
+ box.addEventListener('change',function(){render();setParams();});
 }
 
 /* ---------- init ---------- */
