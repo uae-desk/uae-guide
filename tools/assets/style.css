@@ -226,3 +226,6 @@ tfoot td{font-weight:700;background:#fafaf7}
 .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media print{.site-header,.site-footer,.hero-actions{display:none}}
+
+/* Korean text stack */
+body,h1,h2,h3,h4,h5,h6,p,li,td,th,label,button,input,select,summary,figcaption{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}

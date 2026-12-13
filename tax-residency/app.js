@@ -127,9 +127,9 @@
     var r183 = days >= 183;
     var r90 = days >= 90 && visaOK && (ppr || work);
     var missing = [];
-    if (days < 90) missing.push((90 - days) + ' more days');
-    if (!visaOK) missing.push('a residence permit or GCC nationality');
-    if (!(ppr || work)) missing.push('a permanent home or a UAE job/business');
+    if (days < 90) missing.push((90 - days) + '일 더');
+    if (!visaOK) missing.push('거주허가 또는 GCC 국적');
+    if (!(ppr || work)) missing.push('영구 주거지 또는 UAE 직장·사업');
 
     var left = Math.max(0, Math.round((w.end - Math.max(today, w.start)) / MS) + (today < w.start ? 0 : 1));
     if (today > w.end) left = 0;
@@ -145,11 +145,11 @@
   /* ---------- documents ---------- */
   function docsFor(r) {
     var id = [
-      'Emirates ID and residence visa copy, or a copy of your passport',
-      'ICP entry and exit report covering the 12 months you are claiming',
-      'EmaraTax application with the period selected (current or a past period)'
+      '에미리트 ID와 거주비자 사본, 또는 여권 사본',
+      '신청 기간 12개월을 포함한 ICP 출입국 기록',
+      '기간을 선택한 EmaraTax 신청 (현재 또는 과거 기간)'
     ];
-    var treaty = { text: 'The treaty partner’s residency form, if that country asks the FTA to attest it', opt: 'optional' };
+    var treaty = { text: '상대국이 FTA 확인을 요구하면 그 나라 거주 양식', opt: 'optional' };
     if (r.r183) {
       return [
         { text: id[0] }, { text: id[1] }, { text: id[2] },
@@ -159,16 +159,16 @@
     if (r.r90) {
       return [
         { text: id[0] }, { text: id[1] }, { text: id[2] },
-        { text: 'Proof of employment or business: salary certificate, proof of income, or trade licence', opt: 'one of' },
-        { text: 'Proof of permanent home: certified Ejari / Tawtheeq tenancy, long-term lease, landlord’s signed statement, or title deed with a utility bill in your name', opt: 'one of' },
+        { text: '고용·사업 증명: 급여증명서, 소득 증빙, 또는 상업면허', opt: '중 하나' },
+        { text: '영구 주거지 증명: 인증된 Ejari/Tawtheeq 임대차, 장기 임대차, 집주인 서명 확인서, 또는 등기부와 본인 명의 공과금 청구서', opt: '중 하나' },
         treaty
       ];
     }
     return [
       { text: id[0] }, { text: id[1] }, { text: id[2] },
-      { text: 'Written statement explaining how your financial and personal interests are in the UAE', opt: 'facts route' },
-      { text: 'Proof of your primary home in the UAE', opt: 'facts route' },
-      { text: 'Proof of income: salary certificate, share certificate, trade licence or local bank statements', opt: 'facts route' },
+      { text: '금융·인적 이익이 UAE에 있다는 설명서', opt: '사실관계 경로' },
+      { text: 'UAE 주거지 증명', opt: '사실관계 경로' },
+      { text: '소득 증빙: 급여증명서, 주식 증명, 상업면허 또는 현지 은행 거래내역', opt: '사실관계 경로' },
       treaty
     ];
   }
@@ -200,7 +200,7 @@
       s[e.target.getAttribute('data-doc')] = e.target.checked;
       saveDocs(s);
     };
-    $('docRouteNote').textContent = r.r183 ? '183-day route' : (r.r90 ? '90-day route' : 'facts route (if you use it)');
+    $('docRouteNote').textContent = r.r183 ? '183일 경로' : (r.r90 ? '90일 경로' : '사실관계 경로 (사용하는 경우)');
   }
 
   /* ---------- render ---------- */
@@ -219,37 +219,37 @@
       inp.value = String(r.days);
     }
     if (state.manualDays === null) {
-      $('daysHint').innerHTML = 'Counted from your trip log: <strong>' + r.tracked + '</strong> days in the UAE, ' + r.ab.days + ' full days outside.' +
-        (state.trips.length ? '' : ' Add your stays abroad below, or type the figure from your ICP entry and exit report.');
+      $('daysHint').innerHTML = '여행 기록에서 계산: UAE <strong>' + r.tracked + '</strong>일, ' + r.ab.days + ' 해외 온전한 날.' +
+        (state.trips.length ? '' : ' 아래에 해외 체류를 추가하거나 ICP 출입국 기록의 숫자를 입력하세요.');
     } else {
-      $('daysHint').innerHTML = 'You typed this figure. Your trip log gives <strong>' + r.tracked + '</strong> days — ' +
-        '<button type="button" class="use-log" style="background:none;border:0;padding:0;color:var(--teal);text-decoration:underline;cursor:pointer;font:inherit">use the trip log</button>.';
+      $('daysHint').innerHTML = '직접 입력한 값입니다. 여행 기록으로는 <strong>' + r.tracked + '</strong>일 — ' +
+        '<button type="button" class="use-log" style="background:none;border:0;padding:0;color:var(--teal);text-decoration:underline;cursor:pointer;font:inherit">여행 기록 사용</button>.';
     }
 
     /* verdict */
-    var assume = ' Assumes you were in the UAE from ' + fmtD(r.anchor) +
-      (state.trips.length ? ' apart from the stays in your trip log.' : '.');
+    var assume = ' 기간 내내 UAE에 있었고 여행 기록의 체류만 빠진 것으로 가정합니다(' + fmtD(r.anchor) +
+      (state.trips.length ? '부터).' : '.');
     var projNote = r.projected >= 183
-      ? ' If you stay for the rest of the period you would finish it with ' + r.projected + ' days.'
-      : ' Even staying for the whole period would end at ' + r.projected + ' days.';
+      ? ' 기간이 끝날 때까지 계속 있으면 ' + r.projected + ' days.'
+      : ' 기간 내내 있어도 ' + r.projected + ' days.';
     var main, sub, note;
     if (r.r183) {
-      main = 'UAE tax resident — 183-day test met';
-      sub = r.days + ' days in the UAE in this 12-month period.';
-      note = 'You can apply for a certificate covering this period now — the FTA will not certify a period that has not started.' + assume;
+      main = 'UAE 세무상 거주자 — 183일 판정 충족';
+      sub = r.days + '일 체류 (이 12개월 기간).';
+      note = '이 기간으로 지금 증명서를 신청할 수 있습니다. FTA는 시작되지 않은 기간은 증명하지 않습니다.' + assume;
     } else if (r.r90) {
-      main = 'UAE tax resident — 90-day test met';
-      sub = r.days + ' days, a legal right to reside, and ' + (r.ppr ? 'a permanent home' : 'a UAE job or business') + '.';
-      note = 'You can apply now. A treaty partner applies its own tie-breaker, and some still expect 183 days.' + assume;
+      main = 'UAE 세무상 거주자 — 90일 판정 충족';
+      sub = r.days + '일 체류, 거주할 법적 권리, 그리고 ' + (r.ppr ? '영구 주거지' : 'UAE 직장 또는 사업') + '.';
+      note = '지금 신청할 수 있습니다. 다만 조약 상대국은 자체 tie-breaker를 적용하고 일부는 여전히 183일을 기대합니다.' + assume;
     } else if (r.days >= 90 && r.missing.length === 1) {
-      main = '90 days reached — one condition missing';
-      sub = 'Short of the 90-day route: ' + r.missing[0] + '.';
-      note = 'The 90-day route needs all three parts — the days, the residence permit, and a permanent home or a UAE job or business.' + projNote + assume;
+      main = '90일 도달 — 조건 하나 부족';
+      sub = '90일 경로 미달: ' + r.missing[0] + '.';
+      note = '90일 경로는 세 가지가 모두 필요합니다. 일수, 거주허가, 그리고 영구 주거지나 UAE 직장·사업.' + projNote + assume;
     } else {
-      main = 'Not a tax resident on presence yet';
-      sub = r.days + ' days counted in this period.';
+      main = '아직 체류일수 기준 세무상 거주자가 아닙니다';
+      sub = r.days + '일 계산됨 (이 기간).';
       note = r.days < 183
-        ? 'You need ' + (183 - r.days) + ' more days for the 183-day test' + (r.missing.length ? ', or the 90-day route with ' + r.missing.join(' and ') : '') + '.' + projNote
+        ? '필요: ' + (183 - r.days) + '일 더 (183일 판정)' + (r.missing.length ? ', 또는 90일 경로: ' + r.missing.join(' and ') : '') + '.' + projNote
         : '';
       note += assume;
     }
@@ -262,15 +262,15 @@
     var fill = $('meterFill');
     fill.style.width = pct.toFixed(1) + '%';
     fill.className = 'meter-fill' + (r.days >= 183 ? ' done' : '');
-    $('meter').setAttribute('aria-label', r.days + ' of 183 days counted');
-    $('meterLeft').textContent = r.days + ' days counted';
+    $('meter').setAttribute('aria-label', r.days + '/ 183일 계산됨');
+    $('meterLeft').textContent = r.days + '일 계산됨';
     $('meterRight').textContent = r.days >= 183 ? '183 reached' : (183 - r.days) + ' to go';
 
     /* detail list */
     $('dDays').textContent = r.days + ' of ' + r.wDays;
     $('dProj').textContent = r.projected + ' days';
-    $('d183').textContent = r.r183 ? 'Met' : 'Not met — ' + (183 - r.days) + ' short';
-    $('d90').textContent = r.r90 ? 'Met' : (r.days >= 90 ? 'Not met — ' + (r.visaOK ? (r.ppr || r.work ? '' : 'no home or job') : 'no residence permit') : 'Not met — ' + (90 - r.days) + ' short');
+    $('d183').textContent = r.r183 ? 'Met' : '미충족 — ' + (183 - r.days) + ' short';
+    $('d90').textContent = r.r90 ? 'Met' : (r.days >= 90 ? '미충족 — ' + (r.visaOK ? (r.ppr || r.work ? '' : '주거지·직장 없음') : '거주허가 없음') : '미충족 — ' + (90 - r.days) + ' short');
     $('dLeft').textContent = r.left + (r.left === 1 ? ' day' : ' days');
 
     /* route table */
@@ -299,7 +299,7 @@
     /* trip table + totals */
     renderTrips(r);
     $('tIn').textContent = String(r.days);
-    $('tInNote').textContent = 'of ' + r.wDays + ' days in the period';
+    $('tInNote').textContent = 'of ' + r.wDays + '일 (기간 중)';
     $('tOut').textContent = String(r.ab.days);
     $('tWin').textContent = String(r.wDays);
     $('tWinNote').textContent = fmtD(r.w.start) + ' – ' + fmtD(r.w.end);
@@ -321,11 +321,11 @@
     body.innerHTML = state.trips.map(function (t) {
       var e = parseD(t.exit), ret = t.ret ? parseD(t.ret) : null;
       var out = ret ? Math.max(0, Math.round((ret - e) / MS) - 1) : Math.max(0, Math.round((today - e) / MS));
-      var retCell = ret ? fmtD(ret) : '<span style="color:var(--amber)">Still outside</span>';
-      var outCell = ret ? String(out) : out + ' <span style="color:var(--muted);font-size:.78rem">so far</span>';
+      var retCell = ret ? fmtD(ret) : '<span style="color:var(--amber)">아직 해외</span>';
+      var outCell = ret ? String(out) : out + ' <span style="color:var(--muted);font-size:.78rem">현재까지</span>';
       return '<tr><td class="num">' + fmtD(e) + '</td><td class="num">' + retCell + '</td>' +
         '<td class="num">' + outCell + '</td>' +
-        '<td><button class="del" type="button" data-del="' + t.id + '" aria-label="Remove stay starting ' + fmtD(e) + '">Remove</button></td></tr>';
+        '<td><button class="del" type="button" data-del="' + t.id + '" aria-label="출발일 ' + fmtD(e) + ' 체류 삭제">삭제</button></td></tr>';
     }).join('');
   }
 
@@ -339,11 +339,11 @@
   function addTrip() {
     var e = parseD($('tripExit').value);
     var rv = $('tripReturn').value ? parseD($('tripReturn').value) : null;
-    if (e === null) { msg('Enter the date you left the UAE.', 'err'); return; }
-    if (rv !== null && rv < e) { msg('The return date cannot be before the departure date.', 'err'); return; }
+    if (e === null) { msg('출국일을 입력하세요.', 'err'); return; }
+    if (rv !== null && rv < e) { msg('귀국일은 출국일보다 앞설 수 없습니다.', 'err'); return; }
     var w = windowRange();
     if (e < w.start && (!rv || rv < w.start)) {
-      msg('Both dates fall before this 12-month period, so this trip cannot change the count.', 'err');
+      msg('두 날짜 모두 이 12개월 기간 이전이라 이 여행은 일수를 바꾸지 못합니다.', 'err');
       return;
     }
     state.trips.push({ id: 't' + Date.now() + Math.floor(Math.random() * 1000), exit: isoD(e), ret: rv ? isoD(rv) : '' });
@@ -352,7 +352,7 @@
     save();
     $('tripExit').value = '';
     $('tripReturn').value = '';
-    msg('Added. The day count now includes this stay.', 'ok');
+    msg('추가했습니다. 이제 일수에 이 체류가 포함됩니다.', 'ok');
     render();
   }
 
@@ -384,7 +384,7 @@
     var lines = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UAE Tools Desk//Tax Residency Calculator//EN',
       'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-      'X-WR-CALNAME:UAE tax residency milestones'
+      'X-WR-CALNAME:UAE 세무상 거주 기준일'
     ];
     var seq = 0;
     function event(uidBase, startMs, summary, description, alarmDays) {
@@ -411,25 +411,25 @@
     var src = 'Calculated at https://' + host + '/tax-residency/ on ' + fmtD(r.today) + '.';
     if (!r.r90 && r.days < 90) {
       var d90 = r.today + (90 - r.days) * MS;
-      event('90', d90, 'UAE 90-day mark reached (estimate)',
-        'On this date you would have spent 90 days in the UAE in the period ' + fmtD(r.w.start) + ' to ' + fmtD(r.w.end) +
-        ', assuming continuous presence from ' + fmtD(r.today) + '. The 90-day route also needs a UAE residence permit (or GCC nationality) and a permanent home or a UAE job or business. ' + src, 7);
+      event('90', d90, 'UAE 90일 도달 (예상)',
+        '이 날짜에 기간 중 UAE 체류 90일이 됩니다' + fmtD(r.w.start) + ' to ' + fmtD(r.w.end) +
+        ', 다음 날부터 계속 체류한다고 가정: ' + fmtD(r.today) + '. 90일 경로는 UAE 거주허가(또는 GCC 국적)와 영구 주거지나 UAE 직장·사업도 필요합니다. ' + src, 7);
     }
     if (!r.r183 && r.days < 183) {
       var d183 = r.today + (183 - r.days) * MS;
-      event('183', d183, 'UAE 183-day tax residency test reached (estimate)',
-        'On this date you would have spent 183 days in the UAE in the period ' + fmtD(r.w.start) + ' to ' + fmtD(r.w.end) +
-        ', assuming continuous presence from ' + fmtD(r.today) + '. Keep the ICP entry and exit report for the FTA. ' + src, 14);
+      event('183', d183, 'UAE 183일 세무상 거주 판정 도달 (예상)',
+        '이 날짜에 기간 중 UAE 체류 183일이 됩니다' + fmtD(r.w.start) + ' to ' + fmtD(r.w.end) +
+        ', 다음 날부터 계속 체류한다고 가정: ' + fmtD(r.today) + '. FTA를 위해 ICP 출입국 기록을 보관하세요. ' + src, 14);
     }
     if (r.resident) {
-      event('apply', r.today, 'Apply for your UAE Tax Residency Certificate',
-        'You already meet a UAE tax residency test for ' + fmtD(r.w.start) + ' to ' + fmtD(r.w.end) +
-        '. Apply on EmaraTax (Other services, Tax Residency Certificate): AED 50 submission plus AED ' +
+      event('apply', r.today, 'UAE 세무상 거주 증명서 신청',
+        '이미 UAE 세무상 거주 판정을 충족합니다: ' + fmtD(r.w.start) + ' to ' + fmtD(r.w.end) +
+        '. EmaraTax(기타 서비스 → 세무상 거주 증명서)에서 신청하세요. 접수 AED 50 + 심사 AED ' +
         (state.trn ? '500' : '1,000') + ' review. ' + src, 0);
     }
     if (r.w.end > r.today) {
-      event('close', r.w.end, 'UAE tax residency period closes',
-        'The 12-month period you are testing ends on this date. After it, days in the UAE only count towards a new 12-month period. ' + src, 7);
+      event('close', r.w.end, 'UAE 세무상 거주 기간 종료',
+        '판정 중인 12개월 기간이 이 날 끝납니다. 이후 체류일은 새 12개월 기간에만 계산됩니다. ' + src, 7);
     }
 
     lines.push('END:VCALENDAR');
@@ -532,16 +532,16 @@
       state.trips = state.trips.filter(function (t) { return t.id !== id; });
       state.manualDays = null;
       save();
-      msg('Stay removed.', '');
+      msg('체류를 삭제했습니다.', '');
       render();
     });
     $('btnClear').addEventListener('click', function () {
-      if (!state.trips.length) { msg('There is nothing to clear.', ''); return; }
-      if (!window.confirm('Remove all ' + state.trips.length + ' stays from this browser?')) return;
+      if (!state.trips.length) { msg('지울 내용이 없습니다.', ''); return; }
+      if (!window.confirm('이 브라우저에서 체류 ' + state.trips.length + '건을 모두 삭제할까요?')) return;
       state.trips = [];
       state.manualDays = null;
       save();
-      msg('Trip log cleared.', '');
+      msg('여행 기록을 지웠습니다.', '');
       render();
     });
 
@@ -555,7 +555,7 @@
         var url = tk.getAttribute('data-checkout');
         if (url) { window.open(url, '_blank', 'noopener'); return; }
         var n = $('toolkitNote');
-        if (n) n.textContent = 'If no tab opened, the checkout is at uaedesk.gumroad.com/l/uae-expat-toolkit — $19, instant download.';
+        if (n) n.textContent = '탭이 열리지 않으면 결제는 uaedesk.gumroad.com/l/uae-expat-toolkit 에서 — $19, 즉시 다운로드.';
       });
     }
 

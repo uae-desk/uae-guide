@@ -13,13 +13,13 @@
 
   var BANDS = {
     salik: [
-      ['peak', 'Peak (AED 6)'],
-      ['off', 'Off-peak (AED 4)'],
-      ['free', 'Free hours (AED 0)']
+      ['peak', '혼잡 (AED 6)'],
+      ['off', '비혼잡 (AED 4)'],
+      ['free', '무료 시간 (AED 0)']
     ],
     darb: [
-      ['peak', 'Peak window (AED 4)'],
-      ['off', 'Outside the window (AED 0)']
+      ['peak', '혼잡 시간대 (AED 4)'],
+      ['off', '시간대 밖 (AED 0)']
     ]
   };
 
@@ -81,41 +81,41 @@
     var monthly = dayCost * days;
 
     $('amount').textContent = aed(monthly);
-    $('result-sub').textContent = aed(dayCost) + ' per commuting day · ' + (gates * nTrips) + ' charged crossings a day';
+    $('result-sub').textContent = aed(dayCost) + ' 출퇴근일당 · ' + (gates * nTrips) + ' 부과 통행/일';
     $('details').innerHTML = '';
     $('flag').hidden = true;
 
-    row('System', sys === 'salik' ? 'Dubai Salik' : 'Abu Dhabi Darb');
-    row('Outbound rate', gates ? 'AED ' + rm + ' × ' + gates + ' gate' + (gates > 1 ? 's' : '') : '—');
+    row('System', sys === 'salik' ? '두바이 살릭' : '아부다비 다르브');
+    row('가는 편 요금', gates ? 'AED ' + rm + ' × ' + gates + ' gate' + (gates > 1 ? 's' : '') : '—');
     if (nTrips === 2) {
-      row('Return rate', 'AED ' + re + ' × ' + gates + ' gate' + (gates > 1 ? 's' : ''));
+      row('오는 편 요금', 'AED ' + re + ' × ' + gates + ' gate' + (gates > 1 ? 's' : ''));
     }
-    row('Cost per day', aed(dayCost));
-    row('Days per month', String(days));
-    row('Charged crossings', String(gates * nTrips * days) + ' per month');
-    row('Cost per year', aed(monthly * 12), true);
-    row('Monthly total', aed(monthly), true);
+    row('일 비용', aed(dayCost));
+    row('월 일수', String(days));
+    row('유료 통행', String(gates * nTrips * days) + ' /월');
+    row('연 비용', aed(monthly * 12), true);
+    row('월 합계', aed(monthly), true);
 
     var note = sys === 'salik'
-      ? 'Salik has no daily or monthly cap: every gate passage is charged. Sundays and public holidays are charged at the flat AED 4 rate outside the free 01:00–06:00 window.'
-      : 'Darb charges AED 4 per crossing inside the peak windows only. The daily cap of AED 16 and the monthly caps were removed for private vehicles on 1 September 2025.';
+      ? '살릭은 일·월 상한이 없습니다. 게이트를 지날 때마다 부과됩니다. 일요일과 공휴일은 무료 시간(01:00–06:00) 밖에서는 정액 AED 4입니다.'
+      : '다르브는 혼잡 시간대 안에서만 통행당 AED 4를 받습니다. 일 상한 AED 16과 월 상한은 2025년 9월 1일 승용차에 대해 폐지됐습니다.';
 
     // Cheap alternative: move both trips into the cheapest band
     if (sys === 'salik' && (morningEl.value === 'peak' || eveningEl.value === 'peak')) {
       var cheapest = gates * (4 + (nTrips === 2 ? 4 : 0)) * days;
       var saving = monthly - cheapest;
       if (saving > 0) {
-        note += ' Shifting both trips out of peak hours would cost ' + aed(cheapest) + ' a month, saving ' + aed(saving) + '.';
+        note += ' 두 번의 이동을 모두 혼잡 시간 밖으로 옮기면 ' + aed(cheapest) + ' /월이 되어 ' + aed(saving) + '.';
       }
     }
     if (sys === 'salik' && morningEl.value === 'free' && eveningEl.value === 'free' && dayCost === 0) {
-      note += ' Your chosen hours fall entirely inside the free window, so no toll is charged.';
+      note += ' 선택한 시간이 모두 무료 시간대에 들어 통행료가 부과되지 않습니다.';
     }
     $('result-note').textContent = note;
 
     if (sys === 'salik' && gates > 3) {
       $('flag').className = 'verdict warn';
-      $('flag').innerHTML = 'More than three gates one way is unusual outside a cross-city commute — check that you have counted gates, not roads.';
+      $('flag').innerHTML = '편도 게이트 세 개를 넘는 경우는 도시 횡단 출퇴근이 아니면 드뭅니다. 도로 수가 아니라 게이트 수를 세었는지 확인하세요.';
       $('flag').hidden = false;
     }
   }

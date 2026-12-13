@@ -1,0 +1,1420 @@
+{
+"e-invoice/app.js": [
+{
+"id": "s0",
+"v": "use strict"
+},
+{
+"id": "s14",
+"v": "Phase 1 — revenue of AED 50 million or more"
+},
+{
+"id": "s15",
+"v": "Phase 2 — revenue below AED 50 million"
+},
+{
+"id": "s16",
+"v": "Government entity — no revenue threshold"
+},
+{
+"id": "s19",
+"v": "input[name=\"scenario\"]:checked"
+},
+{
+"id": "s50",
+"v": "Go-live ready"
+},
+{
+"id": "s51",
+"v": "The plumbing is in place. Keep the test evidence and the master data current — nothing here needs to wait for a budget cycle."
+},
+{
+"id": "s53",
+"v": "Nearly there"
+},
+{
+"id": "s54",
+"v": "The main pieces exist. The points left are usually the boring ones: buyer data, field mapping and a test that includes the FTA reporting step."
+},
+{
+"id": "s56",
+"v": "Behind but moving"
+},
+{
+"id": "s57",
+"v": "Enough is underway to make the date, if the ASP contract and the systems work start in the next few weeks rather than next quarter."
+},
+{
+"id": "s60",
+"v": "Nothing on this page is irreversible, but the calendar is: an ASP selection, an ERP change and a test cycle do not fit into the last month."
+},
+{
+"id": "s76",
+"v": "Outside the system for now"
+},
+{
+"id": "s78",
+"v": "Consumer sales are excluded until the Minister decides otherwise. A single B2B or B2G sale pulls you back in — at the phase your revenue puts you in."
+},
+{
+"id": "s80",
+"v": "No mandatory date yet"
+},
+{
+"id": "s83",
+"v": "Appoint an ASP by "
+},
+{
+"id": "s84",
+"v": " · go live by "
+},
+{
+"id": "s86",
+"v": " days to go-live"
+},
+{
+"id": "s90",
+"v": " to go-live — this is the last month"
+},
+{
+"id": "s92",
+"v": "Go-live is today"
+},
+{
+"id": "s94",
+"v": "In force since "
+},
+{
+"id": "s96",
+"v": " days ago"
+},
+{
+"id": "s98",
+"v": " · ASP deadline passed "
+},
+{
+"id": "s99",
+"v": " days ago"
+},
+{
+"id": "s114",
+"v": "No e-invoicing penalty applies while you sell only to consumers. VAT invoicing rules still do."
+},
+{
+"id": "s118",
+"v": "You look live-ready, so the exposure below is what a slipped go-live would cost from "
+},
+{
+"id": "s121",
+"v": "Nothing is payable before "
+},
+{
+"id": "s122",
+"v": ". From that date the clock below starts on the first month you are not live."
+},
+{
+"id": "s131",
+"v": "<span class=\"dot\" aria-hidden=\"true\">"
+},
+{
+"id": "s132",
+"v": "</span>"
+},
+{
+"id": "s133",
+"v": "<div><div class=\"ck-title\">"
+},
+{
+"id": "s134",
+"v": "</div>"
+},
+{
+"id": "s135",
+"v": "<div class=\"ck-why\">"
+},
+{
+"id": "s136",
+"v": "</div>"
+},
+{
+"id": "s137",
+"v": "<div class=\"ck-do\">"
+},
+{
+"id": "s138",
+"v": "</div>"
+},
+{
+"id": "s140",
+"v": "</div>"
+},
+{
+"id": "s141",
+"v": "Free trade zone — the first flag needs a beneficiary ID (the TRN or TIN of the party the supply is for)."
+},
+{
+"id": "s142",
+"v": "Deemed supply — where no invoice goes to a recipient, the buyer endpoint is the FTA placeholder 0235:9900000097."
+},
+{
+"id": "s143",
+"v": "Margin scheme — VAT on the document is 0 while the margin VAT is accounted for internally."
+},
+{
+"id": "s144",
+"v": "Summary invoice — an invoicing period (start and end date) becomes mandatory."
+},
+{
+"id": "s145",
+"v": "Continuous supply — add the billing frequency and period."
+},
+{
+"id": "s146",
+"v": "Disclosed agent billing — the principal's TRN goes in the seller-side party block."
+},
+{
+"id": "s147",
+"v": "E-commerce supply — the delivery address block becomes mandatory."
+},
+{
+"id": "s148",
+"v": "Exports — delivery address, zero-rated lines, optional customs reference and Incoterms."
+},
+{
+"id": "s149",
+"v": "VAT group — every member has its own TIN and Peppol ID, and intra-group transactions get a 24-month grace period from 1 January 2027."
+},
+{
+"id": "s150",
+"v": "Domestic reverse charge — only for the listed goods (electronic devices, precious metals, oil, gas, hydrocarbons, metal scrap); imports of concerned goods and services are outside e-invoicing."
+},
+{
+"id": "s152",
+"v": "You are outside the system while you sell only to consumers, but the rules still apply the moment you invoice a business."
+},
+{
+"id": "s153",
+"v": "Appoint an ASP by "
+},
+{
+"id": "s154",
+"v": ", go live by "
+},
+{
+"id": "s157",
+"v": "1. Know your date and the penalty clock"
+},
+{
+"id": "s158",
+"v": "Put both dates in the finance calendar — and note that the implementation fine starts at AED 5,000 for the first month."
+},
+{
+"id": "s162",
+"v": "Your TIN is the first ten digits of your 15-digit Corporate Tax TRN, so your Peppol identifier is 0235 plus those ten digits."
+},
+{
+"id": "s167",
+"v": "A VAT application in progress does not remove the e-invoicing obligation — scope does not depend on VAT registration."
+},
+{
+"id": "s168",
+"v": "Confirm the Corporate Tax registration and extract the TIN, or ask the FTA for one through EmaraTax."
+},
+{
+"id": "s171",
+"v": "You are in scope without a VAT TRN, but you still need a Tax Identification Number to be reachable on Peppol."
+},
+{
+"id": "s172",
+"v": "Register with the FTA for a TIN, or confirm that your Corporate Tax registration already issued one."
+},
+{
+"id": "s176",
+"v": "3. ASP selected and contracted"
+},
+{
+"id": "s177",
+"v": "One ASP covers both sending and receiving. Make sure the contract covers credit notes, receiving supplier invoices and the confirmation messages."
+},
+{
+"id": "s179",
+"v": "Finish onboarding — the contract alone does not put you on the network."
+},
+{
+"id": "s183",
+"v": "3. ASP selected and contracted"
+},
+{
+"id": "s184",
+"v": "You are comparing proposals. Pricing models differ sharply — per invoice, per connection, per entity — and switching later is expensive."
+},
+{
+"id": "s185",
+"v": "Score the shortlist on Peppol certification, e-invoice receiving, Arabic support, ERP connectors and exit terms, then sign before "
+},
+{
+"id": "s187",
+"v": "your phase deadline"
+},
+{
+"id": "s190",
+"v": "3. ASP selected and contracted"
+},
+{
+"id": "s191",
+"v": "No provider chosen. This is the longest lead item after the ERP change."
+},
+{
+"id": "s192",
+"v": "Start from the Ministry's accredited provider list, shortlist three and ask each for a fixed onboarding price."
+},
+{
+"id": "s195",
+"v": "4. Onboarded in EmaraTax with a Peppol identifier"
+},
+{
+"id": "s196",
+"v": "Onboarding is started by you, not the ASP, from the e-invoicing tile in EmaraTax; the participant identifier is issued through the ASP."
+},
+{
+"id": "s200",
+"v": "4. Onboarded in EmaraTax with a Peppol identifier"
+},
+{
+"id": "s201",
+"v": "The TIN is sorted; the 0235 identifier is not issued yet, so you cannot exchange documents."
+},
+{
+"id": "s202",
+"v": "Complete the ASP onboarding in EmaraTax and confirm the participant identifier in writing."
+},
+{
+"id": "s204",
+"v": "4. Onboarded in EmaraTax with a Peppol identifier"
+},
+{
+"id": "s205",
+"v": "Without a participant identifier no invoice can be routed to you or from you."
+},
+{
+"id": "s206",
+"v": "Onboard with the chosen ASP from the EmaraTax e-invoicing tile and get the identifier confirmed."
+},
+{
+"id": "s210",
+"v": "5. Data flow and confirmation messages agreed"
+},
+{
+"id": "s211",
+"v": "Structured data out, and a defined way back for success, failure and the FTA reporting confirmation."
+},
+{
+"id": "s215",
+"v": "5. Data flow and confirmation messages agreed"
+},
+{
+"id": "s216",
+"v": "Manual entry works for a handful of invoices, not for "
+},
+{
+"id": "s217",
+"v": "your volume"
+},
+{
+"id": "s219",
+"v": "; it also removes the audit trail between your ledger and the invoice."
+},
+{
+"id": "s220",
+"v": "Move to a file or API feed before go-live, and agree who watches the failure messages."
+},
+{
+"id": "s222",
+"v": "5. Data flow and confirmation messages agreed"
+},
+{
+"id": "s223",
+"v": "The transport is undecided, which blocks the developer work and the test plan."
+},
+{
+"id": "s224",
+"v": "Agree with the ASP whether you send API calls, files or portal entries, and how you receive confirmations."
+},
+{
+"id": "s227",
+"v": "6. The mandatory fields are mapped and produced"
+},
+{
+"id": "s228",
+"v": "Fifty-one fields on a tax invoice, including per-line VAT in AED and the emirate as country subdivision."
+},
+{
+"id": "s232",
+"v": "6. The mandatory fields are mapped and produced"
+},
+{
+"id": "s233",
+"v": "Some data points are missing — typically buyer TRN, legal registration ID, emirate, unit codes and per-line VAT."
+},
+{
+"id": "s234",
+"v": "Work through the Ministry's mandatory field list against one real invoice and list every field your system cannot produce today."
+},
+{
+"id": "s236",
+"v": "6. The mandatory fields are mapped and produced"
+},
+{
+"id": "s237",
+"v": "The mapping has not started, so nobody knows yet whether the ERP can output the document at all."
+},
+{
+"id": "s238",
+"v": "Take the 51-field list, mark one real invoice field by field, and turn the gaps into an ERP ticket."
+},
+{
+"id": "s241",
+"v": "7. Clean buyer and seller master data"
+},
+{
+"id": "s242",
+"v": "TRN, legal registration ID and emirate address for every B2B buyer — the field most projects underestimate."
+},
+{
+"id": "s246",
+"v": "7. Clean buyer and seller master data"
+},
+{
+"id": "s247",
+"v": "Part of the customer base has no TRN, licence number or emirate. Those invoices will fail validation or go out incomplete."
+},
+{
+"id": "s248",
+"v": "Run a report of active B2B customers missing a 15-digit TRN or an emirate, and fix it before the test cycle."
+},
+{
+"id": "s250",
+"v": "7. Clean buyer and seller master data"
+},
+{
+"id": "s251",
+"v": "Buyer records are not maintained, which makes every downstream step guesswork."
+},
+{
+"id": "s252",
+"v": "Add TRN, trade licence number and emirate to the customer master, and make them mandatory at order entry."
+},
+{
+"id": "s255",
+"v": "8. End-to-end test, including FTA reporting"
+},
+{
+"id": "s256",
+"v": "Tested through the ASP, with the confirmation messages and the tax data reporting step."
+},
+{
+"id": "s260",
+"v": "8. End-to-end test, including FTA reporting"
+},
+{
+"id": "s261",
+"v": "A test is planned. The failure path matters as much as the success path: rejected invoices, duplicate numbers, missing TRNs."
+},
+{
+"id": "s262",
+"v": "Book the test window with the ASP and include one deliberately broken invoice."
+},
+{
+"id": "s264",
+"v": "8. End-to-end test, including FTA reporting"
+},
+{
+"id": "s265",
+"v": "No test planned, and testing is where the ERP assumptions surface."
+},
+{
+"id": "s266",
+"v": "Agree a test plan with the ASP: send, receive, rejection, correction and the FTA reporting confirmation."
+},
+{
+"id": "s269",
+"v": "9. Owner, error handling and the archive"
+},
+{
+"id": "s270",
+"v": "One named owner plus an escalation path with the ASP, and records kept for five years (seven for real estate) and producible to the FTA."
+},
+{
+"id": "s274",
+"v": "9. Owner, error handling and the archive"
+},
+{
+"id": "s275",
+"v": "A part-time owner is workable until the first rejected batch, when someone has to be accountable within the day."
+},
+{
+"id": "s276",
+"v": "Name an owner, agree response times with the ASP, and confirm where the XML and its audit trail are archived."
+},
+{
+"id": "s278",
+"v": "9. Owner, error handling and the archive"
+},
+{
+"id": "s279",
+"v": "Without an owner, rejection messages go to a shared mailbox and the five-year archive never gets designed."
+},
+{
+"id": "s280",
+"v": "Assign the owner and agree the error-resolution model with the ASP before go-live."
+},
+{
+"id": "s282",
+"v": "10. Special scenarios mapped"
+},
+{
+"id": "s283",
+"v": "Nothing flagged, so a plain domestic supply with code 00000000 covers your invoices."
+},
+{
+"id": "s286",
+"v": "10. Special scenarios mapped"
+},
+{
+"id": "s288",
+"v": "Each flag adds mandatory data — make sure the invoice template carries it before the test cycle."
+},
+{
+"id": "s297",
+"v": "H87 — piece"
+},
+{
+"id": "s299",
+"v": "EA — each"
+},
+{
+"id": "s301",
+"v": "HUR — hour"
+},
+{
+"id": "s303",
+"v": "DAY — day"
+},
+{
+"id": "s305",
+"v": "KGM — kilogram"
+},
+{
+"id": "s307",
+"v": "LTR — litre"
+},
+{
+"id": "s309",
+"v": "MTR — metre"
+},
+{
+"id": "s311",
+"v": "SET — set"
+},
+{
+"id": "s313",
+"v": "MON — month"
+},
+{
+"id": "s315",
+"v": "WEE — week"
+},
+{
+"id": "s317",
+"v": "ANN — year"
+},
+{
+"id": "s319",
+"v": "TNE — tonne"
+},
+{
+"id": "s325",
+"v": "E · exempt"
+},
+{
+"id": "s327",
+"v": "O · out of scope"
+},
+{
+"id": "s329",
+"v": "AE · reverse charge"
+},
+{
+"id": "s331",
+"v": "N · additional VAT base"
+},
+{
+"id": "s333",
+"v": "Financial services (exempt)"
+},
+{
+"id": "s335",
+"v": "Residential unit, lease or sale (exempt)"
+},
+{
+"id": "s337",
+"v": "Bare land (exempt)"
+},
+{
+"id": "s339",
+"v": "Local passenger transport (exempt)"
+},
+{
+"id": "s341",
+"v": "Gold and diamonds (reverse charge)"
+},
+{
+"id": "s343",
+"v": "Electronic devices (reverse charge)"
+},
+{
+"id": "s345",
+"v": "Metal scrap trading (reverse charge)"
+},
+{
+"id": "s347",
+"v": "Crude or refined oil (reverse charge)"
+},
+{
+"id": "s349",
+"v": "Natural gas (reverse charge)"
+},
+{
+"id": "s351",
+"v": "Pure hydrocarbons (reverse charge)"
+},
+{
+"id": "s353",
+"v": "Free trade zone: the beneficiary identifier (BTAE-01) is written from the beneficiary field. Leave it empty and the document is held back, because the rule requires it."
+},
+{
+"id": "s355",
+"v": "Deemed supply: there may be no buyer to deliver to. Confirm the recipient endpoint with your ASP before you send it."
+},
+{
+"id": "s357",
+"v": "Margin scheme: every line must be category N and the VAT amount on the document is 0; the margin and its VAT are reported outside the invoice."
+},
+{
+"id": "s359",
+"v": "Summary invoice: the invoicing period is written from the issue date to the due date - widen it to the real period you are summarising."
+},
+{
+"id": "s361",
+"v": "Continuous supply: add the billing frequency and period with your ASP."
+},
+{
+"id": "s363",
+"v": "Disclosed agent billing: the principal identifier is written from the principal field, and it must differ from the seller VAT TRN."
+},
+{
+"id": "s365",
+"v": "E-commerce supply: the delivery address block is written from the buyer address; change it if the goods ship elsewhere."
+},
+{
+"id": "s367",
+"v": "Exports: the delivery address block (ibr-152) is written from the buyer address; mark the lines zero-rated (Z) and carry the customs reference if you have one."
+},
+{
+"id": "s384",
+"v": ").replace(/'/g, "
+},
+{
+"id": "s385",
+"v": "ERP integration — consulting"
+},
+{
+"id": "s392",
+"v": "Software licence — annual"
+},
+{
+"id": "s401",
+"v": "<option value=\""
+},
+{
+"id": "s406",
+"v": "</option>"
+},
+{
+"id": "s408",
+"v": "<option value=\""
+},
+{
+"id": "s413",
+"v": "</option>"
+},
+{
+"id": "s415",
+"v": "<option value=\"\">— none —</option>"
+},
+{
+"id": "s416",
+"v": "<option value=\""
+},
+{
+"id": "s422",
+"v": "</option>"
+},
+{
+"id": "s424",
+"v": "<div class=\"line-top\"><input type=\"text\" class=\"li-name\" value=\""
+},
+{
+"id": "s425",
+"v": "\" aria-label=\"Item name\" placeholder=\"Goods or service\">"
+},
+{
+"id": "s426",
+"v": "<button type=\"button\" class=\"rm\" aria-label=\"Remove line\">×</button></div>"
+},
+{
+"id": "s427",
+"v": "<div class=\"line-fields\">"
+},
+{
+"id": "s428",
+"v": "<label class=\"lf\"><span>Qty</span><input type=\"number\" class=\"li-qty\" value=\""
+},
+{
+"id": "s429",
+"v": "\" min=\"0\" step=\"0.01\" inputmode=\"decimal\"></label>"
+},
+{
+"id": "s430",
+"v": "<label class=\"lf\"><span>Unit</span><select class=\"li-unit\">"
+},
+{
+"id": "s431",
+"v": "</select></label>"
+},
+{
+"id": "s432",
+"v": "<label class=\"lf\"><span>Unit price (AED)</span><input type=\"number\" class=\"li-price\" value=\""
+},
+{
+"id": "s433",
+"v": "\" min=\"0\" step=\"0.01\" inputmode=\"decimal\"></label>"
+},
+{
+"id": "s434",
+"v": "<label class=\"lf\"><span>VAT</span><select class=\"li-cat\">"
+},
+{
+"id": "s435",
+"v": "</select></label>"
+},
+{
+"id": "s436",
+"v": "<label class=\"lf wide2\"><span>Reason (E) / RCM type (AE)</span><select class=\"li-reason\">"
+},
+{
+"id": "s437",
+"v": "</select></label>"
+},
+{
+"id": "s438",
+"v": "<label class=\"lf\"><span>Item GTIN (AE)</span><input type=\"text\" class=\"li-gtin\" value=\""
+},
+{
+"id": "s440",
+"v": "\" placeholder=\"GTIN\" spellcheck=\"false\"></label>"
+},
+{
+"id": "s441",
+"v": "</div>"
+},
+{
+"id": "s496",
+"v": "Seller registered name is missing."
+},
+{
+"id": "s497",
+"v": "Seller VAT TRN must be 15 digits."
+},
+{
+"id": "s498",
+"v": "Seller TIN must be 10 digits."
+},
+{
+"id": "s499",
+"v": "Seller TIN is not the first ten digits of the TRN — the Peppol identifier is built from the TIN."
+},
+{
+"id": "s500",
+"v": "Seller trade licence number is missing."
+},
+{
+"id": "s501",
+"v": "Seller address needs a street and a city."
+},
+{
+"id": "s502",
+"v": "Buyer registered name is missing."
+},
+{
+"id": "s503",
+"v": "Buyer VAT TRN must be 15 digits, or left empty."
+},
+{
+"id": "s504",
+"v": "No buyer TRN. A tax invoice (380) needs the buyer's VAT TRN; a commercial invoice (480) for exempt or out-of-scope supply does not."
+},
+{
+"id": "s505",
+"v": "Buyer TIN must be 10 digits, or left empty."
+},
+{
+"id": "s506",
+"v": "Buyer TIN is not the first ten digits of the buyer's TRN."
+},
+{
+"id": "s507",
+"v": "Buyer address needs a street and a city."
+},
+{
+"id": "s508",
+"v": "Invoice number is missing."
+},
+{
+"id": "s509",
+"v": "Issue date is missing or invalid."
+},
+{
+"id": "s510",
+"v": "Payment due date is before the issue date."
+},
+{
+"id": "s513",
+"v": "Payment means "
+},
+{
+"id": "s514",
+"v": " is a credit transfer: enter the seller IBAN, or switch to 1 - not defined."
+},
+{
+"id": "s515",
+"v": "IBAN is not a UAE IBAN: AE + 2 check digits + 19 digits (23 characters)."
+},
+{
+"id": "s517",
+"v": "Free trade zone (flag 1) needs the beneficiary TRN or TIN in the header."
+},
+{
+"id": "s519",
+"v": "Disclosed agent billing (flag 6) needs the principal TRN in the header."
+},
+{
+"id": "s521",
+"v": "The principal TRN must differ from the seller VAT TRN."
+},
+{
+"id": "s524",
+"v": "Profit margin scheme needs every line on category N (standard rate additional VAT)."
+},
+{
+"id": "s525",
+"v": "Add at least one invoice line."
+},
+{
+"id": "s527",
+"v": " has no item name."
+},
+{
+"id": "s529",
+"v": " has a quantity of zero."
+},
+{
+"id": "s531",
+"v": " has no unit price."
+},
+{
+"id": "s534",
+"v": " is exempt: pick the exemption reason code (IBT-186)."
+},
+{
+"id": "s537",
+"v": " is reverse charge: pick the goods or services type (BTAE-09)."
+},
+{
+"id": "s540",
+"v": " is reverse charge: the standard item identifier (IBT-157, scheme 0160) is required."
+},
+{
+"id": "s543",
+"v": "An export with a standard-rated line: exports are normally zero-rated (Z)."
+},
+{
+"id": "s557",
+"v": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+},
+{
+"id": "s558",
+"v": "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\""
+},
+{
+"id": "s559",
+"v": "         xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\""
+},
+{
+"id": "s560",
+"v": "         xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\">"
+},
+{
+"id": "s562",
+"v": "urn:peppol:pint:billing-1@ae-1"
+},
+{
+"id": "s582",
+"v": "<cac:InvoicePeriod>"
+},
+{
+"id": "s585",
+"v": "</cac:InvoicePeriod>"
+},
+{
+"id": "s586",
+"v": "<cac:AccountingSupplierParty>"
+},
+{
+"id": "s587",
+"v": "<cac:Party>"
+},
+{
+"id": "s589",
+"v": "schemeID=\"0235\""
+},
+{
+"id": "s590",
+"v": "<cac:PartyName>"
+},
+{
+"id": "s592",
+"v": "</cac:PartyName>"
+},
+{
+"id": "s593",
+"v": "<cac:PostalAddress>"
+},
+{
+"id": "s597",
+"v": "<cac:Country>"
+},
+{
+"id": "s600",
+"v": "</cac:Country>"
+},
+{
+"id": "s601",
+"v": "</cac:PostalAddress>"
+},
+{
+"id": "s602",
+"v": "<cac:PartyTaxScheme>"
+},
+{
+"id": "s604",
+"v": "<cac:TaxScheme>"
+},
+{
+"id": "s607",
+"v": "</cac:TaxScheme>"
+},
+{
+"id": "s608",
+"v": "</cac:PartyTaxScheme>"
+},
+{
+"id": "s609",
+"v": "<cac:PartyLegalEntity>"
+},
+{
+"id": "s612",
+"v": "schemeAgencyID=\"TL\" schemeAgencyName=\"Trade Licence issuing Authority\""
+},
+{
+"id": "s613",
+"v": "</cac:PartyLegalEntity>"
+},
+{
+"id": "s614",
+"v": "</cac:Party>"
+},
+{
+"id": "s615",
+"v": "</cac:AccountingSupplierParty>"
+},
+{
+"id": "s616",
+"v": "<cac:AccountingCustomerParty>"
+},
+{
+"id": "s617",
+"v": "<cac:Party>"
+},
+{
+"id": "s619",
+"v": "schemeID=\"0235\""
+},
+{
+"id": "s620",
+"v": "<cac:PartyName>"
+},
+{
+"id": "s622",
+"v": "</cac:PartyName>"
+},
+{
+"id": "s623",
+"v": "<cac:PostalAddress>"
+},
+{
+"id": "s627",
+"v": "<cac:Country>"
+},
+{
+"id": "s630",
+"v": "</cac:Country>"
+},
+{
+"id": "s631",
+"v": "</cac:PostalAddress>"
+},
+{
+"id": "s632",
+"v": "<cac:PartyTaxScheme>"
+},
+{
+"id": "s634",
+"v": "<cac:TaxScheme>"
+},
+{
+"id": "s637",
+"v": "</cac:TaxScheme>"
+},
+{
+"id": "s638",
+"v": "</cac:PartyTaxScheme>"
+},
+{
+"id": "s639",
+"v": "<cac:PartyLegalEntity>"
+},
+{
+"id": "s642",
+"v": "schemeAgencyID=\"TL\" schemeAgencyName=\"Trade Licence issuing Authority\""
+},
+{
+"id": "s643",
+"v": "</cac:PartyLegalEntity>"
+},
+{
+"id": "s644",
+"v": "</cac:Party>"
+},
+{
+"id": "s645",
+"v": "</cac:AccountingCustomerParty>"
+},
+{
+"id": "s647",
+"v": "<cac:BuyerCustomerParty>"
+},
+{
+"id": "s648",
+"v": "<cac:Party>"
+},
+{
+"id": "s649",
+"v": "<cac:PartyIdentification>"
+},
+{
+"id": "s651",
+"v": "</cac:PartyIdentification>"
+},
+{
+"id": "s652",
+"v": "</cac:Party>"
+},
+{
+"id": "s653",
+"v": "</cac:BuyerCustomerParty>"
+},
+{
+"id": "s655",
+"v": "<cac:SellerSupplierParty>"
+},
+{
+"id": "s656",
+"v": "<cac:Party>"
+},
+{
+"id": "s657",
+"v": "<cac:PartyIdentification>"
+},
+{
+"id": "s659",
+"v": "</cac:PartyIdentification>"
+},
+{
+"id": "s660",
+"v": "</cac:Party>"
+},
+{
+"id": "s661",
+"v": "</cac:SellerSupplierParty>"
+},
+{
+"id": "s664",
+"v": "<cac:Delivery>"
+},
+{
+"id": "s665",
+"v": "<cac:DeliveryLocation>"
+},
+{
+"id": "s666",
+"v": "<cac:Address>"
+},
+{
+"id": "s670",
+"v": "<cac:Country>"
+},
+{
+"id": "s673",
+"v": "</cac:Country>"
+},
+{
+"id": "s674",
+"v": "</cac:Address>"
+},
+{
+"id": "s675",
+"v": "</cac:DeliveryLocation>"
+},
+{
+"id": "s676",
+"v": "</cac:Delivery>"
+},
+{
+"id": "s677",
+"v": "<cac:PaymentMeans>"
+},
+{
+"id": "s679",
+"v": "<cac:PayeeFinancialAccount>"
+},
+{
+"id": "s681",
+"v": "</cac:PayeeFinancialAccount>"
+},
+{
+"id": "s682",
+"v": "</cac:PaymentMeans>"
+},
+{
+"id": "s683",
+"v": "<cac:TaxTotal>"
+},
+{
+"id": "s685",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s686",
+"v": "<cac:TaxSubtotal>"
+},
+{
+"id": "s688",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s690",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s691",
+"v": "<cac:TaxCategory>"
+},
+{
+"id": "s694",
+"v": "<cac:TaxScheme>"
+},
+{
+"id": "s697",
+"v": "</cac:TaxScheme>"
+},
+{
+"id": "s698",
+"v": "</cac:TaxCategory>"
+},
+{
+"id": "s699",
+"v": "</cac:TaxSubtotal>"
+},
+{
+"id": "s700",
+"v": "</cac:TaxTotal>"
+},
+{
+"id": "s701",
+"v": "<cac:LegalMonetaryTotal>"
+},
+{
+"id": "s703",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s705",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s707",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s709",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s710",
+"v": "</cac:LegalMonetaryTotal>"
+},
+{
+"id": "s711",
+"v": "<cac:InvoiceLine>"
+},
+{
+"id": "s714",
+"v": "unitCode=\""
+},
+{
+"id": "s717",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s718",
+"v": "<cac:Item>"
+},
+{
+"id": "s722",
+"v": "<cac:StandardItemIdentification>"
+},
+{
+"id": "s724",
+"v": "schemeID=\"0160\""
+},
+{
+"id": "s725",
+"v": "</cac:StandardItemIdentification>"
+},
+{
+"id": "s727",
+"v": "<cac:CommodityClassification>"
+},
+{
+"id": "s729",
+"v": "</cac:CommodityClassification>"
+},
+{
+"id": "s730",
+"v": "<cac:ClassifiedTaxCategory>"
+},
+{
+"id": "s735",
+"v": "<cac:TaxScheme>"
+},
+{
+"id": "s738",
+"v": "</cac:TaxScheme>"
+},
+{
+"id": "s739",
+"v": "</cac:ClassifiedTaxCategory>"
+},
+{
+"id": "s740",
+"v": "</cac:Item>"
+},
+{
+"id": "s741",
+"v": "<cac:Price>"
+},
+{
+"id": "s743",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s746",
+"v": "unitCode=\""
+},
+{
+"id": "s748",
+"v": "<cac:AllowanceCharge>"
+},
+{
+"id": "s753",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s755",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s756",
+"v": "</cac:AllowanceCharge>"
+},
+{
+"id": "s757",
+"v": "</cac:Price>"
+},
+{
+"id": "s758",
+"v": "<cac:ItemPriceExtension>"
+},
+{
+"id": "s760",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s762",
+"v": "<cac:TaxTotal>"
+},
+{
+"id": "s764",
+"v": "currencyID=\"AED\""
+},
+{
+"id": "s765",
+"v": "</cac:TaxTotal>"
+},
+{
+"id": "s766",
+"v": "</cac:ItemPriceExtension>"
+},
+{
+"id": "s767",
+"v": "</cac:InvoiceLine>"
+},
+{
+"id": "s768",
+"v": "</Invoice>"
+},
+{
+"id": "s776",
+"v": ">$1</span>=<span class="
+},
+{
+"id": "s777",
+"v": "<span class=\"p\">"
+},
+{
+"id": "s778",
+"v": "</span><span class=\"t\">"
+},
+{
+"id": "s779",
+"v": "</span>"
+},
+{
+"id": "s780",
+"v": "<span class=\"p\">"
+},
+{
+"id": "s781",
+"v": "</span>"
+},
+{
+"id": "s801",
+"v": "validation bad"
+},
+{
+"id": "s802",
+"v": "<strong>"
+},
+{
+"id": "s803",
+"v": " field needs"
+},
+{
+"id": "s804",
+"v": " fields need"
+},
+{
+"id": "s805",
+"v": " attention</strong><ul>"
+},
+{
+"id": "s810",
+"v": "validation ok"
+},
+{
+"id": "s811",
+"v": "<strong>Structurally complete</strong> — read these before you send anything:<div class=\\\"warnlist\\\"><ul>"
+},
+{
+"id": "s815",
+"v": "</ul></div>"
+},
+{
+"id": "s816",
+"v": "validation ok"
+},
+{
+"id": "s817",
+"v": "<strong>Ready</strong> — every required field is filled and the totals reconcile against the lines."
+},
+{
+"id": "s837",
+"v": "Gulf Falcon Trading LLC"
+},
+{
+"id": "s847",
+"v": "Office 604, Addax Tower, Al Reem Island"
+},
+{
+"id": "s851",
+"v": "Arabian Skyline Contracting LLC"
+},
+{
+"id": "s861",
+"v": "Warehouse 12, Al Quoz Industrial Area 3"
+},
+{
+"id": "s883",
+"v": "day until mandatory go-live"
+},
+{
+"id": "s884",
+"v": "days until mandatory go-live"
+},
+{
+"id": "s886",
+"v": "is the Phase 1 go-live date"
+},
+{
+"id": "s887",
+"v": "days since Phase 1 went live"
+},
+{
+"id": "s899",
+"v": "Get the pack — $49"
+},
+{
+"id": "s901",
+"v": "One-off payment through Gumroad, our payment provider. The download appears on the receipt and is emailed to you as a copy."
+},
+{
+"id": "s904",
+"v": "Checkout opens shortly"
+},
+{
+"id": "s906",
+"v": "The pack is being finalised. The button is already wired to our checkout — until that link is live it opens the contact form."
+}
+]
+}

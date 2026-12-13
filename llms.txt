@@ -62,14 +62,11 @@ All calculators run client-side in plain JavaScript: no account, no upload, no s
 
 ## Paid tools and digital products
 
-- [UAE Desk Store](https://uae-desk.com/store/): six one-time digital toolkits — UAE relocation and tax toolkit, Obsidian AI productivity vault, AI API cost playbook, GEO and llms.txt pack, a $19 property due-diligence pack and a $49 PINT-AE e-invoicing pack.
-- [Gulf Deal Sniper](https://uae-desk.com/sniper/): live Emirates Auction lots scored on closing time, bidders and money at stake, with landed cost including 5% VAT and the admin fee. USD 19/month.
+- [무료 도구 모음](https://uae-desk.com/store/): 사이트의 모든 계산기·가이드를 무료로 안내하는 페이지. 판매·구독 없음.
 - [Embeddable UAE calculator widget](https://uae-desk.com/store/embed/): free gratuity and 0% tax calculator for a blog or HR page, one script tag or one iframe.
 
 ## Separate projects on this domain
 
-- [Moonwake](https://uae-desk.com/astro/): birth chart, 2026 transits and soulmate reading, calculated in the browser; free preview, paid full report. Independent brand.
-- [PawAura](https://uae-desk.com/pet-aura/): pet aura and personality reading with a share card; free, no sign-up. Independent brand.
 
 ## About the site
 

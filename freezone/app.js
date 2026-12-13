@@ -8,18 +8,18 @@
   var AED_PER_USD = 3.6725;
 
   var ZONES = [
-    { id: 'ifza',   name: 'IFZA',               city: 'Dubai',            short: 'Dubai · no office for 0–3 visas' },
-    { id: 'meydan', name: 'Meydan Free Zone',   city: 'Dubai',            short: 'Dubai · flexi desk included' },
-    { id: 'shams',  name: 'SHAMS',              city: 'Sharjah',          short: 'Sharjah · cheapest entry' },
-    { id: 'rakez',  name: 'RAKEZ',              city: 'Ras Al Khaimah',   short: 'RAK · visa inside the price' },
-    { id: 'dmcc',   name: 'DMCC',               city: 'Dubai (JLT)',      short: 'JLT · premium address' }
+    { id: 'ifza',   name: 'IFZA',               city: 'Dubai',            short: '두바이 · 비자 0~3개는 사무실 불필요' },
+    { id: 'meydan', name: 'Meydan Free Zone',   city: 'Dubai',            short: '두바이 · 플렉시 데스크 포함' },
+    { id: 'shams',  name: 'SHAMS',              city: 'Sharjah',          short: '샤르자 · 가장 싼 진입' },
+    { id: 'rakez',  name: 'RAKEZ',              city: 'Ras Al Khaimah',   short: '라스알카이마 · 가격에 비자 포함' },
+    { id: 'dmcc',   name: 'DMCC',               city: '두바이 (JLT)',      short: 'JLT · 프리미엄 주소' }
   ];
 
   var KINDS = {
-    base:   { label: 'Licence / package',   color: '#0c2c3d' },
-    alloc:  { label: 'Visa allocations',    color: '#128a7d' },
-    setup:  { label: 'Establishment card',  color: '#a9641f' },
-    visa:   { label: 'Visa processing',     color: '#5fb3a7' },
+    base:   { label: '면허 / 패키지',   color: '#0c2c3d' },
+    alloc:  { label: '비자 배정',    color: '#128a7d' },
+    setup:  { label: '설립카드',  color: '#a9641f' },
+    visa:   { label: '비자 처리',     color: '#5fb3a7' },
     office: { label: 'Workspace',           color: '#8b9aa3' },
     extra:  { label: 'Extras',              color: '#c08a5a' }
   };
@@ -36,24 +36,24 @@
   /* ---------------------------------------------------------------- IFZA */
   function ifza(s) {
     var v = s.visas, lines = [], flags = [], notes = [];
-    add(lines, 'base', 'Licence package: 3 activities, 3 shareholders, flexi desk', 12900);
+    add(lines, 'base', '면허 패키지: 활동 3개, 주주 3명, 플렉시 데스크', 12900);
     if (v) {
-      add(lines, 'alloc', 'Visa allocation × ' + v + ' (AED 2,000 each)', 2000 * v);
-      add(lines, 'setup', 'Establishment card (once per company)', 2000);
-      add(lines, 'visa', 'Residence visa × ' + v + ' (issued for 2 years)', 3750 * v);
-      if (s.inside) add(lines, 'visa', 'In-country status change × ' + v, 1600 * v);
-      add(lines, 'visa', 'Medical test + Emirates ID × ' + v, 850 * v, true);
+      add(lines, 'alloc', '비자 배정 × ' + v + ' (AED 2,000 each)', 2000 * v);
+      add(lines, 'setup', '설립카드 (회사당 1회)', 2000);
+      add(lines, 'visa', '거주비자 × ' + v + ' (2년 단위 발급)', 3750 * v);
+      if (s.inside) add(lines, 'visa', '국내 신분 변경 × ' + v, 1600 * v);
+      add(lines, 'visa', '건강검진 + 에미리트 ID × ' + v, 850 * v, true);
     }
     var deskAdd = 0, officeReq = 0;
     if (s.office === 'desk') {
       deskAdd = 9900;
-      add(lines, 'office', 'Flexi Desk+ (unlimited dedicated desk, published rate card)', deskAdd);
+      add(lines, 'office', 'Flexi Desk+ (무제한 전용 데스크, 공개 요율표)', deskAdd);
     } else if (v >= 4) {
       officeReq = 11500;
-      add(lines, 'office', 'Second flexi desk required at 4+ visas', officeReq, true);
-      flags.push('IFZA covers up to 3 visas on the included flexi desk. From 4 visas it requires a second desk or an office, added here as an estimate.');
+      add(lines, 'office', '비자 4개 이상이면 두 번째 플렉시 데스크 필요', officeReq, true);
+      flags.push('IFZA는 포함된 플렉시 데스크로 비자 3개까지입니다. 4개부터는 두 번째 데스크나 사무실이 필요해 여기서는 추정치로 더했습니다.');
     }
-    if (v > 3) notes.push('IFZA visa quota on a flexi-desk package is 3 in practice; the 4th and later visas need extra workspace.');
+    if (v > 3) notes.push('플렉시 데스크 패키지의 IFZA 비자 쿼터는 실제로 3개이고, 4번째부터는 추가 업무공간이 필요합니다.');
     var y1 = sum(lines);
     var y2 = 12900 + (v ? 2000 * v + 2200 : 0) + deskAdd + officeReq;
     var y3 = y2 + (v ? 4600 * v : 0);
@@ -63,21 +63,21 @@
   /* ------------------------------------------------------------- MEYDAN */
   function meydan(s) {
     var v = s.visas, lines = [], flags = [];
-    add(lines, 'base', 'Regular licence: 3 activity groups, flexi desk', 12500);
+    add(lines, 'base', '일반 면허: 활동군 3개, 플렉시 데스크', 12500);
     if (v) {
-      add(lines, 'alloc', 'Visa allocation × ' + v + ' (AED 1,850 each, max 6)', 1850 * v);
-      add(lines, 'setup', 'Immigration establishment card (once)', 2000);
-      add(lines, 'visa', 'Investor / partner visa × ' + v + ' (2 years)', 4000 * v);
-      if (s.inside) add(lines, 'visa', 'Change of status × ' + v, 1500 * v);
-      add(lines, 'visa', 'Medical test + Emirates ID assistance × ' + v, 2250 * v);
+      add(lines, 'alloc', '비자 배정 × ' + v + ' (각 AED 1,850, 최대 6개)', 1850 * v);
+      add(lines, 'setup', '출입국 설립카드 (1회)', 2000);
+      add(lines, 'visa', '투자자·파트너 비자 × ' + v + ' (2 years)', 4000 * v);
+      if (s.inside) add(lines, 'visa', '신분 변경 × ' + v, 1500 * v);
+      add(lines, 'visa', '건강검진 + 에미리트 ID 지원 × ' + v, 2250 * v);
     }
     if (s.office === 'desk') {
-      add(lines, 'office', 'Dedicated desk at Meydan Business Centre (AED 3,500/month)', 42000);
+      add(lines, 'office', '메이단 비즈니스센터 전용 데스크 (월 AED 3,500)', 42000);
     }
     var y1 = sum(lines);
     var y2 = 12500 + (v ? 1850 * v + 2200 : 0) + (s.office === 'desk' ? 42000 : 0);
     var y3 = y2 + (v ? 6250 * v : 0);
-    if (v > 6) flags.push('Meydan publishes a maximum of 6 visa allocations per licence.');
+    if (v > 6) flags.push('메이단은 면허당 비자 배정 최대 6개를 공고합니다.');
     return { lines: lines, y1: y1, y2: y2, y3: y3, flags: flags, notes: [] };
   }
 
@@ -86,26 +86,26 @@
     var v = s.visas, lines = [], flags = [], notes = [];
     var media = s.activity === 'media';
     var base = media ? 5760 : 6885;
-    add(lines, 'base', (media ? 'Media package (5 media activities)' : 'Standard package (5 business activities)') + ': flexi desk, lease agreement', base);
+    add(lines, 'base', (media ? 'Media 패키지 (미디어 활동 5개)' : 'Standard 패키지 (비즈니스 활동 5개)') + ': 플렉시 데스크, 임대차계약', base);
     if (v) {
-      add(lines, 'alloc', 'Visa allocation × ' + v + ' (AED 1,600 each per year)', 1600 * v);
-      add(lines, 'setup', 'E-channel registration + immigration card (first visa, once)', 2920);
-      add(lines, 'visa', 'Investor visa × ' + v, 2200 * v);
-      add(lines, 'visa', 'Emirates ID typing × ' + v, 330 * v);
-      if (s.inside) add(lines, 'visa', 'In-country change of status × ' + v, 1600 * v, true);
-      add(lines, 'visa', 'Medical test × ' + v + ' (paid to the clinic)', 450 * v);
+      add(lines, 'alloc', '비자 배정 × ' + v + ' (연 각 AED 1,600)', 1600 * v);
+      add(lines, 'setup', 'E채널 등록 + 출입국 카드 (첫 비자, 1회)', 2920);
+      add(lines, 'visa', '투자자 비자 × ' + v, 2200 * v);
+      add(lines, 'visa', '에미리트 ID 타이핑 × ' + v, 330 * v);
+      if (s.inside) add(lines, 'visa', '국내 신분 변경 × ' + v, 1600 * v, true);
+      add(lines, 'visa', '건강검진 × ' + v + ' (클리닉에 납부)', 450 * v);
     }
     if (s.shareholders > 1) {
-      add(lines, 'extra', 'Extra stakeholder × ' + (s.shareholders - 1) + ' (account-manager service)', 1000 * (s.shareholders - 1), true);
-      notes.push('SHAMS quotes AED 1,000 per additional stakeholder under its account-manager service; other zones include 3–50 shareholders in the package.');
+      add(lines, 'extra', '추가 주주 × ' + (s.shareholders - 1) + ' (계정 매니저 서비스)', 1000 * (s.shareholders - 1), true);
+      notes.push('SHAMS는 계정 매니저 서비스에서 추가 주주 1인당 AED 1,000을 받습니다. 다른 프리존은 주주 3~50명을 패키지에 포함합니다.');
     }
     if (s.office === 'desk') {
-      add(lines, 'office', 'Office / dedicated desk (quoted by SHAMS by size)', 12000, true);
+      add(lines, 'office', '사무실 / 전용 데스크 (SHAMS가 면적 기준 견적)', 12000, true);
     }
     var y1 = sum(lines);
     var y2 = base + (v ? 1600 * v : 0) + (s.shareholders > 1 ? 1000 * (s.shareholders - 1) : 0) + (s.office === 'desk' ? 12000 : 0);
     var y3 = y2 + (v ? 2980 * v : 0);
-    flags.push('SHAMS publishes package and calculator totals, not a standing rate card; its calculator calls its own output an estimate.');
+    flags.push('SHAMS는 패키지와 계산기 합계만 공개하고 상설 요율표는 없습니다. 자사 계산기 결과도 추정치라고 밝힙니다.');
     return { lines: lines, y1: y1, y2: y2, y3: y3, flags: flags, notes: notes };
   }
 
@@ -115,19 +115,19 @@
     var table = [6000, 14000, 18000, 22000, 26000, 31000, 36000];
     var pkg = table[Math.min(v, 6)];
     if (v === 0) {
-      add(lines, 'base', 'Biz Starter licence: 10 activities, up to 50 shareholders, coworking, no visa', pkg);
+      add(lines, 'base', 'Biz Starter 면허: 활동 10개, 주주 최대 50명, 코워킹, 비자 없음', pkg);
     } else {
-      add(lines, 'base', 'All-inclusive package: licence, ' + v + ' residence visa' + (v > 1 ? 's' : '') + ', 10 activities', pkg);
-      add(lines, 'visa', 'Residence visa processing (entry permit, medical, Emirates ID, stamping)', 0, true);
-      add(lines, 'setup', 'Establishment card, e-channel registration, status change', 0, true);
+      add(lines, 'base', '올인클루시브 패키지: 면허, 거주비자 ' + v + '개' + (v > 1 ? 's' : '') + ', 10 activities', pkg);
+      add(lines, 'visa', '거주비자 처리 (입국허가, 건강검진, 에미리트 ID, 스탬프)', 0, true);
+      add(lines, 'setup', '설립카드, e채널 등록, 신분 변경', 0, true);
     }
-    if (s.office === 'desk') add(lines, 'office', 'Serviced office / private desk (RAKEZ quotes on request)', 12000, true);
+    if (s.office === 'desk') add(lines, 'office', '서비스드 오피스 / 전용 데스크 (RAKEZ는 요청 시 견적)', 12000, true);
     var y1 = sum(lines);
     var y2 = y1;
     var y3 = y1;
-    if (v > 4) flags.push('Above 4 visas RAKEZ moves to a Pro package; the published visa steps continue but the facility changes. Confirm the quote.');
-    if (v === 0) notes.push('RAKEZ quotes AED 6,000 for the Biz Starter licence. The renewal is assumed at the same figure; confirm it in writing.');
-    if (v > 0) notes.push('RAKEZ all-inclusive includes the visa process itself, so year 1 already contains the medical, Emirates ID and immigration file that other zones bill separately.');
+    if (v > 4) flags.push('비자 4개를 넘으면 RAKEZ는 Pro 패키지로 바뀝니다. 공개된 비자 단계는 이어지지만 시설이 달라지므로 견적을 확인하세요.');
+    if (v === 0) notes.push('RAKEZ는 Biz Starter 면허를 AED 6,000으로 제시합니다. 갱신도 같은 금액으로 가정했으니 서면으로 확인하세요.');
+    if (v > 0) notes.push('RAKEZ 올인클루시브에는 비자 절차 자체가 들어 있어, 다른 프리존이 따로 청구하는 건강검진·에미리트 ID·출입국 파일이 1년차에 이미 포함됩니다.');
     return { lines: lines, y1: y1, y2: y2, y3: y3, flags: flags, notes: notes };
   }
 
@@ -137,23 +137,23 @@
     var perVisa = 2972.5 + 451.4 + 785; /* 2-year visa + EID typing + medical typing */
     var insideExtra = s.inside ? 435 : 0;
     if (v <= 1) {
-      add(lines, 'base', 'Basic Biz package: licence, establishment card, special flexi desk', 35484);
-      if (v) add(lines, 'visa', 'Residence visa (2 years) + Emirates ID and medical typing', perVisa + insideExtra);
+      add(lines, 'base', 'Basic Biz 패키지: 면허, 설립카드, 특별 플렉시 데스크', 35484);
+      if (v) add(lines, 'visa', '거주비자 (2년) + 에미리트 ID·건강검진 타이핑', perVisa + insideExtra);
     } else {
-      add(lines, 'base', 'Jump Start package: licence, establishment card, flexi desk, one 2-year visa', 43780);
-      add(lines, 'visa', 'Additional residence visas × ' + (v - 1) + ' (2 years, all-in)', (perVisa + insideExtra) * (v - 1));
+      add(lines, 'base', 'Jump Start 패키지: 면허, 설립카드, 플렉시 데스크, 2년 비자 1개', 43780);
+      add(lines, 'visa', '추가 거주비자 × ' + (v - 1) + ' (2 years, all-in)', (perVisa + insideExtra) * (v - 1));
     }
-    if (s.office === 'desk') add(lines, 'office', 'Co-working space instead of the flexi desk', 6161);
+    if (s.office === 'desk') add(lines, 'office', '플렉시 데스크 대신 코워킹 공간', 6161);
     if (v >= 4) {
-      add(lines, 'office', 'Office lease required above 3 visas (business centre from AED 4,000/month)', 48000, true);
-      flags.push('DMCC links visa quota to office space: a flexi desk allows up to 3, a physical office is needed beyond that.');
+      add(lines, 'office', '비자 3개 초과 시 사무실 임대 필요 (비즈니스센터 월 AED 4,000부터)', 48000, true);
+      flags.push('DMCC는 비자 쿼터를 사무실 면적에 연동합니다. 플렉시 데스크는 3개까지, 그 이상은 실제 사무실이 필요합니다.');
     }
     var y1 = sum(lines);
     var officeExtra = (s.office === 'desk' ? 6161 : 0) + (v >= 4 ? 48000 : 0);
     var y2 = (v <= 1 ? 35564 : 43720 + (perVisa + insideExtra) * (v - 1)) + officeExtra;
     var y3 = y2;
-    notes.push('DMCC renewal packages (Basic Flexi AED 35,564, Flexi Boost AED 43,720) already include a two-year residence visa, which is why years 2 and 3 are the same.');
-    flags.push('DMCC prices are quoted VAT-inclusive and come from a 2026 promotion; the standard rate is higher. Confirm in writing.');
+    notes.push('DMCC 갱신 패키지(Basic Flexi AED 35,564, Flexi Boost AED 43,720)에는 2년 거주비자가 포함되어 2·3년차가 같습니다.');
+    flags.push('DMCC 가격은 부가세 포함이고 2026년 프로모션 기준입니다. 표준 요율은 더 높으니 서면으로 확인하세요.');
     return { lines: lines, y1: y1, y2: y2, y3: y3, flags: flags, notes: notes };
   }
 
@@ -223,7 +223,7 @@
 
     var spread = worst.tco - best.tco;
     document.getElementById('kpiSpread').textContent = money(spread, s.currency);
-    document.getElementById('kpiSpreadNote').textContent = 'cheapest vs dearest, over three years (+' + Math.round(spread / best.tco * 100) + '%)';
+    document.getElementById('kpiSpreadNote').textContent = '3년 기준 최저 vs 최고 (+' + Math.round(spread / best.tco * 100) + '%)';
 
     renderTable(byTco, s, best);
     renderBars(byTco, s, best);
@@ -237,10 +237,10 @@
     var body = document.getElementById('cmpBody');
     var html = '';
     rows.forEach(function (r, i) {
-      var diff = r.tco === best.tco ? '<span class="badge-best">Best 3-year</span>' : '+' + Math.round((r.tco - best.tco) / best.tco * 100) + '%';
+      var diff = r.tco === best.tco ? '<span class="badge-best">3년 최저</span>' : '+' + Math.round((r.tco - best.tco) / best.tco * 100) + '%';
       html += '<tr' + (i === 0 ? ' class="is-best"' : '') + '>' +
         '<td class="rank">' + (i + 1) + '</td>' +
-        '<td class="zone"><strong>' + r.zone.name + '</strong><span>' + r.zone.city + '</span>' + (i === 0 ? '<span class="badge-best badge-mobile">Best</span>' : '') + '</td>' +
+        '<td class="zone"><strong>' + r.zone.name + '</strong><span>' + r.zone.city + '</span>' + (i === 0 ? '<span class="badge-best badge-mobile">최저</span>' : '') + '</td>' +
         '<td class="num">' + num(r.y1, s.currency) + '</td>' +
         '<td class="num">' + num(r.y2, s.currency) + '</td>' +
         '<td class="num">' + num(r.y3, s.currency) + '</td>' +
@@ -257,7 +257,7 @@
     var html = '';
     rows.forEach(function (r) {
       var segs = '';
-      var label = r.zone.name + ' year 1: ';
+      var label = r.zone.name + ' 1년차: ';
       KIND_ORDER.forEach(function (k) {
         var amount = r.lines.filter(function (l) { return l.kind === k; })
           .reduce(function (a, l) { return a + l.amount; }, 0);
@@ -288,7 +288,7 @@
       html += '<div class="bar-row' + (isBest ? ' is-best' : '') + '">' +
         '<div class="bar-name">' + r.zone.name + '<span>' + r.zone.city + '</span></div>' +
         '<div class="bar-track"><div class="bar-fill single' + (isBest ? ' best' : '') + '" style="width:' + (r.tco / max * 100) + '%"></div></div>' +
-        '<div class="bar-val">' + money(r.tco, s.currency) + (isBest ? ' <span class="badge-best">Best</span>' : '') + '</div>' +
+        '<div class="bar-val">' + money(r.tco, s.currency) + (isBest ? ' <span class="badge-best">최저</span>' : '') + '</div>' +
         '</div>';
     });
     document.getElementById('tcoChart').innerHTML = html;
@@ -298,16 +298,16 @@
     var html = '';
     rows.forEach(function (r) {
       var lines = r.lines.map(function (l) {
-        var mark = (l.est && !l.inc) ? ' <em class="est" title="Estimated or derived line">est.</em>' : '';
-        var value = l.inc ? '<span class="inc">included</span>' : money(l.amount, s.currency);
+        var mark = (l.est && !l.inc) ? ' <em class="est" title="추정 또는 파생 항목">est.</em>' : '';
+        var value = l.inc ? '<span class="inc">포함</span>' : money(l.amount, s.currency);
         return '<li><span>' + l.text + mark + '</span><b>' + value + '</b></li>';
       }).join('');
       var flags = r.flags.length ? '<ul class="zone-flags">' + r.flags.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' : '';
       var notes = r.notes.length ? '<ul class="zone-notes">' + r.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' : '';
       html += '<article class="zone-card">' +
-        '<header><h3>' + r.zone.name + '</h3><p>' + r.zone.city + ' · 3-year total <strong>' + money(r.tco, s.currency) + '</strong></p></header>' +
+        '<header><h3>' + r.zone.name + '</h3><p>' + r.zone.city + ' · 3년 합계 <strong>' + money(r.tco, s.currency) + '</strong></p></header>' +
         '<ul class="line-list">' + lines + '</ul>' +
-        '<div class="line-total"><span>Year 1</span><b>' + money(r.y1, s.currency) + '</b></div>' +
+        '<div class="line-total"><span>1년차</span><b>' + money(r.y1, s.currency) + '</b></div>' +
         flags + notes +
         '</article>';
     });
@@ -316,19 +316,19 @@
 
   function renderVerdict(best, second, rows, s) {
     var gap = second ? second.tco - best.tco : 0;
-    var text = 'On these inputs, <strong>' + best.zone.name + '</strong> has the lowest three-year cost at <strong>' +
-      money(best.tco, s.currency) + '</strong> — ' + money(gap, s.currency) + ' less than ' +
-      (second ? second.zone.name : 'the next zone') + ' over three years.';
-    if (best.zone.id === 'dmcc') text += ' DMCC only wins when the JLT address and banking profile are worth the premium.';
+    var text = '이 조건에서는 <strong>' + best.zone.name + '</strong>가 3년 비용 <strong>' +
+      money(best.tco, s.currency) + '</strong>으로 가장 낮습니다 — ' + money(gap, s.currency) + ' 적음, ' +
+      (second ? second.zone.name : '다음 프리존 대비 3년 기준') + ' over three years.';
+    if (best.zone.id === 'dmcc') text += ' DMCC는 JLT 주소와 은행 프로필이 그 프리미엄만큼 값어치 있을 때만 이깁니다.';
     document.getElementById('verdictText').innerHTML = text;
     document.getElementById('verdictInputs').textContent =
       s.visas + ' visa' + (s.visas === 1 ? '' : 's') + ' · ' + s.shareholders + ' shareholder' + (s.shareholders === 1 ? '' : 's') + ' · ' +
-      activityLabel(s.activity) + ' · ' + (s.office === 'desk' ? 'dedicated desk' : 'flexi desk') + ' · ' +
-      (s.inside ? 'applicant already in the UAE' : 'applying from outside the UAE');
+      activityLabel(s.activity) + ' · ' + (s.office === 'desk' ? '전용 데스크' : '플렉시 데스크') + ' · ' +
+      (s.inside ? '이미 UAE에 있는 신청자' : 'UAE 밖에서 신청');
   }
 
   function activityLabel(a) {
-    return { tech: 'tech & consulting', ecom: 'e-commerce & trading', media: 'media & creator', holding: 'holding' }[a] || a;
+    return { tech: '기술·컨설팅', ecom: '이커머스·무역', media: '미디어·크리에이터', holding: 'holding' }[a] || a;
   }
 
   function renderNotes(rows) {

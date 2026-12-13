@@ -17,16 +17,16 @@
 
   // Published fee lines
   var FEE_SKILLS = [
-    ['Residence permit and administration (GDRFA)', 2440],
-    ['Medical fitness test', 700],
-    ['Emirates ID, 10-year validity', 1153]
+    ['거주허가 및 행정 (GDRFA)', 2440],
+    ['건강검진', 700],
+    ['에미리트 ID (10년 유효)', 1153]
   ];
   var FEE_PROPERTY = [
-    ['Residence permit confirmation, 10 years', 2856.75],
-    ['Medical fitness test', 700],
-    ['Emirates ID, 10-year validity', 1153],
-    ['Dubai Land Department service fee', 4020],
-    ['Administrative fees', 1155]
+    ['거주허가 확인 (10년)', 2856.75],
+    ['건강검진', 700],
+    ['에미리트 ID (10년 유효)', 1153],
+    ['두바이 토지국 서비스 수수료', 4020],
+    ['행정 수수료', 1155]
   ];
   var DEPENDANT_FEE = 5774.50;   // DLD: family residence permit, 10 years
   var FAMILY_FILE_FEE = 318.75;  // DLD: family sponsorship file opening
@@ -74,61 +74,61 @@
 
     var contractOk = d.contract === 'yes';
     if (!contractOk) { hardFails++; }
-    row(cs, contractOk, '<strong>Valid UAE employment contract and work permit.</strong> ' +
-      (contractOk ? 'Confirmed.' : 'Required. Without a valid contract this route is not available — an investor route may fit instead.'));
+    row(cs, contractOk, '<strong>유효한 UAE 근로계약과 취업허가.</strong> ' +
+      (contractOk ? 'Confirmed.' : '필수입니다. 유효한 계약이 없으면 이 경로를 쓸 수 없고, 투자자 경로가 맞을 수 있습니다.'));
 
-    var levelText = d.level === '12' ? 'Level 1 or 2 as required.'
-      : d.level === '3' ? 'Your occupation is at level 3 or below, which does not meet the condition regardless of salary.'
-      : 'Not sure — check the occupation printed on your MOHRE work permit; it must be level 1 or 2.';
+    var levelText = d.level === '12' ? '요건인 1·2수준에 해당합니다.'
+      : d.level === '3' ? '직종이 3수준 이하라 월급과 관계없이 이 요건을 채우지 못합니다.'
+      : '잘 모르겠다면 MOHRE 취업허가에 적힌 직종을 확인하세요. 1·2수준이어야 합니다.';
     if (d.level === '3') { hardFails++; }
     if (d.level === 'unsure') { soft++; }
-    row(cs, d.level === '12' ? true : d.level === '3' ? false : null, '<strong>MOHRE occupation level 1 or 2.</strong> ' + levelText);
+    row(cs, d.level === '12' ? true : d.level === '3' ? false : null, '<strong>MOHRE 직종 1·2수준.</strong> ' + levelText);
 
     var degreeOk = d.degree === 'bachelor';
     if (!degreeOk) { hardFails++; }
-    row(cs, degreeOk, '<strong>Bachelor\'s degree or equivalent, attested.</strong> ' +
-      (degreeOk ? 'Confirmed — a foreign degree also needs a recognition report from the UAE Ministry of Education.'
-        : 'A diploma or school certificate does not meet this route; a bachelor\'s degree or higher is required.'));
+    row(cs, degreeOk, '<strong>학사 이상, 인증 완료.</strong> ' +
+      (degreeOk ? '확인됨 — 해외 학위는 UAE 교육부의 학위 인정 확인서도 필요합니다.'
+        : '디플로마나 고등학교 졸업증으로는 이 경로를 쓸 수 없습니다. 학사 이상이 필요합니다.'));
 
     var salaryOk = d.salary >= SALARY_FLOOR;
     if (!salaryOk) { hardFails++; }
-    row(cs, salaryOk, '<strong>Basic salary of at least AED 30,000 a month.</strong> ' +
-      (salaryOk ? 'Your basic is ' + aed(d.salary) + '.'
-        : 'Your basic is ' + aed(d.salary) + ', which is ' + aed(SALARY_FLOOR - d.salary) + ' short. Allowances of ' + aed(d.allowances) + ' generally do not close the gap: since January 2025 the file is assessed on basic pay.'));
+    row(cs, salaryOk, '<strong>월 기본급 AED 30,000 이상.</strong> ' +
+      (salaryOk ? '기본급이 ' + aed(d.salary) + '.'
+        : '기본급이 ' + aed(d.salary) + '으로 ' + aed(SALARY_FLOOR - d.salary) + ' 모자랍니다. 수당 ' + aed(d.allowances) + '으로는 보통 메울 수 없습니다. 2025년 1월 이후 심사는 기본급 기준입니다.'));
 
     var licenceOk = d.licence !== 'missing';
     if (!licenceOk) { hardFails++; }
-    row(cs, licenceOk, '<strong>Practising licence where the profession requires one.</strong> ' +
-      (d.licence === 'none' ? 'Not applicable to your role.' : d.licence === 'have' ? 'Valid licence held.' : 'Obtain the licence from the relevant UAE authority before filing.'));
+    row(cs, licenceOk, '<strong>직업상 필요한 자격면허.</strong> ' +
+      (d.licence === 'none' ? '해당 직무는 면허가 필요 없습니다.' : d.licence === 'have' ? '유효한 면허를 보유했습니다.' : '신청 전에 해당 UAE 당국에서 면허를 취득하세요.'));
 
-    row(cs, d.tenure === '2' ? true : null, '<strong>Documents.</strong> Six months of bank statements showing the AED 30,000 credits, plus a salary certificate and, where asked, a no-objection letter from the employer.');
+    row(cs, d.tenure === '2' ? true : null, '<strong>서류.</strong> AED 30,000 급여 입금이 보이는 6개월치 은행 거래내역, 급여증명서, 요구 시 사용자의 재직 확인서.');
 
     var skillsEligible = hardFails === 0;
     if (skillsEligible && soft === 0) {
-      verdict($('v-skill'), 'ok', 'You appear to meet every published condition for the 10-year skilled-professional route.');
+      verdict($('v-skill'), 'ok', '공표된 10년 숙련 전문직 경로의 모든 요건을 충족하는 것으로 보입니다.');
     } else if (skillsEligible) {
-      verdict($('v-skill'), 'warn', 'Your salary, degree and contract line up. Confirm your MOHRE occupation level before filing.');
+      verdict($('v-skill'), 'warn', '월급·학위·계약이 요건에 맞습니다. 신청 전에 MOHRE 직종 수준을 확인하세요.');
     } else {
-      verdict($('v-skill'), 'no', hardFails + ' condition' + (hardFails > 1 ? 's' : '') + ' not met on the skilled-professional route — see the points marked in red.');
+      verdict($('v-skill'), 'no', hardFails + ' condition' + (hardFails > 1 ? 's' : '') + ' 숙련 전문직 경로 요건 미충족 — 빨갛게 표시된 항목을 보세요.');
     }
 
     /* ---------- property route ---------- */
     var propOk = d.property >= PROPERTY_FLOOR;
-    row(cp, propOk, '<strong>UAE property worth AED 2,000,000 or more.</strong> ' +
-      (propOk ? 'Your holding is ' + aed(d.property) + '.'
+    row(cp, propOk, '<strong>UAE 부동산 AED 2,000,000 이상.</strong> ' +
+      (propOk ? '보유 가액이 ' + aed(d.property) + '.'
         : d.property > 0
-          ? 'Your holding is ' + aed(d.property) + ', ' + aed(PROPERTY_FLOOR - d.property) + ' below the threshold. Several properties can be combined.'
-          : 'No property entered. The route needs AED 2 million or more in UAE real estate.'));
-    row(cp, propOk ? null : (d.property > 0 ? false : null), '<strong>Ownership in your own name.</strong> In Dubai a jointly owned share must itself be worth AED 2 million; a mortgage is accepted when the loan is from a local bank and at least AED 2 million has been paid.');
-    row(cp, null, '<strong>Off-plan and mortgaged property.</strong> Off-plan units from an approved local developer count. A lien is registered on mortgaged property for the ten years, and you apply from inside the UAE.');
-    row(cp, null, '<strong>Health insurance.</strong> Required for you and each family member throughout the ten years.');
+          ? '보유 가액이 ' + aed(d.property) + ', ' + aed(PROPERTY_FLOOR - d.property) + ' 기준에 미달합니다. 여러 채를 합산할 수 있습니다.'
+          : '부동산이 입력되지 않았습니다. 이 경로는 UAE 부동산 AED 200만 이상이 필요합니다.'));
+    row(cp, propOk ? null : (d.property > 0 ? false : null), '<strong>본인 명의 소유.</strong> 두바이에서 공동 소유 지분은 그 자체로 AED 200만이어야 하고, 현지 은행 대출이면 AED 200만 이상을 납부했을 때 주택담보도 인정됩니다.');
+    row(cp, null, '<strong>분양권·담보 부동산.</strong> 승인된 현지 개발사의 분양권도 인정됩니다. 담보 부동산에는 10년간 저당권이 설정되고, 신청은 UAE 안에서 합니다.');
+    row(cp, null, '<strong>의료보험.</strong> 10년 내내 본인과 가족 각각에게 필요합니다.');
 
     if (propOk) {
-      verdict($('v-prop'), 'ok', 'Your property meets the AED 2 million threshold for the 10-year investor route.');
+      verdict($('v-prop'), 'ok', '보유 부동산이 10년 투자자 경로의 AED 200만 기준을 충족합니다.');
     } else {
       verdict($('v-prop'), 'no', d.property > 0
-        ? 'Below the AED 2 million threshold by ' + aed(PROPERTY_FLOOR - d.property) + '.'
-        : 'No qualifying property recorded.');
+        ? 'AED 200만 기준에 ' + aed(PROPERTY_FLOOR - d.property) + '.'
+        : '자격을 갖춘 부동산이 없습니다.');
     }
 
     /* ---------- fees ---------- */
@@ -160,33 +160,33 @@
     var fileCost = dep > 0 ? FAMILY_FILE_FEE : 0;
 
     if (dep > 0) {
-      addRow(dep + ' dependent' + (dep > 1 ? 's' : '') + ' (10-year permits)', aed(depCost), aed(depCost));
-      addRow('Family sponsorship file opening', aed(fileCost), aed(fileCost));
+      addRow(dep + ' dependent' + (dep > 1 ? 's' : '') + ' (10년 허가)', aed(depCost), aed(depCost));
+      addRow('가족 초청 파일 개설', aed(fileCost), aed(fileCost));
     }
 
     var totalS = baseS + depCost + fileCost;
     var totalP = baseP + depCost + fileCost;
 
     var trF = document.createElement('tr');
-    trF.innerHTML = '<td><strong>Total, main applicant' + (dep > 0 ? ' and family' : '') + '</strong></td>' +
+    trF.innerHTML = '<td><strong>합계, 주신청자' + (dep > 0 ? ' 및 가족' : '') + '</strong></td>' +
       '<td class="num"><strong>' + aed(totalS) + '</strong></td>' +
       '<td class="num"><strong>' + aed(totalP) + '</strong></td>';
     foot.appendChild(trF);
 
     var note;
     if (skillsEligible && !propOk) {
-      note = 'On the skills route your estimated government fees are <strong>' + aed(totalS) + '</strong>' +
-        (dep > 0 ? ' including ' + dep + ' dependent' + (dep > 1 ? 's' : '') : '') +
-        '. Health insurance and degree attestation are extra.';
+      note = '숙련 전문직 경로의 예상 정부 수수료는 <strong>' + aed(totalS) + '</strong>' +
+        (dep > 0 ? ' 포함 ' + dep + ' dependent' + (dep > 1 ? 's' : '') : '') +
+        '입니다. 의료보험과 학위 인증은 별도입니다.';
     } else if (!skillsEligible && propOk) {
-      note = 'On the property route your estimated government fees are <strong>' + aed(totalP) + '</strong>' +
-        (dep > 0 ? ' including ' + dep + ' dependent' + (dep > 1 ? 's' : '') : '') +
-        '. The AED 2 million property itself is not a fee, and the DLD fee of AED 4,020 is what makes this route dearer than the salary route.';
+      note = '부동산 경로의 예상 정부 수수료는 <strong>' + aed(totalP) + '</strong>' +
+        (dep > 0 ? ' 포함 ' + dep + ' dependent' + (dep > 1 ? 's' : '') : '') +
+        '입니다. AED 200만 부동산 자체는 수수료가 아니며, DLD 수수료 AED 4,020 때문에 이 경로가 급여 경로보다 비쌉니다.';
     } else if (skillsEligible && propOk) {
-      note = 'You meet both routes. The skills route is cheaper by <strong>' + aed(totalP - totalS) +
-        '</strong> in government fees; the property route does not depend on keeping an AED 30,000 salary.';
+      note = '두 경로를 모두 충족합니다. 정부 수수료는 숙련 전문직 경로가 <strong>' + aed(totalP - totalS) +
+        '</strong> 더 쌉니다. 부동산 경로는 AED 30,000 월급을 유지해야 하는 부담이 없습니다.';
     } else {
-      note = 'You do not currently meet either route, so these fees are for reference. Investor routes (AED 2 million fixed deposit or company ownership), entrepreneurs, outstanding students and specialised talent are alternatives worth checking with ICP.';
+      note = '현재로는 두 경로 모두 해당하지 않아 수수료는 참고값입니다. 투자자 경로(AED 200만 정기예금 또는 회사 지분), 창업자, 우수 학생, 특수 인재 경로도 ICP와 확인해 볼 만합니다.';
     }
     var nEl = $('fee-note');
     nEl.className = 'verdict ' + (skillsEligible || propOk ? 'ok' : 'warn');

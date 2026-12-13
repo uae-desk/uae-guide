@@ -15,7 +15,7 @@
   var plain = new Intl.NumberFormat('en-AE', { maximumFractionDigits: 2 });
 
   function aed(n) { return 'AED ' + money.format(n); }
-  function days(n) { return plain.format(Math.round(n * 100) / 100) + ' days'; }
+  function days(n) { return plain.format(Math.round(n * 100) / 100) + '일'; }
 
   // Default the "last working day" to today, in the visitor's local time zone.
   if (!endEl.value) {
@@ -32,7 +32,7 @@
     return isNaN(d) ? null : d;
   }
 
-  function svcText(s) { return s.y + 'y ' + s.m + 'm ' + s.d + 'd'; }
+  function svcText(s) { return s.y + '년 ' + s.m + '개월 ' + s.d + '일'; }
 
   function serviceYears(totalDays) {
     var y = Math.floor(totalDays / 365);
@@ -60,19 +60,19 @@
 
     if (!basic || basic <= 0) {
       amountEl.textContent = 'AED 0.00';
-      subEl.textContent = 'Enter your monthly basic salary to begin.';
-      setFlag('warn', 'Enter a basic salary greater than zero.');
+      subEl.textContent = '월 기본급을 입력하면 계산이 시작됩니다.';
+      setFlag('warn', '기본급은 0보다 커야 합니다.');
       return;
     }
     if (!s || !e) {
       amountEl.textContent = 'AED 0.00';
-      subEl.textContent = 'Enter both a start date and a last working day.';
+      subEl.textContent = '입사일과 마지막 근무일을 모두 입력하세요.';
       return;
     }
     if (e <= s) {
       amountEl.textContent = 'AED 0.00';
-      subEl.textContent = 'The last working day must be after the start date.';
-      setFlag('warn', 'Check your dates: the last working day is on or before the start date.');
+      subEl.textContent = '마지막 근무일은 입사일보다 뒤여야 합니다.';
+      setFlag('warn', '날짜를 확인하세요. 마지막 근무일이 입사일과 같거나 앞섭니다.');
       return;
     }
 
@@ -85,12 +85,12 @@
 
     if (years < 1) {
       amountEl.textContent = 'AED 0.00';
-      subEl.textContent = svcText(svc) + ' of service';
-      addRow('Service completed', svcText(svc));
-      addRow('Minimum for gratuity', '1 year');
-      addRow('Shortfall', days(netDays >= 365 ? 0 : 365 - netDays));
-      noteEl.textContent = 'No gratuity is due below one year of continuous service (Article 51(2)). Part-years past the first full year are paid in proportion.';
-      setFlag('warn', 'Under one year of continuous service, so no gratuity accrues yet.');
+      subEl.textContent = svcText(svc) + ' 근무';
+      addRow('근속 기간', svcText(svc));
+      addRow('퇴직금 최소 요건', '1년');
+      addRow('부족분', days(netDays >= 365 ? 0 : 365 - netDays));
+      noteEl.textContent = '계속 근속 1년 미만이면 퇴직금이 없습니다(제51조 2항). 첫 1년을 넘긴 남는 기간은 비례로 지급합니다.';
+      setFlag('warn', '계속 근속 1년 미만이라 아직 퇴직금이 쌓이지 않았습니다.');
       return;
     }
 
@@ -101,26 +101,26 @@
     var payable = Math.min(raw, cap);
 
     amountEl.textContent = aed(payable);
-    subEl.textContent = 'on ' + aed(basic) + ' basic · ' + svcText(svc) + ' of service' + (unpaid ? ' (excl. ' + Math.round(unpaid) + ' unpaid days)' : '');
+    subEl.textContent = aed(basic) + ' 기본급 기준 · ' + svcText(svc) + ' 근무' + (unpaid ? ' (무급 ' + Math.round(unpaid) + '일 제외)' : '');
 
-    addRow('Service length', svcText(svc) + (unpaid ? ' (excl. ' + Math.round(unpaid) + ' unpaid days)' : ''));
-    addRow('Daily basic wage', aed(daily) + '  (basic ÷ 30)');
-    addRow('Accrual — first 5 years', '21 × ' + plain.format(daily) + ' × ' + plain.format(first5) + ' yr = ' + days(first5 * 21));
+    addRow('근속 기간', svcText(svc) + (unpaid ? ' (무급 ' + Math.round(unpaid) + '일 제외)' : ''));
+    addRow('일 기본급', aed(daily) + '  (기본급 ÷ 30)');
+    addRow('첫 5년 적립', '21 × ' + plain.format(daily) + ' × ' + plain.format(first5) + '년 = ' + days(first5 * 21));
     if (beyond > 0) {
-      addRow('Accrual — beyond 5 years', '30 × ' + plain.format(daily) + ' × ' + plain.format(Math.round(beyond * 100) / 100) + ' yr = ' + days(beyond * 30));
+      addRow('5년 초과 적립', '30 × ' + plain.format(daily) + ' × ' + plain.format(Math.round(beyond * 100) / 100) + '년 = ' + days(beyond * 30));
     }
-    addRow('Total gratuity days', days(accrualDays));
-    addRow('Calculated gratuity', aed(raw));
+    addRow('퇴직금 산정 일수 합계', days(accrualDays));
+    addRow('계산된 퇴직금', aed(raw));
     if (raw > cap) {
-      addRow('Statutory ceiling (2 years\' wage)', aed(cap));
-      noteEl.textContent = 'The two-year wage ceiling in Article 51(6) reduces the calculated amount by ' + aed(raw - cap) + '.';
-      setFlag('warn', 'Your service is long enough for the two-year ceiling to apply, so the payable amount is capped.');
+      addRow('법정 상한 (2년치 임금)', aed(cap));
+      noteEl.textContent = '제51조 6항의 2년치 임금 상한 때문에 계산액에서 다음 금액이 빠집니다: ' + aed(raw - cap) + '.';
+      setFlag('warn', '근속이 길어 2년치 임금 상한이 적용됩니다. 지급액은 상한에서 멈춥니다.');
     } else {
-      noteEl.textContent = 'This is the amount due before any lawful deductions (Article 51(7)). Your employer must settle it with your final pay, normally within 14 days of the end of the contract.';
+      noteEl.textContent = '법정 공제(제51조 7항) 전 금액입니다. 사용자는 마지막 급여와 함께, 보통 계약 종료 후 14일 안에 정산해야 합니다.';
     }
 
     // Extra context line
-    addRow('Payable', aed(payable), true);
+    addRow('지급액', aed(payable), true);
   }
 
   function addRow(label, value, strong) {
