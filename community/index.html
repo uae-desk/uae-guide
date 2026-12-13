@@ -612,9 +612,18 @@
   function openPost(id){
     var p = state.rows.filter(function(r){ return r.id === id; })[0];
     if (!p) return;
-    current = p;
-    renderDetail(p);
-    openSheet("ov-post");
+    if (!p.body){
+      sb.from("community_posts_public")
+        .select("id,category,title,body,nickname,region,likes,created_at,comment_count")
+        .eq("id", id).single()
+        .then(function(res){
+          if (res.error || !res.data){ toast("글을 불러오지 못했습니다"); return; }
+          for (var k in res.data){ p[k] = res.data[k]; }
+          renderDetail(p); openSheet("ov-post");
+        });
+      return;
+    }
+    renderDetail(p); openSheet("ov-post");
   }
 
   function renderDetail(p){
