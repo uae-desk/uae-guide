@@ -59,12 +59,12 @@
 
   function yearsLabel(months) {
     if (!isFinite(months)) { return null; }
-    if (months <= 0) { return { big: 'now', small: 'already affordable' }; }
-    if (months < 24) { return { big: months + (months === 1 ? ' month' : ' months'), small: 'of saving at 6%' }; }
+    if (months <= 0) { return { big: 'now', small: '이미 살 수 있음' }; }
+    if (months < 24) { return { big: months + (months === 1 ? ' month' : ' months'), small: '연 6% 저축 기준' }; }
     var y = months / 12;
-    if (y < 10) { return { big: y.toFixed(1) + ' years', small: 'of saving at 6%' }; }
-    if (y > 120) { return { big: '100+ years', small: 'at this salary' }; }
-    return { big: Math.round(y) + ' years', small: 'of saving at 6%' };
+    if (y < 10) { return { big: y.toFixed(1) + ' years', small: '연 6% 저축 기준' }; }
+    if (y > 120) { return { big: '100년 이상', small: '이 월급으로' }; }
+    return { big: Math.round(y) + ' years', small: '연 6% 저축 기준' };
   }
 
   function monthName(d) {
@@ -147,12 +147,12 @@
   /* ---------------- rendering ---------------- */
 
   var TITLES = [
-    { min: 0, name: 'Studio in Karama' },
-    { min: 22, name: 'Marina High-Riser' },
+    { min: 0, name: '카라마 스튜디오' },
+    { min: 22, name: '마리나 고층' },
     { min: 38, name: 'JLT Contender' },
-    { min: 54, name: 'Downtown Player' },
-    { min: 70, name: 'Palm Jumeirah Resident' },
-    { min: 85, name: 'Burj Royalty' }
+    { min: 54, name: '다운타운 플레이어' },
+    { min: 70, name: '팜 주메이라 주민' },
+    { min: 85, name: '부르즈 로열티' }
   ];
   function titleFor(score) {
     var t = TITLES[0];
@@ -162,13 +162,13 @@
 
   var TROPHIES = [
     { ico: '⌚', name: 'Rolex Submariner Date', usd: 11350, cur: 'USD', priceLabel: '$11,350' },
-    { ico: '🥇', name: '1 kg gold bar', usd: 135000, cur: 'USD', priceLabel: '$135,000' },
+    { ico: '🥇', name: '금 1kg 바', usd: 135000, cur: 'USD', priceLabel: '$135,000' },
     { ico: '🚙', name: 'Mercedes-AMG G 63', usd: 1049900 / T.FX.AED, cur: 'AED', priceLabel: 'AED 1,049,900' },
     { ico: '🏎️', name: 'Lamborghini Urus S', usd: 900000 / T.FX.AED, cur: 'AED', priceLabel: 'AED 900,000' },
-    { ico: '🏠', name: 'Dubai Marina 1-bedroom', usd: 300000, cur: 'USD', priceLabel: 'from $300,000' },
-    { ico: '🌇', name: 'Burj Khalifa residence', usd: 2200000, cur: 'USD', priceLabel: 'from $2,200,000' },
-    { ico: '🏝️', name: 'Palm Jumeirah villa', usd: 6000000, cur: 'USD', priceLabel: 'from $6,000,000' },
-    { ico: '🛥️', name: '30-metre yacht', usd: 9000000, cur: 'USD', priceLabel: 'from $9,000,000' },
+    { ico: '🏠', name: '두바이 마리나 1베드룸', usd: 300000, cur: 'USD', priceLabel: '$300,000부터' },
+    { ico: '🌇', name: '부르즈 할리파 레지던스', usd: 2200000, cur: 'USD', priceLabel: '$2,200,000부터' },
+    { ico: '🏝️', name: '팜 주메이라 빌라', usd: 6000000, cur: 'USD', priceLabel: '$6,000,000부터' },
+    { ico: '🛥️', name: '30미터 요트', usd: 9000000, cur: 'USD', priceLabel: '$9,000,000부터' },
     { ico: '✈️', name: 'Gulfstream G700', usd: 79000000, cur: 'USD', priceLabel: '$79,000,000' }
   ];
 
@@ -212,10 +212,10 @@
     panel.innerHTML =
       '<span class="gp-k">Your goal</span>' +
       '<span class="gp-name">' + t.name + '</span>' +
-      '<span class="gp-big">' + (lab ? lab.big : 'out of reach') + '</span>' +
+      '<span class="gp-big">' + (lab ? lab.big : '손이 닿지 않음') + '</span>' +
       '<span class="gp-s">' + (lab
-        ? 'saving ' + moneyLocal(fromUSD(c.saveMonthlyUSD)) + ' a month at 6%'
-        : 'nothing left over at this spending') + '</span>';
+        ? '저축 ' + moneyLocal(fromUSD(c.saveMonthlyUSD)) + ' 월 연 6% 운용'
+        : '이 지출로는 남는 돈이 없습니다') + '</span>';
   }
 
   function renderBars(c) {
@@ -245,17 +245,17 @@
     $('tdYou').style.left = (pct * 100) + '%';
     $('tdYou').style.width = (100 - pct * 100) + '%';
     $('tdMark').style.left = (pct * 100) + '%';
-    $('taxDayRate').textContent = c.home === 'AE' ? 'no income tax' : (pct * 100).toFixed(1) + '% of the salary';
-    $('tdLegendTax').textContent = c.home === 'AE' ? 'Tax and social contributions' : 'Tax and social contributions · ' + moneyLocal(c.hr.incomeTax + c.hr.social, c.homeCurrency);
-    $('tdLegendYou').textContent = 'Yours · ' + moneyLocal(c.homeNetLocal, c.homeCurrency);
+    $('taxDayRate').textContent = c.home === 'AE' ? '소득세 없음' : (pct * 100).toFixed(1) + '% (월급 대비)';
+    $('tdLegendTax').textContent = c.home === 'AE' ? '세금·사회보험' : '세금·사회보험 · ' + moneyLocal(c.hr.incomeTax + c.hr.social, c.homeCurrency);
+    $('tdLegendYou').textContent = '내 몫 · ' + moneyLocal(c.homeNetLocal, c.homeCurrency);
 
     if (c.home === 'AE') {
-      $('taxDayNote').textContent = 'There is no tax day in the UAE: the salary is the pay. Choose another country above to see how far into the year its tax office keeps you working.';
+      $('taxDayNote').textContent = 'UAE에는 세금 내는 날이 없습니다. 월급이 그대로 급여입니다. 위에서 다른 나라를 골라 그 나라 세무서가 1년 중 언제까지 당신을 붙잡는지 보세요.';
     } else {
       var d = new Date(2026, 0, 1);
       d.setDate(d.getDate() + Math.round(pct * 365));
-      $('taxDayNote').textContent = 'On a calendar year in ' + shortName(c.home) + ', you work for the tax office until ' + monthName(d) +
-        ' and for yourself after that. In Dubai the whole year is yours — which is the entire argument, before living costs.';
+      $('taxDayNote').textContent = '역년 기준 ' + shortName(c.home) + '에서는 세무서를 위해 ' + monthName(d) +
+        ' 까지 일하고 그 뒤로는 내 몫입니다. 두바이는 1년 전체가 내 것입니다 — 생활비를 논하기 전에, 이게 논리 전부입니다.';
     }
   }
 
@@ -272,35 +272,35 @@
         '<strong>' + moneyLocal(state.salaryLocal) + '</strong> leaves you <strong>' + moneyLocal(c.dubaiNetUSD ? fromUSD(c.dubaiNetUSD) : 0) +
         '</strong> in Dubai and <strong>' + moneyLocal(c.homeNetLocal, c.homeCurrency) + '</strong> in ' + shortName(c.home) + '.' +
         (c.gapUSD > 0
-          ? ' The gap is <span class="pos">' + moneyLocal(gapLocal) + ' a year</span>' +
-            (c.matchGrossLocal ? ' — at home you would need a gross of <strong>' + moneyLocal(c.matchGrossLocal, c.homeCurrency) + '</strong> to keep the same money.' : '.')
-          : ' At this salary the gap has gone — the comparison is not in Dubai\'s favour.');
+          ? ' 차이는 <span class="pos">' + moneyLocal(gapLocal) + ' 연간</span>' +
+            (c.matchGrossLocal ? ' — 고국에서 같은 돈을 남기려면 총연봉 <strong>' + moneyLocal(c.matchGrossLocal, c.homeCurrency) + '</strong>이 필요합니다.' : '.')
+          : ' 이 월급에서는 격차가 사라졌습니다 — 비교가 두바이에 유리하지 않습니다.');
     } else {
-      $('heroLive').innerHTML = 'You are already on the UAE side of the ledger: <strong>' +
-        moneyLocal(fromUSD(c.dubaiNetUSD)) + '</strong> of a ' + moneyLocal(state.salaryLocal) +
-        ' salary, with no income tax. Pick the country you came from to price the gap.';
+      $('heroLive').innerHTML = '이미 UAE 쪽 원장에 있습니다: <strong>' +
+        moneyLocal(fromUSD(c.dubaiNetUSD)) + '</strong>. 총연봉 ' + moneyLocal(state.salaryLocal) +
+        '에 소득세가 없습니다. 격차를 계산하려면 원래 나라를 고르세요.';
     }
 
     /* strip */
     $('outKeepDubai').textContent = moneyLocal(fromUSD(c.dubaiNetUSD));
-    $('outKeepDubaiSub').textContent = c.usdGross > 0 ? 'per year · ' + Math.round(c.dubaiNetUSD / c.usdGross * 100) + '% of gross, 0% income tax' : 'per year, after tax';
-    $('outHomeLabel').textContent = c.home !== 'AE' ? homeName : 'Home country';
+    $('outKeepDubaiSub').textContent = c.usdGross > 0 ? '연간 · ' + Math.round(c.dubaiNetUSD / c.usdGross * 100) + '% (총액 대비, 소득세 0%)' : '연간, 세후';
+    $('outHomeLabel').textContent = c.home !== 'AE' ? homeName : '고국';
     $('outKeepHome').textContent = c.home !== 'AE' ? moneyLocal(c.homeNetLocal, c.homeCurrency) : '—';
     $('outKeepHomeSub').textContent = c.home !== 'AE'
-      ? 'per year · ' + Math.round(c.hr.takeHomeRate * 100) + '% of gross, after tax and social'
-      : 'pick the country you came from above';
+      ? '연간 · ' + Math.round(c.hr.takeHomeRate * 100) + '% (총액 대비, 세금·사회보험 후)'
+      : '위에서 원래 나라를 고르세요';
     var gapCell = $('outGapCell');
     gapCell.classList.toggle('negative', c.gapUSD < 0);
     $('outGap').textContent = c.home === 'AE' ? '—' : (c.gapUSD >= 0 ? '+' : '−') + moneyLocal(Math.abs(gapLocal));
     $('outGapSub').textContent = c.home === 'AE'
-      ? 'the same salary, priced at home'
+      ? '같은 월급, 고국 가격'
       : (c.dubaiNetUSD > 0 ? (c.gapUSD >= 0
-          ? 'a year · ' + (c.dubaiNetUSD / Math.max(1, c.homeNetUSD)).toFixed(2) + '× your take-home at home'
-          : 'a year · Dubai pays less at this salary') : 'enter a salary');
+          ? '연간 · ' + (c.dubaiNetUSD / Math.max(1, c.homeNetUSD)).toFixed(2) + '× 고국 실수령액'
+          : '연간 · 이 월급에서는 두바이가 더 적게 줍니다') : '월급을 입력하세요');
 
     /* savings panel */
     $('saveYear').textContent = moneyLocal(fromUSD(c.saveYearlyUSD));
-    $('saveMonth').textContent = moneyLocal(fromUSD(c.saveMonthlyUSD)) + ' a month · ' + Math.round(c.saveRate * 100) + '% of your take-home';
+    $('saveMonth').textContent = moneyLocal(fromUSD(c.saveMonthlyUSD)) + ' 월 · ' + Math.round(c.saveRate * 100) + '% (실수령액 대비)';
     $('saveWarn').hidden = c.saveMonthlyUSD > 0;
     $('gapTen').textContent = c.home === 'AE' ? '—' : moneyLocal(fromUSD(Math.abs(c.gapUSD) * 10));
     $('potTen').textContent = moneyLocal(fromUSD(c.pot10));
@@ -321,9 +321,9 @@
     $('scoreNum').innerHTML = c.score + '<small>/100</small>';
     $('scoreTitle').textContent = titleFor(c.score);
     $('scoreMeter').style.width = c.score + '%';
-    $('scoreSub').textContent = 'You keep ' + Math.round(c.saveRate * 100) + '% of a ' + moneyLocal(fromUSD(c.dubaiNetUSD)) +
-      ' take-home in Dubai' + (c.home !== 'AE' ? ', ' + Math.round(c.gapUSD > 0 ? (c.gapUSD / Math.max(1, c.homeNetUSD)) * 100 : 0) + '% more than the same salary in ' + shortName(c.home) : '') +
-      '. 55 points for the saving rate, 45 for how far the salary reaches.';
+    $('scoreSub').textContent = '남기는 돈 ' + Math.round(c.saveRate * 100) + '% of a ' + moneyLocal(fromUSD(c.dubaiNetUSD)) +
+      ' 두바이 실수령액' + (c.home !== 'AE' ? ', ' + Math.round(c.gapUSD > 0 ? (c.gapUSD / Math.max(1, c.homeNetUSD)) * 100 : 0) + '% 더 많음 (같은 월급, ' + shortName(c.home) : '') +
+      '). 저축률 55점, 월급의 도달 거리 45점.';
 
     scaleSpendRange(c);
     paintCard();
@@ -334,15 +334,15 @@
 
   function shareText(c) {
     if (c.home === 'AE') {
-      return 'Same salary, no income tax: ' + moneyLocal(state.salaryLocal) + ' a year in Dubai leaves ' +
-        moneyLocal(fromUSD(c.dubaiNetUSD)) + ' in my account. Dubai wealth score ' + c.score + '/100 (' + titleFor(c.score) + '). Run your own: ' + SHARE_URL;
+      return '같은 월급, 소득세 0: ' + moneyLocal(state.salaryLocal) + ' 연간이 두바이에서 ' +
+        moneyLocal(fromUSD(c.dubaiNetUSD)) + ' 를 통장에 남깁니다. 두바이 자산 점수 ' + c.score + '/100 (' + titleFor(c.score) + '). 직접 해보기: ' + SHARE_URL;
     }
-    return 'Same salary, different country: ' + moneyLocal(state.salaryLocal) + ' a year leaves ' +
-      moneyLocal(fromUSD(c.dubaiNetUSD)) + ' in Dubai and ' + moneyLocal(c.homeNetLocal, c.homeCurrency) + ' in ' + shortName(c.home) + '. ' +
-      (c.gapUSD >= 0 ? 'That is ' + moneyLocal(fromUSD(c.gapUSD)) + ' more a year' : 'The gap goes the other way') +
-      '. My Dubai wealth score: ' + c.score + '/100 (' + titleFor(c.score) + ')' +
+    return '같은 월급, 다른 나라: ' + moneyLocal(state.salaryLocal) + ' 연간이 두바이에서 ' +
+      moneyLocal(fromUSD(c.dubaiNetUSD)) + ' 를 남기고, ' + moneyLocal(c.homeNetLocal, c.homeCurrency) + ' in ' + shortName(c.home) + '. ' +
+      (c.gapUSD >= 0 ? '그것은 ' + moneyLocal(fromUSD(c.gapUSD)) + ' 연간 더' : '격차가 반대입니다') +
+      '. 내 두바이 자산 점수: ' + c.score + '/100 (' + titleFor(c.score) + ')' +
       (state.goal !== null
-        ? ', and ' + TROPHIES[state.goal].name + ' in ' + (yearsLabel(monthsToAfford(TROPHIES[state.goal].usd, c.saveMonthlyUSD)) || { big: 'never' }).big
+        ? ', 그리고 ' + TROPHIES[state.goal].name + ' in ' + (yearsLabel(monthsToAfford(TROPHIES[state.goal].usd, c.saveMonthlyUSD)) || { big: 'never' }).big
         : '') +
       '. Run yours: ' + SHARE_URL;
   }
@@ -353,7 +353,7 @@
     var t = encodeURIComponent(text);
     $('btnX').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
     $('btnReddit').href = 'https://www.reddit.com/submit?url=' + u + '&title=' + encodeURIComponent(
-      'Same salary, 0% income tax: what ' + moneyLocal(state.salaryLocal) + ' a year leaves you in Dubai');
+      '같은 월급, 소득세 0: ' + moneyLocal(state.salaryLocal) + ' 연간이 두바이에서 남기는 돈');
     $('btnWhatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + PROMO_URL);
   }
 
@@ -380,7 +380,7 @@
     ctx.closePath();
   }
 
-  var SHORT = { US: 'the US', GB: 'the UK', CA: 'Canada', AU: 'Australia', SG: 'Singapore', DE: 'Germany', AE: 'the UAE' };
+  var SHORT = { US: '미국', GB: '영국', CA: 'Canada', AU: 'Australia', SG: 'Singapore', DE: 'Germany', AE: 'UAE' };
   function shortName(code) { return SHORT[code] || country(code).name; }
 
   function drawCard(ctx, W, H, c) {
@@ -435,7 +435,7 @@
     if (c.home !== 'AE') {
       ctx.fillStyle = 'rgba(234,242,244,.66)';
       ctx.font = body;
-      ctx.fillText('In ' + shortName(c.home) + ' you keep', P, y);
+      ctx.fillText('In ' + shortName(c.home) + ' 남기는 비율', P, y);
       ctx.fillStyle = '#d7e4e8';
       ctx.font = '800 ' + (66 * nb) + 'px Inter, system-ui, sans-serif';
       ctx.fillText(moneyLocal(c.homeNetLocal, c.homeCurrency), P, y + 44 * nb);
@@ -443,12 +443,12 @@
 
       ctx.fillStyle = 'rgba(234,242,244,.66)';
       ctx.font = body;
-      ctx.fillText('In Dubai you keep', P, y);
+      ctx.fillText('두바이에서 남기는 돈', P, y);
       y += 44 * nb;
     } else {
       ctx.fillStyle = 'rgba(234,242,244,.66)';
       ctx.font = body;
-      ctx.fillText('In Dubai you keep', P, y);
+      ctx.fillText('두바이에서 남기는 돈', P, y);
       y += 44 * nb;
     }
 
@@ -517,7 +517,7 @@
       ctx.textAlign = 'right';
       ctx.fillStyle = lab ? '#ffffff' : '#e0b06a';
       ctx.font = '800 ' + (34 * nb) + 'px Inter, system-ui, sans-serif';
-      ctx.fillText(lab ? lab.big : 'out of reach', W - P, y);
+      ctx.fillText(lab ? lab.big : '손이 닿지 않음', W - P, y);
       ctx.textAlign = 'left';
       y += 50 * nb;
     });
@@ -525,10 +525,10 @@
     /* footer */
     ctx.fillStyle = 'rgba(234,242,244,.62)';
     ctx.font = '600 ' + (28 * nb) + 'px Inter, system-ui, sans-serif';
-    ctx.fillText('Run yours \u2192 uae-desk.com/sim/', P, H - 120 * nb);
+    ctx.fillText('내 것 계산 → uae-desk.com/sim/', P, H - 120 * nb);
     ctx.fillStyle = 'rgba(234,242,244,.38)';
     ctx.font = '500 ' + (23 * nb) + 'px Inter, system-ui, sans-serif';
-    ctx.fillText('2026 tax rates \u00b7 estimates, not financial advice', P, H - 80 * nb);
+    ctx.fillText('2026년 세율 · 추정치이며 재무 자문 아님', P, H - 80 * nb);
 
     var bar = ctx.createLinearGradient(0, 0, W, 0);
     bar.addColorStop(0, 'rgba(216,165,72,0)');
@@ -560,7 +560,7 @@
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-      $('copyStatus').textContent = 'Saved ' + name + ' to your downloads.';
+      $('copyStatus').textContent = '저장했습니다 ' + name + ' 다운로드 폴더에.';
     }, 'image/png');
   }
 
@@ -582,7 +582,7 @@
     ctx.textBaseline = 'top';
     ctx.fillStyle = '#d8a548';
     ctx.font = '700 ' + (20 * nb) + 'px Inter, system-ui, sans-serif';
-    ctx.fillText('UAE DESK  \u00b7  DUBAI WEALTH SIMULATOR', P, 44 * nb);
+    ctx.fillText('UAE 데스크  ·  두바이 자산 시뮬레이터', P, 44 * nb);
 
     ctx.fillStyle = '#fff';
     ctx.font = '800 ' + (50 * nb) + 'px Inter, system-ui, sans-serif';
@@ -592,11 +592,11 @@
     if (c.home !== 'AE') {
       ctx.fillStyle = 'rgba(234,242,244,.7)';
       ctx.font = '600 ' + (26 * nb) + 'px Inter, system-ui, sans-serif';
-      ctx.fillText('Keeps ' + moneyLocal(c.homeNetLocal, c.homeCurrency) + ' in ' + shortName(c.home), P, y);
+      ctx.fillText('남는 돈 ' + moneyLocal(c.homeNetLocal, c.homeCurrency) + ' in ' + shortName(c.home), P, y);
       y += 40 * nb;
       ctx.fillStyle = '#fff';
       ctx.font = '700 ' + (26 * nb) + 'px Inter, system-ui, sans-serif';
-      ctx.fillText('Keeps ' + moneyLocal(fromUSD(c.dubaiNetUSD)) + ' in Dubai', P, y);
+      ctx.fillText('남는 돈 ' + moneyLocal(fromUSD(c.dubaiNetUSD)) + ' in Dubai', P, y);
       y += 48 * nb;
       ctx.fillStyle = '#9ff0d5';
       ctx.font = '800 ' + (40 * nb) + 'px Inter, system-ui, sans-serif';
@@ -604,7 +604,7 @@
     } else {
       ctx.fillStyle = '#fff';
       ctx.font = '700 ' + (28 * nb) + 'px Inter, system-ui, sans-serif';
-      ctx.fillText('Keeps ' + moneyLocal(fromUSD(c.dubaiNetUSD)) + ' in Dubai, no income tax', P, y);
+      ctx.fillText('남는 돈 ' + moneyLocal(fromUSD(c.dubaiNetUSD)) + ' 두바이에서, 소득세 0', P, y);
     }
 
     var rx = W * 0.63;
@@ -743,11 +743,11 @@
       var c = state.calc;
       if (!c) { return; }
       var text = shareText(c);
-      var done = function () { $('copyStatus').textContent = 'Link and text copied \u2014 paste it anywhere.'; };
+      var done = function () { $('copyStatus').textContent = '링크와 문구를 복사했습니다 — 아무 데나 붙여 넣으세요.'; };
       var fallback = function () {
         $('copyStatus').textContent = legacyCopy(text)
-          ? 'Link and text copied \u2014 paste it anywhere.'
-          : 'Copy is blocked in this browser \u2014 the link is ' + PROMO_URL;
+          ? '링크와 문구를 복사했습니다 — 아무 데나 붙여 넣으세요.'
+          : '이 브라우저에서 복사가 차단되었습니다 — 링크는 ' + PROMO_URL;
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, fallback);
@@ -778,17 +778,17 @@
           if (file && navigator.canShare({ files: [file] })) {
             navigator.share({ files: [file], text: text, url: PROMO_URL }).catch(function () {});
           } else if (navigator.share) {
-            navigator.share({ title: 'Dubai wealth simulator', text: text, url: PROMO_URL }).catch(function () {});
+            navigator.share({ title: '두바이 자산 시뮬레이터', text: text, url: PROMO_URL }).catch(function () {});
           } else {
             downloadCard(c, false);
-            $('copyStatus').textContent = 'This browser cannot share directly — the card was saved, and the link is in the copy button.';
+            $('copyStatus').textContent = '이 브라우저는 직접 공유를 지원하지 않습니다 — 카드를 저장했고 링크는 복사 버튼에 있습니다.';
           }
         }, 'image/png');
       } else if (navigator.share) {
-        navigator.share({ title: 'Dubai wealth simulator', text: text, url: PROMO_URL }).catch(function () {});
+        navigator.share({ title: '두바이 자산 시뮬레이터', text: text, url: PROMO_URL }).catch(function () {});
       } else {
         downloadCard(c, false);
-        $('copyStatus').textContent = 'This browser cannot share directly — the card was saved to your downloads.';
+        $('copyStatus').textContent = '이 브라우저는 직접 공유를 지원하지 않습니다 — 카드를 다운로드 폴더에 저장했습니다.';
       }
     });
 
@@ -803,7 +803,7 @@
         note.style.cssText = 'font-size:.84rem;color:#7c5616;font-weight:600;margin-top:4px';
         this.parentNode.insertBefore(note, this.nextSibling);
       }
-      note.textContent = 'If no tab opened, the checkout is at uaedesk.gumroad.com/l/uae-expat-toolkit — $19, instant download.';
+      note.textContent = '탭이 열리지 않으면 결제는 uaedesk.gumroad.com/l/uae-expat-toolkit — $19, 즉시 다운로드입니다.';
     });
 
     if (document.fonts && document.fonts.ready) {
