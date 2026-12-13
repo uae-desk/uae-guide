@@ -17,7 +17,7 @@
     var message = document.getElementById('message').value.trim();
 
     if (message.length < 10) {
-      status.textContent = 'Please describe the issue in at least a sentence or two.';
+      status.textContent = '내용을 한두 문장 이상으로 적어 주세요.';
       return;
     }
 
@@ -45,7 +45,7 @@
       'Sent from: uae-desk.com/tools/contact.html\n';
 
     var url = REPO + '?title=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    status.innerHTML = 'Opening your browser’s GitHub page. If nothing happens, <a href="' + url + '" rel="noopener" target="_blank">open the request directly</a>.';
+    status.innerHTML = '브라우저에서 GitHub 페이지를 엽니다. 아무 일도 일어나지 않으면 <a href="' + url + '" rel="noopener" target="_blank">요청을 직접 열어 주세요</a>.';
 
     var w = window.open(url, '_blank', 'noopener');
     if (!w) { window.location.href = url; }
