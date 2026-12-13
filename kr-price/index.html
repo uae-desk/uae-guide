@@ -280,7 +280,7 @@ paintStar(); apply();
     });
     const n = Object.values(basket).filter(v=>v>0).length;
     const bar = document.getElementById("basketbar");
-    if(bar){ bar.classList.toggle("on", n>0); bar.querySelector("span").textContent = "🧺 예상 장보기 " + n + "품목 · 마트별 총액 비교"; }
+    if(bar){ bar.style.display = n>0 ? "flex" : "none"; bar.classList.toggle("on", n>0); bar.querySelector("span").textContent = "🧺 예상 장보기 " + n + "품목 · 마트별 총액 비교"; }
   }
 
   // 마트별 계산
