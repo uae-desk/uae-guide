@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UAE 한국인 커뮤니티 | 아부다비·두바이 생활 질문·중고나눔 (가입 없이)</title>
-<meta name="description" content="아부다비·두바이에 사는 한국인이 가입 없이 바로 글을 쓰고 답하는 커뮤니티. 질문 Q&A, 중고·나눔, 육아·캠프, 생활 꿀팁을 닉네임만으로 나눕니다. 이메일·전화번호 입력 없음.">
+<meta name="description" content="아부다비·두바이에 사는 한국인이 가입 없이 바로 글을 쓰고 답하는 커뮤니티. 질문 Q&A, 중고·귀국나눔, 육아·캠프, 생활 꿀팁을 닉네임만으로 나눕니다. 이메일·전화번호 입력 없음.">
 <link rel="canonical" href="https://uae-desk.com/community/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UAE 정착 가이드">
 <meta property="og:title" content="UAE 한국인 커뮤니티 — 아부다비·두바이 생활 게시판">
-<meta property="og:description" content="가입 없이 닉네임만으로 묻고 답하는 아부다비·두바이 한국인 커뮤니티. 질문·중고나눔·육아캠프·생활꿀팁.">
+<meta property="og:description" content="가입 없이 닉네임만으로 묻고 답하는 아부다비·두바이 한국인 커뮤니티. 질문·중고귀국나눔·육아캠프·생활꿀팁.">
 <meta property="og:url" content="https://uae-desk.com/community/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -36,58 +36,56 @@
     --sand:#f7f4ee; --ink:#16242c; --muted:#5d6d76; --line:#e4e8eb; --gold:#b98b3e;
     --radius:16px; --shadow:0 10px 30px rgba(13,43,62,.07); --shadow-sm:0 2px 10px rgba(13,43,62,.06);
   }
-  body{background:var(--white,#fff);}
+  body{background:#fff}
   .c-wrap{max-width:760px;margin:0 auto;padding:0 16px}
-  /* hero */
-  .c-hero{padding:8px 0 4px}
-  .hero-row{display:flex;align-items:center;gap:12px}
+  /* hero: one compact line + write button */
+  .hero-row{display:flex;align-items:center;gap:12px;padding:6px 0 2px}
   .hero-row>div{min-width:0;flex:1}
-  .c-hero h1{font-size:clamp(21px,5.2vw,27px);line-height:1.25;letter-spacing:-.04em;color:var(--navy);margin:0 0 4px}
-  .c-hero p{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .c-hero .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--teal);background:var(--teal-soft);border:1px solid #cfe4e0;border-radius:999px;padding:3px 9px;margin-bottom:4px}
-  .c-hero .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--teal);display:inline-block}
+  .c-hero h1{font-size:clamp(20px,5.2vw,25px);line-height:1.25;letter-spacing:-.04em;color:var(--navy);margin:0 0 2px}
+  .c-hero p{color:var(--muted);font-size:12px;line-height:1.45;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
   /* toolbar */
-  .toolbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:7px 0 6px;margin-top:8px}
+  .toolbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:6px 0 5px;margin-top:6px}
   .chips{display:flex;gap:6px;overflow-x:auto;padding:1px 16px 5px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#31424c;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s}
   .chip:hover{border-color:#b9cdd6}
   .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-  .chips.regions .chip{padding:6px 12px;font-weight:500;font-size:13px}
-  .chips.regions .chip[aria-pressed="true"]{background:var(--teal-soft);border-color:#9ecdc6;color:var(--teal)}
-  .searchrow{display:flex;gap:6px;padding:3px 16px 0;align-items:center}
+  .searchrow{display:flex;gap:6px;padding:2px 16px 0;align-items:center}
   .searchbox{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#f3f6f7;border:1px solid var(--line);border-radius:10px;padding:0 10px;height:36px}
   .searchbox input{flex:1;border:0;background:transparent;font:inherit;font-size:13.5px;color:var(--ink);outline:none;min-width:0}
   .searchbox svg{flex:0 0 auto;color:#8b9aa3;width:15px;height:15px}
-  .select-sort{border:1px solid var(--line);background:#fff;border-radius:10px;height:36px;padding:0 4px;font:inherit;font-size:12.5px;color:#31424c;flex:0 0 auto}
-  .select-region{max-width:98px}
+  .select-region{border:1px solid var(--line);background:#fff;border-radius:10px;height:36px;padding:0 4px;font:inherit;font-size:12.5px;color:#31424c;flex:0 0 auto;max-width:98px}
+  /* promo strip */
+  .promo{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:9px 12px;border:1px solid #dbe8e5;background:linear-gradient(180deg,#f2f9f7,#fff);border-radius:11px;text-decoration:none;color:#144a45;font-size:13px;font-weight:600}
+  .promo:hover{border-color:#9ecdc6}
+  .promo small{display:block;font-size:11px;color:#6b8681;font-weight:500}
+  .promo .go{margin-left:auto;color:var(--teal);font-weight:700;flex:0 0 auto}
   /* list */
-  .meta-line{display:flex;justify-content:space-between;align-items:center;padding:9px 0 4px;font-size:12px;color:#8494a0}
-  .post-list{display:grid;gap:8px;padding-bottom:8px}
-  .post{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--shadow-sm);transition:.16s}
-  .post:hover,.post:focus-visible{border-color:#b6d3cf;box-shadow:var(--shadow);transform:translateY(-1px);outline:none}
-  .post-top{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
-  .badge{font-size:11.5px;font-weight:700;border-radius:7px;padding:3px 8px;letter-spacing:.01em}
-  .b-qna{background:#eaf1fb;color:#2559a8}
-  .b-market{background:#fdf1e3;color:#a06416}
-  .b-kids{background:#fdeaf1;color:#a83a63}
-  .b-tip{background:var(--teal-soft);color:var(--teal)}
-  .region{font-size:11.5px;font-weight:600;color:#6b7c86;background:#f2f5f6;border-radius:7px;padding:3px 8px}
-  .post h3{margin:0 0 3px;font-size:15.5px;line-height:1.38;letter-spacing:-.02em;color:var(--navy);font-weight:700}
-  .post .snippet{margin:0;color:#5b6b75;font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .post-foot{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:11.5px;color:#8494a0}
-  .post-foot .nick{font-weight:600;color:#5b6b75;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .post-foot .sp{margin-left:auto}
-  .ic{display:inline-flex;align-items:center;gap:4px}
-  .empty{text-align:center;padding:56px 20px;color:var(--muted);background:var(--sand);border:1px dashed #ddd6c8;border-radius:var(--radius)}
-  .empty strong{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
-  .skeleton{height:118px;border-radius:var(--radius);background:linear-gradient(90deg,#f1f4f5 25%,#e8edef 37%,#f1f4f5 63%);background-size:400% 100%;animation:sk 1.3s infinite}
+  .meta-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px 5px;font-size:12px;color:#8494a0}
+  .sorttog{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+  .sorttog button{border:0;background:#fff;color:#6b7c86;font:inherit;font-size:12px;font-weight:600;padding:5px 9px;cursor:pointer}
+  .sorttog button[aria-pressed="true"]{background:var(--teal-soft);color:var(--teal)}
+  .panel{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)}
+  .row{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:0;border-bottom:1px solid #eef1f3;padding:10px 12px;cursor:pointer;transition:background .12s}
+  .row:last-child{border-bottom:0}
+  .row:hover,.row:focus-visible{background:#f7fbfa;outline:none}
+  .row-main{display:flex;align-items:center;gap:7px;min-width:0}
+  .rg{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#4d616c;background:#f1f4f5;border-radius:5px;padding:2px 5px;letter-spacing:-.01em}
+  .row-title{flex:1;min-width:0;font-size:14.5px;font-weight:600;color:var(--navy);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cnum{color:var(--teal);font-size:12px;font-weight:700;margin-left:3px}
+  .row-like{flex:0 0 auto;font-size:11.5px;color:#a3b0b7;display:inline-flex;gap:3px;align-items:center}
+  .row-sub{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;color:#98a5ad;padding-left:1px;min-width:0}
+  .cattag{font-weight:600;color:#7c8d96}
+  .row-sub .nick{color:#6b7c86;font-weight:600;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row-sub .dot{color:#cfd8dd}
+  .empty{text-align:center;padding:40px 20px;color:var(--muted);background:#fbfcfc;border:1px dashed var(--line);border-radius:13px;font-size:13.5px}
+  .empty strong{display:block;color:var(--navy);font-size:15px;margin-bottom:6px}
+  .skeleton{height:52px;border-bottom:1px solid #eef1f3;background:linear-gradient(90deg,#f4f7f8 25%,#eaeff1 37%,#f4f7f8 63%);background-size:400% 100%;animation:sk 1.3s infinite}
   @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
-  .more{display:block;width:100%;margin:14px 0 4px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#31424c;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+  .more{display:block;width:100%;margin:10px 0 2px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#31424c;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
   .more:hover{border-color:#b9cdd6;background:#fafcfd}
   .more[hidden]{display:none}
-  .fab[hidden]{display:none}
   /* buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:12px 18px;font:inherit;font-size:14.5px;font-weight:700;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:.15s}
   .btn-primary{background:var(--navy);color:#fff}
@@ -97,78 +95,74 @@
   .btn-ghost{background:#fff;color:var(--navy);border-color:#cfd8de}
   .btn-ghost:hover{border-color:var(--navy)}
   .btn:disabled{opacity:.55;cursor:not-allowed}
-  .write-cta{display:flex;gap:10px;margin:18px 0 4px}
-  .write-cta .btn{flex:1}
-  .fab{position:fixed;right:18px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:24px;box-shadow:0 10px 24px rgba(15,110,102,.35);cursor:pointer;display:none}
-  /* intake */
-  .intake{background:var(--sand);border-top:1px solid #ece6db;margin-top:20px;padding:20px 0 26px}
-  .intake h2{font-size:16px;color:var(--navy);margin:0 0 10px;letter-spacing:-.02em}
-  .intake .grid{display:grid;gap:10px;grid-template-columns:1fr}
-  .intake .card{background:#fff;border:1px solid #e8e2d5;border-radius:14px;padding:14px 16px}
-  .intake .card b{display:block;font-size:13.5px;color:var(--navy);margin-bottom:4px}
-  .intake .card p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
-  .intake .note{margin-top:14px;font-size:12px;line-height:1.8;color:#7d8b95}
-  /* dialog */
+  .fab{position:fixed;right:18px;bottom:20px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:22px;box-shadow:0 10px 24px rgba(15,110,102,.35);cursor:pointer;display:none}
+  /* guide */
+  .intake{background:var(--sand);border-top:1px solid #ece6db;margin-top:18px;padding:18px 0 24px}
+  .intake h2{font-size:15.5px;color:var(--navy);margin:0 0 9px;letter-spacing:-.02em}
+  .intake .grid{display:grid;gap:8px;grid-template-columns:1fr}
+  .intake .card{background:#fff;border:1px solid #e8e2d5;border-radius:12px;padding:11px 13px}
+  .intake .card b{display:block;font-size:13px;color:var(--navy);margin-bottom:3px}
+  .intake .card p{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .intake .note{margin-top:12px;font-size:11.5px;line-height:1.75;color:#7d8b95}
+  /* dialogs */
   .ov{position:fixed;inset:0;z-index:60;background:rgba(8,20,28,.45);display:none;align-items:flex-end;justify-content:center;padding:0}
   .ov.open{display:flex}
-  .sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .22s ease-out}
-  @keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
-  .sheet-head{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);z-index:2}
-  .sheet-head h2{margin:0;font-size:16px;color:var(--navy);letter-spacing:-.02em}
-  .sheet-head .x{margin-left:auto;border:0;background:#f2f5f6;width:34px;height:34px;border-radius:10px;font-size:18px;color:#5b6b75;cursor:pointer;line-height:1}
-  .sheet-body{padding:18px}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-size:13px;font-weight:700;color:#31424c;margin-bottom:6px}
-  .field .hint{font-size:12px;color:#8494a0;font-weight:400;margin-left:6px}
-  .field input[type=text],.field input[type=password],.field input[type=tel],.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:14.5px;color:var(--ink);background:#fff;outline:none}
+  .sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .2s ease-out}
+  @keyframes up{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet-head{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);z-index:2}
+  .sheet-head h2{margin:0;font-size:15.5px;color:var(--navy);letter-spacing:-.02em}
+  .sheet-head .x{margin-left:auto;border:0;background:#f2f5f6;width:32px;height:32px;border-radius:9px;font-size:17px;color:#5b6b75;cursor:pointer;line-height:1}
+  .sheet-body{padding:16px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:#31424c;margin-bottom:5px}
+  .field .hint{font-size:11.5px;color:#8494a0;font-weight:400;margin-left:5px}
+  .field input[type=text],.field input[type=password],.field input[type=tel],.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
   .field input:focus,.field textarea:focus,.field select:focus{border-color:#8fc4bd;box-shadow:0 0 0 3px rgba(15,110,102,.1)}
-  .field textarea{min-height:160px;resize:vertical;line-height:1.65}
-  .row2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-  .counter{text-align:right;font-size:11.5px;color:#8494a0;margin-top:4px}
-  .math{display:flex;align-items:center;gap:10px;background:#f3f6f7;border-radius:11px;padding:12px}
+  .field textarea{min-height:150px;resize:vertical;line-height:1.6}
+  .row2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .counter{text-align:right;font-size:11px;color:#8494a0;margin-top:3px}
+  .math{display:flex;align-items:center;gap:10px;background:#f3f6f7;border-radius:10px;padding:10px}
   .math span{font-size:14px;font-weight:700;color:var(--navy)}
-  .math input{width:88px;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;text-align:center}
-  .pinbox{letter-spacing:.5em;font-size:18px;text-align:center}
-  .err{display:none;background:#fdeceb;border:1px solid #f6c9c5;color:#a32a1f;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;line-height:1.5}
+  .math input{width:84px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;text-align:center}
+  .pinbox{letter-spacing:.5em;font-size:17px;text-align:center}
+  .err{display:none;background:#fdeceb;border:1px solid #f6c9c5;color:#a32a1f;border-radius:9px;padding:9px 11px;font-size:12.5px;margin-bottom:10px;line-height:1.5}
   .err.show{display:block}
-  /* detail */
-  .d-head{padding:18px 18px 0}
-  .d-title{font-size:20px;line-height:1.35;letter-spacing:-.03em;color:var(--navy);margin:8px 0 10px}
-  .d-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#8494a0;padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .d-body{white-space:pre-wrap;font-size:15px;line-height:1.75;color:#26353d;padding:16px 0 6px;word-break:break-word}
-  .d-actions{display:flex;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .like-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;color:#5b6b75;cursor:pointer}
+  .d-head{padding:16px 16px 0}
+  .d-title{font-size:19px;line-height:1.35;letter-spacing:-.03em;color:var(--navy);margin:6px 0 8px}
+  .d-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:12px;color:#8494a0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .d-body{white-space:pre-wrap;font-size:14.5px;line-height:1.72;color:#26353d;padding:14px 0 4px;word-break:break-word}
+  .d-actions{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .like-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;color:#5b6b75;cursor:pointer}
   .like-btn.on{background:#fdeef1;border-color:#f3c3cd;color:#c23a5b}
-  .del-btn{border:0;background:none;color:#a5b1b8;font-size:12.5px;text-decoration:underline;cursor:pointer;margin-left:auto}
-  .cmt-sec{padding:14px 0 6px}
-  .cmt-sec h3{font-size:14px;color:var(--navy);margin:0 0 10px}
-  .cmt{background:#f7f9fa;border-radius:12px;padding:11px 13px;margin-bottom:8px}
-  .cmt-top{display:flex;gap:8px;align-items:baseline;font-size:12px;color:#8494a0;margin-bottom:4px}
-  .cmt-top b{color:#41525c;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
-  .cmt p{margin:0;font-size:13.5px;line-height:1.65;color:#2b3a43;white-space:pre-wrap;word-break:break-word}
-  .cmt-empty{font-size:13px;color:#8494a0;padding:6px 0 12px}
-  .cmt-form{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
-  .cmt-form .row2{grid-template-columns:1fr}
-  .cmt-form textarea{min-height:78px}
-  .del-panel{display:none;background:#fbf5f4;border:1px solid #f0dbd7;border-radius:12px;padding:13px;margin:10px 0 2px}
+  .del-btn{border:0;background:none;color:#a5b1b8;font-size:12px;text-decoration:underline;cursor:pointer;margin-left:auto}
+  .cmt-sec{padding:12px 16px 16px}
+  .cmt-sec h3{font-size:13.5px;color:var(--navy);margin:0 0 8px}
+  .cmt{background:#f7f9fa;border-radius:10px;padding:10px 12px;margin-bottom:7px}
+  .cmt-top{display:flex;gap:8px;align-items:baseline;font-size:11.5px;color:#8494a0;margin-bottom:3px}
+  .cmt-top b{color:#41525c;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+  .cmt p{margin:0;font-size:13px;line-height:1.6;color:#2b3a43;white-space:pre-wrap;word-break:break-word}
+  .cmt-empty{font-size:12.5px;color:#8494a0;padding:4px 0 10px}
+  .cmt-form{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+  .cmt-form textarea{min-height:72px}
+  .del-panel{display:none;background:#fbf5f4;border:1px solid #f0dbd7;border-radius:10px;padding:12px;margin:8px 0 2px}
   .del-panel.show{display:block}
-  .del-panel p{margin:0 0 8px;font-size:12.5px;color:#7a4c45;line-height:1.5}
-  .del-panel .row{display:flex;gap:8px}
-  .del-panel input{flex:1;border:1px solid #e6cfca;border-radius:10px;padding:10px;font:inherit;text-align:center;letter-spacing:.4em}
-  /* toast */
-  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:90;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
+  .del-panel p{margin:0 0 7px;font-size:12px;color:#7a4c45;line-height:1.5}
+  .del-panel .row{display:flex;gap:8px;border:0;padding:0;background:none}
+  .del-panel input{flex:1;border:1px solid #e6cfca;border-radius:9px;padding:9px;font:inherit;text-align:center;letter-spacing:.4em}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:90;background:var(--navy);color:#fff;padding:11px 16px;border-radius:11px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media(min-width:720px){
     .ov{align-items:center;padding:24px}
-    .sheet{border-radius:20px;max-height:86vh}
-    .sheet-body{padding:20px 24px}
-    .d-head{padding:22px 24px 0}
+    .sheet{border-radius:18px;max-height:86vh}
+    .sheet-body{padding:18px 22px}
+    .d-head{padding:20px 22px 0}
+    .cmt-sec{padding:14px 22px 22px}
     .intake .grid{grid-template-columns:repeat(3,1fr)}
-    .c-hero{padding:12px 0 4px}
+    .hero-row{padding:10px 0 2px}
+    .c-hero p{font-size:12.5px}
   }
   @media(max-width:719px){
-    .write-cta{display:none}
     .fab{display:grid;place-items:center}
     .nav-links{display:none}
     body{padding-bottom:70px}
@@ -193,7 +187,7 @@
 
 <main id="main">
   <div class="c-wrap">
-    <nav class="crumbs" aria-label="현재 위치" style="padding-top:10px;margin-bottom:2px">
+    <nav class="crumbs" aria-label="현재 위치" style="padding-top:8px;margin-bottom:0;font-size:11.5px">
       <a href="../">UAE 정착 가이드</a><span>›</span>커뮤니티
     </nav>
 
@@ -210,13 +204,14 @@
     <div class="toolbar">
       <div class="chips" role="group" aria-label="카테고리">
         <button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-cat="news" aria-pressed="false">📰 뉴스·소식</button>
         <button class="chip" type="button" data-cat="qna" aria-pressed="false">❓ 질문 Q&amp;A</button>
-        <button class="chip" type="button" data-cat="market" aria-pressed="false">📦 중고·나눔</button>
+        <button class="chip" type="button" data-cat="market" aria-pressed="false">📦 중고·귀국나눔</button>
         <button class="chip" type="button" data-cat="kids" aria-pressed="false">👶 육아·캠프</button>
         <button class="chip" type="button" data-cat="tip" aria-pressed="false">💡 생활 꿀팁</button>
       </div>
       <div class="searchrow">
-        <select id="region" class="select-sort select-region" aria-label="지역">
+        <select id="region" class="select-region" aria-label="지역">
           <option value="all">지역 전체</option>
           <option value="아부다비">아부다비</option>
           <option value="두바이">두바이</option>
@@ -224,28 +219,33 @@
           <option value="기타">기타</option>
         </select>
         <div class="searchbox">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="q" type="search" placeholder="제목·내용 검색" aria-label="게시글 검색" autocomplete="off">
         </div>
-        <select id="sort" class="select-sort" aria-label="정렬">
-          <option value="new">최신순</option>
-          <option value="likes">좋아요순</option>
-        </select>
       </div>
     </div>
 
+    <a class="promo" href="../kr-price/">
+      <span aria-hidden="true">🛒</span>
+      <span>한국 물품 최저가 비교<small>라면·김치·쌀, 매장별 장바구니 가격</small></span>
+      <span class="go">바로가기 →</span>
+    </a>
+
     <div class="meta-line">
       <span id="count">불러오는 중…</span>
-      <span>익명 게시판 · 상업 광고 없음</span>
+      <span class="sorttog" role="group" aria-label="정렬">
+        <button type="button" data-sort="new" aria-pressed="true">최신순</button>
+        <button type="button" data-sort="likes" aria-pressed="false">인기순</button>
+      </span>
     </div>
 
-    <div id="list" class="post-list" aria-live="polite"></div>
+    <div id="list" class="panel" aria-live="polite"></div>
     <button id="more" class="more" type="button" hidden>더 보기</button>
 
     <div id="fail" class="empty" hidden>
       <strong>게시판을 불러오지 못했습니다</strong>
       잠시 후 다시 시도해 주세요. 계속 안 되면 새로고침해 주세요.
-      <div style="margin-top:14px"><button class="btn btn-ghost" type="button" onclick="loadPosts(true)">다시 시도</button></div>
+      <div style="margin-top:12px"><button class="btn btn-ghost" type="button" onclick="loadPosts(true)">다시 시도</button></div>
     </div>
 
     <section class="intake" aria-labelledby="guide-h">
@@ -296,7 +296,7 @@
       <p style="margin-top:10px">© 2026 UAE 정착 가이드</p>
     </div>
   </div>
-  <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="../privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a></p>
+  <p style="margin:12px 0 0;text-align:center;font-size:12px"><a href="../privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a></p>
 </footer>
 
 <button class="fab" type="button" data-open-write aria-label="글쓰기">✏️</button>
@@ -329,8 +329,9 @@
         <div class="field">
           <label for="w-cat">카테고리</label>
           <select id="w-cat">
+            <option value="news">📰 뉴스·소식</option>
             <option value="qna">❓ 질문 Q&amp;A</option>
-            <option value="market">📦 중고·나눔</option>
+            <option value="market">📦 중고·귀국나눔</option>
             <option value="kids">👶 육아·캠프</option>
             <option value="tip">💡 생활 꿀팁</option>
           </select>
@@ -360,7 +361,7 @@
           <div class="math"><span id="w-q">—</span><input id="w-math" type="tel" inputmode="numeric" autocomplete="off" aria-label="계산 결과" required></div>
         </div>
         <input type="text" id="w-hp" class="live" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p style="font-size:12px;color:#8494a0;line-height:1.6;margin:0 0 14px">등록하면 <a href="../privacy/" style="color:inherit">개인정보처리방침</a>과 위 이용 안내에 동의하는 것으로 봅니다. 비밀번호를 잊으면 글을 지울 수 없습니다.</p>
+        <p style="font-size:11.5px;color:#8494a0;line-height:1.6;margin:0 0 12px">등록하면 <a href="../privacy/" style="color:inherit">개인정보처리방침</a>과 위 이용 안내에 동의하는 것으로 봅니다. 비밀번호를 잊으면 글을 지울 수 없습니다.</p>
         <button class="btn btn-teal" type="submit" id="w-submit" style="width:100%">등록하기</button>
       </form>
     </div>
@@ -388,13 +389,18 @@
   var SUPABASE_ANON_KEY = "sb_publishable_itLiiPKBumcUuM9ZFnzjcA_nrCCzhps";
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
-  var CATS = { qna: ["❓ 질문 Q&A", "b-qna"], market: ["📦 중고·나눔", "b-market"], kids: ["👶 육아·캠프", "b-kids"], tip: ["💡 생활 꿀팁", "b-tip"] };
-  var PAGE = 10;
+  var CATS = {
+    news:   { label: "📰 소식",  short: "뉴스·소식",    cls: "b-news" },
+    qna:    { label: "❓ 질문",  short: "질문 Q&A",   cls: "b-qna" },
+    market: { label: "📦 나눔",  short: "중고·귀국나눔", cls: "b-market" },
+    kids:   { label: "👶 육아",  short: "육아·캠프",   cls: "b-kids" },
+    tip:    { label: "💡 팁",   short: "생활 꿀팁",   cls: "b-tip" }
+  };
+  var PAGE = 20;
   var state = { cat: "all", region: "all", q: "", sort: "new", offset: 0, rows: [], total: 0, busy: false };
   var $ = function(id){ return document.getElementById(id); };
   var list = $("list"), more = $("more"), countEl = $("count"), failEl = $("fail");
 
-  function escCols(){ return "id,category,title,body,nickname,region,likes,created_at,comment_count"; }
   function timeAgo(iso){
     var t = new Date(iso).getTime(), d = Date.now() - t;
     if (isNaN(t)) return "";
@@ -420,32 +426,30 @@
   function showErr(node, msg){ node.textContent = msg; node.classList.add("show"); }
   function clearErr(node){ node.textContent = ""; node.classList.remove("show"); }
 
-  /* ---------- list ---------- */
-  function skeleton(){
+  function skeleton(n){
     list.innerHTML = "";
-    for (var i=0;i<3;i++) list.appendChild(el("div","skeleton"));
+    for (var i=0;i<(n||8);i++) list.appendChild(el("div","skeleton"));
   }
 
-  function postCard(p){
-    var b = el("button","post"); b.type = "button";
-    b.setAttribute("aria-label", p.title);
-    var top = el("div","post-top");
-    var c = CATS[p.category] || ["기타","b-tip"];
-    top.appendChild(el("span","badge "+c[1], c[0]));
-    if (p.region) top.appendChild(el("span","region", p.region));
-    b.appendChild(top);
-    b.appendChild(el("h3",null,p.title));
-    var snip = el("p","snippet", p.body.replace(/\s+/g," ").slice(0,140));
-    b.appendChild(snip);
-    var foot = el("div","post-foot");
-    foot.appendChild(el("span","nick", p.nickname));
-    foot.appendChild(el("span",null, timeAgo(p.created_at)));
-    var sp = el("span","sp"); sp.style.marginLeft = "auto";
-    sp.appendChild(el("span","ic","♥ " + (p.likes||0)));
-    sp.appendChild(el("span","ic","💬 " + (p.comment_count||0)));
-    sp.style.display = "inline-flex"; sp.style.gap = "10px";
-    foot.appendChild(sp);
-    b.appendChild(foot);
+  function renderRow(p){
+    var b = el("button","row"); b.type = "button";
+    b.setAttribute("aria-label", p.title + " (" + (p.nickname||"") + ")");
+    var main = el("div","row-main");
+    main.appendChild(el("span","rg", p.region || "기타"));
+    var ttl = el("span","row-title", p.title);
+    main.appendChild(ttl);
+    if (p.comment_count) main.appendChild(el("span","cnum","[" + p.comment_count + "]"));
+    main.appendChild(el("span","row-like","♥ " + (p.likes||0)));
+    b.appendChild(main);
+    var sub = el("div","row-sub");
+    var c = CATS[p.category];
+    if (c) sub.appendChild(el("span","cattag", c.label));
+    if (c) sub.appendChild(el("span","dot","·"));
+    sub.appendChild(el("span","nick", p.nickname));
+    sub.appendChild(el("span","dot","·"));
+    sub.appendChild(el("span",null, timeAgo(p.created_at)));
+    if (p.comment_count) { sub.appendChild(el("span","dot","·")); sub.appendChild(el("span",null,"💬 " + p.comment_count)); }
+    b.appendChild(sub);
     b.addEventListener("click", function(){ openPost(p.id); });
     return b;
   }
@@ -454,13 +458,14 @@
     list.innerHTML = "";
     if (!state.rows.length){
       var e = el("div","empty");
+      e.style.border = "0";
       e.appendChild(el("strong",null, state.q ? "검색 결과가 없습니다" : "아직 글이 없습니다"));
       e.appendChild(document.createTextNode(state.q ? "다른 단어로 검색하거나, 첫 글을 남겨보세요." : "첫 번째 글을 남겨 주세요. 질문도 좋고, 아는 정보도 좋습니다."));
       list.appendChild(e);
       more.hidden = true;
       return;
     }
-    state.rows.forEach(function(p){ list.appendChild(postCard(p)); });
+    state.rows.forEach(function(p){ list.appendChild(renderRow(p)); });
     more.hidden = state.rows.length >= state.total;
   }
 
@@ -469,7 +474,8 @@
     state.busy = true; failEl.hidden = true;
     if (reset){ state.offset = 0; state.rows = []; skeleton(); }
     more.disabled = true;
-    var qy = sb.from("community_posts_public").select(escCols(), { count: "exact" });
+    var qy = sb.from("community_posts_public")
+      .select("id,category,title,nickname,region,likes,created_at,comment_count", { count: "exact" });
     if (state.cat !== "all") qy = qy.eq("category", state.cat);
     if (state.region !== "all") qy = qy.eq("region", state.region);
     if (state.q){
@@ -494,19 +500,25 @@
     });
   }
 
-  /* ---------- filters ---------- */
-  function bindChips(sel, key){
-    document.querySelectorAll(sel + " .chip").forEach(function(ch){
-      ch.addEventListener("click", function(){
-        document.querySelectorAll(sel + " .chip").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
-        ch.setAttribute("aria-pressed","true");
-        state[key] = ch.dataset[key === "cat" ? "cat" : "region"];
-        loadPosts(true);
-      });
+  /* filters */
+  document.querySelectorAll(".chips .chip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      document.querySelectorAll(".chips .chip").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+      ch.setAttribute("aria-pressed","true");
+      state.cat = ch.dataset.cat;
+      loadPosts(true);
     });
-  }
-  bindChips(".chips[aria-label='카테고리']","cat");
+  });
   $("region").addEventListener("change", function(e){ state.region = e.target.value; loadPosts(true); });
+
+  document.querySelectorAll("[data-sort]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-sort]").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      state.sort = btn.dataset.sort;
+      loadPosts(true);
+    });
+  });
 
   var qTimer;
   $("q").addEventListener("input", function(e){
@@ -514,10 +526,9 @@
     var v = e.target.value.trim();
     qTimer = setTimeout(function(){ state.q = v; loadPosts(true); }, 320);
   });
-  $("sort").addEventListener("change", function(e){ state.sort = e.target.value; loadPosts(true); });
   more.addEventListener("click", function(){ loadPosts(false); });
 
-  /* ---------- write ---------- */
+  /* write */
   var mathA = 0, mathB = 0;
   function newMath(){
     mathA = 2 + Math.floor(Math.random()*7);
@@ -552,7 +563,6 @@
     setTimeout(function(){ ($("w-nick").value ? $("w-title") : $("w-nick")).focus(); }, 60);
   }
   document.querySelectorAll("[data-open-write]").forEach(function(b){ b.addEventListener("click", function(){ openWrite(); }); });
-  document.querySelectorAll("[data-open-write-q]").forEach(function(b){ b.addEventListener("click", function(){ openWrite("qna"); }); });
   $("w-title").addEventListener("input", function(e){ $("w-title-n").textContent = e.target.value.length; });
   $("w-body").addEventListener("input", function(e){ $("w-body-n").textContent = e.target.value.length; });
   ["w-pin","w-pin2","w-math"].forEach(function(id){
@@ -567,14 +577,13 @@
     var body = $("w-body").value.trim();
     var pin = $("w-pin").value, pin2 = $("w-pin2").value;
     var cat = $("w-cat").value, region = $("w-region").value;
-    if ($("w-hp").value) return; // honeypot
+    if ($("w-hp").value) return;
     if (Number($("w-math").value) !== mathA + mathB){ return showErr(err, "스팸 방지 계산이 맞지 않습니다. " + mathA + " + " + mathB + "의 답을 적어주세요."); }
     if (nick.length < 1 || nick.length > 20) return showErr(err, "닉네임은 1~20자로 적어주세요.");
     if (title.length < 2) return showErr(err, "제목은 2자 이상 적어주세요.");
     if (body.length < 2) return showErr(err, "내용은 2자 이상 적어주세요.");
     if (!/^\d{4}$/.test(pin)) return showErr(err, "삭제 비밀번호는 숫자 4자리입니다.");
     if (pin !== pin2) return showErr(err, "비밀번호 확인이 일치하지 않습니다.");
-    if (SUPABASE_ANON_KEY.indexOf("PASTE") === 0) return showErr(err, "게시판 설정이 아직 완료되지 않았습니다.");
 
     var btn = $("w-submit"); btn.disabled = true; btn.textContent = "등록 중…";
     sb.from("community_posts").insert({
@@ -591,14 +600,14 @@
       $("w-title").value = ""; $("w-body").value = ""; $("w-pin").value = ""; $("w-pin2").value = "";
       $("w-title-n").textContent = "0"; $("w-body-n").textContent = "0";
       closeSheets(); toast("등록되었습니다. 고맙습니다!"); loadPosts(true);
-    }, function(e){
+    }, function(){
       btn.disabled = false; btn.textContent = "등록하기";
       showErr(err, "네트워크 오류로 등록하지 못했습니다. 연결을 확인해 주세요.");
       newMath();
     });
   });
 
-  /* ---------- detail ---------- */
+  /* detail */
   var current = null;
   function openPost(id){
     var p = state.rows.filter(function(r){ return r.id === id; })[0];
@@ -612,9 +621,20 @@
     var c = $("d-content"); c.innerHTML = "";
     var head = el("div","d-head");
     var top = el("div","post-top");
-    var cc = CATS[p.category] || ["기타","b-tip"];
-    top.appendChild(el("span","badge "+cc[1], cc[0]));
-    if (p.region) top.appendChild(el("span","region", p.region));
+    top.style.display = "flex"; top.style.gap = "5px"; top.style.alignItems = "center"; top.style.marginBottom = "4px";
+    var cc = CATS[p.category];
+    if (cc){
+      var bd = el("span","badge "+cc.cls, cc.short);
+      bd.style.fontSize = "11.5px"; bd.style.fontWeight = "700"; bd.style.borderRadius = "6px"; bd.style.padding = "3px 7px";
+      bd.style.background = "#eef3f4"; bd.style.color = "#3f5a66";
+      top.appendChild(bd);
+    }
+    if (p.region){
+      var rg = el("span","region", p.region);
+      rg.style.fontSize = "11px"; rg.style.fontWeight = "600"; rg.style.color = "#4d616c";
+      rg.style.background = "#f1f4f5"; rg.style.borderRadius = "5px"; rg.style.padding = "2px 6px";
+      top.appendChild(rg);
+    }
     head.appendChild(top);
     var h = el("h2","d-title", p.title); h.id = "d-title"; head.appendChild(h);
     var meta = el("div","d-meta");
@@ -626,9 +646,7 @@
     var actions = el("div","d-actions");
     var like = el("button","like-btn","♥ 좋아요 " + (p.likes||0));
     like.type = "button";
-    like.setAttribute("aria-label","좋아요");
-    var liked = localStorage.getItem("uae_c_like_" + p.id);
-    if (liked){ like.classList.add("on"); }
+    if (localStorage.getItem("uae_c_like_" + p.id)) like.classList.add("on");
     like.addEventListener("click", function(){
       if (localStorage.getItem("uae_c_like_" + p.id)) return;
       like.disabled = true;
@@ -652,15 +670,15 @@
 
     var panel = el("div","del-panel");
     panel.appendChild(el("p",null,"작성할 때 정한 4자리 비밀번호를 입력하세요. 일치하면 글과 댓글이 함께 삭제됩니다."));
-    var row = el("div","row");
+    var prow = el("div","row");
     var pinIn = document.createElement("input");
     pinIn.type = "password"; pinIn.inputMode = "numeric"; pinIn.maxLength = 4; pinIn.placeholder = "••••";
     pinIn.setAttribute("aria-label","삭제 비밀번호");
     pinIn.addEventListener("input", function(){ pinIn.value = pinIn.value.replace(/\D/g,"").slice(0,4); });
     var ok = el("button","btn btn-ghost","삭제");
-    ok.type = "button"; ok.style.padding = "9px 16px";
-    row.appendChild(pinIn); row.appendChild(ok);
-    panel.appendChild(row);
+    ok.type = "button"; ok.style.padding = "8px 15px"; ok.style.fontSize = "13.5px";
+    prow.appendChild(pinIn); prow.appendChild(ok);
+    panel.appendChild(prow);
     delBtn.addEventListener("click", function(){ panel.classList.toggle("show"); if (panel.classList.contains("show")) pinIn.focus(); });
     var delErr = el("p",null,""); delErr.style.color = "#a32a1f"; delErr.style.display = "none"; panel.appendChild(delErr);
     ok.addEventListener("click", function(){
@@ -677,14 +695,13 @@
     head.appendChild(panel);
     c.appendChild(head);
 
-    var sec = el("div","cmt-sec"); sec.style.padding = "0 18px 18px";
+    var sec = el("div","cmt-sec");
     var ch = el("h3",null,"댓글");
     var cmtBox = el("div"); cmtBox.id = "cmts";
     cmtBox.appendChild(el("div","cmt-empty","댓글을 불러오는 중…"));
     sec.appendChild(ch); sec.appendChild(cmtBox);
 
     var form = el("form","cmt-form");
-    var f1 = el("div","row2");
     var nWrap = el("div","field");
     var nLab = el("label",null,"닉네임"); nLab.htmlFor = "c-nick";
     var nIn = document.createElement("input"); nIn.type="text"; nIn.id="c-nick"; nIn.maxLength=20; nIn.required=true;
@@ -695,18 +712,16 @@
     var bIn = document.createElement("textarea"); bIn.id="c-body"; bIn.maxLength=1000; bIn.required=true;
     bIn.placeholder = "아는 정보나 경험을 남겨주세요. (최대 1000자)";
     bWrap.appendChild(bLab); bWrap.appendChild(bIn);
-    f1.appendChild(nWrap); f1.appendChild(bWrap);
     var cErr = el("div","err");
     var sub = el("button","btn btn-primary","댓글 등록"); sub.type = "submit"; sub.style.width = "100%";
-    form.appendChild(cErr); form.appendChild(f1); form.appendChild(sub);
+    form.appendChild(cErr); form.appendChild(nWrap); form.appendChild(bWrap); form.appendChild(sub);
     sec.appendChild(form);
     c.appendChild(sec);
 
-    sb.from("community_comments").select("id,nickname,body,created_at").eq("post_id", p.id).order("created_at",{ascending:true}).then(function(res){
+    function paintComments(data){
       cmtBox.innerHTML = "";
-      if (res.error){ cmtBox.appendChild(el("div","cmt-empty","댓글을 불러오지 못했습니다.")); return; }
-      if (!res.data || !res.data.length){ cmtBox.appendChild(el("div","cmt-empty","첫 댓글을 남겨보세요.")); return; }
-      res.data.forEach(function(cm){
+      if (!data || !data.length){ cmtBox.appendChild(el("div","cmt-empty","첫 댓글을 남겨보세요.")); return; }
+      data.forEach(function(cm){
         var w = el("div","cmt");
         var t = el("div","cmt-top");
         t.appendChild(el("b",null,cm.nickname));
@@ -714,6 +729,13 @@
         w.appendChild(t); w.appendChild(el("p",null,cm.body));
         cmtBox.appendChild(w);
       });
+    }
+    function fetchComments(){
+      return sb.from("community_comments").select("id,nickname,body,created_at").eq("post_id", p.id).order("created_at",{ascending:true});
+    }
+    fetchComments().then(function(res){
+      if (res.error){ cmtBox.innerHTML = ""; cmtBox.appendChild(el("div","cmt-empty","댓글을 불러오지 못했습니다.")); return; }
+      paintComments(res.data);
     });
 
     form.addEventListener("submit", function(ev){
@@ -727,17 +749,7 @@
         if (res.error){ showErr(cErr,"댓글 등록에 실패했습니다. (" + (res.error.message||"") + ")"); return; }
         localStorage.setItem("uae_c_nick", nick);
         bIn.value = ""; toast("댓글을 남겼습니다");
-        var cnt = cmtBox.querySelector(".cmt-empty");
-        sb.from("community_comments").select("id,nickname,body,created_at").eq("post_id", p.id).order("created_at",{ascending:true}).then(function(r2){
-          if (r2.data){
-            cmtBox.innerHTML = "";
-            r2.data.forEach(function(cm){
-              var w = el("div","cmt"); var t = el("div","cmt-top");
-              t.appendChild(el("b",null,cm.nickname)); t.appendChild(el("span",null,timeAgo(cm.created_at)));
-              w.appendChild(t); w.appendChild(el("p",null,cm.body)); cmtBox.appendChild(w);
-            });
-          }
-        });
+        fetchComments().then(function(r2){ if (r2.data) paintComments(r2.data); });
         var rowp = state.rows.filter(function(r){ return r.id === p.id; })[0];
         if (rowp){ rowp.comment_count = (rowp.comment_count||0)+1; }
       });
