@@ -37,23 +37,200 @@
 <link rel="stylesheet" href="store.css">
 <link rel="stylesheet" href="../assets/sample-preview.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebPage","@id":"https://uae-desk.com/store/#page","url":"https://uae-desk.com/store/","name":"UAE Desk Store","description":"Digital tools for moving to, working in and doing business in the UAE.","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09","publisher":{"@id":"https://uae-desk.com/#org"}},
-{"@type":"ItemList","@id":"https://uae-desk.com/store/#list","name":"UAE Desk digital products","itemListElement":[
-{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"UAE Expat Master Toolkit","description":"35-page relocation, tax and visa playbook plus a seven-tab Excel planner for salary, gratuity, rent and school costs.","brand":{"@type":"Brand","name":"UAE Desk"},"offers":{"@type":"Offer","price":"19.00","priceCurrency":"USD","url":"https://uae-desk.com/store/#toolkit"}}},
-{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Obsidian AI & Productivity Vault","description":"44 linked Markdown notes: ten AI cost prompts, a GEO checklist, daily and weekly review templates and a UAE business dashboard.","brand":{"@type":"Brand","name":"UAE Desk"},"offers":{"@type":"Offer","price":"15.00","priceCurrency":"USD","url":"https://uae-desk.com/store/#obsidian"}}},
-{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"AI API Cost-Cutting Playbook","description":"A practical playbook and template pack for cutting LLM API spend through caching, routing, token budgets and evaluation.","brand":{"@type":"Brand","name":"UAE Desk"},"offers":{"@type":"Offer","price":"9.00","priceCurrency":"USD","url":"https://uae-desk.com/store/#aicost"}}},
-{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"GEO & llms.txt Setup Pack","description":"Twelve-point AI-search audit, llms.txt and robots.txt templates, a JSON-LD library and a 30-minute implementation plan.","brand":{"@type":"Brand","name":"UAE Desk"},"offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","url":"https://uae-desk.com/store/#geo"}}},
-{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"UAE Property Due-Diligence Pack","description":"Six-sheet ROI and mortgage model with 402 live formulas, a 10-page off-plan and ready-property playbook and a 40-item snagging checklist.","brand":{"@type":"Brand","name":"UAE Desk"},"offers":{"@type":"Offer","price":"19.00","priceCurrency":"USD","url":"https://uae-desk.com/store/#roi"}}},
-{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"UAE PINT-AE e-Invoicing Compliance Pack","description":"The 51 mandatory fields mapped to PINT-AE and UBL 2.1, a 24-criteria vendor scorecard, a 41-task readiness tracker, 34 provider questions and four validated sample XMLs.","brand":{"@type":"Brand","name":"UAE Desk"},"offers":{"@type":"Offer","price":"49.00","priceCurrency":"USD","url":"https://uae-desk.com/store/#einvoice"}}}]},
-{"@type":"FAQPage","@id":"https://uae-desk.com/store/#faq","mainEntity":[
-{"@type":"Question","name":"How do I get the files after paying?","acceptedAnswer":{"@type":"Answer","text":"The payment page delivers the download link immediately and emails a copy. Files are ZIP or PDF, no account needed, and the link keeps working for updates."}},
-{"@type":"Question","name":"Is checkout open right now?","acceptedAnswer":{"@type":"Answer","text":"Yes. Checkout is live and handled by Gumroad, our merchant of record: cards, PayPal and local payment methods depending on your country. The files download immediately and the link is emailed as a copy."}},
-{"@type":"Question","name":"What is the refund policy?","acceptedAnswer":{"@type":"Answer","text":"Fourteen days, no questions asked, for any reason. Reply to the receipt and the payment is refunded to the original method."}},
-{"@type":"Question","name":"Are the figures current?","acceptedAnswer":{"@type":"Answer","text":"Every figure is dated. The toolkit and vault reflect UAE rules published up to December 2026, including the 9% corporate tax rate, 5% VAT and the AED 30,000 basic-salary golden visa route. Rules change; each product says where to verify."}},
-{"@type":"Question","name":"Can I embed the free calculator on my site?","acceptedAnswer":{"@type":"Answer","text":"Yes. One script tag or one iframe adds the gratuity and 0% tax mini-calculator to any page, free, with a Powered by UAE Desk link. No tracking, no account, no request to us."}}]},
-{"@type":"Organization","@id":"https://uae-desk.com/#org","name":"UAE Desk","url":"https://uae-desk.com/","description":"Independent guides and free tools for people moving to the UAE."}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://uae-desk.com/store/#page",
+   "url": "https://uae-desk.com/store/",
+   "name": "UAE Desk Store",
+   "description": "Digital tools for moving to, working in and doing business in the UAE.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "publisher": {
+    "@id": "https://uae-desk.com/#org"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://uae-desk.com/store/#list",
+   "name": "UAE Desk digital products",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "DigitalDocument",
+      "@id": "https://uae-desk.com/store/#toolkit",
+      "url": "https://uae-desk.com/store/#toolkit",
+      "name": "UAE Expat Master Toolkit",
+      "description": "35-page relocation, tax and visa playbook plus a seven-tab Excel planner for salary, gratuity, rent and school costs.",
+      "encodingFormat": [
+       "application/pdf",
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ],
+      "inLanguage": "en",
+      "creator": {
+       "@id": "https://uae-desk.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "DigitalDocument",
+      "@id": "https://uae-desk.com/store/#obsidian",
+      "url": "https://uae-desk.com/store/#obsidian",
+      "name": "Obsidian AI & Productivity Vault",
+      "description": "44 linked Markdown notes: ten AI cost prompts, a GEO checklist, daily and weekly review templates and a UAE business dashboard.",
+      "encodingFormat": [
+       "application/zip"
+      ],
+      "inLanguage": "en",
+      "creator": {
+       "@id": "https://uae-desk.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "DigitalDocument",
+      "@id": "https://uae-desk.com/store/#aicost",
+      "url": "https://uae-desk.com/store/#aicost",
+      "name": "AI API Cost-Cutting Playbook",
+      "description": "A practical playbook and template pack for cutting LLM API spend through caching, routing, token budgets and evaluation.",
+      "encodingFormat": [
+       "application/pdf",
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ],
+      "inLanguage": "en",
+      "creator": {
+       "@id": "https://uae-desk.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "DigitalDocument",
+      "@id": "https://uae-desk.com/store/#geo",
+      "url": "https://uae-desk.com/store/#geo",
+      "name": "GEO & llms.txt Setup Pack",
+      "description": "Twelve-point AI-search audit, llms.txt and robots.txt templates, a JSON-LD library and a 30-minute implementation plan.",
+      "encodingFormat": [
+       "application/zip",
+       "application/pdf"
+      ],
+      "inLanguage": "en",
+      "creator": {
+       "@id": "https://uae-desk.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "DigitalDocument",
+      "@id": "https://uae-desk.com/store/#roi",
+      "url": "https://uae-desk.com/store/#roi",
+      "name": "UAE Property Due-Diligence Pack",
+      "description": "Six-sheet ROI and mortgage model with 402 live formulas, a 10-page off-plan and ready-property playbook and a 40-item snagging checklist.",
+      "encodingFormat": [
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+       "application/pdf",
+       "text/csv"
+      ],
+      "inLanguage": "en",
+      "creator": {
+       "@id": "https://uae-desk.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "DigitalDocument",
+      "@id": "https://uae-desk.com/store/#einvoice",
+      "url": "https://uae-desk.com/store/#einvoice",
+      "name": "UAE PINT-AE e-Invoicing Compliance Pack",
+      "description": "The 51 mandatory fields mapped to PINT-AE and UBL 2.1, a 24-criteria vendor scorecard, a 41-task readiness tracker, 34 provider questions and four validated sample XMLs.",
+      "encodingFormat": [
+       "application/pdf",
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+       "text/csv",
+       "application/xml"
+      ],
+      "inLanguage": "en",
+      "creator": {
+       "@id": "https://uae-desk.com/#org"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://uae-desk.com/store/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I get the files after paying?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The payment page delivers the download link immediately and emails a copy. Files are ZIP or PDF, no account needed, and the link keeps working for updates."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is checkout open right now?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Checkout is live and handled by Gumroad, our merchant of record: cards, PayPal and local payment methods depending on your country. The files download immediately and the link is emailed as a copy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the refund policy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fourteen days, no questions asked, for any reason. Reply to the receipt and the payment is refunded to the original method."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are the figures current?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every figure is dated. The toolkit and vault reflect UAE rules published up to December 2026, including the 9% corporate tax rate, 5% VAT and the AED 30,000 basic-salary golden visa route. Rules change; each product says where to verify."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I embed the free calculator on my site?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. One script tag or one iframe adds the gratuity and 0% tax mini-calculator to any page, free, with a Powered by UAE Desk link. No tracking, no account, no request to us."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://uae-desk.com/#org",
+   "name": "UAE Desk",
+   "url": "https://uae-desk.com/",
+   "description": "Independent guides and free tools for people moving to the UAE."
+  }
+ ]
+}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 </head>
