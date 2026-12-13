@@ -12,113 +12,119 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>두바이·아부다비 여행 루트 플래너 — 동선·택시비·입장료·휴관 함정 자동 계산 (2026년 12월)</title>
-<meta name="description" content="출발지(두바이 공항·두바이몰·마리나·아부다비 공항·야스)와 관광지를 고르면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료 합계, 요일별 휴관·시간 함정까지 한 번에 계산합니다. 2026년 12월 14일 공식 사이트에서 확인한 입장료 기준.">
+<title>두바이·아부다비 여행 루트 플래너 — 숙소 14곳·GPS 출발, 동선·택시비·입장료 자동 계산 (2026년 12월)</title>
+<meta name="description" content="출발 숙소(두바이 8곳·아부다비 6곳) 또는 내 GPS·구글지도 좌표를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산합니다. 원클릭 추천 코스와 구글지도 경유지 링크, 관광지 실사 사진 포함. 2026년 12월 14일 공식 사이트 확인.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://uae-desk.com/travel/planner.html">
 <link rel="alternate" type="application/rss+xml" title="UAE 데스크 — 전체 가이드와 계산기" href="../feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="UAE 데스크">
-<meta property="og:title" content="두바이·아부다비 여행 루트 플래너 — 동선·택시비·입장료 자동 계산">
-<meta property="og:description" content="관광지를 클릭하면 동선·이동시간·택시비·입장료 합계와 휴관 함정을 계산해 카톡으로 복사할 수 있게 정리합니다.">
+<meta property="og:title" content="두바이·아부다비 여행 루트 플래너 — 숙소·GPS 기준 동선·택시비·입장료">
+<meta property="og:description" content="숙소 권역이나 현재 위치를 고르면 동선·이동시간·택시비·입장료와 휴관 함정을 계산하고, 구글지도 경유지로 한 번에 엽니다.">
 <meta property="og:url" content="https://uae-desk.com/travel/planner.html">
-<meta property="og:image" content="https://uae-desk.com/assets/og-cover.png">
+<meta property="og:image" content="https://uae-desk.com/travel/img/burj.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/guide.css">
 <style>
-.pl-wrap{display:grid;grid-template-columns:344px 1fr;gap:26px;align-items:start;margin-top:26px}
-@media (max-width:940px){.pl-wrap{grid-template-columns:1fr}}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:18px 20px}
-.panel h2{font-size:15px;margin:0 0 12px;color:var(--navy)}
-.panel + .panel{margin-top:16px}
-.fld{margin-bottom:14px}
-.fld > label,.flabel{display:block;font-size:12.5px;font-weight:700;color:#31424c;margin-bottom:6px}
-.fld select,.fld input[type=date],.fld input[type=time],.fld input[type=number]{
-  width:100%;padding:10px 11px;border:1px solid #cfd8de;border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
-.fld.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg label{position:relative;display:block;cursor:pointer}
-.seg input{position:absolute;opacity:0;inset:0}
-.seg span{display:block;text-align:center;padding:10px 6px;border:1px solid #cfd8de;border-radius:10px;font-size:13px;font-weight:600;color:#41525c;background:#fff}
-.seg input:checked + span{border-color:var(--teal);background:#f2f9f7;color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
-.places{border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:340px;overflow:auto;background:#fcfdfd}
-.places h4{margin:8px 0 6px;font-size:12px;letter-spacing:.04em;color:#6a7b85}
-.places h4:first-child{margin-top:0}
-.chk{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:13.4px;color:#2c3f4a;cursor:pointer;line-height:1.5}
-.chk input{width:17px;height:17px;margin-top:2px;accent-color:#0f6e66;flex:0 0 auto}
-.chk b{font-weight:600}
-.chk small{display:block;color:var(--muted);font-size:11.5px}
-.chk.dis{opacity:.55;cursor:not-allowed}
-.btns{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:14px}
-.btn{border:0;border-radius:11px;padding:13px 16px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
-.btn-main{background:var(--teal);color:#fff}
-.btn-main:hover{background:#0b5a54}
-.btn-ghost{background:#fff;color:#41525c;border:1px solid #cfd8de;font-size:13px}
-.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.pl{max-width:1080px}
+.bar{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:14px 16px;margin:18px 0 0}
+.bg1{display:grid;grid-template-columns:1.2fr auto 1.5fr auto;gap:8px;align-items:end}
+.bg2{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+@media (max-width:860px){.bg1{grid-template-columns:1fr}.bg2{grid-template-columns:1fr 1fr 1fr}}
+label.lb{display:block;font-size:11.5px;font-weight:700;color:#3a4c56;margin-bottom:4px}
+select,input[type=date],input[type=time],input[type=number],input[type=text]{width:100%;padding:9px 10px;border:1px solid #cfd8de;border-radius:9px;font:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
+.bar button,.btn{border:0;border-radius:9px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;white-space:nowrap}
+.bar button.ghost{background:#fff;color:#41525c;border:1px solid #cfd8de}
+.bar button:active{transform:translateY(1px)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #cfd8de;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;color:#33454f;cursor:pointer}
+.chip b{font-weight:600}
+.chip i{font-style:normal;font-size:11px;color:#7c8b94}
+.chip[aria-pressed=true]{background:#f2f9f7;border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.chip[aria-pressed=true] i{color:var(--teal)}
+.citylab{font-size:10.5px;font-weight:700;color:#7c8b94;letter-spacing:.06em;margin:8px 0 0}
+.recs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.rec{display:block;text-align:left;border:1px solid #cfe0dc;background:#f6fbfa;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit}
+.rec b{display:block;font-size:13px;color:#0b5a54}
+.rec span{font-size:11.5px;color:#4f616b}
+.rec:hover{border-color:var(--teal)}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 10px}
 @media (max-width:760px){.sum{grid-template-columns:1fr 1fr}}
-.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sum b{display:block;font-size:19px;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.sum b{display:block;font-size:18px;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .sum span{font-size:11.5px;color:var(--muted)}
-.day{margin:22px 0 0}
-.day-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
-.day-h h3{margin:0;font-size:17px;color:var(--navy)}
-.day-h span{font-size:12.5px;color:var(--muted)}
-.stop{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 18px;margin:0 0 8px;box-shadow:var(--shadow-sm)}
-.stop:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--teal)}
-.stop.warn:before{background:#c98b1e}
-.stop.bad:before{background:#b3403f}
-.stop-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
-.stop-h .tm{font-size:12.5px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
-.stop-h h4{margin:0;font-size:15.5px;color:var(--navy)}
-.stop-h .city{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px}
-.city.dxb{background:#fdeeee;color:#b3403f}
-.city.auh{background:#eef6f4;color:#0f6e66}
-.leg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.3px;color:#5b6d77;margin:8px 0 0}
-.leg .pill{background:#f3f6f7;border:1px solid #e3e9ec;border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums}
-.leg a{font-size:12px}
-.stop .why{margin:8px 0 0;font-size:13.2px;color:#4f616b}
-.stop .alerts{margin:8px 0 0;padding:0;list-style:none}
-.stop .alerts li{font-size:12.8px;color:#8a4a12;background:#fdf7ec;border:1px solid #f0e3c8;border-radius:8px;padding:6px 9px;margin:5px 0}
-.stop .alerts li.hard{color:#7d3230;background:#fdf0f0;border-color:#f0d6d4}
-.stop details{margin-top:9px;border-top:1px dashed #e6ecef;padding-top:8px}
-.stop details summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--teal);list-style:none}
-.stop details summary::-webkit-details-marker{display:none}
-.stop details summary:after{content:" ▾"}
-.stop details[open] summary:after{content:" ▴"}
-.stop .tipgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
-@media (max-width:640px){.stop .tipgrid{grid-template-columns:1fr}}
-.stop .tipgrid .t{background:#f8fafb;border:1px solid #eaeff2;border-radius:9px;padding:9px 11px}
-.stop .tipgrid .t b{display:block;font-size:11.5px;color:#31424c;margin-bottom:4px}
-.stop .tipgrid .t ul{margin:0;padding-left:15px;font-size:12.4px;color:#4f616b;line-height:1.6}
-.alertbox{border:1px solid #f0d6d4;background:#fdf6f6;border-radius:12px;padding:12px 16px;margin:0 0 14px}
-.alertbox b{color:#8a3230;font-size:13.5px;display:block;margin-bottom:6px}
-.alertbox ul{margin:0;padding-left:18px;font-size:13px;color:#6d3b39;line-height:1.65}
-.okbox{border:1px solid #cfe4e0;background:#f4faf9;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:13.4px;color:#25514b}
-.copybtn{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
-.copybtn button{background:var(--navy);color:#fff;border:0;border-radius:11px;padding:13px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-.copybtn button.alt{background:#fff;color:var(--navy);border:1px solid #cfd8de}
-.copybtn button:active{transform:translateY(1px)}
-#copyMsg{font-size:12.5px;color:var(--teal);align-self:center}
-textarea#kt{width:100%;min-height:150px;margin-top:12px;border:1px solid #cfd8de;border-radius:12px;padding:12px;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#26343c;background:#fcfdfd;display:none}
-.empty{background:#fff;border:1px dashed #cfd8de;border-radius:16px;padding:40px 24px;text-align:center;color:var(--muted);font-size:14px}
-.tbl-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
-.src li{font-size:12.5px;color:#4f616b;margin:4px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:820px){.two{grid-template-columns:1fr}}
-@media print{.panel,.copybtn,header.site,footer.site nav{display:none}.pl-wrap{grid-template-columns:1fr}}
+.warnbox{border:1px solid #eccf9b;background:#fdf7ea;border-radius:13px;padding:13px 16px;margin:12px 0;font-size:13.5px;color:#6d4b12;line-height:1.6}
+.warnbox b{color:#5c3d08}
+.badbox{border:1px solid #f0d6d4;background:#fdf3f2;border-radius:13px;padding:12px 15px;margin:10px 0;font-size:13px;color:#7d3230}
+.badbox ul{margin:6px 0 0;padding-left:18px}
+.okline{font-size:12.5px;color:#25514b;background:#f2f9f7;border:1px solid #cfe4e0;border-radius:10px;padding:9px 12px;margin:10px 0}
+.routebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 4px}
+.routebar .btn{background:var(--navy)}
+.routebar span{font-size:12px;color:var(--muted)}
+h2.sec{font-size:16.5px;margin:26px 0 10px;color:var(--navy)}
+.table-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto;background:#fff}
+table.tl{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+table.tl th,table.tl td{padding:8px 10px;border-bottom:1px solid #eef1f3;text-align:left;vertical-align:top}
+table.tl thead th{background:#f3f6f7;font-size:11.5px;color:#31424c;white-space:nowrap}
+table.tl td.n{color:#7c8b94;font-variant-numeric:tabular-nums}
+table.tl td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;color:#0b5a54}
+table.tl td.mv{font-size:12px;color:#5b6d77;white-space:nowrap}
+table.tl tr.tot td{background:#fafcfc;font-weight:700;color:var(--navy)}
+table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:13px;margin-bottom:8px;box-shadow:var(--shadow-sm);overflow:hidden}
+.sc>summary{display:flex;gap:11px;align-items:center;padding:9px 12px;cursor:pointer;list-style:none}
+.sc>summary::-webkit-details-marker{display:none}
+.sc>summary img{width:84px;height:56px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eef1f3}
+.sct{flex:1 1 auto;min-width:0}
+.sct b{display:block;font-size:14.5px;color:var(--navy);line-height:1.35}
+.sct i{font-style:normal;font-size:11.5px;color:#6c7d87}
+.sct .wk{color:#a5621a;font-weight:700}
+.sc .scx{font-size:11.5px;color:var(--teal);font-weight:700;white-space:nowrap}
+.scb{padding:0 12px 14px;border-top:1px dashed #e9eef1}
+.scb figure{margin:10px 0 0}
+.scb figure img{width:100%;max-height:280px;object-fit:cover;border-radius:10px}
+.scb figcaption{font-size:10.5px;color:#8a98a1;margin-top:4px}
+.scb h5{margin:12px 0 4px;font-size:12px;color:#31424c}
+.scb ul{margin:0;padding-left:16px;font-size:12.5px;color:#4f616b;line-height:1.6}
+.scb p{font-size:12.5px;color:#4f616b;margin:6px 0 0}
+.scb .al{margin-top:8px;padding:0;list-style:none}
+.scb .al li{font-size:12.2px;color:#8a4a12;background:#fdf7ec;border:1px solid #f0e3c8;border-radius:8px;padding:5px 8px;margin:4px 0}
+.scb .al li.hard{color:#7d3230;background:#fdf0f0;border-color:#f0d6d4}
+.scb .links{font-size:12.5px;margin-top:10px;display:flex;gap:12px;flex-wrap:wrap}
+.copyrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.copyrow .btn.alt{background:#fff;color:var(--navy);border:1px solid #cfd8de}
+#kt{width:100%;min-height:130px;margin-top:10px;border:1px solid #cfd8de;border-radius:11px;padding:10px;font:12.5px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#26343c;background:#fcfdfd;display:none}
+#copyMsg{font-size:12px;color:var(--teal)}
+.fold{border:1px solid var(--line);border-radius:13px;background:#fff;margin:12px 0;box-shadow:var(--shadow-sm)}
+.fold>summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:700;font-size:14px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:after{content:"+";margin-left:auto;color:var(--teal);font-size:18px;font-weight:400}
+.fold[open]>summary:after{content:"–"}
+.fold .in{padding:0 16px 16px;font-size:13.5px;color:#41525c}
+.fold ol,.fold ul{padding-left:18px;line-height:1.75;font-size:13.2px}
+.fold h4{margin:14px 0 6px;font-size:13.5px;color:var(--navy)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.8px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid #e7edf0;padding:7px 9px;text-align:left;vertical-align:top}
+.tbl thead th{background:#f3f6f7;font-size:11.5px;white-space:nowrap}
+.credits{font-size:11.5px;color:#5b6d77;line-height:1.8}
+.credits li{margin:2px 0}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;color:#0b5a54;background:#e9f5f2;border-radius:5px;padding:1px 6px;margin-left:6px}
+#geoState{font-size:11.5px;color:#0b5a54;margin-top:4px}
+@media print{.bar,.recs,.copyrow,#kt{display:none}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"두바이·아부다비 여행 루트 플래너","url":"https://uae-desk.com/travel/planner.html","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Web","description":"출발지와 관광지를 고르면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료 합계, 요일별 휴관·운영시간 함정을 계산합니다.","datePublished":"2026-12-14","dateModified":"2026-12-14","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"두바이·아부다비 여행 루트 플래너","url":"https://uae-desk.com/travel/planner.html","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Web","description":"숙소 권역이나 현재 위치를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산하고 구글지도 경유지 링크를 만듭니다.","datePublished":"2026-12-14","dateModified":"2026-12-14","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"두바이와 아부다비를 하루에 같이 갈 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"차로 두바이몰에서 그랜드 모스크까지 129km·약 71분입니다. 왕복 2시간 20분이 이동에만 들어 두 도시를 하루에 넣으면 관광지 2곳이 한계입니다. 플래너에서 '2일'을 고르면 도시별로 날짜를 나눠 동선을 짭니다."}},
-{"@type":"Question","name":"루브르 아부다비는 월요일에 문을 닫나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 14일 확인 기준 공식 티켓 페이지와 방문 안내는 갤러리 운영시간을 월~목 10:00–18:30, 금~일 10:00–20:30으로 적고 휴관일을 두지 않습니다. 다만 일부 옛 안내 페이지에 '월요일 휴관'이 남아 있어 예약 달력에서 날짜를 한 번 더 확인하는 편이 안전합니다."}},
-{"@type":"Question","name":"그랜드 모스크는 금요일에 언제 갈 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"공식 예약 페이지 기준 금요일은 09:00–11:30, 14:30–20:30에 방문할 수 있습니다. 11:30–14:30은 주말 예배 시간으로 방문객 입장이 닫힙니다. 토~목은 09:00–20:30입니다."}},
-{"@type":"Question","name":"입장료·택시비는 실제 결제 금액과 같은가요?","acceptedAnswer":{"@type":"Answer","text":"입장료는 2026년 12월 14일 각 시설 공식 사이트에서 확인한 성인·아동 요금입니다. 이동시간과 택시비는 두 지점 좌표 사이 거리에 도로 보정계수와 공식 요금표를 적용한 추정치로, 실제 미터기 요금과 20% 안팎 차이가 날 수 있습니다. 구간마다 구글 지도 링크를 붙였습니다."}}]}
+{"@type":"Question","name":"출발지가 호텔인데 어떻게 입력하나요?","acceptedAnswer":{"@type":"Answer","text":"두바이 8곳·아부다비 6곳의 숙소 권역 중 가까운 곳을 고르면 됩니다. 정확한 위치를 쓰려면 '내 현재 위치' 버튼을 누르거나, 구글지도에서 주소를 열어 '@위도,경도' 부분을 복사해 붙여넣으세요. 단축 링크(maps.app.goo.gl)는 브라우저에서 풀리지 않아 좌표가 필요합니다."}},
+{"@type":"Question","name":"택시비와 이동시간은 실제와 같은가요?","acceptedAnswer":{"@type":"Answer","text":"두 지점 좌표 사이 거리에 도로 보정계수(도심 1.30·간선 1.12)를 곱하고 공개 미터기 요금표로 계산한 추정치입니다. 실제와 20% 안팎 차이가 날 수 있어 구간마다 구글 지도 링크를 붙였습니다."}},
+{"@type":"Question","name":"관광지를 많이 고르면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"이동 시간과 권장 관람 시간을 합산해 9시간을 넘거나 하루 5곳을 넘으면 상단에 경고가 뜹니다. 테마파크와 사막 사파리는 반나절에서 종일 걸리므로 2일로 나누는 편이 좋습니다."}},
+{"@type":"Question","name":"사진은 어디서 가져왔나요?","acceptedAnswer":{"@type":"Answer","text":"위키미디어 공용의 CC0·퍼블릭도메인·CC BY·CC BY-SA 사진과 직접 보유한 사진만 사용했고, 출처와 라이선스를 페이지 하단에 적었습니다. 외부 사이트 이미지를 직접 걸지 않습니다."}}]}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 </head>
@@ -143,180 +149,180 @@ textarea#kt{width:100%;min-height:150px;margin-top:12px;border:1px solid #cfd8de
 </header>
 
 <main id="main">
-  <div class="wrap">
+  <div class="wrap pl">
     <nav class="crumbs" aria-label="현재 위치">
       <a href="../">UAE 정착 가이드</a><span>›</span><a href="./">여행</a><span>›</span>루트 플래너
     </nav>
 
-    <article class="article" style="max-width:1080px">
-      <span class="eyebrow">UAE 여행 · 두바이 · 아부다비 · 2026년 12월 14일 확인</span>
-      <h1>두바이·아부다비 여행 루트 플래너</h1>
-      <p class="lead">출발지와 가고 싶은 곳을 고르면 <strong>동선 순서</strong>, <strong>구간별 이동시간과 예상 택시비</strong>, <strong>성인·아동 입장료 합계</strong>, 그리고 <strong>요일·시간대 함정</strong>까지 한 번에 계산합니다. 결과는 카톡에 그대로 붙여넣을 수 있는 글로 복사됩니다.</p>
-      <div class="meta">
-        <span>2026년 12월 14일 확인</span>
-        <span>시설 공식 사이트 18곳 · 환율 1 AED ≈ 360원</span>
-        <span>계산은 브라우저에서만</span>
-      </div>
+    <h1 style="font-size:clamp(24px,3.4vw,32px);margin:6px 0 8px">두바이·아부다비 여행 루트 플래너</h1>
+    <p style="font-size:15px;color:#4f616b;margin:0 0 4px">숙소(또는 내 위치)와 관광지를 고르면 <b>동선·이동시간·택시비·입장료</b>와 <b>휴관 함정</b>을 계산해 <b>구글지도 경유지</b>와 <b>카톡 일정</b>으로 넘겨 줍니다. 입장료·운영시간은 2026년 12월 14일 공식 사이트 확인, 이동·택시는 추정치입니다.</p>
+    <p style="font-size:12px;color:#7c8b94;margin:0">두바이 10곳 · 아부다비 9곳 · 숙소 권역 14곳 · 사진 출처 표시 · 회원가입 없음</p>
 
-      <div class="callout info">
-        <b>먼저 알아둘 것.</b> 입장료와 운영시간은 각 시설 공식 사이트에서 2026년 12월 14일에 확인한 값입니다. 반면 <b>이동시간·택시비는 추정치</b>입니다. 두 지점 좌표 사이 거리에 도로 보정계수(도심 1.30·간선 1.12)를 곱하고, 공개된 미터기 요금표를 적용합니다. 실제 요금과 20% 안팎 차이가 날 수 있어, 구간마다 <b>구글 지도 링크</b>를 붙였습니다. 결제 전에 한 번 눌러 확인하세요.
-      </div>
-
-      <div class="pl-wrap">
+    <section class="bar" aria-label="조건">
+      <div class="bg1">
         <div>
-          <div class="panel">
-            <h2>1. 조건 고르기</h2>
-            <div class="fld">
-              <label for="origin">어디서 출발하나요?</label>
-              <select id="origin">
-                <option value="dxb">두바이 공항(DXB) T3</option>
-                <option value="mall" selected>두바이몰(다운타운)</option>
-                <option value="marina">두바이 마리나</option>
-                <option value="auh">아부다비 자이드 공항(AUH) T-A</option>
-                <option value="yas">야스 아일랜드(웨스트 야스)</option>
-              </select>
-            </div>
-            <div class="fld">
-              <span class="flabel">누구와 가나요?</span>
-              <div class="seg" id="mode">
-                <label><input type="radio" name="mode" value="family" checked><span>가족·아이 동반</span></label>
-                <label><input type="radio" name="mode" value="couple"><span>커플·혼자</span></label>
-              </div>
-            </div>
-            <div class="fld row">
-              <div>
-                <label for="date">날짜</label>
-                <input type="date" id="date">
-              </div>
-              <div>
-                <label for="start">출발 시간</label>
-                <input type="time" id="start" value="09:00">
-              </div>
-            </div>
-            <div class="fld row">
-              <div>
-                <label for="days">일정</label>
-                <select id="days">
-                  <option value="1">1일 (당일)</option>
-                  <option value="2" selected>2일 (도시별 분리)</option>
-                </select>
-              </div>
-              <div>
-                <label for="adults">성인</label>
-                <input type="number" id="adults" value="2" min="1" max="9">
-              </div>
-            </div>
-            <div class="fld row">
-              <div>
-                <label for="kids">아동(만 3~12세)</label>
-                <input type="number" id="kids" value="2" min="0" max="9">
-              </div>
-              <div>
-                <label for="kidage">아동 나이</label>
-                <input type="number" id="kidage" value="6" min="1" max="17">
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h2>2. 관광지 선택</h2>
-            <div class="places" id="places"></div>
-            <div class="btns">
-              <button class="btn btn-main" id="go" type="button">동선 짜기</button>
-              <button class="btn btn-ghost" id="reset" type="button">전체 해제</button>
-            </div>
-            <p class="tbl-note" id="pickNote">관광지를 고르면 아래에 일정이 나옵니다. 입장료가 비싼 곳은 요금을 함께 표시했습니다.</p>
-          </div>
+          <label class="lb" for="origin">출발 숙소·위치</label>
+          <select id="origin">
+            <optgroup label="두바이">
+              <option value="dxb">두바이 공항(DXB) T1·T3</option>
+              <option value="downtown" selected>다운타운·두바이몰</option>
+              <option value="bay">비즈니스 베이</option>
+              <option value="marina">마리나·JBR</option>
+              <option value="palm">팜 주메이라</option>
+              <option value="deira">데이라·올드두바이</option>
+              <option value="barsha">알 바르샤·에미리트몰</option>
+              <option value="barshas">알 바르샤 사우스</option>
+            </optgroup>
+            <optgroup label="아부다비">
+              <option value="auh">아부다비 공항(AUH) T-A</option>
+              <option value="yas">야스 아일랜드</option>
+              <option value="saadiyat">사디야트 아일랜드</option>
+              <option value="corniche">코르니시·시내</option>
+              <option value="maryah">알 마리야 아일랜드</option>
+              <option value="raha">알 라하 비치</option>
+            </optgroup>
+          </select>
         </div>
-
-        <div id="result" aria-live="polite">
-          <div class="empty">왼쪽에서 관광지를 고르고 <b>동선 짜기</b>를 누르세요.<br>두바이 10곳 · 아부다비 9곳 중에서 고를 수 있습니다.</div>
+        <div>
+          <button type="button" id="geo" title="브라우저 위치 권한이 필요합니다">📍 내 현재 위치</button>
         </div>
-        <noscript><div class="alertbox" style="margin-top:16px"><b>자바스크립트를 켜야 계산됩니다.</b>이 플래너는 브라우저에서 계산합니다. 브라우저에서 자바스크립트를 허용하면 관광지 선택과 동선 계산이 작동합니다. 급하면 아래 입장료·운영시간 표만 보고 가셔도 됩니다.</div></noscript>
+        <div>
+          <label class="lb" for="paste">구글지도 URL 또는 좌표 붙여넣기</label>
+          <input type="text" id="paste" placeholder="예: 25.1972,55.2796  또는  https://www.google.com/maps/@25.1972,55.2796,15z">
+        </div>
+        <div><button type="button" class="ghost" id="applyPaste">적용</button></div>
       </div>
+      <p class="hint" id="geoState">숙소 권역을 고르거나, GPS·좌표를 쓰면 그 지점에서 각 관광지까지의 이동시간·택시비를 계산합니다. 단축 링크(maps.app.goo.gl)는 좌표가 없어 쓸 수 없습니다.</p>
+      <div class="bg2">
+        <div>
+          <span class="lb">누구와</span>
+          <select id="mode"><option value="family" selected>가족·아이</option><option value="couple">커플·혼자</option></select>
+        </div>
+        <div><label class="lb" for="date">날짜</label><input type="date" id="date"></div>
+        <div><label class="lb" for="start">출발</label><input type="time" id="start" value="09:00"></div>
+        <div><label class="lb" for="days">일정</label><select id="days"><option value="1">1일</option><option value="2" selected>2일</option></select></div>
+        <div><label class="lb" for="adults">성인</label><input type="number" id="adults" value="2" min="1" max="9"></div>
+        <div><label class="lb" for="kids">아동</label><input type="number" id="kids" value="2" min="0" max="9"></div>
+        <div><label class="lb" for="kidage">아동 나이</label><input type="number" id="kidage" value="6" min="1" max="17"></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="hint">관광지를 누르면 바로 계산됩니다. 숫자는 입장료(성인), <b>휴관</b>은 선택할 수 없습니다 — 미래박물관(2027년 1분기 재개), 아인 두바이(재개 미정).</p>
+    </section>
 
-      <h2>요일·시간대 함정: 이 7가지는 미리 알아야 합니다</h2>
-      <ol class="steps">
-        <li><strong>글로벌 빌리지 주중권(25디르함)은 12월 11일~1월 11일에 쓸 수 없습니다.</strong> 이 기간에는 Any Day(30디르함)만 유효합니다. 공식 티켓 페이지가 명시한 제한입니다.</li>
-        <li><strong>글로벌 빌리지 화요일은 여성·가족·커플 전용</strong>입니다(공휴일 제외). 혼자 가는 남성 일정이면 화요일을 피하세요. 운영은 일~수 16:00~24:00, 목~토·공휴일 16:00~01:00입니다.</li>
-        <li><strong>그랜드 모스크 금요일 11:30~14:30은 방문 불가</strong>입니다. 금요일은 09:00~11:30과 14:30~20:30만 열고, 토~목은 09:00~20:30입니다. 방문객 요금은 1인 AED 10, 에미레이트 ID 소지자는 AED 5입니다(2026년 9월부터 유료).</li>
-        <li><strong>루브르 아부다비는 더 이상 '월요일 휴관'이 아닙니다.</strong> 공식 티켓·방문 페이지는 갤러리를 월~목 10:00~18:30, 금~일 10:00~20:30으로 안내합니다. 다만 옛 안내문에 월요일 휴관이 남아 있어 예약 달력으로 날짜를 확인하세요. 전시실은 18:30(금~일 20:30)에 닫고, 돔과 광장은 자정까지 열려 있습니다.</li>
-        <li><strong>카스르 알 와탄은 17:00에 닫습니다.</strong> 오후 늦게 도착하면 대통령궁 내부를 못 봅니다. 야간 라이트쇼(Palace in Motion)는 별도 시간대에 열립니다.</li>
-        <li><strong>미래박물관과 아인 두바이는 지금 문을 닫았습니다.</strong> 미래박물관은 2026년 9월부터 휴관하고 2027년 1분기 재개 예정이며, 아인 두바이는 2026년 3월부터 휴관 중이고 재개 일정이 공지되지 않았습니다. 플래너에서 선택할 수 없게 뺐습니다.</li>
-        <li><strong>두바이 분수는 시간을 맞춰야 봅니다.</strong> 오후 공연은 토~목 13:00·13:30, 금 14:00·14:30이고, 저녁 공연은 매일 18:00~23:00에 30분 간격입니다. 낮에 두바이몰에 들렀다면 저녁으로 다시 오는 편이 낫습니다.</li>
-      </ol>
+    <div class="recs" id="recs" aria-label="원클릭 추천 코스"></div>
 
-      <h2>입장료·운영시간 표 (2026년 12월 14일 확인)</h2>
-      <div class="table-wrap">
-        <table>
-          <caption>모든 금액은 부가세 포함 표기이며, 일부 시설은 결제 화면에서 5% VAT가 붙습니다. 아동 요금은 시설마다 나이·키 기준이 달라 각주를 함께 보세요.</caption>
+    <div id="result" aria-live="polite">
+      <div class="okline">관광지를 고르면 여기에 ① 요약 ② 동선 순서 ③ 장소별 핵심 ④ 복사 버튼이 나옵니다.</div>
+    </div>
+    <noscript><div class="badbox"><b>자바스크립트를 켜야 계산됩니다.</b> 아래 접힌 표(입장료·운영시간)만 보고 가셔도 됩니다.</div></noscript>
+
+    <h2 class="sec" style="margin-top:30px">자세히 — 함정·요금표·사진 출처</h2>
+    <details class="fold">
+      <summary>요일·시간대 함정 7가지 (꼭 확인)</summary>
+      <div class="in">
+        <ol>
+          <li><b>글로벌 빌리지 주중권(25디르함)은 12월 11일~1월 11일에 쓸 수 없습니다.</b> 이 기간에는 Any Day(30디르함)만 유효합니다(공식 티켓 페이지).</li>
+          <li><b>글로벌 빌리지 화요일은 여성·가족·커플 전용</b>입니다(공휴일 제외). 운영은 일~수 16:00~24:00, 목~토·공휴일 16:00~01:00.</li>
+          <li><b>그랜드 모스크 금요일 11:30~14:30은 방문 불가.</b> 금요일 09:00~11:30·14:30~20:30, 토~목 09:00~20:30. 방문객 AED 10, 에미레이트 ID AED 5(2026년 9월부터 유료).</li>
+          <li><b>루브르 아부다비는 더 이상 '월요일 휴관'이 아닙니다.</b> 공식 안내는 갤러리 월~목 10:00~18:30, 금~일 10:00~20:30이고 돔·광장은 24:00까지입니다. 옛 안내문이 남아 있으니 예약 달력으로 확인하세요.</li>
+          <li><b>카스르 알 와탄은 17:00 폐장.</b> 오후 늦게 도착하면 내부를 못 봅니다.</li>
+          <li><b>미래박물관·아인 두바이는 휴관 중.</b> 미래박물관은 2026년 9월부터, 2027년 1분기 재개 예정. 아인 두바이는 2026년 3월부터, 재개 일정 미공지.</li>
+          <li><b>두바이 분수는 시간을 맞춰야 합니다.</b> 오후 토~목 13:00·13:30, 금 14:00·14:30 / 저녁 매일 18:00~23:00 30분 간격.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary>입장료·운영시간 표 (2026년 12월 14일 확인)</summary>
+      <div class="in">
+        <table class="tbl">
           <thead><tr><th>관광지</th><th>성인</th><th>아동</th><th>운영시간</th><th>주의</th></tr></thead>
           <tbody>
-            <tr><td><strong>부르즈 할리파 124·125층</strong></td><td class="num-cell">AED 189</td><td class="num-cell">3~7세 149</td><td>10:00~21:00 (마지막 입장 20:15)</td><td>4:30~7:00 '프라임' 시간대는 219</td></tr>
-            <tr><td><strong>두바이몰·두바이 분수</strong></td><td class="num-cell">무료</td><td class="num-cell">무료</td><td>몰 10:00~24:00</td><td>분수 공연 시간 확인</td></tr>
-            <tr><td><strong>두바이 프레임</strong></td><td class="num-cell">AED 50</td><td class="num-cell">3~12세 20</td><td>08:00~21:00</td><td>결제 시 VAT 5% 추가</td></tr>
-            <tr><td><strong>더 뷰 앳 더 팜</strong></td><td class="num-cell">AED 115</td><td class="num-cell">3~12세 80</td><td>09:00~19:00</td><td>15:30~18:30은 170</td></tr>
-            <tr><td><strong>알 파히디·올드 두바이</strong></td><td class="num-cell">무료</td><td class="num-cell">무료</td><td>골목 상시 · 아브라 06:00~24:00</td><td>아브라 1회 AED 1(현금)</td></tr>
-            <tr><td><strong>두바이 마리나·JBR</strong></td><td class="num-cell">무료</td><td class="num-cell">무료</td><td>상시</td><td>해변은 복장 규정 있음</td></tr>
-            <tr><td><strong>글로벌 빌리지</strong></td><td class="num-cell">AED 30</td><td class="num-cell">3세 미만 무료</td><td>일~수 16:00~24:00 · 목~토 16:00~01:00</td><td>주중권 25는 12/11~1/11 사용 불가</td></tr>
-            <tr><td><strong>미라클 가든</strong></td><td class="num-cell">AED 105</td><td class="num-cell">3~12세 84</td><td>09:00~21:00</td><td>시즌 2026-10-08~2027-05-31</td></tr>
-            <tr><td><strong>스키 두바이(스노우파크)</strong></td><td class="num-cell">AED 249부터</td><td class="num-cell">별도 확인</td><td>월~금 10:00~24:00 · 토~일 09:00~24:00</td><td>판매처별 249~265, 2세 미만 불가</td></tr>
-            <tr><td><strong>그랜드 모스크</strong></td><td class="num-cell">AED 10</td><td class="num-cell">3세 미만 무료</td><td>토~목 09:00~20:30 · 금 09:00~11:30, 14:30~20:30</td><td>에미레이트 ID는 5</td></tr>
-            <tr><td><strong>루브르 아부다비</strong></td><td class="num-cell">AED 70</td><td class="num-cell">18세 미만 무료</td><td>갤러리 월~목 10:00~18:30 · 금~일 10:00~20:30</td><td>돔·광장은 24:00까지</td></tr>
-            <tr><td><strong>카스르 알 와탄</strong></td><td class="num-cell">AED 65</td><td class="num-cell">4~17세 30</td><td>10:00~17:00 (12월 시간표 재확인)</td><td>라이트쇼는 입장권 포함</td></tr>
-            <tr><td><strong>카스르 알 호슨</strong></td><td class="num-cell">AED 31.5</td><td class="num-cell">18세 미만 무료</td><td>토~목 09:00~20:00 · 금 14:00~20:00</td><td>광장·문화재단은 무료</td></tr>
-            <tr><td><strong>에미레이트 팰리스</strong></td><td class="num-cell">로비 무료</td><td class="num-cell">무료</td><td>호텔 운영시간 내</td><td>스마트 캐주얼, 반바지·슬리퍼 불가</td></tr>
-            <tr><td><strong>코니시·헤리티지 빌리지</strong></td><td class="num-cell">무료</td><td class="num-cell">무료</td><td>상시</td><td>한낮 야외는 12월에도 따가움</td></tr>
-            <tr><td><strong>워너브라더스 월드</strong></td><td class="num-cell">AED 345</td><td class="num-cell">키 1.1m 미만 295</td><td>12월 매일 11:00~20:00</td><td>재입장 불가, 3세 미만 무료</td></tr>
-            <tr><td><strong>페라리 월드</strong></td><td class="num-cell">AED 345</td><td class="num-cell">키 1.1m 미만 295</td><td>12월 10:00~20:00(날짜별 변동)</td><td>포뮬러 로사 12월 운휴</td></tr>
-            <tr><td><strong>씨월드 아부다비</strong></td><td class="num-cell">AED 375</td><td class="num-cell">별도 아동가 없음</td><td>12월 10:00~19:00(18일 이후 20:00)</td><td>실내 수족관형</td></tr>
+            <tr><td><b>부르즈 할리파</b></td><td>AED 189</td><td>3~7세 149</td><td>10:00~21:00(마지막 20:15)</td><td>16:30~19:00 프라임 219</td></tr>
+            <tr><td><b>두바이몰·분수</b></td><td>무료</td><td>무료</td><td>몰 10:00~24:00</td><td>공연 시간 확인</td></tr>
+            <tr><td><b>두바이 프레임</b></td><td>AED 50</td><td>3~12세 20</td><td>08:00~21:00</td><td>결제 시 VAT 5%</td></tr>
+            <tr><td><b>더 뷰 앳 더 팜</b></td><td>AED 115</td><td>3~12세 80</td><td>09:00~19:00</td><td>15:30~18:30 170</td></tr>
+            <tr><td><b>알 파히디·올드 두바이</b></td><td>무료</td><td>무료</td><td>상시 · 아브라 06:00~24:00</td><td>아브라 1회 AED 1(현금)</td></tr>
+            <tr><td><b>마리나·JBR</b></td><td>무료</td><td>무료</td><td>상시</td><td>해변 복장 규정</td></tr>
+            <tr><td><b>글로벌 빌리지</b></td><td>AED 30</td><td>3세 미만 무료</td><td>일~수 16:00~24:00 · 목~토 16:00~01:00</td><td>주중권 12/11~1/11 불가, 화요일 가족 전용</td></tr>
+            <tr><td><b>미라클 가든</b></td><td>AED 105</td><td>3~12세 84</td><td>09:00~21:00</td><td>시즌 2026-10-08~2027-05-31</td></tr>
+            <tr><td><b>스키 두바이</b></td><td>AED 249부터</td><td>별도 확인</td><td>월~금 10:00~24:00 · 토~일 09:00~24:00</td><td>판매처별 249~265, 2세 미만 불가</td></tr>
+            <tr><td><b>그랜드 모스크</b></td><td>AED 10</td><td>3세 미만 무료</td><td>토~목 09:00~20:30 · 금 09:00~11:30, 14:30~20:30</td><td>에미레이트 ID 5</td></tr>
+            <tr><td><b>루브르 아부다비</b></td><td>AED 70</td><td>18세 미만 무료</td><td>갤러리 월~목 10:00~18:30 · 금~일 10:00~20:30</td><td>돔은 24:00까지</td></tr>
+            <tr><td><b>카스르 알 와탄</b></td><td>AED 65</td><td>4~17세 30</td><td>10:00~17:00(12월 재확인)</td><td>라이트쇼 포함</td></tr>
+            <tr><td><b>카스르 알 호슨</b></td><td>AED 31.5</td><td>18세 미만 무료</td><td>토~목 09:00~20:00 · 금 14:00~20:00</td><td>광장·문화재단 무료</td></tr>
+            <tr><td><b>에미레이트 팰리스</b></td><td>로비 무료</td><td>무료</td><td>호텔 운영시간 내</td><td>스마트 캐주얼</td></tr>
+            <tr><td><b>코니시·헤리티지 빌리지</b></td><td>무료</td><td>무료</td><td>상시</td><td>한낮 자외선</td></tr>
+            <tr><td><b>워너브라더스 월드</b></td><td>AED 345</td><td>키 1.1m 미만 295</td><td>12월 매일 11:00~20:00</td><td>재입장 불가</td></tr>
+            <tr><td><b>페라리 월드</b></td><td>AED 345</td><td>키 1.1m 미만 295</td><td>12월 10:00~20:00</td><td>포뮬러 로사 운휴</td></tr>
+            <tr><td><b>씨월드 아부다비</b></td><td>AED 375</td><td>별도 아동가 없음</td><td>12월 10:00~19:00(18일 이후 20:00)</td><td>실내</td></tr>
           </tbody>
         </table>
+        <p class="hint">출처: 각 시설 공식 사이트(부르즈 할리파 ticket.atthetop.ae, 두바이 프레임 dubaiframe.ae, 더 뷰 theviewpalm.ae, 글로벌 빌리지 globalvillage.ae, 미라클 가든 dubaimiragarden.com, 스키 두바이 skidxb.com, 모스크 szgmc.gov.ae, 루브르 louvreabudhabi.ae, 카스르 알 와탄 qasralwatan.ae, 카스르 알 호슨 visitabudhabi.ae, 야스 파크 3곳) — 2026년 12월 14일 확인.</p>
       </div>
-      <p class="tbl-note">출처: 부르즈 할리파(ticket.atthetop.ae), 두바이 프레임(dubaiframe.ae), 더 뷰 앳 더 팜(theviewpalm.ae), 글로벌 빌리지(globalvillage.ae), 미라클 가든(dubaimiragarden.com), 스키 두바이(skidxb.com), 그랜드 모스크(szgmc.gov.ae), 루브르 아부다비(louvreabudhabi.ae), 카스르 알 와탄(qasralwatan.ae), 카스르 알 호슨(visitabudhabi.ae), 야스 파크 3곳(wbworldabudhabi.com·ferrariworldabudhabi.com·seaworldabudhabi.com) — 모두 2026년 12월 14일 확인. 아동 기준이 나이인지 키인지가 시설마다 다르니, 경계선에 걸리는 아이는 현장 재측정을 예상하세요.</p>
+    </details>
 
-      <h2>두 도시를 같이 넣을 때: 이동 수단 비교</h2>
-      <div class="table-wrap">
-        <table>
-          <caption>두바이 다운타운 ↔ 아부다비 그랜드 모스크 기준. 2026년 12월 14일 구글 지도 자동차 경로와 공개 요금 기준.</caption>
+    <details class="fold">
+      <summary>이동 수단·옷차림·사진 명당</summary>
+      <div class="in">
+        <h4>두 도시를 함께 볼 때</h4>
+        <table class="tbl">
           <thead><tr><th>수단</th><th>거리·시간</th><th>비용</th><th>메모</th></tr></thead>
           <tbody>
-            <tr><td><strong>택시</strong></td><td>129km · 약 71분</td><td class="num-cell">약 AED 320~350</td><td>미터기 2.45디르함/km + 기본 5디르함 + 살릭. 4인 이상이면 가장 편함</td></tr>
-            <tr><td><strong>E101 버스</strong></td><td>약 2시간</td><td class="num-cell">AED 25</td><td>두바이 이븐 바투타 ↔ 아부다비 버스터미널</td></tr>
-            <tr><td><strong>에티히드 레일</strong></td><td>약 64분</td><td class="num-cell">AED 39부터</td><td>2026년 9월 30일 개통 이후 운행. 좌석은 미리 예약</td></tr>
+            <tr><td>택시</td><td>129km · 약 71분</td><td>약 AED 320~350</td><td>4인 이상이면 가장 편함, 살릭 별도</td></tr>
+            <tr><td>E101 버스</td><td>약 2시간</td><td>AED 25</td><td>이븐 바투타 ↔ 아부다비 버스터미널</td></tr>
+            <tr><td>에티히드 레일</td><td>약 64분</td><td>AED 39부터</td><td>2026-09-30 개통, 좌석 예약</td></tr>
           </tbody>
         </table>
-      </div>
-
-      <h2>장소별 옷차림·주의사항</h2>
-      <div class="pit">
-        <div class="item"><h4>그랜드 모스크</h4><p>여성은 머리·팔·다리를 가리는 옷, 남성은 반바지·민소매 불가. 입구에서 아바야 대여가 가능하지만 사이즈가 몰립니다. 사진은 예배 중인 사람을 향해 찍지 마세요.</p></div>
-        <div class="item"><h4>카스르 알 와탄·에미레이트 팰리스</h4><p>무릎과 어깨를 가려야 합니다. 카스르 알 와탄은 반바지·민소매·슬리퍼 입장 불가, 발렛은 AED 35입니다. 에미레이트 팰리스 로비는 스마트 캐주얼입니다.</p></div>
-        <div class="item"><h4>쇼핑몰·실내 명소</h4><p>두바이몰·야스몰은 냉방이 강해 얇은 가디건이 필요합니다. 수영복 차림으로 몰을 걷는 것은 규정 위반으로 제지될 수 있습니다.</p></div>
-        <div class="item"><h4>사진·드론</h4><p>정부 건물·군 시설·공항 주변 촬영은 금지입니다. 드론은 허가 없이 못 띄웁니다. 그랜드 모스크·카스르 알 와탄은 삼각대와 상업 촬영에 별도 허가가 필요합니다.</p></div>
-      </div>
-
-      <h2>사진 명당과 해 뜨고 지는 시간</h2>
-      <p>12월 중순 두바이·아부다비의 해는 <strong>07:00경 뜨고 17:30경 집니다.</strong> 야경을 노린다면 17:00 도착이 기준입니다. 두바이 프레임은 오전 8시 개장 직후가 역광이 적고, 더 뷰 앳 더 팜은 오후 4시 이후가 팜 전체를 담기 좋습니다. 그랜드 모스크는 일몰 직후(17:40~18:10)가 흰 대리석과 조명이 같이 나오는 시간대입니다. 자세한 지점은 아래 일정 카드의 '사진 명당'을 펼쳐 보세요.</p>
-
-      <h2>자주 묻는 질문</h2>
-      <details class="faq"><summary>두바이와 아부다비를 하루에 같이 갈 수 있나요?</summary><div class="body"><p>가능은 하지만 권하지 않습니다. 두바이몰에서 그랜드 모스크까지 129km·약 71분이라 왕복에만 2시간 20분이 듭니다. 하루에 넣는다면 도시당 2곳이 한계이고, 플래너에서 '2일'을 고르면 도시별로 날짜를 나눠 짜 줍니다.</p></div></details>
-      <details class="faq"><summary>입장료에 부가세가 포함돼 있나요?</summary><div class="body"><p>루브르·카스르 알 와탄·글로벌 빌리지·미라클 가든 등은 부가세 포함가로 표시됩니다. 두바이 프레임과 부르즈 할리파는 결제 화면에서 5% VAT가 붙는 경우가 있어, 표의 금액보다 2~10디르함 높게 나올 수 있습니다. 플래너 합계는 표 금액 기준입니다.</p></div></details>
-      <details class="faq"><summary>아동 요금은 만 나이인가요, 키인가요?</summary><div class="body"><p>시설마다 다릅니다. 워너브라더스·페라리는 나이가 아니라 키 1.1m가 기준이라, 1.1m를 넘는 6세는 성인 요금입니다. 두바이 프레임·더 뷰·미라클 가든은 만 3~12세, 카스르 알 와탄은 만 4~17세, 루브르는 18세 미만 무료입니다.</p></div></details>
-      <details class="faq"><summary>택시 요금은 어떻게 계산하나요?</summary><div class="body"><p>두바이는 기본 5디르함(22:00~06:00는 5.50) + 1km당 2.45디르함, 최소 12디르함, 공항 승차 20디르함이고 2026년 6월부터 5% VAT가 붙습니다. 아부다비는 기본 5(야간 5.50) + 1km당 1.82디르함, 최소 12디르함, 공항 20디르함입니다. 살릭(두바이 통행료)은 게이트마다 6.30(피크)·4.20(비피크)이 별도로 붙습니다.</p></div></details>
-      <details class="faq"><summary>이 일정을 그대로 예약해 주나요?</summary><div class="body"><p>아니요. 이 사이트는 계산과 정리만 합니다. 예약·대행·가이드 섭외는 하지 않습니다. 각 시설 공식 사이트에서 직접 예약하세요.</p></div></details>
-
-      <div class="related">
-        <h2>같이 보면 좋은 페이지</h2>
+        <h4>옷차림</h4>
         <ul>
-          <li><a href="./">여행 허브 — 유심·택시비·환전·택스리펀·체크리스트 한눈에</a></li>
-          <li><a href="../tools/taxi-calculator.html">두바이·아부다비 택시비 계산기 — 미터기 공식과 살릭</a></li>
-          <li><a href="../travel-checklist/">여행 필수 체크리스트 45항목</a></li>
-          <li><a href="../korean-restaurants/">아부다비·두바이 한식당 27곳</a></li>
-          <li><a href="../sim-voip/">유심·eSIM 요금 비교와 카톡 통화가 막히는 이유</a></li>
+          <li><b>그랜드 모스크</b> — 여성 머리·팔·다리 가림, 남성 반바지·민소매 불가. 입구에서 아바야 대여.</li>
+          <li><b>카스르 알 와탄·에미레이트 팰리스</b> — 무릎·어깨 가림, 슬리퍼 불가. 와탄 발렛 AED 35.</li>
+          <li><b>쇼핑몰·실내</b> — 냉방이 강해 얇은 가디건. 수영복 차림으로 몰을 걷지 마세요.</li>
+          <li><b>사진</b> — 정부·군·공항 주변 촬영 금지, 드론은 허가 필요.</li>
+        </ul>
+        <h4>사진 명당</h4>
+        <p>12월 중순 일몰은 17:30경. 프레임은 개장 직후, 더 뷰는 오후 4시 이후, 그랜드 모스크는 일몰 직후(17:40~18:10)가 좋습니다. 장소별 명당은 위 카드의 '사진 명당'에 있습니다.</p>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary>사진 출처와 라이선스</summary>
+      <div class="in">
+        <p class="hint">외부 사이트 이미지를 직접 걸지 않고, 위키미디어 공용의 자유 라이선스 사진과 직접 보유한 사진만 내려받아 이 사이트에서 제공합니다. 얼굴이 식별되거나 차량 번호판이 읽히는 사진은 쓰지 않았습니다.</p>
+        <ul class="credits">
+          <li><b>burj.jpg</b> — File:Burj Khalifa Image.jpg · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Image.jpg" target="_blank" rel="noopener">출처</a> · Meandmybrix</li>
+          <li><b>corniche.jpg</b> — File:Abu Dhabi Corniche Beach at Sunset, Facing Water.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Abu_Dhabi_Corniche_Beach_at_Sunset,_Facing_Water.jpg" target="_blank" rel="noopener">출처</a> · Ramsey Mikati</li>
+          <li><b>fahidi.jpg</b> — File:Al Fahidi Historical District.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Al_Fahidi_Historical_District.jpg" target="_blank" rel="noopener">출처</a> · StanislavHills</li>
+          <li><b>ferrari.jpg</b> — File:Ferrariworld by Flo Ness.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Ferrariworld_by_Flo_Ness.jpg" target="_blank" rel="noopener">출처</a> · Floness</li>
+          <li><b>frame.jpg</b> — File:190410 Dubai Frame.jpg · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:190410_Dubai_Frame.jpg" target="_blank" rel="noopener">출처</a> · Rennboot</li>
+          <li><b>garden.jpg</b> — File:Arc with Flowers - Inside Dubai Miracle Garden.jpg · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Arc_with_Flowers_-_Inside_Dubai_Miracle_Garden.jpg" target="_blank" rel="noopener">출처</a> · Dmg200</li>
+          <li><b>gv.jpg</b> — File:Global Village Dubai entrance.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Global_Village_Dubai_entrance.jpg" target="_blank" rel="noopener">출처</a> · Abil Ahamed</li>
+          <li><b>hosn.jpg</b> — (자체 보유 사진) 카스르 알 호슨 야경 · Own photo · UAE 데스크</li>
+          <li><b>louvre.jpg</b> — File:LouvreAD platforms.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:LouvreAD_platforms.jpg" target="_blank" rel="noopener">출처</a> · Boubloub</li>
+          <li><b>mall.jpg</b> — File:(UAE) The Dubai Fountain at Dusk 02.jpg · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:(UAE)_The_Dubai_Fountain_at_Dusk_02.jpg" target="_blank" rel="noopener">출처</a> · Donaldytong</li>
+          <li><b>marina.jpg</b> — File:Dubai Marina Skyline.jpg · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg" target="_blank" rel="noopener">출처</a> · Norlando Pobre</li>
+          <li><b>mosque.jpg</b> — File:Sheikh Zayed Grand Mosque approach 09.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_approach_09.jpg" target="_blank" rel="noopener">출처</a> · OasisTravelCruise</li>
+          <li><b>palace.jpg</b> — File:Emirates Palace @ Abu Dhabi (15421786344).jpg · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Emirates_Palace_@_Abu_Dhabi_(15421786344).jpg" target="_blank" rel="noopener">출처</a> · Guilhem Vellut from Annecy, France</li>
+          <li><b>safari.jpg</b> — File:Desert safari.jpg · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Desert_safari.jpg" target="_blank" rel="noopener">출처</a> · Self</li>
+          <li><b>seaworld.jpg</b> — File:Sea world yas island.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Sea_world_yas_island.jpg" target="_blank" rel="noopener">출처</a> · Lintophilip</li>
+          <li><b>ski.jpg</b> — File:Ski Dubai,Mall of the Emirates, Dubai (Ank Kumar) 01.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Ski_Dubai,Mall_of_the_Emirates,_Dubai_(Ank_Kumar)_01.jpg" target="_blank" rel="noopener">출처</a> · Ank Kumar</li>
+          <li><b>view.jpg</b> — File:Palm Jumeirah,Dubai (15048707596).jpg · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Palm_Jumeirah,Dubai_(15048707596).jpg" target="_blank" rel="noopener">출처</a> · Alec Wilson from Khon Kaen, Thailand</li>
+          <li><b>warner.jpg</b> — File:Warner Bros. World Abu Dhabi 03.jpg · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Warner_Bros._World_Abu_Dhabi_03.jpg" target="_blank" rel="noopener">출처</a> · Dasomm</li>
+          <li><b>watan.jpg</b> — File:Qasr Al Watan in March 2022 09.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Qasr_Al_Watan_in_March_2022_09.jpg" target="_blank" rel="noopener">출처</a> · Renek78</li>
         </ul>
       </div>
-    </article>
+    </details>
+
+    <div class="related">
+      <h2>같이 보면 좋은 페이지</h2>
+      <ul>
+        <li><a href="./">여행 허브 — 유심·택시비·환전·택스리펀·체크리스트</a></li>
+        <li><a href="../tools/taxi-calculator.html">택시비 계산기 — 미터기 공식과 살릭</a></li>
+        <li><a href="../travel-checklist/">여행 필수 체크리스트 45항목</a></li>
+        <li><a href="../korean-restaurants/">아부다비·두바이 한식당 27곳</a></li>
+      </ul>
+    </div>
   </div>
 </main>
 
@@ -338,7 +344,6 @@ textarea#kt{width:100%;min-height:150px;margin-top:12px;border:1px solid #cfd8de
           <li><a href="../sim-voip/">유심·eSIM·통화 앱</a></li>
           <li><a href="../tools/taxi-calculator.html">택시비 계산기</a></li>
           <li><a href="../tools/tax-refund.html">택스리펀 계산기</a></li>
-          <li><a href="../travel-checklist/">여행 체크리스트</a></li>
         </ul>
       </div>
       <div>
@@ -351,7 +356,7 @@ textarea#kt{width:100%;min-height:150px;margin-top:12px;border:1px solid #cfd8de
       </div>
     </div>
     <div class="disc">
-      <p><b>안내.</b> 이 페이지는 2026년 12월 14일 확인한 공개 자료와 각 시설 공식 사이트를 근거로 작성했습니다. 요금·운영시간은 예고 없이 바뀌므로 결제 전 공식 사이트에서 다시 확인하세요. 이동시간과 택시비는 추정치이며 법률·세무 자문이 아닙니다.</p>
+      <p><b>안내.</b> 입장료·운영시간은 2026년 12월 14일 각 시설 공식 사이트에서 확인했고, 이동시간·택시비는 좌표 기반 추정치입니다. 예약·대행은 하지 않습니다.</p>
       <p style="margin-top:10px">© 2026 UAE 데스크</p>
     </div>
   </div>
@@ -362,16 +367,36 @@ textarea#kt{width:100%;min-height:150px;margin-top:12px;border:1px solid #cfd8de
 'use strict';
 var WON=360;
 function m(s){var a=s.split(':');return (+a[0])*60+(+a[1]);}
-function fmt(n){if(n===null||n===undefined)return '-';var s=String(n);var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');}
-function tm(min){var over=Math.floor(min/1440);var r=((min%1440)+1440)%1440;var h=Math.floor(r/60),mm=r%60;var s=(h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;return over>0?s+'(+'+over+'일)':s;}
+function fmt(n){if(n===null||n===undefined)return '-';var s=String(n),p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');}
+function tm(min){var over=Math.floor(min/1440),r=((min%1440)+1440)%1440,h=Math.floor(r/60),mm=r%60;var s=(h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;return over>0?s+'(+'+over+'일)':s;}
+function hm(min){var h=Math.floor(min/60),mm=Math.round(min%60);return h+'시간'+(mm?' '+mm+'분':'');}
 
 var ORIGINS={
- dxb:{name:'두바이 공항(DXB) T3',city:'dubai',lat:25.2532,lng:55.3657,airport:true},
- mall:{name:'두바이몰(다운타운)',city:'dubai',lat:25.1975,lng:55.2796},
- marina:{name:'두바이 마리나',city:'dubai',lat:25.0805,lng:55.1403},
- auh:{name:'아부다비 자이드 공항(AUH) T-A',city:'auh',lat:24.4330,lng:54.6511,airport:true},
- yas:{name:'야스 아일랜드(웨스트 야스)',city:'auh',lat:24.4888,lng:54.6070}
+ dxb:{name:'두바이 공항(DXB) T1·T3',city:'dubai',lat:25.2532,lng:55.3657,airport:true},
+ downtown:{name:'다운타운·두바이몰',city:'dubai',lat:25.1975,lng:55.2796},
+ bay:{name:'비즈니스 베이',city:'dubai',lat:25.1855,lng:55.2645},
+ marina:{name:'마리나·JBR',city:'dubai',lat:25.0805,lng:55.1403},
+ palm:{name:'팜 주메이라',city:'dubai',lat:25.1127,lng:55.1387},
+ deira:{name:'데이라·올드두바이',city:'dubai',lat:25.2652,lng:55.3210},
+ barsha:{name:'알 바르샤·에미리트몰',city:'dubai',lat:25.1181,lng:55.2004},
+ barshas:{name:'알 바르샤 사우스',city:'dubai',lat:25.0590,lng:55.2300},
+ auh:{name:'아부다비 공항(AUH) T-A',city:'auh',lat:24.4330,lng:54.6511,airport:true},
+ yas:{name:'야스 아일랜드',city:'auh',lat:24.4888,lng:54.6070},
+ saadiyat:{name:'사디야트 아일랜드',city:'auh',lat:24.5400,lng:54.4400},
+ corniche:{name:'코르니시·시내',city:'auh',lat:24.4770,lng:54.3400},
+ maryah:{name:'알 마리야 아일랜드',city:'auh',lat:24.5010,lng:54.3890},
+ raha:{name:'알 라하 비치',city:'auh',lat:24.4420,lng:54.5120}
 };
+
+var RECIPES=[
+ {id:'dxb-core',region:'dubai',label:'✨ 두바이 핵심 1일',desc:'알 파히디 → 프레임 → 부르즈 할리파·분수',places:['fahidi','frame','burj','mall'],days:1},
+ {id:'dxb-fun',region:'dubai',label:'🌴 휴양·야경',desc:'더 뷰 앳 더 팜 → 마리나·JBR → 글로벌 빌리지',places:['view','marina','gv'],days:1},
+ {id:'dxb-kids',region:'dubai',label:'👨‍👩‍👧 아이와 두바이',desc:'미라클 가든 → 스키 두바이 → 두바이몰·분수',places:['garden','ski','mall'],days:1},
+ {id:'auh-core',region:'auh',label:'🏛️ 아부다비 핵심 1일',desc:'그랜드 모스크 → 카스르 알 와탄 → 루브르',places:['mosque','watan','louvre'],days:1},
+ {id:'auh-family',region:'auh',label:'👨‍👩‍👧 가족 야스 코스',desc:'워너브라더스 → 그랜드 모스크 → 야스몰(한식)',places:['warner','mosque'],days:1},
+ {id:'auh-night',region:'auh',label:'🌙 코르니시·야경 반나절',desc:'에미레이트 팰리스 → 카스르 알 호슨 → 모스크 일몰',places:['palace','hosn','mosque'],days:1},
+ {id:'both2',region:'all',label:'🗺️ 두 도시 2일',desc:'1일 두바이(프레임·부르즈) → 2일 아부다비(모스크·루브르·와탄)',places:['frame','burj','mall','mosque','watan','louvre'],days:2}
+];
 
 var PLACES=[
 {id:'burj',city:'dubai',name:'부르즈 할리파',sub:'124·125층 전망대',lat:25.1972,lng:55.2744,visit:100,
@@ -587,7 +612,7 @@ var PLACES=[
  alerts:['12월 운영은 10:00~19:00, 18일 이후 20:00까지입니다.','공식 아동 요금이 따로 공지되지 않아 성인가로 계산했습니다.']}
 ];
 
-/* ---------- geo · fare ---------- */
+/* ---------- geo ---------- */
 var R=6371;
 function rad(d){return d*Math.PI/180;}
 function hav(a,b){var dla=rad(b.lat-a.lat),dlo=rad(b.lng-a.lng);var s=Math.sin(dla/2)*Math.sin(dla/2)+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dlo/2)*Math.sin(dlo/2);return 2*R*Math.asin(Math.sqrt(s));}
@@ -598,30 +623,23 @@ function taxi(city,km,airport,hour){var night=(hour>=22||hour<6);var base=airpor
 function gmap(a,b){return 'https://www.google.com/maps/dir/?api=1&origin='+a.lat+','+a.lng+'&destination='+b.lat+','+b.lng+'&travelmode=driving';}
 function dowOf(ds){var p=ds.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getDay();}
 function dname(d){return '일월화수목금토'[d]+'요일';}
-function windows(p,dow){var h=p.h;var w=h[dow]||h['def'];return w.slice();}
-function inSeason(p,ds){if(!p.season)return true;return ds>=p.season.from&&ds<=p.season.to;}
+function windows(p,dow){var h=p.h;return (h[dow]||h['def']).slice();}
+function inSeason(p,ds){return !p.season||(ds>=p.season.from&&ds<=p.season.to);}
 function priceFor(p,age,isAdult){var pr=p.price;if(pr.a===null)return null;if(isAdult)return pr.a;if(age<3)return pr.cu;
  switch(pr.rule){case '3-7':return age<=7?pr.c:pr.a;case '3-12':return age<=12?pr.c:pr.a;case '4-17':return age<=17?pr.c:pr.a;case 'under18':return 0;case 'height':return age<=5?pr.c:pr.a;default:return pr.a;}}
 
 /* ---------- state ---------- */
-var S={origin:'mall',mode:'family',date:'',start:'09:00',days:1,adults:2,kids:2,kidage:6,picked:['burj','mall']};
+var S={origin:'downtown',mode:'family',date:'',start:'09:00',days:2,adults:2,kids:2,kidage:6,picked:['burj','mall'],custom:null};
 function todayDubai(){var t=new Date(Date.now()+4*3600*1000);return t.toISOString().slice(0,10);}
-
-function readForm(){
- S.origin=document.getElementById('origin').value||'mall';
- S.mode=(document.querySelector('input[name=mode]:checked')||{value:'family'}).value;
- S.date=document.getElementById('date').value||todayDubai();
- S.start=document.getElementById('start').value||'09:00';
- S.days=+document.getElementById('days').value;
- S.adults=Math.max(1,+document.getElementById('adults').value||1);
- S.kids=Math.max(0,+document.getElementById('kids').value||0);
- S.kidage=Math.max(1,+document.getElementById('kidage').value||6);
- S.picked=Array.prototype.slice.call(document.querySelectorAll('#places input:checked')).map(function(i){return i.value;});
+function originObj(){
+ if(S.custom)return {name:S.custom.name||'현재 위치',city:S.custom.city,lat:S.custom.lat,lng:S.custom.lng,airport:false,custom:true};
+ return ORIGINS[S.origin]||ORIGINS.downtown;
 }
+function region(){return originObj().city;}
 
-/* ---------- plan ---------- */
+/* ---------- ordering ---------- */
 function nearest(list,from){var rest=list.slice(),out=[],cur=from;while(rest.length){var bi=0,bd=1e9;for(var i=0;i<rest.length;i++){var d=hav(cur,rest[i]);if(d<bd){bd=d;bi=i;}}out.push(rest[bi]);cur=rest[bi];rest.splice(bi,1);}return out;}
-function firstOpen(p,dow){var w=windows(p,dow);return w[0][0];}
+function firstOpen(p,dow){return windows(p,dow)[0][0];}
 function orderStops(list,from,ds,startMin){
  var dow=dowOf(ds),st=startMin||m('09:00');
  var o=nearest(list,from);
@@ -629,260 +647,337 @@ function orderStops(list,from,ds,startMin){
  var base=o.filter(function(p){return !late(p);}).concat(o.filter(late));
  return refine(base,ds,from,st);
 }
-function score(order,start,ds,origin){
- var r=simulate(order,start,ds,origin),bad=0,warn=0,wait=0;
+function score(order,start,ds,from){
+ var r=simulate(order,start,ds,from),bad=0,warn=0,wait=0;
  r.stops.forEach(function(s){if(s.bad)bad++;else if(s.warn)warn++;wait+=(s.wait||0);});
  return bad*1000+warn*30+wait*0.05+r.km*0.8+(r.end-start)*0.02;
 }
 function refine(order,ds,from,startMin){
  if(order.length<3)return order;
- var bs=score(order,startMin,ds,from),cur=order.slice(),improved=true,guard=0;
- while(improved&&guard<4){
-  improved=false;guard++;
-  for(var i=0;i<cur.length-1;i++){
-   for(var j=i+1;j<cur.length;j++){
-    var t=cur.slice(),tmp=t[i];t[i]=t[j];t[j]=tmp;
-    var s=score(t,startMin,ds,from);
-    if(s<bs-0.5){bs=s;cur=t;improved=true;}
-   }
-  }
+ var bs=score(order,startMin,ds,from),cur=order.slice(),imp=true,g=0;
+ while(imp&&g<4){imp=false;g++;
+  for(var i=0;i<cur.length-1;i++){for(var j=i+1;j<cur.length;j++){
+   var t=cur.slice(),tmp=t[i];t[i]=t[j];t[j]=tmp;
+   var s=score(t,startMin,ds,from);
+   if(s<bs-0.5){bs=s;cur=t;imp=true;}
+  }}
  }
  return cur;
 }
-
-function simulate(order,startAt,ds,origin){
- var dow=dowOf(ds),clock=startAt,cur=origin,legs=[],stops=[],sumKm=0,sumFare=0;
+function simulate(order,startAt,ds,from){
+ var dow=dowOf(ds),clock=startAt,cur=from,stops=[],sumKm=0,sumFare=0;
  order.forEach(function(p){
   var km=cur?roadKm(cur,p):0,mins=cur?driveMin(km):0;
   var st={p:p,from:cur,km:km,mins:mins,dep:clock,arr:clock+mins,wait:0,alerts:[],bad:false,warn:false};
   if(cur){sumKm+=km;st.fare=km<0.4?0:taxi(cur.city,km,!!cur.airport,clock);sumFare+=st.fare;}
-  if(!inSeason(p,ds)){st.bad=true;st.alerts.push({hard:true,text:'이 날짜는 운영 시즌이 아닙니다('+p.season.from+'~'+p.season.to+').'});st.start=st.arr;st.end=st.arr+Math.min(p.visit,40);stops.push(st);cur=p;clock=st.end;return;}
+  if(!inSeason(p,ds)){st.bad=true;st.alerts.push({hard:true,text:'이 날짜는 운영 시즌이 아닙니다('+p.season.from+'~'+p.season.to+').'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;return;}
   var ws=windows(p,dow),pick=null;
-  for(var i=0;i<ws.length;i++){var s=ws[i][0],e=ws[i][1];if(st.arr<e){pick={s:s,e:e};break;}}
+  for(var i=0;i<ws.length;i++){if(st.arr<ws[i][1]){pick={s:ws[i][0],e:ws[i][1]};break;}}
   if(!pick){st.bad=true;st.alerts.push({hard:true,text:'이 요일·시간에는 이미 닫혀 있습니다(운영 '+ws.map(function(w){return tm(w[0])+'~'+tm(w[1]);}).join(', ')+'). 순서를 바꾸거나 다음 날로 옮기세요.'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;return;}
-  st.start=Math.max(st.arr,pick.s);st.wait=st.start-st.arr;
-  var end=st.start+p.visit;st.galClose=p.gal?(p.gal[dow]||p.gal['def']):null;
-  if(st.wait>=15)st.alerts.push({hard:false,text:'개장 전 도착 — '+st.wait+'분 대기합니다(운영 시작 '+tm(pick.s)+').'});
-  if(end>pick.e){end=pick.e;st.warn=true;
-   var left=pick.e-st.start;
-   if(left<p.visit*0.5)st.alerts.push({hard:true,text:'이 시간대에는 관람 시간이 '+left+'분밖에 남지 않습니다(필요 '+p.visit+'분). 이 장소를 앞으로 당기거나 다음 날로 옮기세요.'});
-   else st.alerts.push({hard:false,text:'운영 종료 '+tm(pick.e)+'에 맞춰 일정이 잘립니다. 관람 시간이 부족합니다.'});
+  st.start=Math.max(st.arr,pick.s);st.wait=st.start-st.arr;st.galClose=p.gal?(p.gal[dow]||p.gal['def']):null;
+  var end=st.start+p.visit;
+  if(st.wait>=15)st.alerts.push({hard:false,text:'개장 전 도착 — '+st.wait+'분 대기(운영 시작 '+tm(pick.s)+').'});
+  if(end>pick.e){end=pick.e;st.warn=true;var left=pick.e-st.start;
+   if(left<p.visit*0.5)st.alerts.push({hard:true,text:'남은 시간이 '+left+'분뿐입니다(필요 '+p.visit+'분). 앞으로 당기거나 다음 날로 옮기세요.'});
+   else st.alerts.push({hard:false,text:'운영 종료 '+tm(pick.e)+'에 맞춰 일정이 잘립니다.'});
   }
-  if(st.galClose&&st.start+p.visit>st.galClose){st.warn=true;st.alerts.push({hard:false,text:'갤러리는 '+tm(st.galClose)+'에 닫습니다. 그 뒤에는 돔·광장만 볼 수 있습니다.'});}
+  if(st.galClose&&st.start+p.visit>st.galClose){st.warn=true;st.alerts.push({hard:false,text:'갤러리는 '+tm(st.galClose)+'에 닫습니다. 그 뒤엔 돔·광장만 볼 수 있습니다.'});}
   st.end=end;stops.push(st);cur=p;clock=end;
  });
  return {stops:stops,km:Math.round(sumKm*10)/10,fare:sumFare,end:clock};
 }
 
 function buildPlan(){
- var origin=ORIGINS[S.origin]||ORIGINS.mall,picked=PLACES.filter(function(p){return S.picked.indexOf(p.id)>=0;});
- var dow=dowOf(S.date),starts=m(S.start);
- var groups,days=[];
+ var origin=originObj(),picked=PLACES.filter(function(p){return S.picked.indexOf(p.id)>=0;});
+ var dow=dowOf(S.date),starts=m(S.start),days=[],groups,total=0;
  if(S.days===1){
-  groups=[{label:(picked.length&&picked.every(function(p){return p.city==='dubai';})?'두바이 출발':(picked.length&&picked.every(function(p){return p.city==='auh';})?'아부다비 출발':'전체 일정')),city:origin.city,list:picked}];
-  groups[0].stops=orderStops(picked,origin,S.date,starts);
+  var lbl=picked.length&&picked.every(function(p){return p.city==='dubai';})?(origin.city==='dubai'?'두바이':'두바이'):(picked.length&&picked.every(function(p){return p.city==='auh';})?'아부다비':'전체 일정');
+  groups=[{label:lbl,city:origin.city,stops:orderStops(picked,origin,S.date,starts)}];
  } else {
   var dxb=picked.filter(function(p){return p.city==='dubai';}),auh=picked.filter(function(p){return p.city==='auh';});
-  var gs=[];
-  if(dxb.length)gs.push({label:'두바이',city:'dubai',list:dxb});
-  if(auh.length)gs.push({label:'아부다비',city:'auh',list:auh});
-  if(gs.length===2&&origin.city==='auh')gs.reverse();
-  groups=gs;
+  groups=[];
+  if(dxb.length)groups.push({label:'두바이',city:'dubai',list:dxb});
+  if(auh.length)groups.push({label:'아부다비',city:'auh',list:auh});
+  if(groups.length===2&&origin.city==='auh')groups.reverse();
  }
- var total=0;
  groups.forEach(function(g,gi){
   var from;
-  if(gi===0){from=origin;}
-  else if(g.city===origin.city){from=origin;}
-  else{from=g.city==='dubai'?ORIGINS.mall:{name:'아부다비 코니시 숙소(가정)',city:'auh',lat:24.4770,lng:54.3330};}
+  if(gi===0)from=origin;
+  else if(g.city===origin.city)from=origin;
+  else from=g.city==='dubai'?ORIGINS.downtown:{name:'아부다비 코니시 숙소(가정)',city:'auh',lat:24.4770,lng:54.3400};
   var ord=g.stops||orderStops(g.list,from,S.date,starts);
   var r=simulate(ord,starts,S.date,from);
   total+=(r.end-starts);
-  days.push({label:g.label,res:r,fromName:from.name});
+  days.push({label:g.label,res:r,fromName:from.name,from:from});
  });
- var totA=0,totC=0,paid=0;
- picked.forEach(function(p){var a=priceFor(p,S.kidage,true),c=priceFor(p,S.kidage,false);if(a===null)return;paid++;totA+=a*S.adults;totC+=(c===null?a:c)*S.kids;});
+ var totA=0,totC=0;
+ picked.forEach(function(p){var a=priceFor(p,S.kidage,true),c=priceFor(p,S.kidage,false);if(a===null)return;totA+=a*S.adults;totC+=(c===null?a:c)*S.kids;});
  var km=0,fare=0,endMax=0;
  days.forEach(function(d){km+=d.res.km;fare+=d.res.fare;if(d.res.end>endMax)endMax=d.res.end;});
- return {days:days,picked:picked,totA:totA,totC:totC,paid:paid,km:Math.round(km*10)/10,fare:fare,endMax:endMax,start:starts,dow:dow,total:total};
+ var mixed=picked.some(function(p){return p.city==='dubai';})&&picked.some(function(p){return p.city==='auh';});
+ return {days:days,picked:picked,totA:totA,totC:totC,km:Math.round(km*10)/10,fare:fare,endMax:endMax,start:starts,dow:dow,total:total,mixed:mixed};
 }
 
 /* ---------- warnings ---------- */
-function globalWarnings(plan){
- var w=[],dow=plan.dow,ids=S.picked;
- if(ids.indexOf('gv')>=0&&S.date>='2026-12-11'&&S.date<='2027-01-11')w.push('글로벌 빌리지 주중권(25디르함)은 12월 11일~1월 11일에 쓸 수 없습니다. 이 기간에는 Any Day(30디르함)만 유효합니다.');
- if(ids.indexOf('gv')>=0&&dow===2)w.push('화요일 글로벌 빌리지는 여성·가족·커플 전용입니다. 혼자 가는 남성 일정이면 화요일을 피하세요.');
- if(ids.indexOf('mosque')>=0&&dow===5){
+function warnings(plan){
+ var w=[],ids=S.picked;
+ plan.days.forEach(function(d,i){
+  var dur=d.res.end-plan.start, n=d.res.stops.length;
+  if(dur>540||n>=5){
+   w.unshift({big:true,text:'⚠️ 선택한 일정은 이동 포함 약 '+hm(dur)+'으로 하루에 소화하기 빡빡합니다. (테마파크/사막사파리는 반나절~종일 코스) 두바이·아부다비를 2일로 나누거나 1~2곳을 줄이는 것을 권장합니다.'});
+  }
+ });
+ if(S.days===1&&plan.mixed&&plan.picked.length>=4&&!w.some(function(x){return x.big;})){
+  w.unshift({big:true,text:'⚠️ 선택한 일정은 이동 포함 약 '+hm(plan.total)+'으로 하루에 소화하기 빡빡합니다. (테마파크/사막사파리는 반나절~종일 코스) 두바이·아부다비를 2일로 나누거나 1~2곳을 줄이는 것을 권장합니다.'});
+ }
+ var seen={};w=w.filter(function(x){if(seen[x.text])return false;seen[x.text]=1;return true;});
+ if(ids.indexOf('gv')>=0&&S.date>='2026-12-11'&&S.date<='2027-01-11')w.push({text:'글로벌 빌리지 주중권(25디르함)은 12월 11일~1월 11일에 쓸 수 없습니다. Any Day(30디르함)만 유효합니다.'});
+ if(ids.indexOf('gv')>=0&&plan.dow===2)w.push({text:'화요일 글로벌 빌리지는 여성·가족·커플 전용입니다(공휴일 제외).'});
+ if(ids.indexOf('mosque')>=0&&plan.dow===5){
   var clash=false;
   plan.days.forEach(function(d){d.res.stops.forEach(function(st){if(st.p.id==='mosque'&&st.start<870&&st.end>690)clash=true;});});
-  if(clash)w.push('금요일 그랜드 모스크는 11:30~14:30에 방문할 수 없습니다. 오전 9~11:30 또는 오후 2:30 이후로 잡으세요.');
+  if(clash)w.push({text:'금요일 그랜드 모스크는 11:30~14:30에 방문할 수 없습니다.'});
  }
- if(ids.indexOf('hosn')>=0&&dow===5)w.push('금요일 카스르 알 호슨은 14:00에 문을 엽니다.');
- if(ids.indexOf('watan')>=0)w.push('카스르 알 와탄은 17:00에 닫습니다. 늦게 도착하면 내부 관람이 불가능합니다.');
- if(ids.indexOf('louvre')>=0)w.push('루브르 갤러리는 월~목 18:30, 금~일 20:30에 닫습니다. 돔과 광장은 24:00까지 무료입니다.');
- if(ids.indexOf('burj')>=0)w.push('부르즈 할리파는 입장 시간 지정제입니다. 예약 슬롯을 기준으로 일정을 옮기세요.');
- if(ids.indexOf('safari')>=0)w.push('사막 사파리는 숙소 픽업형(14:30~15:30)이라 동선 계산에서 빠졌습니다. 같은 날 다른 일정은 오전에 몰아넣으세요.');
- if(S.date==='2026-12-31')w.push('12월 31일은 부르즈 할리파가 16:00에 닫고 야스 파크도 단축 운영합니다. 연말 카운트다운 인파로 도로가 막힙니다.');
- if(S.date>='2027-02-18'&&S.date<='2027-03-19')w.push('라마단 기간(2027년 2월 18일~3월 19일, 주한 UAE 대사관 발표)이라 식당·명소 운영시간이 달라집니다. 낮 시간 야외 일정은 줄이세요.');
- if(plan.endMax>m('24:00'))w.push('일정이 자정을 넘습니다. 마지막 장소를 다음 날로 옮기거나 2일 일정으로 나누세요.');
- plan.days.forEach(function(d,i){
-  var dur=d.res.end-plan.start;
-  if(dur>10*60)w.push((plan.days.length>1?(i+1)+'일차': '이 일정이')+(plan.days.length>1?'가':'')+' '+hm(dur)+'입니다. 관광지를 1~2곳 줄이거나 2일로 나누는 편이 실제로 가능합니다.');
- });
+ if(ids.indexOf('watan')>=0)w.push({text:'카스르 알 와탄은 17:00에 닫습니다.'});
+ if(ids.indexOf('burj')>=0)w.push({text:'부르즈 할리파는 입장 시간 지정제입니다. 예약 슬롯에 맞춰 순서를 조정하세요.'});
+ if(ids.indexOf('safari')>=0)w.push({text:'사막 사파리는 업체 픽업형(보통 15시 전후)이라 동선에서 빠졌습니다.'});
+ if(S.date==='2026-12-31')w.push({text:'12월 31일은 부르즈 할리파 16:00 폐장, 야스 파크 단축 운영입니다.'});
+ if(S.date>='2027-02-18'&&S.date<='2027-03-19')w.push({text:'라마단(2027-02-18~03-19) 기간에는 운영시간이 달라집니다.'});
  return w;
+}
+
+/* ---------- google maps route ---------- */
+function routeUrl(plan,di){
+ var d=plan.days[di||0];if(!d||!d.res.stops.length)return '';
+ var o=d.from||originObj();
+ var stops=d.res.stops.map(function(s){return s.p;});
+ var dest=stops[stops.length-1],mid=stops.slice(0,-1).slice(0,9);
+ var u='https://www.google.com/maps/dir/?api=1&origin='+o.lat+','+o.lng+'&destination='+dest.lat+','+dest.lng+'&travelmode=driving';
+ if(mid.length)u+='&waypoints='+encodeURIComponent(mid.map(function(p){return p.lat+','+p.lng;}).join('|'));
+ return u;
 }
 
 /* ---------- render ---------- */
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
-function chips(st){
- var h='';
- if(st.p.price.a===null){h+='<span class="pill">요금 업체별</span>';}
- else if(st.p.price.a===0){h+='<span class="pill">무료</span>';}
- else{h+='<span class="pill">성인 '+fmt(st.p.price.a)+' AED</span>'+(st.p.price.c? '<span class="pill">아동 '+fmt(st.p.price.c)+' AED</span>':'');}
- return h;
-}
-function hm(min){var h=Math.floor(min/60),mm=Math.round(min%60);return h+'시간'+(mm?' '+mm+'분':'');}
-function render(){
- readForm();
- var plan=buildPlan(),el=document.getElementById('result');
- var warn=globalWarnings(plan);
- if(!plan.picked.length){el.innerHTML='<div class="empty">관광지를 하나 이상 고르세요.</div>';return;}
- var totalA=plan.totA,totalC=plan.totC;
- var money=totalA+totalC;
- var h='';
- h+='<div class="sum">';
- h+='<div><b>'+plan.picked.length+'곳</b><span>선택한 관광지</span></div>';
- h+='<div><b>'+hm(plan.total)+'</b><span>'+dname(plan.dow)+' '+tm(plan.start)+' 출발'+(S.days>1?' · '+plan.days.length+'일':'')+'</span></div>';
- h+='<div><b>AED '+fmt(money)+'</b><span>입장료 합계(약 '+fmt(Math.round(money*WON/1000)*1000)+'원)</span></div>';
- h+='<div><b>AED '+fmt(plan.fare)+'</b><span>택시 추정 '+fmt(plan.km)+'km</span></div>';
- h+='</div>';
- if(warn.length){h+='<div class="alertbox"><b>이 날짜·선택에서 걸리는 것</b><ul>'+warn.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';}
- else{h+='<div class="okbox">선택한 조합에서 요일·시간대 충돌은 발견되지 않았습니다. 그래도 각 시설 공식 사이트에서 마지막 확인을 하세요.</div>';}
- plan.days.forEach(function(d,di){
-  h+='<div class="day"><div class="day-h"><h3>'+(S.days>1?((di+1)+'일차 · '):'')+esc(d.label)+'</h3><span>'+esc(d.fromName)+' 출발 · 이동 '+fmt(d.res.km)+'km · 택시 약 AED '+fmt(d.res.fare)+'</span></div>';
-  d.res.stops.forEach(function(st,i){
-   var p=st.p;
-   h+='<div class="stop '+(st.bad?'bad':(st.warn?'warn':''))+'">';
-   h+='<div class="stop-h"><span class="tm">'+tm(st.start)+'~'+tm(st.end)+'</span><h4>'+esc(p.name)+'</h4><span class="city '+(p.city==='dubai'?'dxb':'auh')+'">'+(p.city==='dubai'?'두바이':'아부다비')+'</span></div>';
-   h+='<div class="leg">';
-   if(st.from){if(st.km<0.4){h+='<span>'+esc(st.from.name)+' →</span><span class="pill">도보</span>';}else{h+='<span>'+esc(st.from.name)+' →</span><span class="pill">'+fmt(st.km)+'km</span><span class="pill">약 '+st.mins+'분</span><span class="pill">택시 약 '+fmt(st.fare)+' AED</span>';}}
-   else{h+='<span>출발</span>';}
-   h+=chips(st);
-   if(st.from){h+=' <a href="'+gmap(st.from,p)+'" target="_blank" rel="noopener">구글 지도</a>';}
-   if(st.from&&st.from.city!==p.city){h+='<span class="pill" style="background:#fdf6e9;border-color:#f0e2c6">도시 간 · 버스 E101 AED 25</span>';}
-   h+='</div>';
-   h+='<p class="why">'+esc(p.sub)+' · 관람 '+p.visit+'분 기준'+(p.price.src&&p.price.src!=='—'&&p.price.a!==null?' · 요금 출처 '+esc(p.price.src):'')+'</p>';
-   if(st.alerts.length){h+='<ul class="alerts">'+st.alerts.map(function(a){return '<li'+(a.hard?' class="hard"':'')+'>'+esc(a.text)+'</li>';}).join('')+'</ul>';}
-   if(p.alerts&&p.alerts.length){h+='<ul class="alerts">'+p.alerts.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';}
-   h+='<details><summary>꼭 할 것 · 살 것 · 사진 · 식당 · 복장</summary><div class="tipgrid">';
-   h+='<div class="t"><b>꼭 해야 할 것</b><ul>'+p.must.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
-   h+='<div class="t"><b>사야 할 것</b><ul>'+p.buy.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
-   h+='<div class="t"><b>사진 명당</b><ul>'+p.photo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
-   h+='<div class="t"><b>주변 식당</b><ul>'+p.eat.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
-   h+='<div class="t" style="grid-column:1/-1"><b>옷차림·주의</b><p style="margin:0;font-size:12.4px;color:#4f616b">'+esc(p.dress)+'</p></div>';
-   h+='</div></details>';
-   h+='</div>';
+var LAST=null;
+
+function renderChips(){
+ var box=document.getElementById('chips'),h='';
+ [['dubai','두바이 10곳'],['auh','아부다비 9곳']].forEach(function(c){
+  h+='<span class="citylab">'+c[1]+'</span><div class="chips" style="margin:4px 0 8px;padding:0">';
+  PLACES.filter(function(p){return p.city===c[0];}).forEach(function(p){
+   var lb=p.price.a===null?'업체별':(p.price.a===0?'무료':'AED '+fmt(p.price.a));
+   h+='<button type="button" class="chip" data-id="'+p.id+'" aria-pressed="'+(S.picked.indexOf(p.id)>=0)+'"><b>'+esc(p.name)+'</b><i>'+lb+'</i></button>';
   });
   h+='</div>';
  });
-
- /* 입장료 명세 */
- h+='<div class="panel" style="margin-top:18px"><h2>입장료 명세 (성인 '+S.adults+'명 · 아동 '+S.kids+'명, 아동 만 '+S.kidage+'세 기준)</h2>';
- h+='<div class="table-wrap" style="margin:0"><table><thead><tr><th>관광지</th><th>성인</th><th>아동</th><th>합계</th></tr></thead><tbody>';
- plan.picked.forEach(function(p){
-  var a=priceFor(p,S.kidage,true),c=priceFor(p,S.kidage,false);
-  if(a===null){h+='<tr><td>'+esc(p.name)+'</td><td colspan="3" style="color:#8a4a12">업체별 요금 — 합계에 미포함</td></tr>';return;}
-  var line=(a*S.adults)+((c===null?a:c)*S.kids);
-  h+='<tr><td>'+esc(p.name)+'</td><td class="num-cell">'+(a?'AED '+fmt(a):'무료')+'</td><td class="num-cell">'+(S.kids===0?'-':(c===null?'확인 필요':(c?'AED '+fmt(c):'무료')))+'</td><td class="num-cell">AED '+fmt(line)+'</td></tr>';
- });
- h+='<tr><td><strong>합계</strong></td><td colspan="2"></td><td class="num-cell"><strong>AED '+fmt(money)+'</strong></td></tr>';
- h+='</tbody></table></div><p class="tbl-note" style="margin:10px 0 0">약 '+fmt(Math.round(money*WON))+'원(1 AED ≈ '+WON+'원 기준). 아동 요금이 따로 공지되지 않은 시설은 성인가로 계산했습니다. 결제 화면에서 5% VAT가 붙는 곳은 표보다 조금 높게 나옵니다.</p></div>';
-
- h+='<div class="copybtn"><button type="button" id="copyKt">📋 카톡으로 일정 복붙하기</button><button type="button" class="alt" id="showKt">글로 보기</button><span id="copyMsg"></span></div>';
- h+='<textarea id="kt" readonly aria-label="카톡 복사용 일정 텍스트"></textarea>';
- el.innerHTML=h;
- LAST=plan;
- document.getElementById('copyKt').addEventListener('click',function(){copyKakao(true);});
- document.getElementById('showKt').addEventListener('click',function(){var t=document.getElementById('kt');t.value=kakaoText(LAST);t.style.display='block';t.select();});
+ box.innerHTML=h;
 }
-var LAST=null;
 
-function kakaoText(plan){
- var L=[];
- L.push('['+S.date+' '+dname(plan.dow)+'] '+(ORIGINS[S.origin].name)+' 출발');
- L.push('성인 '+S.adults+' · 아동 '+S.kids+'(만 '+S.kidage+'세) · '+(S.mode==='family'?'가족 모드':'커플·혼자 모드'));
+function renderRecs(){
+ var box=document.getElementById('recs'),r=region(),h='';
+ RECIPES.filter(function(x){return x.region==='all'||x.region===r;}).forEach(function(x){
+  h+='<button type="button" class="rec" data-rec="'+x.id+'"><b>'+esc(x.label)+'</b><span>'+esc(x.desc)+'</span></button>';
+ });
+ h+='<button type="button" class="rec" data-rec="clear"><b>전체 해제</b><span>선택을 비웁니다</span></button>';
+ box.innerHTML=h;
+}
+
+function renderStat(plan){
+ var money=plan.totA+plan.totC;
+ var h='<div class="sum">';
+ h+='<div><b>'+plan.picked.length+'곳</b><span>선택한 관광지</span></div>';
+ h+='<div><b>'+hm(plan.total)+'</b><span>'+dname(plan.dow)+' '+tm(plan.start)+' 출발'+(S.days>1?' · '+plan.days.length+'일':'')+'</span></div>';
+ h+='<div><b>AED '+fmt(money)+'</b><span>입장료 합계(약 '+fmt(Math.round(money*WON))+'원)</span></div>';
+ h+='<div><b>AED '+fmt(plan.fare)+'</b><span>택시 추정 '+fmt(plan.km)+'km</span></div>';
+ h+='</div>';
+ var w=warnings(plan),big=w.filter(function(x){return x.big;}),rest=w.filter(function(x){return !x.big;});
+ if(!plan.picked.length)return h;
+ big.forEach(function(x){h+='<div class="warnbox"><b>일정이 빡빡합니다</b><br>'+esc(x.text.replace('⚠️ ',''))+'</div>';});
+ if(rest.length)h+='<div class="badbox"><b>이 날짜·선택에서 걸리는 것</b><ul>'+rest.map(function(x){return '<li>'+esc(x.text)+'</li>';}).join('')+'</ul></div>';
+ if(!w.length)h+='<div class="okline">요일·시간대 충돌은 발견되지 않았습니다. 그래도 공식 사이트에서 마지막 확인을 하세요.</div>';
+ plan.days.forEach(function(d,i){
+  var u=routeUrl(plan,i);if(!u)return;
+  var label=plan.days.length>1?((i+1)+'일차 동선 열기'):'전체 동선 열기';
+  h+='<div class="routebar"><a class="btn" href="'+u+'" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">🗺️ 구글지도에서 '+label+'</a><span>'+esc(d.fromName)+' → 1번 → … → 마지막 (경유지 최대 9곳)</span></div>';
+ });
+ return h;
+}
+
+function renderTimeline(plan){
+ var h='<h2 class="sec">② 동선 순서</h2><div class="table-wrap"><table class="tl"><thead><tr><th>#</th><th>시간</th><th>장소</th><th>이동</th><th>입장료</th></tr></thead><tbody>';
+ var n=0;
+ plan.days.forEach(function(d,di){
+  if(S.days>1)h+='<tr><td colspan="5" style="background:#f8fafb;font-weight:700;color:#0b5a54">'+(di+1)+'일차 · '+esc(d.label)+' — '+esc(d.fromName)+' 출발</td></tr>';
+  d.res.stops.forEach(function(st){
+   n++;var p=st.p;
+   var mv=st.from?(st.km<0.4?'도보':fmt(st.km)+'km · '+st.mins+'분 · 약 '+fmt(st.fare)+' AED'):'출발';
+   h+='<tr><td class="n">'+n+'</td><td class="t">'+tm(st.start)+'~'+tm(st.end)+'</td>';
+   h+='<td><a href="'+gmap(st.from||p,p)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a>'+(st.bad?' <span style="color:#b3403f;font-weight:700">휴관</span>':'')+(st.warn?' <span style="color:#a5621a;font-weight:700">빡빡</span>':'')+'</td>';
+   h+='<td class="mv">'+mv+'</td><td class="mv">'+(p.price.a===null?'업체별':(p.price.a===0?'무료':'AED '+fmt(p.price.a)))+'</td></tr>';
+  });
+ });
+ h+='<tr class="tot"><td></td><td></td><td>합계</td><td>'+fmt(plan.km)+'km · 약 AED '+fmt(plan.fare)+'</td><td>AED '+fmt(plan.totA+plan.totC)+'</td></tr>';
+ h+='</tbody></table></div>';
+ return h;
+}
+
+function renderCards(plan){
+ var h='<h2 class="sec">③ 장소별 핵심 — 식당·필수·사진 명당·주의</h2>';
+ var n=0;
+ plan.days.forEach(function(d){
+  d.res.stops.forEach(function(st){
+   n++;var p=st.p;
+   h+='<details class="sc"><summary>';
+   h+='<img src="img/'+p.id+'.jpg" alt="'+esc(p.name)+' 사진" width="84" height="56" loading="lazy">';
+   h+='<span class="sct"><b>'+n+'. '+esc(p.name)+'</b><i>'+tm(st.start)+'~'+tm(st.end)+' · '+(p.city==='dubai'?'두바이':'아부다비')+' · '+(p.price.a===null?'요금 업체별':(p.price.a===0?'무료':'성인 AED '+fmt(p.price.a)))+'</i><i class="wk">'+(st.bad?'이 시간엔 닫혀 있음 — 순서 변경 필요':(st.warn?'시간이 빠듯함':''))+'</i></span>';
+   h+='<span class="scx">자세히 ▾</span></summary>';
+   h+='<div class="scb"><figure><img src="img/'+p.id+'.jpg" alt="'+esc(p.name)+' 전경" loading="lazy"><figcaption>'+esc(p.name)+' · 사진 출처는 페이지 아래 참조</figcaption></figure>';
+   h+='<h5>꼭 해야 할 것</h5><ul>'+p.must.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+   h+='<h5>사야 할 것</h5><ul>'+p.buy.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+   h+='<h5>사진 명당</h5><ul>'+p.photo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+   h+='<h5>주변 식당</h5><ul>'+p.eat.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+   h+='<h5>옷차림·주의</h5><p>'+esc(p.dress)+'</p>';
+   var al=st.alerts.concat((p.alerts||[]).map(function(t){return {text:t};}));
+   if(al.length)h+='<ul class="al">'+al.map(function(a){return '<li'+(a.hard?' class="hard"':'')+'>'+esc(a.text)+'</li>';}).join('')+'</ul>';
+   h+='<div class="links"><a href="'+gmap(st.from||p,p)+'" target="_blank" rel="noopener">구글 지도 경로</a><a href="'+p.link+'" target="_blank" rel="noopener">공식 사이트</a><span style="color:#8a98a1">요금 출처 '+(p.price.src||'—')+'</span></div>';
+   h+='</div></details>';
+  });
+ });
+ return h;
+}
+
+function renderCopy(plan){
+ var h='<h2 class="sec">④ 복사해서 쓰기</h2><div class="copyrow"><button type="button" class="btn" id="copyKt">📋 카톡으로 일정 복사</button><button type="button" class="btn alt" id="copyShort">짧게 한 줄로 복사</button><button type="button" class="btn alt" id="showKt">글로 보기</button><span id="copyMsg"></span></div><textarea id="kt" readonly aria-label="복사용 텍스트"></textarea>';
+ return h;
+}
+
+function render(){
+ S.picked=Array.prototype.slice.call(document.querySelectorAll('#chips button[aria-pressed=true]')).map(function(b){return b.getAttribute('data-id');});
+ var plan=buildPlan(),el=document.getElementById('result');
+ if(!plan.picked.length){el.innerHTML='<div class="okline">관광지를 하나 이상 고르세요. 위의 추천 코스를 눌러도 됩니다.</div>';return;}
+ var h=renderStat(plan)+renderTimeline(plan)+renderCards(plan)+renderCopy(plan);
+ el.innerHTML=h;LAST=plan;
+ document.getElementById('copyKt').addEventListener('click',function(){doCopy(false);});
+ document.getElementById('copyShort').addEventListener('click',function(){doCopy(true);});
+ document.getElementById('showKt').addEventListener('click',function(){var t=document.getElementById('kt');t.value=kakao(LAST,false);t.style.display='block';t.select();});
+}
+
+function kakao(plan,short){
+ var L=[],o=originObj();
+ L.push('['+S.date+' '+dname(plan.dow)+'] '+o.name+' 출발 · 성인 '+S.adults+'·아동 '+S.kids+'(만 '+S.kidage+'세)');
+ if(short){
+  var names=[];plan.days.forEach(function(d){d.res.stops.forEach(function(s){names.push(s.p.name);});});
+  L[0]='['+S.date+' '+dname(plan.dow)+'] '+names.join(' → ')+' | 입장료 AED '+(plan.totA+plan.totC)+' · 택시 약 AED '+plan.fare+' · '+hm(plan.total);
+  return L[0];
+ }
  plan.days.forEach(function(d,di){
   L.push('');
-  L.push((S.days>1?(di+1)+'일차 ':'')+d.label);
+  L.push((S.days>1?(di+1)+'일차 ':'')+d.label+' — '+d.fromName+' 출발');
   d.res.stops.forEach(function(st){
-   var line=tm(st.start)+'~'+tm(st.end)+' '+st.p.name;
-   if(st.p.price.a===null)line+=' (요금 업체별)';
-   else if(st.p.price.a===0)line+=' (무료)';
-   else line+=' (성인 '+st.p.price.a+(st.p.price.c?'·아동 '+st.p.price.c:'')+' AED)';
+   var line=tm(st.start)+'~'+tm(st.end)+' '+st.p.name+(st.p.price.a===null?' (요금 업체별)':(st.p.price.a===0?' (무료)':' (성인 '+st.p.price.a+(st.p.price.c?'·아동 '+st.p.price.c:'')+')'));
    L.push(line);
    if(st.from)L.push('   ↳ '+st.from.name+'에서 '+st.km+'km·약 '+st.mins+'분·택시 약 '+st.fare+' AED');
-   if(st.galClose&&st.warn)L.push('   ⚠ 갤러리 '+tm(st.galClose)+' 마감');
-   if(st.bad)L.push('   ⚠ 이 시간엔 닫혀 있음 — 순서 변경 필요');
-   else if(st.warn)L.push('   ⚠ 시간이 빠듯함');
+   if(st.bad)L.push('   ⚠ 이 시간엔 닫혀 있음');
   });
  });
  L.push('');
- L.push('입장료 합계 AED '+fmt(plan.totA+plan.totC)+' · 택시 약 AED '+fmt(plan.fare)+' · 이동 '+plan.km+'km');
- var w=globalWarnings(plan);
- if(w.length){L.push('');L.push('주의');w.forEach(function(t){L.push('- '+t);});}
- L.push('');
- L.push('출처: uae-desk.com/travel/planner.html (2026-12-14 확인 · 이동시간·택시비는 추정)');
+ L.push('입장료 합계 AED '+(plan.totA+plan.totC)+' · 택시 약 AED '+plan.fare+' · 이동 '+plan.km+'km');
+ var w=warnings(plan).filter(function(x){return x.big;});
+ if(w.length)L.push('⚠ 하루에 빡빡합니다 — 2일로 나누거나 1~2곳 줄이기 권장');
+ L.push('출처: uae-desk.com/travel/planner.html (2026-12-14 확인, 이동·택시는 추정)');
  return L.join('\n');
 }
-
-function copyKakao(showMsg){
- var t=document.getElementById('kt');
- t.value=kakaoText(LAST);
- t.style.display='block';
- var done=function(){var msg=document.getElementById('copyMsg');if(msg)msg.textContent='복사했습니다. 카톡에 붙여넣으세요.';};
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});
- }else{t.select();try{document.execCommand('copy');}catch(e){}done();}
+function doCopy(short){
+ var t=document.getElementById('kt');t.value=kakao(LAST,short);t.style.display='block';
+ var msg=document.getElementById('copyMsg');
+ var done=function(){if(msg)msg.textContent='복사했습니다. 카톡에 붙여넣으세요.';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){t.select();try{document.execCommand('copy');}catch(e){}done();});}
+ else{t.select();try{document.execCommand('copy');}catch(e){}done();}
 }
 
-/* ---------- places UI ---------- */
-function renderPlaces(){
- var box=document.getElementById('places'),h='';
- [['dubai','두바이'],['auh','아부다비']].forEach(function(c){
-  h+='<h4>'+c[1]+'</h4>';
-  PLACES.filter(function(p){return p.city===c[0];}).forEach(function(p){
-   var lb=p.price.a===null?'요금 업체별':(p.price.a===0?'무료':'AED '+fmt(p.price.a));
-   h+='<label class="chk"><input type="checkbox" value="'+p.id+'"'+(S.picked.indexOf(p.id)>=0?' checked':'')+'><span><b>'+esc(p.name)+'</b><small>'+esc(p.sub)+' · '+lb+'</small></span></label>';
-  });
- });
- box.innerHTML=h;
- box.addEventListener('change',function(){render();setParams();});
+/* ---------- origin inputs ---------- */
+function setGeoState(txt){var e=document.getElementById('geoState');if(e)e.textContent=txt;}
+function applyCoords(lat,lng,label){
+ if(!(lat>=-90&&lat<=90&&lng>=-180&&lng<=180)){setGeoState('좌표 형식이 맞지 않습니다. 예: 25.1972,55.2796');return false;}
+ var inUAE=(lat>22&&lat<27&&lng>51&&lng<57);
+ S.custom={lat:lat,lng:lng,city:(lat>=25.0?'dubai':'auh'),name:label||'사용자 지정 위치'};
+ setGeoState('📍 '+(label||'사용자 지정 위치')+' ('+lat.toFixed(4)+', '+lng.toFixed(4)+') 기준으로 계산합니다.'+(inUAE?'':' ※ UAE 좌표가 아닌 것 같습니다. 그래도 계산은 합니다.'));
+ renderRecs();render();return true;
+}
+function parseCoords(txt){
+ var t=(txt||'').trim();
+ if(/goo\.gl|maps\.app\.goo\.gl/i.test(t))return {err:'단축 링크는 좌표가 없어 풀 수 없습니다. 구글지도에서 주소를 연 뒤 @위도,경도 부분이나 25.1972,55.2796 형식 좌표를 붙여넣어 주세요.'};
+ var m1=t.match(/@(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)/);
+ if(m1)return {lat:+m1[1],lng:+m1[2]};
+ var m2=t.match(/(-?\d{1,3}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/);
+ if(m2)return {lat:+m2[1],lng:+m2[2]};
+ return {err:'좌표를 찾지 못했습니다. 예: 25.1972,55.2796 또는 https://www.google.com/maps/@25.1972,55.2796,15z'};
 }
 
 /* ---------- init ---------- */
 function setParams(){
  if(typeof history==='undefined'||!history.replaceState)return;
  var q='?o='+S.origin+'&d='+S.date+'&s='+encodeURIComponent(S.start)+'&n='+S.days+'&p='+S.picked.join(',');
+ if(S.custom)q+='&ll='+S.custom.lat.toFixed(5)+','+S.custom.lng.toFixed(5);
  try{history.replaceState(null,'',q);}catch(e){}
 }
 function init(){
  var p=new URLSearchParams(location.search);
- document.getElementById('date').value=p.get('d')||todayDubai();
- document.getElementById('start').value=p.get('s')||'09:00';
- if(p.get('o')&&ORIGINS[p.get('o')])document.getElementById('origin').value=p.get('o');
- if(p.get('n'))document.getElementById('days').value=p.get('n');
+ var el=function(id){return document.getElementById(id);};
+ el('date').value=p.get('d')||todayDubai();
+ el('start').value=p.get('s')||'09:00';
+ if(p.get('o')&&ORIGINS[p.get('o')])el('origin').value=p.get('o');
+ if(p.get('n'))el('days').value=p.get('n');
  if(p.get('p'))S.picked=p.get('p').split(',').filter(function(x){return x;});
- S.date=document.getElementById('date').value;S.start=document.getElementById('start').value;S.origin=document.getElementById('origin').value;S.days=+document.getElementById('days').value;
- renderPlaces();
- render();
- ['origin','date','start','days','adults','kids','kidage'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){render();setParams();});});
- Array.prototype.forEach.call(document.querySelectorAll('input[name=mode]'),function(r){r.addEventListener('change',function(){render();});});
- document.getElementById('go').addEventListener('click',function(){render();setParams();});
- document.getElementById('reset').addEventListener('click',function(){S.picked=[];Array.prototype.forEach.call(document.querySelectorAll('#places input'),function(i){i.checked=false;});render();setParams();});
+ if(p.get('ll')){var ll=p.get('ll').split(',');if(ll.length===2)applyCoords(+ll[0],+ll[1],'링크로 공유된 위치');}
+ S.origin=el('origin').value;S.date=el('date').value;S.start=el('start').value;S.days=+el('days').value;
+ S.adults=Math.max(1,+el('adults').value||1);S.kids=Math.max(0,+el('kids').value||0);S.kidage=Math.max(1,+el('kidage').value||6);
+ S.mode=el('mode').value;
+ renderChips();renderRecs();render();
+ el('origin').addEventListener('change',function(){
+  S.custom=null;S.origin=el('origin').value;
+  setGeoState('숙소 권역을 고르거나, GPS·좌표를 쓰면 그 지점에서 각 관광지까지의 이동시간·택시비를 계산합니다. 단축 링크(maps.app.goo.gl)는 좌표가 없어 쓸 수 없습니다.');
+  renderRecs();render();setParams();
+ });
+ ['date','start','days','adults','kids','kidage','mode'].forEach(function(id){el(id).addEventListener('change',function(){
+   S.date=el('date').value;S.start=el('start').value;S.days=+el('days').value;S.mode=el('mode').value;
+   render();setParams();
+ });});
+ document.getElementById('chips').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button.chip'):null;if(!b)return;
+  var on=b.getAttribute('aria-pressed')==='true';
+  b.setAttribute('aria-pressed',on?'false':'true');
+  render();setParams();
+ });
+ document.getElementById('recs').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button.rec'):null;if(!b)return;
+  var id=b.getAttribute('data-rec');
+  if(id==='clear'){S.picked=[];}
+  else{var r=RECIPES.filter(function(x){return x.id===id;})[0];if(!r)return;S.picked=r.places.slice();document.getElementById('days').value=String(r.days);S.days=r.days;}
+  renderChips();render();setParams();
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ el('geo').addEventListener('click',function(){
+  if(!navigator.geolocation){setGeoState('이 브라우저에서는 위치를 쓸 수 없습니다. 숙소 권역을 고르세요.');return;}
+  setGeoState('위치를 확인하는 중…');
+  navigator.geolocation.getCurrentPosition(function(pos){
+   applyCoords(pos.coords.latitude,pos.coords.longitude,'내 현재 위치');
+   setParams();
+  },function(err){
+   setGeoState('위치를 받지 못했습니다('+(err.message||'권한 거부')+'). 숙소 권역을 고르거나 좌표를 붙여넣으세요.');
+  },{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
+ });
+ el('applyPaste').addEventListener('click',function(){
+  var r=parseCoords(el('paste').value);
+  if(r.err){setGeoState(r.err);return;}
+  applyCoords(r.lat,r.lng,'붙여넣은 좌표');setParams();
+ });
 }
 if(typeof document!=='undefined'&&document.getElementById){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();}
-window.UAED={PLACES:PLACES,ORIGINS:ORIGINS,priceFor:priceFor,roadKm:roadKm,driveMin:driveMin,taxi:taxi,windows:windows,orderStops:orderStops,simulate:simulate,dowOf:dowOf,tm:tm,hm:hm,plan:function(st){for(var k in st){S[k]=st[k];}return buildPlan();},render:render,kakao:kakaoText,state:S};
+window.UAED={PLACES:PLACES,ORIGINS:ORIGINS,RECIPES:RECIPES,route:routeUrl,priceFor:priceFor,roadKm:roadKm,driveMin:driveMin,taxi:taxi,orderStops:orderStops,simulate:simulate,dowOf:dowOf,tm:tm,hm:hm,plan:function(st){for(var k in st){S[k]=st[k];}return buildPlan();},warnings:function(st){for(var k in st){S[k]=st[k];}return warnings(buildPlan());},state:S,parse:parseCoords};
 })();
 </script>
+
 </body>
 </html>
