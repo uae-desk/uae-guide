@@ -320,7 +320,7 @@
       <a href="#visa">골든비자</a>
       <a href="#fees">수수료</a>
       <a href="#method">계산 근거</a>
-      <a class="cta" href="#shortlist">매물 리스트 받기</a>
+      <a class="cta" href="#pack">수익률 워크북</a>
     </nav>
   </div>
 </header>
@@ -559,60 +559,7 @@
   </div>
 </section>
 
-<!-- LEAD -->
-<section class="section" id="shortlist">
-  <div class="wrap">
-    <div class="lead">
-      <div class="l">
-        <p class="kicker" style="margin-bottom:8px">선별 매물 리스트</p>
-        <h2>오프플랜·고수익 매물 리스트 받기</h2>
-        <p>예산과 에미레이트를 알려 주세요. 방금 계산한 것과 같은 산수를 통과한 매물만 골라 — 브로슈어 숫자가 아니라 서비스차지와 수수료를 뺀 순수익률 — 건물, 임대 근거, 각 매물의 함정까지 함께 보내 드립니다.</p>
-        <ul>
-          <li>두바이 또는 아부다비, 준공 또는 분양.</li>
-          <li>숫자 먼저: 순수익률, sqft당 서비스차지, 공실 일수, 개발사 이력.</li>
-          <li>재촉도, 매물 스팸도 없습니다. 사람이 한 번 답합니다.</li>
-          <li>수수료 공개: 중개사나 개발사가 소개 대가를 지급하는 경우, 방문 전에 답변에서 먼저 밝힙니다.</li>
-        </ul>
-        <p class="note" style="margin-top:10px">개인 이메일 주소는 공개하지 않습니다. 메시지는 양식 중계로 들어오고 답변에만 사용합니다.</p>
-      </div>
-      <div class="r">
-        <form class="form" id="leadForm" novalidate>
-          <div class="hp" aria-hidden="true">회사</div>
-          <div>이메일</div>
-          <div class="row">
-            <div>
-              <label for="ldEmirate">에미레이트</label>
-              <select id="ldEmirate" name="emirate">
-                <option>두바이</option><option>아부다비</option><option>둘 다</option>
-              </select>
-            </div>
-            <div>
-              <label for="ldBudget">예산</label>
-              <select id="ldBudget" name="budget">
-                <option>AED 1~2백만</option><option selected>AED 2~3백만</option><option>AED 3~5백만</option><option>AED 5백만 이상</option><option>AED 1백만 미만</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label for="ldTimeline">시기</label>
-            <select id="ldTimeline" name="timeline">
-              <option>이번 분기에 살 준비됨</option>
-              <option selected>3~6개월 내</option>
-              <option>올해 안, 지금 알아보는 중</option>
-              <option>골든비자도 함께 원함</option>
-            </select>
-          </div>
-          <div>
-            <label for="ldNote">특별히 원하는 것 (선택)</label>
-            <textarea id="ldNote" name="note" rows="2" placeholder="e.g. 2BR near a school, or a unit that already has a tenant"></textarea>
-          </div>
-          <button class="btn btn-gold" type="submit" id="leadBtn">리스트 받기</button>
-          <p class="form-msg" id="leadMsg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- $19 PACK -->
 <section class="section">
@@ -1241,32 +1188,6 @@ Shortfall to AED 2m AED 850,000</pre>
     } else { toast("주소창에서 복사하세요"); }
   }
 
-  /* lead form */
-  function lead(){
-    var form = $("leadForm"); if (!form) return;
-    var ENDPOINT = "https://flowform.to/e/WwWLJA27862rVqa2";
-    form.addEventListener("submit", function(ev){
-      ev.preventDefault();
-      var msg = $("leadMsg"), btn = $("leadBtn");
-      var email = ($("ldEmail").value || "").trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-        msg.className = "form-msg err"; msg.textContent = "이메일 형식이 올바르지 않습니다."; $("ldEmail").focus(); return;
-      }
-      var data = {};
-      new FormData(form).forEach(function(v, k){ data[k] = v; });
-      data.email = email;
-      data._subject = "[ROI 계산기] 매물 리스트 · " + email;
-      data.source = "roi-shortlist";
-      data.calc = location.href;
-      btn.disabled = true; btn.textContent = "보내는 중…";
-      msg.className = "form-msg"; msg.textContent = "";
-      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-        .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); msg.className = "form-msg ok"; msg.textContent = "접수했습니다. 곧 매물 리스트 답변이 갑니다 — 메일함을 확인하세요."; form.reset(); })
-        .catch(function(){ msg.className = "form-msg err"; msg.textContent = "Could not send that. Try again in a moment."; })
-        .finally(function(){ btn.disabled = false; btn.textContent = "Send me the shortlist"; });
-    });
-  }
-
   /* checkout for the $19 pack — the one line to change if the checkout link ever moves */
   var CHECKOUT_URL = "https://uaedesk.gumroad.com/l/property-roi-pack";   /* Gumroad product link */
 
@@ -1282,8 +1203,7 @@ Shortfall to AED 2m AED 850,000</pre>
     if ($("year")) $("year").textContent = new Date().getFullYear();
     bind();
     loadURL();
-    lead();
-    pack();
+      pack();
     $("shareBtn").addEventListener("click", share);
     $("copyBtn").addEventListener("click", copyLink);
     render();
