@@ -1,6 +1,0 @@
-heroV
-saveV
-rateV
-needV
-verdict
-stackCap

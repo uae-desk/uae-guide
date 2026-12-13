@@ -1,1 +1,15 @@
 tools/tests/shots/
+__pycache__/
+kr/
+krtool.py
+blk.py
+js.py
+inline.py
+common.py
+textnodes.py
+sethead.py
+setld.py
+mkld.py
+domtest.py
+check.py
+fixlinks.py
