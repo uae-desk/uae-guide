@@ -15,7 +15,7 @@
   function round(n) { return Math.round(n); }
   function fmt(n) {
     var r = round(n);
-    return (r < 0 ? '\u2212AED ' : 'AED ') + Math.abs(r).toLocaleString('en-US');
+    return (r < 0 ? '\\u2212AED ' : 'AED ') + Math.abs(r).toLocaleString('en-US');
   }
   function pct(r) { return (r * 100).toFixed(2) + '%'; }
   function pct1(r) { return (r * 100).toFixed(1) + '%'; }
@@ -61,11 +61,11 @@
   var PRODUCTS = [
     {
       id: 'wio-salary',
-      name: 'Wio Personal — Salary Plan',
+      name: 'Wio Personal — 급여 플랜',
       bank: 'Wio Bank',
       short: 'Wio Salary',
-      sub: '1-month Fixed Saving Spaces',
-      headline: '6% salary plan',
+      sub: '1개월 고정 저축공간',
+      headline: '6% 급여 플랜',
       requiresSalary: true,
       flags: ['salary', 'lock'],
       compute: function (c) {
@@ -73,10 +73,10 @@
         if (!eligible) {
           return {
             interest: 0, bonus: 0, fee: 0, eligible: false, rate: 0,
-            rateNote: 'Needs a salary of AED 15,000+',
+            rateNote: '월급 AED 15,000 이상 필요',
             note: c.transfer
-              ? 'Your salary is below the AED 15,000 Wio Salary threshold; the Plus plan pays 3.75–4.50% instead.'
-              : 'Closed while your salary is paid elsewhere; the Plus plan pays 3.75–4.50%.'
+              ? '월급이 Wio Salary 기준 AED 15,000 미만이라 Plus 플랜이 3.75~4.50%를 줍니다.'
+              : '월급이 다른 곳으로 들어가 닫혀 있습니다. Plus 플랜은 3.75~4.50%.'
           };
         }
         var rate = c.spend >= 5000 ? 0.06 : 0.05;
@@ -85,21 +85,21 @@
         return {
           interest: interest, bonus: 0, fee: 0, eligible: true, rate: rate,
           rateNote: c.spend >= 5000
-            ? '6% on the first AED 1m, rolled monthly'
-            : '5% — card spend under AED 5,000',
+            ? '첫 AED 100만까지 6%, 매달 재예치'
+            : '5% — 카드 사용 AED 5,000 미만',
           note: c.spend >= 5000
-            ? 'The 6% applies to money fixed for one month at a time, so it must be rolled over; above AED 1 million the rate is 4%.'
-            : 'Your card spend is under the AED 5,000 the 6% needs, so the same space pays 5%. Moving AED ' +
-              Math.max(0, 5000 - c.spend).toLocaleString('en-US') + ' of spending to the card would restore 6%.'
+            ? '6%는 1개월 단위로 고정한 돈에 적용되어 매달 굴려야 하고, AED 100만 초과분은 4%입니다.'
+            : '카드 사용이 6% 요건인 AED 5,000 미만이라 같은 공간이 5%입니다. 사용액 ' +
+              Math.max(0, 5000 - c.spend).toLocaleString('en-US') + '을 카드로 옮기면 6%가 돌아옵니다.'
         };
       }
     },
     {
       id: 'wio-plus',
-      name: 'Wio Personal — Plus Plan',
+      name: 'Wio Personal — Plus 플랜',
       bank: 'Wio Bank',
       short: 'Wio Plus',
-      sub: '12-month Fixed Saving Space',
+      sub: '12개월 고정 저축공간',
       headline: '4.50% 12-month',
       flags: ['lock'],
       compute: function (c) {
@@ -107,11 +107,11 @@
         var fee = c.deposit >= 35000 ? 0 : 588;
         return {
           interest: interest, bonus: 0, fee: fee, eligible: true, rate: 0.045,
-          rateNote: '4.50% at 12 months · 3.75% at 1–3 months',
+          rateNote: '12개월 4.50% · 1~3개월 3.75%',
           note: fee
-            ? 'AED 49 a month applies below a AED 35,000 average balance across Wio accounts — AED 588 a year, which is ' +
-              (interest > 0 ? pct(fee / interest) + ' of the interest this deposit earns' : 'more than any interest earned') + '.'
-            : 'No monthly fee at this balance. The 12-month rate locks the money for a year.'
+            ? 'Wio 계좌 평균잔액 AED 35,000 아래면 월 AED 49 — 연 AED 588로, 이 예금이 버는 이자의 ' +
+              (interest > 0 ? pct(fee / interest) + '입니다' : '이자보다 많습니다') + '.'
+            : '이 잔액이면 월 수수료가 없습니다. 12개월 요율은 돈을 1년 묶습니다.'
         };
       }
     },
@@ -120,8 +120,8 @@
       name: 'Mashreq NEO PLUS Saver',
       bank: 'Mashreq',
       short: 'Mashreq NEO',
-      sub: '6.25% with salary, up to AED 500,000',
-      headline: '6.25% with salary',
+      sub: '급여 있으면 6.25%, AED 500,000까지',
+      headline: '급여 있으면 6.25%',
       requiresSalary: true,
       flags: ['salary', 'new'],
       compute: function (c) {
@@ -132,26 +132,26 @@
         var bonus = (c.transfer && c.salary >= 5000) ? mashreqBonus(c.salary) : 0;
         var note;
         if (hasSalary) {
-          note = 'Pays on the first AED 500,000 only; anything above that earns nothing. Two free debit transactions a month — a third forfeits that month\'s interest.';
+          note = '첫 AED 500,000에만 지급하고 초과분은 아무것도 주지 않습니다. 체크카드 거래 월 2회 무료, 세 번째에 그 달 이자를 잃습니다.';
         } else if (c.deposit >= 50000) {
-          note = 'Without a AED 10,000 salary the rate is 5%, and only because your balance is at least AED 50,000.';
+          note = '월급 AED 10,000이 없어 요율은 5%이고, 그것도 잔액이 AED 50,000 이상이라서입니다.';
         } else {
-          note = 'No salary at Mashreq and less than AED 50,000: the Saver pays nothing at all.';
+          note = 'Mashreq에 월급이 없고 잔액도 AED 50,000 미만이라 Saver는 아무것도 주지 않습니다.';
         }
         return {
           interest: interest, bonus: bonus, fee: 0, eligible: !!(hasSalary || c.deposit >= 50000),
           rate: rate,
-          rateNote: hasSalary ? '6.25% on the first AED 500,000' : (rate ? '5% with a AED 50,000+ balance' : '0% below both thresholds'),
+          rateNote: hasSalary ? '첫 AED 500,000에 6.25%' : (rate ? '잔액 AED 50,000 이상이면 5%' : '두 기준 모두 미달이면 0%'),
           note: note
         };
       }
     },
     {
       id: 'adib',
-      name: 'ADIB Ghina Salary Account',
+      name: 'ADIB Ghina 급여 계좌',
       bank: 'ADIB',
       short: 'ADIB Ghina',
-      sub: '5.55% expected profit with salary',
+      sub: '급여 이체 시 기대수익률 5.55%',
       headline: '5.55% expected',
       requiresSalary: true,
       flags: ['salary'],
@@ -159,24 +159,24 @@
         if (!c.transfer || c.salary < 5000) {
           return {
             interest: 0, bonus: 0, fee: 0, eligible: false, rate: 0,
-            rateNote: 'Needs a salary transfer',
-            note: 'The 5.55% is paid only when the salary is transferred to the account.'
+            rateNote: '급여 이체 필요',
+            note: '5.55%는 월급이 이 계좌로 들어올 때만 지급됩니다.'
           };
         }
         return {
           interest: c.deposit * 0.0555, bonus: 0, fee: 0, eligible: true, rate: 0.0555,
-          rateNote: '5.55% expected profit, paid monthly',
-          note: 'An expected profit rate, not guaranteed; the bank declares the monthly rate. No minimum balance while the salary arrives.'
+          rateNote: '기대수익률 5.55%, 월 지급',
+          note: '보장이 아닌 기대수익률이고 은행이 월 요율을 선언합니다. 급여가 들어오는 동안은 최소잔액이 없습니다.'
         };
       }
     },
     {
       id: 'rakbank',
-      name: 'RAKBANK Salary Transfer Account',
+      name: 'RAKBANK 급여 이체 계좌',
       bank: 'RAKBANK',
       short: 'RAKBANK',
-      sub: '6.25% welcome rate for 3 months',
-      headline: '6.25% for 3 months',
+      sub: '3개월 웰컴 6.25%',
+      headline: '3개월 6.25%',
       requiresSalary: true,
       flags: ['salary', 'promo'],
       compute: function (c) {
@@ -189,21 +189,21 @@
         return {
           interest: c.deposit * rate, bonus: bonus, fee: 0, eligible: true, rate: rate,
           rateNote: c.deposit >= 100000
-            ? pct1(promoRate) + ' for 3 months, then 0.25%'
-            : '0.25% — below the AED 100,000 threshold',
+            ? pct1(promoRate) + ' 3개월, 이후 0.25%'
+            : '0.25% — AED 100,000 기준 미달',
           note: c.deposit >= 100000
-            ? 'The welcome rate needs a AED 100,000 monthly average balance for three consecutive months and falls to 0.25% for the other nine. 6.75% needs a further AED 250,000 invested with the bank.'
-            : 'The 6.25% welcome rate needs a AED 100,000 monthly average balance; under it the account pays 0.25% all year.'
+            ? '웰컴 요율은 3개월 연속 월평균잔액 AED 100,000이 필요하고 나머지 9개월은 0.25%로 떨어집니다. 6.75%는 은행에 AED 250,000을 추가 투자해야 합니다.'
+            : '6.25% 웰컴 요율은 월평균잔액 AED 100,000이 필요하고, 그 아래면 1년 내내 0.25%입니다.'
         };
       }
     },
     {
       id: 'fab',
-      name: 'FAB iSave Account',
+      name: 'FAB iSave 계좌',
       bank: 'FAB',
       short: 'FAB iSave',
-      sub: '2.465% standing + 5.60% fresh-funds campaign',
-      headline: '5.60% campaign → 2.465%',
+      sub: '상설 2.465% + 신규자금 캠페인 5.60%',
+      headline: '캠페인 5.60% → 2.465%',
       flags: ['promo', 'new'],
       compute: function (c) {
         var product = banded(c.deposit, [[500000, 0.02465], [5000000, 0.03251], [Infinity, 0.03251]]);
@@ -214,10 +214,10 @@
         var blended = c.deposit > 0 ? (product + uplift) / c.deposit : 0;
         return {
           interest: product + uplift, bonus: bonus, fee: 0, eligible: true, rate: blended,
-          rateNote: '2.47% standing · 5.60% for 22 more days',
+          rateNote: '상설 2.47% · 5.60%는 22일 남음',
           note: bonus
-            ? 'The 5.60% is a fresh-funds campaign ending 31 December 2026 and needs money new to FAB since 31 August. The cashback is for customers new to a FAB salary transfer and needs 20% of salary saved at FAB, or spent on a new FAB card, every month.'
-            : 'The 5.60% is a fresh-funds campaign ending 31 December 2026; the standing rate below AED 500,000 is 2.465%. A salary of AED 5,000+ adds FAB\'s 20% cashback.'
+            ? '5.60%는 2026년 12월 31일 종료되는 신규자금 캠페인이고 8월 31일 이후 FAB에 새로 들어온 돈이 대상입니다. 캐시백은 FAB 급여 이체 신규 고객이 매달 월급의 20%를 FAB에 저축하거나 새 FAB 카드로 써야 합니다.'
+            : '5.60%는 2026년 12월 31일 종료 캠페인이고, AED 500,000 아래 상설 요율은 2.465%입니다. 월급 AED 5,000 이상이면 FAB의 20% 캐시백이 붙습니다.'
         };
       }
     },
@@ -226,8 +226,8 @@
       name: 'Emirates NBD Plus Saver',
       bank: 'Emirates NBD',
       short: 'Emirates NBD',
-      sub: 'Tiered 1.00–3.50% + 2% new money',
-      headline: '1.00–3.50% tiered',
+      sub: '구간 1.00~3.50% + 신규자금 2%',
+      headline: '구간 1.00~3.50%',
       flags: ['promo', 'new'],
       compute: function (c) {
         var interest = banded(c.deposit, [
@@ -239,10 +239,10 @@
         return {
           interest: interest, bonus: 0, fee: fee, eligible: true,
           rate: c.deposit > 0 ? interest / c.deposit : 0,
-          rateNote: 'Tiered by balance + 2% new money to 31 Dec',
+          rateNote: '잔액별 구간 + 12월 31일까지 신규자금 2%',
           note: fee
-            ? 'AED 26.25 a month below a AED 3,000 average balance. The 2% bonus is for money new to the Emirates NBD group and ends 31 December.'
-            : 'The 2% bonus applies to money new to the group until 31 December 2026; the standing tier rate is what remains after that.'
+            ? '평균잔액 AED 3,000 아래면 월 AED 26.25. 2% 보너스는 Emirates NBD 그룹에 새로 들어온 돈이 대상이고 12월 31일 종료됩니다.'
+            : '2% 보너스는 2026년 12월 31일까지 그룹 신규자금에 적용되고, 그 뒤에는 상설 구간 요율만 남습니다.'
         };
       }
     },
@@ -251,8 +251,8 @@
       name: 'ADCB Super Saver',
       bank: 'ADCB',
       short: 'ADCB Super Saver',
-      sub: '2.25% + 3.25% new-money bonus',
-      headline: '5.50% new money',
+      sub: '2.25% + 신규자금 3.25% 보너스',
+      headline: '신규자금 5.50%',
       flags: ['new'],
       compute: function (c) {
         var slab = c.deposit < 50000 ? 0.0001 : (c.deposit <= 20000000 ? 0.0225 : 0.0100);
@@ -263,40 +263,40 @@
         return {
           interest: interest, bonus: 0, fee: fee, eligible: true,
           rate: c.deposit > 0 ? interest / c.deposit : 0,
-          rateNote: bonusRate ? '5.50% on new money from AED 50,000' : '0.01% under AED 50,000',
+          rateNote: bonusRate ? 'AED 50,000 이상 신규자금에 5.50%' : 'AED 50,000 아래 0.01%',
           note: fee
-            ? 'Below the relationship threshold ADCB charges AED 25 a month; the 5.50% needs AED 50,000 and new-to-bank funds.'
+            ? '관계 기준 아래면 ADCB가 월 AED 25를 받습니다. 5.50%는 AED 50,000과 은행 신규자금이 필요합니다.'
             : (c.deposit >= 50000
-              ? 'The 3.25% bonus applies to funds new to ADCB against a March 2026 benchmark; transfers from other ADCB accounts do not count.'
-              : 'Under AED 50,000 the Super Saver pays 0.01%, and the bonus does not apply at all.')
+              ? '3.25% 보너스는 2026년 3월 기준 대비 ADCB 신규자금에 적용되고, 다른 ADCB 계좌에서 옮긴 돈은 해당되지 않습니다.'
+              : 'AED 50,000 아래면 Super Saver는 0.01%이고 보너스는 아예 적용되지 않습니다.')
         };
       }
     },
     {
       id: 'adcb-mds',
-      name: 'ADCB Millionaire Destiny Savings',
+      name: 'ADCB Millionaire Destiny 저축',
       bank: 'ADCB',
       short: 'ADCB Destiny',
-      sub: 'Prize-draw savings account',
-      headline: '0.01% + draws',
+      sub: '추첨 저축계좌',
+      headline: '0.01% + 추첨',
       flags: [],
       compute: function (c) {
         var interest = c.deposit * 0.0001;
         var fee = c.deposit >= 3000 ? 0 : 300;
         return {
           interest: interest, bonus: 0, fee: fee, eligible: true, rate: 0.0001,
-          rateNote: '0.01% declared, paid quarterly',
-          note: 'A prize-draw account: a AED 5,000 average balance buys entries into the monthly draws, not yield. A draw is a chance, not a return, so it is not counted here' +
-            (fee ? '; AED 25 a month applies below AED 3,000.' : '.')
+          rateNote: '선언 0.01%, 분기 지급',
+          note: '추첨 계좌입니다. 평균잔액 AED 5,000이면 매월 추첨 응모권이 생길 뿐 수익률은 아닙니다. 추첨은 수익이 아니라 기회라 여기서는 계산하지 않습니다' +
+            (fee ? '. AED 3,000 아래면 월 AED 25가 붙습니다.' : '.')
         };
       }
     },
     {
       id: 'adcb-fd',
-      name: 'ADCB 12-month Fixed Deposit',
+      name: 'ADCB 12개월 정기예금',
       bank: 'ADCB',
       short: 'ADCB 12-mo FD',
-      sub: '5.25% fixed, from AED 5,000',
+      sub: 'AED 5,000부터 5.25% 고정',
       headline: '5.25% fixed',
       flags: ['lock'],
       compute: function (c) {
@@ -304,19 +304,19 @@
         return {
           interest: interest, bonus: 0, fee: 0, eligible: c.deposit >= 5000,
           rate: c.deposit > 0 ? interest / c.deposit : 0,
-          rateNote: c.deposit >= 5000 ? '5.25% fixed for 12 months' : 'AED 5,000 minimum',
+          rateNote: c.deposit >= 5000 ? '12개월 5.25% 고정' : 'AED 5,000 minimum',
           note: c.deposit >= 5000
-            ? 'No salary condition and no fee. The money is locked for twelve months; early closure pays 1% a year less and nothing inside 30 days.'
-            : 'The minimum opening deposit is AED 5,000.'
+            ? '급여 조건도 수수료도 없습니다. 돈은 12개월 묶이고, 중도 해지하면 연 1% 낮게, 30일 안에는 아무것도 받지 못합니다.'
+            : '최소 개설 금액은 AED 5,000입니다.'
         };
       }
     },
     {
       id: 'current',
-      name: 'Current account, no interest',
+      name: '입출금 계좌, 이자 없음',
       bank: '—',
-      short: 'Current account',
-      sub: 'The baseline you already have',
+      short: '입출금 계좌',
+      sub: '지금 이미 있는 기준선',
       headline: '0%',
       flags: [],
       baseline: true,
@@ -324,7 +324,7 @@
         return {
           interest: 0, bonus: 0, fee: 0, eligible: true, rate: 0,
           rateNote: '0%',
-          note: 'No interest and no reward; a comparison baseline, not a recommendation.'
+          note: '이자도 보상도 없습니다. 권유가 아니라 비교 기준선입니다.'
         };
       }
     }
@@ -370,7 +370,7 @@
     return { salary: 'badge-salary', promo: 'badge-promo', lock: 'badge-lock', new: 'badge-new' }[f] || '';
   }
   function badgeText(f) {
-    return { salary: 'salary route', promo: 'promo', lock: 'locked', new: 'new money' }[f] || f;
+    return { salary: '급여 경로', promo: 'promo', lock: 'locked', new: '신규 자금' }[f] || f;
   }
 
   function renderTable(out) {
@@ -384,7 +384,7 @@
         return '<span class="badge ' + badgeClass(f) + '">' + badgeText(f) + '</span>';
       }).join(' ');
       if (r.requiresSalary && !r.eligible) {
-        badges += ' <span class="badge badge-in">salary needed</span>';
+        badges += ' <span class="badge badge-in">급여 필요</span>';
       }
       var feeCell = r.fee > 0
         ? '<td class="num neg">\u2212AED ' + round(r.fee).toLocaleString('en-US') + '</td>'
@@ -396,10 +396,10 @@
         '<td>' + (i + 1) + '</td>' +
         '<td><div class="acct"><b>' + r.name + '</b><small>' + r.sub + '</small>' +
           (badges ? '<div class="badges">' + badges + '</div>' : '') +
-          '<small class="m-detail">Interest ' + (r.interest > 0 ? fmt(r.interest) : 'AED 0') +
-          (r.bonus > 0 ? ' · cashback ' + fmt(r.bonus) : '') +
-          (r.fee > 0 ? ' · fee −' + fmt(r.fee) : '') +
-          ' · yield ' + (out.c.deposit > 0 ? pct(r.interest / out.c.deposit) : '—') + '</small></div></td>' +
+          '<small class="m-detail">이자 ' + (r.interest > 0 ? fmt(r.interest) : 'AED 0') +
+          (r.bonus > 0 ? ' · 캐시백 ' + fmt(r.bonus) : '') +
+          (r.fee > 0 ? ' · 수수료 −' + fmt(r.fee) : '') +
+          ' · 수익률 ' + (out.c.deposit > 0 ? pct(r.interest / out.c.deposit) : '—') + '</small></div></td>' +
         '<td><span class="hl">' + r.headline + '</span>' +
           '<span class="rate-sub">' + r.rateNote + '</span></td>' +
         '<td class="num">' + (r.interest > 0 ? fmt(r.interest) : '—') + '</td>' +
