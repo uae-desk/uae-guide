@@ -1,3 +1,0 @@
-amount
-result-sub
-result-note
