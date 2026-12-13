@@ -285,7 +285,7 @@ CATEGORY_HINTS = [
     ("rent", "Property"), ("roi", "Property"), ("holiday", "Property"),
     ("salary", "Pay"), ("sim", "Pay"), ("living-cost", "Cost of living"),
     ("cost", "Cost of living"), ("tax", "Tax"), ("ai-", "AI"),
-    ("geo", "SEO"), ("sniper", "Auctions"), ("podcast", "Podcast"),
+    ("geo", "SEO"), ("podcast", "Podcast"),
 ]
 
 

@@ -461,29 +461,7 @@
   </section>
 
   <!-- ============ PLAYBOOK ============ -->
-  <section id="playbook">
-    <div class="offer">
-      <div>
-        <div class="kicker">월 $500 이상 쓰는 팀을 위해</div>
-        <h2>$9 AI API 비용 절감 플레이북</h2>
-        <p>품질 저하 없이 일반적인 청구서를 60~85% 줄이는 방법을, 그날 오후 바로 적용할 수 있는 체크리스트로 정리했습니다.</p>
-        <ul>
-          <li>프롬프트 캐시 템플릿(시스템 프롬프트, RAG 컨텍스트, 도구 스키마)과 적중이 붙는 배치 규칙</li>
-          <li>모델 라우팅 정책: 어떤 작업은 플래그십을 받을 자격이 있고, 어느 80%는 절대 쓰면 안 되는지</li>
-          <li>토큰 다이어트 체크리스트: 출력 토큰이 새는 17곳과 그것을 막는 시스템 프롬프트 수정</li>
-          <li>배치·비혼잡 시간대 스케줄 계획과 약정 물량 가격 협상 스크립트</li>
-          <li>변경 전후 비용 모델(스프레드시트)과 이 계산기에서 가져온 예시 3개</li>
-        </ul>
-      </div>
-      <div class="buybox">
-        <div class="price">$9 1회 결제</div>
-        <div class="fineprint" style="margin-top:6px">즉시 다운로드 · PDF + 템플릿</div>
-        <button class="btn" type="button" id="buyBtn">플레이북 받기</button>
-        <div class="notice" id="buyNotice">결제를 연결 중입니다. 링크가 열리면 여기에 다운로드 링크가 표시됩니다.</div>
-        <div class="fineprint">월 지출 $1만 줄여도 본전입니다.</div>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- ============ INSIDE THE PLAYBOOK ============ -->
   <section id="inside">
@@ -629,7 +607,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
   "use strict";
 
   /* ---------- CHECKOUT LINK ---------- */
-  var CHECKOUT_URL = "https://uaedesk.gumroad.com/l/ai-cost-playbook"; // Gumroad product link
+  var CHECKOUT_URL = ""; /* 무료 페이지: 결제 없음 */
 
   var MODELS = JSON.parse(document.getElementById("modelData").textContent);
   var byId = {};
@@ -998,8 +976,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
       toast("기준값을 다음으로 설정: " + state.share + "/" + (100-state.share) + " blend");
     });
 
-    $("buyBtn").addEventListener("click", function(){
-      if (/^https?:\/\//i.test(CHECKOUT_URL)) { location.href = CHECKOUT_URL; return; }
+    if ($("buyBtn")) $("buyBtn").addEventListener("click", function(){
       $("buyNotice").classList.add("on");
       $("buyNotice").scrollIntoView({block:"nearest", behavior:"smooth"});
     });
@@ -1048,5 +1025,6 @@ Unnecessary calls   5–20%           Deterministic first</pre>
   ]
 }
 </script>
+<p style="max-width:1080px;margin:18px auto 0;padding:0 20px;font-size:12px;line-height:1.7;color:#6b7a83">본 정보는 참고용이며 공식 법률·세무·비자 자문이 아닙니다. 최신 규정은 UAE 공식 기관(ICP·GDRFA·FTA·KHDA 등) 안내를 확인하세요.</p>
 </body>
 </html>
