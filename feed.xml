@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Sat, 12 Dec 2026 09:15:32 +0400</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 09:11:52 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>두바이 전기·수도(DEWA) 요금 — 보증금 2,000·4,000, 매달 임대료 5% 주거세, 2027년 하수도료 40% 인상 | 2026</title>
+      <link>https://uae-desk.com/dewa-bill/</link>
+      <guid isPermaLink="true">https://uae-desk.com/dewa-bill/</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이는 Ejari 등록만으로 DEWA 계정이 열립니다. 보증금은 아파트 2,000·빌라 4,000디르함(환불)에 활성화 155디르함. 요금은 전기 23/28/32/38필스 + 연료할증 6필스/kWh, 수도 7.70/8.80/10.12디르함/m³ + 1.10디르함, 여기에 임대료 5% 주거세와 2026년 2필스/갤런(2027년 2.8필스) 하수도료가 붙습니다. 2베드룸 실례 월 1,359디르함.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>아부다비 전기·수도 계정 개설·보증금·월 요금 실비 | TAQA(구 ADDC) 2026</title>
@@ -50,7 +60,7 @@
       <pubDate>Fri, 11 Dec 2026 01:41:43 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;uae-desk.com의 개인정보처리방침입니다. 계산기 입력값 처리, 문의 폼, 호스팅 로그, Google AdSense 쿠키와 맞춤 광고 거부 방법을 안내합니다.&lt;/p&gt;</description>
+      <description>&lt;p&gt;uae-desk.com의 개인정보처리방침입니다. 계산기 입력값 처리, 문의 폼, 호스팅 로그, 방문 통계(Google Analytics 4), Google AdSense 쿠키와 맞춤 광고 거부 방법을 안내합니다.&lt;/p&gt;</description>
     </item>
 
     <item>
