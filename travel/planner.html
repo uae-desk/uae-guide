@@ -46,6 +46,10 @@ select,input[type=date],input[type=time],input[type=number],input[type=text]{wid
 .chip i{font-style:normal;font-size:11px;color:#7c8b94}
 .chip[aria-pressed=true]{background:#f2f9f7;border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
 .chip[aria-pressed=true] i{color:var(--teal)}
+.bar button.chip{background:#fff;color:#33454f;border:1px solid #cfd8de;padding:6px 11px;font-size:12.5px;font-weight:600}
+.bar button.chip i{color:#7c8b94;font-weight:400}
+.bar button.chip[aria-pressed=true]{background:#f2f9f7;border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.bar button.chip[aria-pressed=true] i{color:var(--teal)}
 .citylab{font-size:10.5px;font-weight:700;color:#7c8b94;letter-spacing:.06em;margin:8px 0 0}
 .recs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .rec{display:block;text-align:left;border:1px solid #cfe0dc;background:#f6fbfa;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit}
@@ -665,7 +669,7 @@ function refine(order,ds,from,startMin){
  return cur;
 }
 function simulate(order,startAt,ds,from){
- var dow=dowOf(ds),clock=startAt,cur=from,stops=[],sumKm=0,sumFare=0;
+ var dow=dowOf(ds),clock=startAt,cur=from,stops=[],sumKm=0,sumFare=0,busy=0;
  order.forEach(function(p){
   var km=cur?roadKm(cur,p):0,mins=cur?driveMin(km):0;
   var st={p:p,from:cur,km:km,mins:mins,dep:clock,arr:clock+mins,wait:0,alerts:[],bad:false,warn:false};
@@ -682,9 +686,9 @@ function simulate(order,startAt,ds,from){
    else st.alerts.push({hard:false,text:'운영 종료 '+tm(pick.e)+'에 맞춰 일정이 잘립니다.'});
   }
   if(st.galClose&&st.start+p.visit>st.galClose){st.warn=true;st.alerts.push({hard:false,text:'갤러리는 '+tm(st.galClose)+'에 닫습니다. 그 뒤엔 돔·광장만 볼 수 있습니다.'});}
-  st.end=end;stops.push(st);cur=p;clock=end;
+  st.end=end;stops.push(st);cur=p;clock=end;busy+=(end-st.start)+(mins||0);
  });
- return {stops:stops,km:Math.round(sumKm*10)/10,fare:sumFare,end:clock};
+ return {stops:stops,km:Math.round(sumKm*10)/10,fare:sumFare,end:clock,busy:busy};
 }
 
 function buildPlan(){
@@ -707,7 +711,7 @@ function buildPlan(){
   else from=g.city==='dubai'?ORIGINS.downtown:{name:'아부다비 코니시 숙소(가정)',city:'auh',lat:24.4770,lng:54.3400};
   var ord=g.stops||orderStops(g.list,from,S.date,starts);
   var r=simulate(ord,starts,S.date,from);
-  total+=(r.end-starts);
+  total+=r.busy;
   days.push({label:g.label,res:r,fromName:from.name,from:from});
  });
  var totA=0,totC=0;
@@ -722,7 +726,7 @@ function buildPlan(){
 function warnings(plan){
  var w=[],ids=S.picked;
  plan.days.forEach(function(d,i){
-  var dur=d.res.end-plan.start, n=d.res.stops.length;
+  var dur=d.res.busy, n=d.res.stops.length;
   if(dur>540||n>=5){
    w.unshift({big:true,text:'⚠️ 선택한 일정은 이동 포함 약 '+hm(dur)+'으로 하루에 소화하기 빡빡합니다. (테마파크/사막사파리는 반나절~종일 코스) 두바이·아부다비를 2일로 나누거나 1~2곳을 줄이는 것을 권장합니다.'});
   }
@@ -787,13 +791,13 @@ function renderStat(plan){
  var money=plan.totA+plan.totC;
  var h='<div class="sum">';
  h+='<div><b>'+plan.picked.length+'곳</b><span>선택한 관광지</span></div>';
- h+='<div><b>'+hm(plan.total)+'</b><span>'+dname(plan.dow)+' '+tm(plan.start)+' 출발'+(S.days>1?' · '+plan.days.length+'일':'')+'</span></div>';
+ h+='<div><b>'+hm(plan.total)+'</b><span>관람+이동 · '+tm(plan.start)+' 출발, '+tm(plan.endMax)+' 종료'+(S.days>1?' · '+plan.days.length+'일':'')+'</span></div>';
  h+='<div><b>AED '+fmt(money)+'</b><span>입장료 합계(약 '+fmt(Math.round(money*WON))+'원)</span></div>';
  h+='<div><b>AED '+fmt(plan.fare)+'</b><span>택시 추정 '+fmt(plan.km)+'km</span></div>';
  h+='</div>';
  var w=warnings(plan),big=w.filter(function(x){return x.big;}),rest=w.filter(function(x){return !x.big;});
  if(!plan.picked.length)return h;
- big.forEach(function(x){h+='<div class="warnbox"><b>일정이 빡빡합니다</b><br>'+esc(x.text.replace('⚠️ ',''))+'</div>';});
+ big.forEach(function(x){h+='<div class="warnbox">'+esc(x.text)+'</div>';});
  if(rest.length)h+='<div class="badbox"><b>이 날짜·선택에서 걸리는 것</b><ul>'+rest.map(function(x){return '<li>'+esc(x.text)+'</li>';}).join('')+'</ul></div>';
  if(!w.length)h+='<div class="okline">요일·시간대 충돌은 발견되지 않았습니다. 그래도 공식 사이트에서 마지막 확인을 하세요.</div>';
  plan.days.forEach(function(d,i){
@@ -813,7 +817,7 @@ function renderTimeline(plan){
    n++;var p=st.p;
    var mv=st.from?(st.km<0.4?'도보':fmt(st.km)+'km · '+st.mins+'분 · 약 '+fmt(st.fare)+' AED'):'출발';
    h+='<tr><td class="n">'+n+'</td><td class="t">'+tm(st.start)+'~'+tm(st.end)+'</td>';
-   h+='<td><a href="'+gmap(st.from||p,p)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a>'+(st.bad?' <span style="color:#b3403f;font-weight:700">휴관</span>':'')+(st.warn?' <span style="color:#a5621a;font-weight:700">빡빡</span>':'')+'</td>';
+   h+='<td><a href="'+gmap(st.from||p,p)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a>'+(st.bad?' <span style="color:#b3403f;font-weight:700">휴관</span>':'')+(st.warn?' <span style="color:#a5621a;font-weight:700">빡빡</span>':'')+(st.wait>=60?'<br><span style="font-size:11px;color:#8a98a1">대기 '+hm(st.wait)+' — 근처 식사·카페로 채우세요</span>':'')+'</td>';
    h+='<td class="mv">'+mv+'</td><td class="mv">'+(p.price.a===null?'업체별':(p.price.a===0?'무료':'AED '+fmt(p.price.a)))+'</td></tr>';
   });
  });
