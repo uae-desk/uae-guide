@@ -881,7 +881,7 @@ function kakao(plan,short){
   d.res.stops.forEach(function(st){
    var line=tm(st.start)+'~'+tm(st.end)+' '+st.p.name+(st.p.price.a===null?' (요금 업체별)':(st.p.price.a===0?' (무료)':' (성인 '+st.p.price.a+(st.p.price.c?'·아동 '+st.p.price.c:'')+')'));
    L.push(line);
-   if(st.from)L.push('   ↳ '+st.from.name+'에서 '+st.km+'km·약 '+st.mins+'분·택시 약 '+st.fare+' AED');
+   if(st.from&&st.km>=0.4)L.push('   ↳ '+st.from.name+'에서 '+st.km+'km·약 '+st.mins+'분·택시 약 '+st.fare+' AED');
    if(st.bad)L.push('   ⚠ 이 시간엔 닫혀 있음');
   });
  });
