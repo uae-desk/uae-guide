@@ -6,7 +6,7 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 00:22:49 +0400</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:50:21 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
@@ -71,6 +71,56 @@
       <category>한국어</category>
       <category>가이드</category>
       <description>&lt;p&gt;Talabat pro 19~29, Deliveroo Plus Gold 19~29, Careem Plus 29, noon One 29.99, Smiles Unlimited 29, Keeta 무료. 6개 앱의 무료배달 조건과 본전 계산, 같은 KFC·맥도날드가 앱마다 다른 가격인 이유, 아부다비와 두바이의 커버리지·프로모션 차이, 가격 비교 사이트 4곳의 한계, 오배송 환불 요청 방법까지 2026년 12월 기준으로 정리.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>두바이·아부다비 여행 허브 — 루트 플래너·유심·택시비·환전·택스리펀·체크리스트 한 페이지 (2026년 12월)</title>
+      <link>https://uae-desk.com/travel/</link>
+      <guid isPermaLink="true">https://uae-desk.com/travel/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이·아부다비 여행 준비를 한 페이지에 모았습니다. 맞춤 루트 플래너, 유심·eSIM과 카톡 통화 차단 이유, 택시비·메트로 계산기, 환전 실전 비교, 택스리펀 87%와 금지 약품, 45항목 체크리스트, 한인식당 27곳.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>두바이·아부다비 여행 루트 플래너 — 동선·택시비·입장료·휴관 함정 자동 계산 (2026년 12월)</title>
+      <link>https://uae-desk.com/travel/planner.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/travel/planner.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;출발지(두바이 공항·두바이몰·마리나·아부다비 공항·야스)와 관광지를 고르면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료 합계, 요일별 휴관·시간 함정까지 한 번에 계산합니다. 2026년 12월 14일 공식 사이트에서 확인한 입장료 기준.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>사이트 소개 — UAE 데스크는 무엇을 만들고 무엇을 하지 않는가</title>
+      <link>https://uae-desk.com/about/</link>
+      <guid isPermaLink="true">https://uae-desk.com/about/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 데스크(uae-desk.com) 소개. 아부다비·두바이에 사는 한국인을 위한 한국어 계산기, 최저가 비교, 커뮤니티, 여행·정착 가이드를 운영하는 개인 발행 사이트의 원칙과 숫자를 만드는 방법.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>이용약관 — UAE 데스크 (uae-desk.com)</title>
+      <link>https://uae-desk.com/terms/</link>
+      <guid isPermaLink="true">https://uae-desk.com/terms/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;uae-desk.com 이용약관. 정보 제공의 성격, 계산기 이용 범위, 커뮤니티 게시물 규칙, 지식재산, 외부 링크와 광고, 보증 부인과 책임 제한, 준거법을 안내합니다.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>문의 — UAE 데스크 (uae-desk.com)</title>
+      <link>https://uae-desk.com/contact/</link>
+      <guid isPermaLink="true">https://uae-desk.com/contact/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 데스크 문의 창구. 요금·규정 변경 제보, 계산 오류, 깨진 링크, 도구 제안, 광고·제휴 문의, 개인정보 요청을 support@uae-desk.com으로 받습니다. 대행·예약 서비스는 하지 않습니다.&lt;/p&gt;</description>
     </item>
 
     <item>
