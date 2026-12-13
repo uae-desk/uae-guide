@@ -48,6 +48,13 @@
   .faq .a{padding:0 18px 14px;font-size:14px;color:#4f616b}
   .src{font-size:12.5px;color:var(--muted);line-height:1.8}
   @media (max-width:720px){
+    .table-wrap{box-shadow:inset -16px 0 16px -16px rgba(13,43,62,.28)}
+    table{font-size:13px}
+    th,td{padding:10px 12px}
+    thead th:first-child,tbody td:first-child{position:sticky;left:0;background:#fff;z-index:2;box-shadow:1px 0 0 #eef1f3}
+    thead th:first-child{background:#f3f6f7}
+  }
+  @media (max-width:720px){
     .wrap.nav{flex-wrap:wrap;height:auto;min-height:60px;padding-left:20px;padding-right:20px;padding-top:6px;padding-bottom:8px;gap:6px}
     .nav-links{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-left:0;gap:5px 10px;font-size:12.5px}
     .nav-links a{border-bottom:0;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -102,6 +109,7 @@
         <span>각 체인 공식 지점 안내 · 몰 디렉터리</span>
         <span>9개 체인 · 40여 개 지점</span>
       </div>
+      <p class="src" style="margin-top:10px">표가 화면보다 넓으면 표 안에서 옆으로 밀면 전체 열이 보입니다. 왼쪽 열은 고정됩니다.</p>
 
       <div class="callout info">
         <b>먼저 이것만</b>

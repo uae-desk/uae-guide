@@ -49,6 +49,13 @@
   .faq .a{padding:0 18px 14px;font-size:14px;color:#4f616b}
   .src{font-size:12.5px;color:var(--muted);line-height:1.9;list-style:none;padding:0;display:grid;gap:6px}
   @media (max-width:720px){
+    .table-wrap{box-shadow:inset -16px 0 16px -16px rgba(13,43,62,.28)}
+    table{font-size:13px}
+    th,td{padding:10px 12px}
+    thead th:first-child,tbody td:first-child{position:sticky;left:0;background:#fff;z-index:2;box-shadow:1px 0 0 #eef1f3}
+    thead th:first-child{background:#f3f6f7}
+  }
+  @media (max-width:720px){
     .wrap.nav{flex-wrap:wrap;height:auto;min-height:60px;padding-left:20px;padding-right:20px;padding-top:6px;padding-bottom:8px;gap:6px}
     .nav-links{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-left:0;gap:5px 10px;font-size:12.5px}
     .nav-links a{border-bottom:0;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -103,6 +110,7 @@
         <span>호텔 공식 안내 · Time Out · 에미레이트·에티하드 · RTA · 미슐랭 가이드</span>
         <span>5개 주제 · 40여 개 업체</span>
       </div>
+      <p class="src" style="margin-top:10px">표가 화면보다 넓으면 표 안에서 옆으로 밀면 전체 열이 보입니다. 왼쪽 열은 고정됩니다.</p>
 
       <div class="toc">
         <strong>바로 가기</strong>
@@ -249,7 +257,7 @@
             <thead><tr><th>프로그램</th><th>유효 기간</th><th>조건</th><th>실제 혜택</th></tr></thead>
             <tbody>
               <tr><td><strong>My Emirates Pass</strong></td><td>2026-10-01 ~ 2027-03-31</td><td>두바이행 에미레이트 탑승권(본인 이름) + 사진 신분증. UAE 공휴일 제외</td><td>두바이·UAE 전역 수백 개 업체 할인. 여러 곳·같은 곳 여러 번 사용 가능. 모바일 탑승권은 스크린샷 필수</td></tr>
-              <tr><td><strong>Etihad 탑승권 할인</strong></td><td>탑승 후 30일</td><td>아부다비행 에티하드 탑승권 + 사진 신분증</td><td>앳 나즈 Capital Gate 20%, Sofitel 코르니시 25%, 야스 테마파크 15%(도착 30일 내), 에미레이트 파크 주 20% 등</td></tr>
+              <tr><td><strong>Etihad 탑승권 할인</strong></td><td>탑승 후 30일</td><td>아부다비행 에티하드 탑승권 + 사진 신분증</td><td>앳 나즈 Capital Gate 20%, Sofitel 코르니시 25%, 야스 테마파크 15%(도착 30일 내), 에미레이트 파크 동물원 20% 등</td></tr>
               <tr><td><strong>Abu Dhabi Pass</strong>(에티하드 무료 제공)</td><td>활성화 후 14일</td><td>에티하드 항공편 예약</td><td>명소 최대 15% 할인, 10GB 무료 유심, 무료 관광 셔틀</td></tr>
               <tr><td><strong>Smiles(무제한)</strong></td><td>월 구독 AED 29, 14일 무료 체험</td><td>e&amp; 앱 가입</td><td>B1G1 바우처 무제한 다운로드(개별 구매는 AED 1~10), 음식 배달 AED 30·장보기 AED 50 이상 무료 배달</td></tr>
               <tr><td><strong>엔터테이너 UAE 2026</strong></td><td>2026-01-02 ~ 2026-12-30</td><td>AED 395, 최대 3인 공유</td><td>1만 개 이상 2-for-1. <strong>12월 중순인 지금 사면 두 주</strong>만 쓸 수 있음</td></tr>
