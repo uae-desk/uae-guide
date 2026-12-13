@@ -6,12 +6,52 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Sun, 13 Dec 2026 23:47:04 +0400</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:22:12 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>두바이·아부다비 택시비 계산기 2026 — 기본료·km·야간·살릭·공항 요금</title>
+      <link>https://uae-desk.com/tools/taxi-calculator.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/taxi-calculator.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이 RTA·아부다비 모빌리티 2026년 요금표로 택시비를 바로 계산합니다. 기본료 5디르함, km 2.45·1.82, 야간 5.50, 공항 20, 살릭 6.30/4.20, 샤르자 20디르함, 메트로·버스·에티하드레일과 비교까지.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE 택스리펀 계산기 2026 — 5% VAT 87% 환급, 최소 250디르함·수수료 3.60 | 약품·면세 한도</title>
+      <link>https://uae-desk.com/tools/tax-refund.html</link>
+      <guid isPermaLink="true">https://uae-desk.com/tools/tax-refund.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE에서 산 물건의 5% VAT를 공항에서 얼마 돌려받는지 바로 계산합니다. 2026년 7월 12일부터 VAT의 87%에서 태그당 3.60디르함을 뺀 금액. 최소 구매 250디르함, 90일 검증, 입국 금지 약품과 UAE·한국 면세 한도까지.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE 유심·eSIM 요금 비교 2026 &amp; 카톡 보이스톡이 안 되는 이유 — 되는 통화 앱 총정리</title>
+      <link>https://uae-desk.com/sim-voip/</link>
+      <guid isPermaLink="true">https://uae-desk.com/sim-voip/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이공항 무료 유심·eSIM 받는 법, e&amp;·du·Virgin 여행자 요금제 비교, UAE에서 카톡 보이스톡·페이스타임·왓츠앱 통화가 막히는 TDRA 규제와 실제로 되는 앱(구글미트·줌·팀즈·BOTIM·Comera) 18종, VPN 주의사항까지.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>두바이·아부다비 여행 필수 체크리스트 2026 — 콘센트·팁·복장·운영시간·주차·응급번호</title>
+      <link>https://uae-desk.com/travel-checklist/</link>
+      <guid isPermaLink="true">https://uae-desk.com/travel-checklist/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이와 아부다비 차이까지 구분한 여행 체크리스트. G타입 콘센트 220V, 5% VAT 포함 가격, 팁 10~15%, 몰 운영시간(두바이몰 10~24시 vs 야스몰 일~목 10~22시), 주차(Parkin vs Mawaqif), 응급번호 999·998·997, 금지 약품.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>UAE 한국인 커뮤니티 | 아부다비·두바이 생활 질문·중고나눔 (가입 없이)</title>
@@ -40,7 +80,7 @@
       <pubDate>Sun, 13 Dec 2026 09:00:00 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;디르함(AED)과 원화·달러를 오늘 환율로 바로 계산합니다. 같은 돈을 트래블카드·달러 현찰·한국 은행·UAE 공항 환전소에서 바꿀 때 실제 수령액과 손실 차이까지 한 화면에서 비교합니다.&lt;/p&gt;</description>
+      <description>&lt;p&gt;디르함(AED)과 원화·달러를 오늘 환율로 바로 계산합니다. 같은 돈을 트래블카드·달러 현찰·한국 은행·UAE 공항 환전소에서 바꿀 때 실제 수령액과 손실 차이까지 비교하고, 두바이·아부다비 공항·시내 환전 동선과 고액 송금(OUR/SHA), 코인 송금의 김프 손익까지 정리했습니다.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -282,13 +322,13 @@
     </item>
 
     <item>
-      <title>UAE 계산기 2026 — 세금·비자·급여·운전·환전 계산기 14종 | UAE 계산기 데스크</title>
+      <title>UAE 계산기 2026 — 택시비·택스리펀·세금·비자·환전 무료 계산기 | UAE 계산기 데스크</title>
       <link>https://uae-desk.com/tools/</link>
       <guid isPermaLink="true">https://uae-desk.com/tools/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;2026년 기준 무료 UAE 계산기 14종: 환율·환전, 법인세, 과태료, 퇴직금, 비자, 통행료, 세무상 거주, 은행, 차량, 부동산, 학교, 홀리데이 렌트, 생활비.&lt;/p&gt;</description>
+      <description>&lt;p&gt;2026년 기준 무료 UAE 계산기: 두바이·아부다비 택시비, 공항 택스리펀, 환율·환전, 법인세, 과태료, 퇴직금, 비자, 통행료, 생활비.&lt;/p&gt;</description>
     </item>
 
     <item>
