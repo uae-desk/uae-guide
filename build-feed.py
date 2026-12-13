@@ -269,7 +269,7 @@ EXCLUDE_SUFFIX = (
     "about.html", "privacy.html", "terms.html", "contact.html",
     "refunds.html", "support.html", "how-it-works.html",
 )
-EXCLUDE_PREFIX = ("astro/", "pet-aura/")
+EXCLUDE_PREFIX = ()
 EXCLUDE_EXACT = {"", "store/embed/"}
 
 # The tools feed carries English calculators only.
