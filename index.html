@@ -79,6 +79,19 @@ img{max-width:100%}
 .card .go{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--teal)}
 .card .tag{position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:700;color:var(--gold);background:#fdf6e9;border:1px solid #f0e2c6;padding:2px 7px;border-radius:999px}
 
+.live{max-width:var(--max);margin:14px auto 0;padding:0 20px;text-align:left}
+.live-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.live-title{font-size:13px;font-weight:700;color:var(--navy)}
+.live-more{font-size:12.5px;font-weight:700;color:var(--teal);text-decoration:none}
+.live-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.live-row{border-top:1px solid var(--line)}
+.live-row:first-child{border-top:0}
+.live-row a{display:flex;align-items:center;gap:10px;padding:9px 13px;text-decoration:none;color:inherit}
+.live-row a:hover{background:#f7fbfa}
+.live-cat{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:6px;padding:2px 7px}
+.live-t{flex:1 1 auto;min-width:0;font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-time{flex:0 0 auto;font-size:11.5px;color:var(--muted)}
+.live-empty{font-size:12.5px;color:var(--muted);padding:10px 13px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 section{padding:30px 0}
 section.alt{background:var(--sand)}
@@ -203,6 +216,16 @@ footer .fine a{color:#c6d6df}
       <span class="go">가이드 보기 →</span>
     </a>
   </div>
+
+  <div class="live" id="liveFeed" aria-live="polite">
+    <div class="live-head">
+      <span class="live-title">💬 방금 올라온 커뮤니티·뉴스</span>
+      <a class="live-more" href="/community/">전체 보기 →</a>
+    </div>
+    <ul class="live-list" id="liveList">
+      <li class="live-row live-empty">최신 글을 불러오는 중…</li>
+    </ul>
+  </div>
 </section>
 
 <section id="guides">
@@ -296,6 +319,41 @@ footer .fine a{color:#c6d6df}
 </footer>
 
 <script>
+/* 방금 올라온 커뮤니티·뉴스 3줄 */
+(function(){
+  var list=document.getElementById('liveList');
+  if(!list) return;
+  var API='https://rvqrbrskivcqeddgtgqx.supabase.co/rest/v1/community_posts_public?select=id,category,title,region,created_at&order=created_at.desc&limit=3';
+  var KEY='sb_publishable_itLiiPKBumcUuM9ZFnzjcA_nrCCzhps';
+  var CAT={qna:'질문',tip:'꿀팁',news:'뉴스',market:'중고·나눔',kids:'육아'},
+      CATCOL={news:'#b98b3e'};
+  function ago(iso){
+    var t=new Date(iso).getTime(); if(isNaN(t)) return '';
+    var m=Math.floor((Date.now()-t)/60000);
+    if(m<1) return '방금';
+    if(m<60) return m+'분 전';
+    var h=Math.floor(m/60); if(h<24) return h+'시간 전';
+    var d=Math.floor(h/24); if(d<7) return d+'일 전';
+    return new Date(iso).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'});
+  }
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  fetch(API,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
+    .then(function(r){return r.ok?r.json():Promise.reject(r.status);})
+    .then(function(rows){
+      if(!Array.isArray(rows)||!rows.length) throw new Error('none');
+      list.innerHTML=rows.map(function(p){
+        var cat=CAT[p.category]||p.category||'글';
+        return '<li class="live-row"><a href="/community/#p-'+esc(p.id)+'">'+
+          '<span class="live-cat"'+(CATCOL[p.category]?' style="color:'+CATCOL[p.category]+';background:#fdf6e9"':'')+'>'+esc(cat)+'</span>'+
+          '<span class="live-t">'+esc(p.title)+'</span>'+
+          '<span class="live-time">'+esc(ago(p.created_at))+'</span></a></li>';
+      }).join('');
+    })
+    .catch(function(){
+      list.innerHTML='<li class="live-row live-empty"><a href="/community/" style="padding:10px 13px">커뮤니티에서 최신 글 보기 →</a></li>';
+    });
+})();
+
 function toggleNav(btn){
   var nav=document.getElementById('nav');
   var open=nav.classList.toggle('open');
