@@ -50,6 +50,7 @@ var document = {
   cookie: ''
 };
 var window = { document: document, addEventListener: function () {}, matchMedia: function () { return {matches:false, addListener:function(){}} }, location: {search:'', href:'', pathname:'/'}, history: {replaceState:function(){}, pushState:function(){}} };
+var location = {search:'', href:'', hash:'', pathname:'/', protocol:'https:', origin:'https://uae-desk.com', reload:function(){}};
 var localStorage = { getItem: function () { return null; }, setItem: function () {}, removeItem: function () {} };
 var navigator = { clipboard: { writeText: function () { return {then: function(){}}; } }, userAgent: 'test' };
 function URLSearchParams(){ this.get = function(){return null}; }
