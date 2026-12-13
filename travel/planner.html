@@ -851,7 +851,7 @@ function region(){return originObj().city;}
 
 /* ---------- ordering ---------- */
 function nearest(list,from){var rest=list.slice(),out=[],cur=from;while(rest.length){var bi=0,bd=1e9;for(var i=0;i<rest.length;i++){var d=hav(cur,rest[i]);if(d<bd){bd=d;bi=i;}}out.push(rest[bi]);cur=rest[bi];rest.splice(bi,1);}return out;}
-function firstOpen(p,dow){return windows(p,dow)[0][0];}
+function firstOpen(p,dow){var w=windows(p,dow);return w.length?w[0][0]:1440;}
 function orderStops(list,from,ds,startMin){
  var dow=dowOf(ds),st=startMin||m('09:00');
  var o=nearest(list,from);
