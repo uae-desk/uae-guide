@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
@@ -12,20 +12,21 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI API Cost Calculator — GPT vs Claude vs Gemini vs Grok vs DeepSeek (Dec 2026 Prices)</title>
-<meta name="description" content="Free AI API cost calculator. Enter your monthly input/output tokens and cache hit rate to see the cheapest LLM for your workload, monthly and annual savings vs the model you use today, and a hybrid routing blend. 23 models, 5 providers, official prices verified 9 Dec 2026.">
+<title>AI API 비용 계산기 2026 — 모델별 가격표·절감액</title>
+<meta name="description" content="입력·출력 토큰과 캐시 적중률을 넣으면 내 업무량에 가장 싼 LLM, 지금 모델 대비 월·연 절감액, 하이브리드 라우팅 혼합 비용이 나옵니다. 모델 23개·제공사 5곳, 2026년 12월 9일 공식 가격.">
 <link rel="canonical" href="https://uae-desk.com/ai-cost/">
-<link rel="alternate" type="application/rss+xml" title="UAE Desk — all guides and calculators" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="UAE 데스크 — 전체 가이드와 계산기" href="../feed.xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b0f14">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI API Cost Calculator & Model Price Matrix">
-<meta property="og:description" content="23 LLM APIs priced side by side. Enter your token volume to see the cheapest model, your monthly and annual savings, and a hybrid routing plan.">
+<meta property="og:title" content="AI API 비용 계산기 &amp; 모델 가격표">
+<meta property="og:description" content="LLM API 23개를 나란히 가격 비교. 토큰 사용량을 넣으면 최저가 모델, 월·연 절감액, 하이브리드 라우팅 계획이 나옵니다.">
 <meta property="og:url" content="https://uae-desk.com/ai-cost/">
-<meta property="og:site_name" content="UAE Desk Tools">
+<meta property="og:site_name" content="UAE 데스크">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
 <meta name="twitter:title" content="AI API Cost Calculator & Model Price Matrix">
-<meta name="twitter:description" content="Compare GPT-6, Claude, Gemini 4, Grok and DeepSeek API prices and calculate your monthly savings in one second.">
+<meta name="twitter:description" content="GPT-6, Claude, Gemini 4, Grok, DeepSeek API 가격을 비교하고 월 절감액을 1초에 계산합니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M16 44 L28 24 L38 38 L48 20' stroke='%236ee7a8' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/sample-preview.css">
 <style>
@@ -253,34 +254,30 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
-    <div class="brand"><span class="dot"></span> AI API Cost Calculator</div>
+    <div class="brand"><span class="brand-mark">AI</span> AI API 비용 계산기</div>
     <nav>
-      <a href="#calc">Calculator</a>
-      <a href="#routing">Routing</a>
-      <a href="#matrix">Price matrix</a>
-      <a href="#playbook">Playbook</a>
-      <a href="../tools/">More tools</a>
+      <a href="#calc">계산기</a>
+      <a href="#routing">라우팅</a>
+      <a href="#matrix">가격표</a>
+      <a href="#playbook">플레이북</a>
+      <a href="../tools/">다른 도구</a>
     </nav>
   </div>
 </div>
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">Pricing intelligence · verified 9 December 2026</div>
-    <h1>What does your LLM bill <span class="hl">actually</span> cost?</h1>
-    <p class="lede">Enter your monthly tokens once. This calculator prices every major API on your workload, ranks the cheapest options, and shows the monthly and annual saving from switching — including the prompt-cache discount and a hybrid routing mix of a cheap model with a flagship.</p>
-    <div class="badges">
-      <span class="badge"><b>23</b> models</span>
-      <span class="badge"><b>5</b> providers</span>
-      <span class="badge"><b>1M</b>-token standard unit pricing</span>
-      <span class="badge ok">Official price sheets · 9 Dec 2026</span>
-      <span class="badge">No sign-up · runs in your browser</span>
-    </div>
+    <div class="kicker">가격 정보 · 2026년 12월 9일 확인</div>
+    <h1>내 LLM 청구서는 실제로 얼마인가?</h1>
+    <p class="lede">월 토큰 사용량을 한 번 넣으세요. 이 계산기가 주요 API 전부를 내 업무량으로 가격을 매기고, 가장 싼 선택지를 순위로 보여 주며, 갈아타면 월·연 얼마인지 — 프롬프트 캐시 할인과, 저가 모델과 플래그십을 섞는 하이브리드 라우팅까지 — 보여 줍니다.</p>
+    <div class="badges">모델 23개 제공사 5곳 표준 100만 토큰 단가 공식 가격표 기준 · 2026년 12월 9일 가입 없음 · 브라우저에서 실행</div>
   </div>
 </header>
 
@@ -289,50 +286,30 @@
   <!-- ============ CALCULATOR ============ -->
   <section id="calc">
     <div class="card">
-      <h2>1 · Your workload</h2>
-      <p class="sub">All token figures are in millions (M) per month. Cache hit rate is the share of input tokens that repeat a cached prefix, such as a system prompt or retrieved context.</p>
+      <h2>1 · 내 업무량</h2>
+      <p class="sub">모든 토큰 수치는 월 백만(M) 단위입니다. 캐시 적중률은 입력 토큰 중 캐시된 접두사(시스템 프롬프트나 검색된 컨텍스트 등)가 반복되는 비율입니다.</p>
       <div class="grid">
-        <div class="field">
-          <label for="inM">Input tokens <span>M / month</span></label>
-          <input id="inM" type="number" min="0" step="1" value="50" inputmode="decimal">
-        </div>
-        <div class="field">
-          <label for="outM">Output tokens <span>M / month</span></label>
-          <input id="outM" type="number" min="0" step="1" value="10" inputmode="decimal">
-        </div>
-        <div class="field">
-          <label for="cache">Cache hit rate <span>% of input</span></label>
-          <input id="cache" type="number" min="0" max="100" step="5" value="30" inputmode="decimal">
-        </div>
-        <div class="field">
-          <label for="req">Requests <span>per month</span></label>
-          <input id="req" type="number" min="1" step="10000" value="1000000" inputmode="numeric">
-        </div>
+        <div class="field">입력 토큰 M / 월</div>
+        <div class="field">출력 토큰 M / 월</div>
+        <div class="field">캐시 적중률 % (입력 대비)</div>
+        <div class="field">월 요청 수</div>
       </div>
       <div class="grid grid3">
         <div class="field">
-          <label for="cur">Model you use today</label>
+          <label for="cur">지금 쓰는 모델</label>
           <select id="cur"></select>
         </div>
-        <div class="field">
-          <label for="curIn">…or custom input $/M <span>optional</span></label>
-          <input id="curIn" type="number" min="0" step="0.01" placeholder="e.g. 3.00" inputmode="decimal">
-        </div>
-        <div class="field">
-          <label for="curOut">Custom output $/M <span>optional</span></label>
-          <input id="curOut" type="number" min="0" step="0.01" placeholder="e.g. 15.00" inputmode="decimal">
-        </div>
+        <div class="field">또는 직접 입력 $/M (선택)</div>
+        <div class="field">직접 입력 출력 $/M (선택)</div>
       </div>
       <div class="presets">
-        <button class="chip" type="button" data-preset="20,8,40,300000">Chatbot · 20M / 8M</button>
-        <button class="chip" type="button" data-preset="150,25,60,600000">RAG assistant · 150M / 25M</button>
-        <button class="chip" type="button" data-preset="500,50,10,120000">Batch summariser · 500M / 50M</button>
-        <button class="chip" type="button" data-preset="1000,120,70,2000000">Agent/voice at scale · 1B / 120M</button>
+        <button class="chip" type="button" data-preset="20,8,40,300000">챗봇 · 20M / 8M</button>
+        <button class="chip" type="button" data-preset="150,25,60,600000">RAG 비서 · 150M / 25M</button>
+        <button class="chip" type="button" data-preset="500,50,10,120000">배치 요약기 · 500M / 50M</button>
+        <button class="chip" type="button" data-preset="1000,120,70,2000000">대규모 에이전트/음성 · 1B / 120M</button>
       </div>
-      <div class="toggles">
-        <label class="switch" for="offpeak"><input type="checkbox" id="offpeak" aria-label="Apply DeepSeek off-peak pricing, minus 50 percent"> Apply DeepSeek off-peak pricing (−50%, weekends included)</label>
-      </div>
-      <p class="hint" id="inputHint">Prices are official list rates, standard tier, pay-as-you-go, USD per 1M tokens. Batch (−50%) and long-context premiums are not applied.</p>
+      <div class="toggles">DeepSeek 비혼잡 요금 적용 (−50%, 주말 포함)</div>
+      <p class="hint" id="inputHint">가격은 공식 정가, 표준 등급, 종량제, 100만 토큰당 USD입니다. 배치(−50%)와 장문맥 할증은 적용하지 않았습니다.</p>
     </div>
   </section>
 
@@ -340,29 +317,29 @@
   <section id="results">
     <div class="kpis">
       <div class="kpi blue">
-        <div class="k">Your bill today</div>
+        <div class="k">오늘의 청구서</div>
         <div class="v" id="kCur">$0</div>
         <div class="m" id="kCurM">—</div>
       </div>
       <div class="kpi acc">
-        <div class="k">Cheapest model</div>
+        <div class="k">가장 싼 모델</div>
         <div class="v small" id="kCheapModel">—</div>
         <div class="m" id="kCheapCost">—</div>
       </div>
       <div class="kpi amber">
-        <div class="k">Monthly saving</div>
+        <div class="k">월 절감액</div>
         <div class="v" id="kSaveMo">$0</div>
         <div class="m" id="kSavePct">—</div>
       </div>
       <div class="kpi">
-        <div class="k">Annual saving</div>
+        <div class="k">연 절감액</div>
         <div class="v" id="kSaveYr">$0</div>
         <div class="m" id="kPerReq">—</div>
       </div>
     </div>
 
     <div class="share">
-      <span class="lbl">Keep or send this estimate:</span>
+      <span class="lbl"><span class="lbl">이 견적을 보관하거나 보내기:</span></span>
       <button class="sbtn primary" type="button" id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg>Copy share link</button>
       <button class="sbtn" type="button" id="copySum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy summary</button>
       <a class="sbtn" id="shareX" href="https://x.com/intent/post" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.6L21.8 21h-5.9l-4.6-6-5.3 6H3l7-8.1L2.6 3h6l4.1 5.5L17.5 3Zm-1.1 16h1.7L7.6 4.7H5.8L16.4 19Z"/></svg>Post</a>
@@ -370,69 +347,61 @@
 
     <div class="card" style="padding:0;overflow:hidden">
       <div style="padding:20px 22px 6px">
-        <h2 style="font-size:18px">2 · Every model, ranked by your monthly cost</h2>
-        <p class="sub">Δ columns compare each model with the one you use today. Bars are scaled to √cost so the cheapest rows stay readable.</p>
+        <h2 style="font-size:18px">2 · 전체 모델, 내 월 비용 순위</h2>
+        <p class="sub">Δ 열은 각 모델을 지금 쓰는 모델과 비교합니다. 막대는 √비용으로 줄여 싼 행도 읽히게 했습니다.</p>
       </div>
       <div class="tblwrap" style="border:none;border-radius:0">
         <table id="rankTbl">
           <thead>
             <tr>
               <th class="l">#</th>
-              <th class="l">Model</th>
-              <th class="c-tier">Tier</th>
-              <th class="c-in">In $/M</th>
-              <th class="c-out">Out $/M</th>
-              <th>Monthly</th>
-              <th>vs today</th>
-              <th class="c-yr">Per year</th>
+              <th class="l">모델</th>
+              <th class="c-tier">등급</th>
+              <th class="c-in">입력 $/M</th>
+              <th class="c-out">출력 $/M</th>
+              <th>월 비용</th>
+              <th>지금 대비</th>
+              <th class="c-yr">연 비용</th>
             </tr>
           </thead>
           <tbody id="rankBody"></tbody>
         </table>
       </div>
-      <div style="padding:14px 22px 18px;border-top:1px solid var(--line)" class="legend">
-        <span><span class="tag fr">frontier</span> top-tier reasoning</span>
-        <span><span class="tag mid">mid</span> balanced</span>
-        <span><span class="tag bud">budget</span> high-volume</span>
-        <span style="color:var(--tx3)">Green = cheaper than your current model.</span>
-      </div>
+      <div style="padding:14px 22px 18px;border-top:1px solid var(--line)" class="legend">프론티어 최상위 추론 중간 균형 저가 대량 초록 = 지금 모델보다 쌈.</div>
     </div>
   </section>
 
-  <div class="ad-slot" data-ad-slot="ai-cost-top" aria-hidden="true">Advertisement</div>
+  <div class="ad-slot" data-ad-slot="ai-cost-top" aria-hidden="true">광고</div>
 
   <!-- ============ ROUTING ============ -->
   <section id="routing">
     <div class="card">
-      <h2>3 · Hybrid routing: the 80/20 that usually wins</h2>
-      <p class="sub">Route routine calls to a cheap model and send only hard cases to a flagship. Pick two models and the split.</p>
+      <h2>3 · 하이브리드 라우팅: 대개 이기는 80/20</h2>
+      <p class="sub">일상적인 호출은 저가 모델로 보내고 어려운 사례만 플래그십으로 보냅니다. 모델 둘과 비율을 고르세요.</p>
       <div class="hyb">
         <div>
           <div class="route">
             <div class="field">
-              <label for="cheapSel">Cheap model <span id="shareLbl">80% of calls</span></label>
+              <label for="cheapSel">저가 모델 (호출의 80%)</label>
               <select id="cheapSel"></select>
             </div>
             <div class="field">
-              <label for="flagSel">Flagship model</label>
+              <label for="flagSel">플래그십 모델</label>
               <select id="flagSel"></select>
             </div>
           </div>
-          <div style="margin-top:14px">
-            <label for="share" style="font-size:12.5px;color:var(--tx2);font-weight:600;display:block;margin-bottom:6px">Share of tokens going to the cheap model: <b id="shareVal" style="font-family:var(--mono);color:var(--acc)">80%</b></label>
-            <input type="range" id="share" min="0" max="100" step="5" value="80" style="width:100%;accent-color:var(--acc)">
-          </div>
+          <div style="margin-top:14px">저가 모델로 가는 토큰 비중: 80%</div>
           <div class="splitbar"><i id="sbCheap" style="width:80%"></i><i id="sbFlag" style="width:20%"></i></div>
-          <div class="splitlbl"><span id="lblCheap">cheap</span><span id="lblFlag">flagship</span></div>
+          <div class="splitlbl">저가/플래그십</div>
           <p class="hint" id="hybHint"></p>
         </div>
         <div class="out">
-          <div class="m" style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-weight:700">Blended monthly cost</div>
+          <div class="m" style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-weight:700">혼합 월 비용</div>
           <div class="big" id="hybCost">$0</div>
           <div class="cmp" id="hybCmp">—</div>
           <div class="cmp" id="hybYear" style="margin-top:8px">—</div>
-          <button class="btn ghost" type="button" id="applyHybrid" style="margin-top:14px">Use this blend as my baseline</button>
-          <div class="fineprint">Blending assumes the same token split for input and output and the same cache hit rate on both legs.</div>
+          <button class="btn ghost" type="button" id="applyHybrid" style="margin-top:14px">이 혼합을 내 기준값으로</button>
+          <div class="fineprint">혼합은 입력과 출력의 토큰 분배가 같고 두 구간의 캐시 적중률이 같다고 가정합니다.</div>
         </div>
       </div>
     </div>
@@ -441,53 +410,53 @@
   <!-- ============ SIMULATION ============ -->
   <section id="sim">
     <div class="card">
-      <h2>4 · Cost simulation</h2>
-      <p class="sub">The same workload projected over a day, a week, a month and a year.</p>
+      <h2>4 · 비용 시뮬레이션</h2>
+      <p class="sub">같은 업무량을 하루, 주, 달, 연 단위로 환산.</p>
       <div class="simrow" id="simBtns">
-        <button class="simbtn on" data-period="day" type="button">1 day</button>
-        <button class="simbtn" data-period="week" type="button">7 days</button>
-        <button class="simbtn" data-period="month" type="button">30 days</button>
-        <button class="simbtn" data-period="year" type="button">1 year</button>
+        <button class="simbtn on" data-period="day" type="button">1일</button>
+        <button class="simbtn" data-period="week" type="button">7일</button>
+        <button class="simbtn" data-period="month" type="button">30일</button>
+        <button class="simbtn" data-period="year" type="button">1년</button>
       </div>
       <div class="simout">
-        <div class="simcell"><div class="k">Today</div><div class="v" id="sCur">$0</div><div class="m" id="sCurM">—</div></div>
-        <div class="simcell"><div class="k">Cheapest</div><div class="v" id="sCheap">$0</div><div class="m" id="sCheapM">—</div></div>
-        <div class="simcell"><div class="k">Hybrid blend</div><div class="v" id="sHyb">$0</div><div class="m" id="sHybM">—</div></div>
-        <div class="simcell"><div class="k">Saving with hybrid</div><div class="v" id="sSave" style="color:var(--acc)">$0</div><div class="m" id="sSaveM">—</div></div>
+        <div class="simcell"><div class="k">현재</div><div class="v" id="sCur">$0</div><div class="m" id="sCurM">—</div></div>
+        <div class="simcell"><div class="k">가장 싼 모델</div><div class="v" id="sCheap">$0</div><div class="m" id="sCheapM">—</div></div>
+        <div class="simcell"><div class="k">하이브리드 혼합</div><div class="v" id="sHyb">$0</div><div class="m" id="sHybM">—</div></div>
+        <div class="simcell"><div class="k">하이브리드로 절감</div><div class="v" id="sSave" style="color:var(--acc)">$0</div><div class="m" id="sSaveM">—</div></div>
       </div>
-      <p class="hint" id="simHint">A month is 30 days and a year is 365 days for projection; your invoice will follow actual token usage.</p>
+      <p class="hint" id="simHint">환산은 한 달 30일, 1년 365일로 계산하며 실제 청구서는 사용한 토큰을 따릅니다.</p>
     </div>
   </section>
 
   <!-- ============ MATRIX ============ -->
   <section id="matrix">
     <div class="card">
-      <h2>5 · Full price matrix</h2>
-      <p class="sub">Official list prices per 1M tokens (USD), standard tier, collected 9 December 2026. Cached input is the discounted rate for a cache hit. On a phone, swipe the table sideways.</p>
+      <h2>5 · 전체 가격표</h2>
+      <p class="sub">100만 토큰당 공식 정가(USD), 표준 등급, 2026년 12월 9일 수집. 캐시 입력은 적중 시 할인 요율입니다. 휴대폰에서는 표를 옆으로 넘기세요.</p>
       <div class="filter">
-        <input id="q" type="search" placeholder="Filter by model, provider or tier…" aria-label="Filter the price matrix">
-        <select id="venFilter" aria-label="Filter by provider">
-          <option value="">All providers</option>
+        <input id="q" type="search" placeholder="Filter by model, provider or tier…" aria-label="가격표 필터">
+        <select id="venFilter" aria-label="제공사로 필터">
+          <option value="">전체 제공사</option>
         </select>
       </div>
       <div class="tblwrap">
         <table id="matrixTbl">
           <thead>
             <tr>
-              <th class="l">Model</th>
-              <th class="l">Provider</th>
-              <th>Tier</th>
-              <th>Input</th>
-              <th>Cached in</th>
-              <th>Output</th>
-              <th>Your monthly</th>
-              <th class="l">Source</th>
+              <th class="l">모델</th>
+              <th class="l">제공사</th>
+              <th>등급</th>
+              <th>입력</th>
+              <th>캐시 입력</th>
+              <th>출력</th>
+              <th>내 월 비용</th>
+              <th class="l">출처</th>
             </tr>
           </thead>
           <tbody id="matrixBody"></tbody>
         </table>
       </div>
-      <p class="hint">Some rows carry a condition: Claude Haiku 5.5 is priced for prompts up to 100k tokens ($0.50 / $2.50 above), Gemini 3.8 Flash is on introductory pricing until 31 Dec 2026 ($1.50 / $7.50 from 1 Jan 2027), Grok 4.7 doubles above a 200k-token prompt, and DeepSeek prices are peak rates (off-peak is half).</p>
+      <p class="hint">일부 행에는 조건이 붙습니다. Claude Haiku 5.5는 100k 토큰까지의 프롬프트 가격이고(초과 시 $0.50 / $2.50), Gemini 3.8 Flash는 2026년 12월 31일까지 도입 가격이며(2027년 1월 1일부터 $1.50 / $7.50), Grok 4.7은 200k 토큰 프롬프트를 넘으면 두 배, DeepSeek 가격은 혼잡 시간 요율입니다(비혼잡은 절반).</p>
     </div>
   </section>
 
@@ -495,23 +464,23 @@
   <section id="playbook">
     <div class="offer">
       <div>
-        <div class="kicker">For teams spending $500+/month</div>
-        <h2>The $9 AI API Cost-Cutting Playbook</h2>
-        <p>The exact moves that cut a typical bill 60–85% without a quality drop — written as checklists you can apply the same afternoon.</p>
+        <div class="kicker">월 $500 이상 쓰는 팀을 위해</div>
+        <h2>$9 AI API 비용 절감 플레이북</h2>
+        <p>품질 저하 없이 일반적인 청구서를 60~85% 줄이는 방법을, 그날 오후 바로 적용할 수 있는 체크리스트로 정리했습니다.</p>
         <ul>
-          <li>Prompt-caching templates (system prompt, RAG context, tool schemas) with the layout rules that make hits land</li>
-          <li>Model-routing policy: which tasks deserve a flagship and which 80% should never see one</li>
-          <li>Token-diet checklist: 17 places output tokens leak and the system-prompt edits that stop it</li>
-          <li>Batch and off-peak scheduling plan, plus a negotiation script for committed-volume pricing</li>
-          <li>Before/after cost model (spreadsheet) with three worked examples from this calculator</li>
+          <li>프롬프트 캐시 템플릿(시스템 프롬프트, RAG 컨텍스트, 도구 스키마)과 적중이 붙는 배치 규칙</li>
+          <li>모델 라우팅 정책: 어떤 작업은 플래그십을 받을 자격이 있고, 어느 80%는 절대 쓰면 안 되는지</li>
+          <li>토큰 다이어트 체크리스트: 출력 토큰이 새는 17곳과 그것을 막는 시스템 프롬프트 수정</li>
+          <li>배치·비혼잡 시간대 스케줄 계획과 약정 물량 가격 협상 스크립트</li>
+          <li>변경 전후 비용 모델(스프레드시트)과 이 계산기에서 가져온 예시 3개</li>
         </ul>
       </div>
       <div class="buybox">
-        <div class="price">$9 <small>one-time</small></div>
-        <div class="fineprint" style="margin-top:6px">Instant download · PDF + templates</div>
-        <button class="btn" type="button" id="buyBtn">Get the Playbook</button>
-        <div class="notice" id="buyNotice">Checkout is being connected. The download link will appear here as soon as it is live.</div>
-        <div class="fineprint">Pays for itself if it removes $1 of monthly spend.</div>
+        <div class="price">$9 1회 결제</div>
+        <div class="fineprint" style="margin-top:6px">즉시 다운로드 · PDF + 템플릿</div>
+        <button class="btn" type="button" id="buyBtn">플레이북 받기</button>
+        <div class="notice" id="buyNotice">결제를 연결 중입니다. 링크가 열리면 여기에 다운로드 링크가 표시됩니다.</div>
+        <div class="fineprint">월 지출 $1만 줄여도 본전입니다.</div>
       </div>
     </div>
   </section>
@@ -519,98 +488,108 @@
   <!-- ============ INSIDE THE PLAYBOOK ============ -->
   <section id="inside">
     <div class="sampleblock" style="--sb-bg:#121a24;--sb-bg2:#16202c;--sb-ink:#e8eef5;--sb-dim:#a7b6c7;--sb-line:#22303f;--sb-accent:#6ee7a8;--sb-pre-bg:#0b0f14;--sb-pre-ink:#b9f3d0">
-      <p class="sb-kicker">Inside the deliverable</p>
-      <h2>Sample preview &amp; use cases</h2>
-      <p class="sb-lead">Thirteen pages, a four-tab cost model and ten prompt files. Below is the actual structure and two passages from the finished PDF — the same text a buyer gets, not a mock-up.</p>
+      <p class="sb-kicker">자료 내용</p>
+      <h2>샘플 미리보기와 활용 사례</h2>
+      <p class="sb-lead">13페이지, 4탭 비용 모델, 프롬프트 파일 10개. 아래는 완성된 PDF의 실제 구조와 두 문단입니다 — 목업이 아니라 구매자가 받는 같은 글입니다.</p>
       <div class="sb-grid">
         <div class="sb-card">
-          <span class="sb-file">AI-API-Cost-Cutting-Playbook.pdf · 13 pages</span>
-          <h3>Every chapter, named</h3>
+          <span class="sb-file"><span class="sb-file">AI-API-Cost-Cutting-Playbook.pdf · 13페이지</span></span>
+          <h3>장별 제목</h3>
           <ul class="sb-list">
-            <li>01 Where the money actually goes</li>
-            <li>02 Lever 1: caching · 03 Lever 2: routing</li>
-            <li>04 Lever 3: the token diet · 05 batching · 06 output control</li>
-            <li>07 The quality guard · 08 The 14-day plan</li>
-            <li>09 Worked example · 10 Vendor leverage · 11 Monitoring</li>
-            <li>12 Prompt pack index</li>
+            <li>01 돈이 실제로 어디로 가는가</li>
+            <li>02 레버 1: 캐싱 · 03 레버 2: 라우팅</li>
+            <li>04 레버 3: 토큰 다이어트 · 05 배치 · 06 출력 통제</li>
+            <li>07 품질 가드 · 08 14일 계획</li>
+            <li>09 예시 · 10 공급사 협상력 · 11 모니터링</li>
+            <li>12 프롬프트 팩 색인</li>
           </ul>
         </div>
         <div class="sb-card">
-          <span class="sb-file">Page 3 · the five cost buckets</span>
-          <h3>Where the money goes</h3>
+          <span class="sb-file"><span class="sb-file">3페이지 · 비용 다섯 바구니</span></span>
+          <h3>돈이 어디로 가는가</h3>
           <pre class="sb-pre">Bucket              Typical share   Lever
 Stable prefix       25–45%          Caching
 Volatile context    15–35%          Trim + caching
 Output              20–40%          Output control
 Retries             5–25%           Schema + routing
 Unnecessary calls   5–20%           Deterministic first</pre>
-          <p style="margin-top:9px">Then the six fields to log per request — <code>model, feature_tag, input_tokens, cached_tokens, output_tokens, request_hash</code> — and why cost per token misleads.</p>
+          <p style="margin-top:9px">이어서 요청마다 기록할 여섯 필드 — model, feature_tag, input_tokens, cached_tokens, output_tokens, request_hash — 와 토큰당 비용이 왜 오해를 낳는지.</p>
         </div>
         <div class="sb-card">
-          <span class="sb-file">Chapter 09 · worked example</span>
-          <h3>The arithmetic, done twice</h3>
-          <p><b>$620</b> spend, 480 accepted answers → <b>$1.29</b> per accepted output.<br>After routing + caching: <b>$295</b> spend, 470 accepted → <b>$0.63</b>.</p>
-          <p>Chapter 08 turns that into a 14-day plan; the model spreadsheet in the download holds the same calculation with your own usage log pasted in.</p>
+          <span class="sb-file"><span class="sb-file">09장 · 예시</span></span>
+          <h3>같은 산수를 두 번</h3>
+          <p>지출 $620, 채택된 답변 480건 → 채택 답변당 $1.29. 라우팅+캐싱 후: 지출 $295, 채택 470건 → $0.63.</p>
+          <p>08장이 이것을 14일 계획으로 바꾸고, 다운로드의 모델 스프레드시트가 내 사용 로그를 붙여 같은 계산을 합니다.</p>
         </div>
       </div>
       <div class="sb-cases">
-        <div class="sb-case"><span>Use case · support bot</span><p>A product team with a long system prompt finds the stable 30% of every request, caches it, and cuts the bill before changing a single model.</p></div>
-        <div class="sb-case"><span>Use case · runaway agent</span><p>Export a month of usage, group by <code>feature_tag</code>, and the loop that eats half the spend shows up in ten minutes.</p></div>
-        <div class="sb-case"><span>Use case · renewal</span><p>Walk into the vendor call with the negotiation brief and the committed-volume maths, instead of asking for “a discount”.</p></div>
+        <div class="sb-case"><span><span>활용 · 지원 봇</span></span><p>긴 시스템 프롬프트를 쓰는 제품팀이 매 요청의 안정적인 30%를 찾아 캐시하고, 모델을 하나도 바꾸지 않고 청구서를 줄입니다.</p></div>
+        <div class="sb-case"><span><span>활용 · 폭주하는 에이전트</span></span><p>한 달 사용량을 내보내 feature_tag로 묶으면, 지출 절반을 먹는 루프가 10분 안에 드러납니다.</p></div>
+        <div class="sb-case"><span><span>활용 · 갱신 협상</span></span><p>공급사 통화에 협상 브리프와 약정 물량 계산을 들고 들어가세요. '할인 좀'이라고 묻는 대신.</p></div>
       </div>
-      <p class="sb-note">Figures quoted are the playbook's own worked example, dated December 2026. What you save depends on your request mix — the model measures it on your log rather than promising a percentage.</p>
+      <p class="sb-note">인용한 수치는 플레이북 자체 예시이고 2026년 12월 기준입니다. 얼마를 아끼는지는 요청 구성에 달렸고, 모델이 내 로그로 측정합니다. 비율을 약속하지 않습니다.</p>
     </div>
   </section>
 
-  <div class="ad-slot" data-ad-slot="ai-cost-bottom" aria-hidden="true">Advertisement</div>
+  <div class="ad-slot" data-ad-slot="ai-cost-bottom" aria-hidden="true">광고</div>
 
   <!-- ============ METHOD ============ -->
   <section id="method">
     <div class="card prose">
-      <h2>How the numbers are calculated</h2>
-      <p>For each model, with <code>I</code> = monthly input tokens in millions, <code>O</code> = monthly output tokens in millions, <code>c</code> = cache hit rate as a fraction, and <code>Pi</code>, <code>Pc</code>, <code>Po</code> the input, cached-input and output prices per million tokens:</p>
+      <h2>숫자는 어떻게 계산했나</h2>
+      <p>모델마다 I = 월 입력 토큰(백만), O = 월 출력 토큰(백만), c = 캐시 적중률(소수), Pi·Pc·Po = 100만 토큰당 입력·캐시입력·출력 가격입니다:</p>
       <ul>
-        <li><code>monthly = I × (1 − c) × Pi + I × c × Pc + O × Po</code></li>
-        <li><code>annual = monthly × 12</code>; a day is <code>monthly / 30</code>; a week is <code>monthly × 7 / 30</code></li>
-        <li><code>cost per 1,000 requests = monthly / (requests / 1000)</code></li>
-        <li>Hybrid blend = <code>share × cheap monthly + (1 − share) × flagship monthly</code></li>
+        <li>월 비용 = I × (1 − c) × Pi + I × c × Pc + O × Po</li>
+        <li>연 비용 = 월 × 12; 하루 = 월 / 30; 일주일 = 월 × 7 / 30</li>
+        <li>1,000 요청당 비용 = 월 / (요청 / 1000)</li>
+        <li>하이브리드 혼합 = 비중 × 저가 월비용 + (1 − 비중) × 플래그십 월비용</li>
       </ul>
-      <p>What is deliberately <em>not</em> in these numbers: batch discounts (usually −50%), long-context premiums, regional or marketplace mark-ups, grounding and search fees, cache-storage fees, and images or audio tokens. Those vary by account and would make a comparison between providers misleading; the list rate is the one number that is comparable across all five.</p>
-      <h3>Why cached input matters more than the headline price</h3>
-      <p>A model at $2.00 input with a 90% cache discount ($0.20) can beat a model at $1.00 input with no caching as soon as your hit rate passes roughly a third — which is normal for chat with a long system prompt. That is why the calculator asks for a hit rate instead of comparing input prices alone.</p>
-      <h3>Sources, checked 9 December 2026</h3>
+      <p>일부러 뺀 것: 배치 할인(보통 −50%), 장문맥 할증, 지역·마켓플레이스 할증, 그라운딩·검색 요금, 캐시 저장 요금, 이미지·오디오 토큰. 계정마다 달라 제공사 비교를 흐리기 때문입니다. 정가는 다섯 곳 모두에서 비교 가능한 유일한 숫자입니다.</p>
+      <h3>캐시 입력이 표시 가격보다 중요한 이유</h3>
+      <p>입력 $2.00에 캐시 할인 90%($0.20)인 모델은, 적중률이 대략 3분의 1을 넘으면 캐시 없는 입력 $1.00 모델을 이깁니다. 긴 시스템 프롬프트를 쓰는 챗에서는 흔한 수준입니다. 그래서 계산기가 입력 가격만 비교하지 않고 적중률을 묻습니다.</p>
+      <h3>출처, 2026년 12월 9일 확인</h3>
       <ul class="srcs">
-        <li><span class="p">OpenAI</span><a href="https://platform.openai.com/docs/pricing" rel="nofollow noopener" target="_blank">platform.openai.com/docs/pricing</a><span class="d">9 Dec 2026</span></li>
-        <li><span class="p">Anthropic (Claude)</span><a href="https://docs.claude.com/en/docs/about-claude/pricing" rel="nofollow noopener" target="_blank">docs.claude.com/…/about-claude/pricing</a><span class="d">9 Dec 2026</span></li>
-        <li><span class="p">Google (Gemini)</span><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener" target="_blank">ai.google.dev/gemini-api/docs/pricing</a><span class="d">9 Dec 2026</span></li>
-        <li><span class="p">DeepSeek</span><a href="https://api-docs.deepseek.com/quick_start/pricing" rel="nofollow noopener" target="_blank">api-docs.deepseek.com/quick_start/pricing</a><span class="d">9 Dec 2026</span></li>
-        <li><span class="p">xAI (Grok)</span><a href="https://docs.x.ai/docs/models" rel="nofollow noopener" target="_blank">docs.x.ai/docs/models</a><span class="d">9 Dec 2026</span></li>
+        <li>
+<span class="p">OpenAI</span><a href="https://platform.openai.com/docs/pricing" rel="nofollow noopener" target="_blank">platform.openai.com/docs/pricing</a><span class="d">2026.12.9</span>
+</li>
+        <li>
+<span class="p">Anthropic (Claude)</span><a href="https://docs.claude.com/en/docs/about-claude/pricing" rel="nofollow noopener" target="_blank">docs.claude.com/…/about-claude/pricing</a><span class="d">2026.12.9</span>
+</li>
+        <li>
+<span class="p">Google (Gemini)</span><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener" target="_blank">ai.google.dev/gemini-api/docs/pricing</a><span class="d">2026.12.9</span>
+</li>
+        <li>
+<span class="p">DeepSeek</span><a href="https://api-docs.deepseek.com/quick_start/pricing" rel="nofollow noopener" target="_blank">api-docs.deepseek.com/quick_start/pricing</a><span class="d">2026.12.9</span>
+</li>
+        <li>
+<span class="p">xAI (Grok)</span><a href="https://docs.x.ai/docs/models" rel="nofollow noopener" target="_blank">docs.x.ai/docs/models</a><span class="d">2026.12.9</span>
+</li>
       </ul>
-      <p style="font-size:13px;color:var(--tx3);margin-top:12px">Providers change prices without notice, and retired models keep old pages alive. Confirm on the provider's own page before you commit to a migration; this calculator re-checks the sheets and updates the date above when the numbers move.</p>
+      <p style="font-size:13px;color:var(--tx3);margin-top:12px">제공사는 예고 없이 가격을 바꾸고, 단종된 모델의 옛 페이지도 살아 있습니다. 이전을 결정하기 전에 제공사 자체 페이지에서 확인하세요. 이 계산기는 가격표를 다시 확인하고 숫자가 움직이면 위 날짜를 갱신합니다.</p>
     </div>
   </section>
 
   <!-- ============ FAQ ============ -->
   <section id="faq">
     <div class="card prose">
-      <h2>Questions people ask before switching</h2>
-      <details open><summary>Which LLM API is cheapest right now?</summary><p>On the 9 December 2026 sheets, the cheapest capable text APIs per million tokens are GPT-6 Luna ($0.10 in / $0.50 out), Claude Haiku 5.5 ($0.10 / $0.50) and Gemini 3.5 Flash-Lite ($0.30 / $2.50), with DeepSeek V4.1 Flash at $0.30 / $1.20 in peak hours and half that off-peak. The cheapest overall on a cache-heavy workload depends on the cached rate — enter your hit rate above and read the ranking instead of the headline.</p></details>
-      <details><summary>Is the cheapest model good enough to replace a flagship?</summary><p>For classification, extraction, summarisation, translation and simple tool calls, a budget model with a good prompt usually matches a flagship closely enough that users cannot tell. Code generation, multi-step agent planning and long-document reasoning are where the gap shows. The hybrid routing panel exists because the honest answer is "route, do not replace".</p></details>
-      <details><summary>How much does prompt caching actually save?</summary><p>Providers discount a cache hit to 5–25% of the input price (Anthropic 0.025×–0.1×, OpenAI 0.05×–0.2× depending on model, Gemini implicit caching at 0.05×, DeepSeek 2%). If a third of your input is a cached prefix, that alone is a 10–30% bill reduction on a long-context workload. Set the cache slider to your real hit rate — most teams overestimate it.</p></details>
-      <details><summary>Does the calculator include batch pricing?</summary><p>No. Batch APIs are typically half price but return within hours, so they suit overnight jobs, not live chat. If your workload is batchable, halve the input and output prices of the model you choose; every provider here publishes a batch discount in the same range.</p></details>
-      <details><summary>Why are some popular models missing?</summary><p>Only models whose price we could read on the provider's own official page on 9 December 2026 are included. Where a price was hidden behind a login or a quote, the model is left out rather than guessed — a wrong row is worse than a missing one.</p></details>
-      <details><summary>How often is this updated?</summary><p>The date badge at the top is the last verification date, and each row links to the source page. Prices move every few weeks in this market; if the date is more than a month old, treat the ranking as directionally right and confirm the two or three models you are actually considering.</p></details>
+      <h2>갈아타기 전에 사람들이 묻는 것</h2>
+      <details open><summary>지금 가장 싼 LLM API는 무엇인가요?</summary><p>2026년 12월 9일 가격표 기준 100만 토큰당 가장 싼 쓸 만한 텍스트 API는 GPT-6 Luna($0.10 입력 / $0.50 출력), Claude Haiku 5.5($0.10 / $0.50), Gemini 3.5 Flash-Lite($0.30 / $2.50)이고, DeepSeek V4.1 Flash는 혼잡 시간 $0.30 / $1.20, 비혼잡은 절반입니다. 캐시 비중이 큰 업무량에서 전체 최저는 캐시 요율에 달렸으니, 위에 적중률을 넣고 표시 가격이 아니라 순위를 읽으세요.</p></details>
+      <details><summary>가장 싼 모델이 플래그십을 대체할 만한가요?</summary><p>분류, 추출, 요약, 번역, 단순 도구 호출은 좋은 프롬프트를 쓴 저가 모델이 사용자가 구분 못 할 만큼 플래그십에 근접합니다. 코드 생성, 다단계 에이전트 계획, 장문서 추론에서 차이가 드러납니다. 하이브리드 라우팅 패널이 있는 이유는, 정직한 답이 '대체가 아니라 라우팅'이기 때문입니다.</p></details>
+      <details><summary>프롬프트 캐싱은 실제로 얼마를 아끼나요?</summary><p>제공사는 캐시 적중을 입력 가격의 5~25%로 할인합니다(Anthropic 0.025~0.1배, OpenAI 모델에 따라 0.05~0.2배, Gemini 암묵 캐시 0.05배, DeepSeek 2%). 입력의 3분의 1이 캐시 접두사라면 장문맥 업무량에서 그것만으로 청구서가 10~30% 줄어듭니다. 캐시 슬라이더를 실제 적중률로 두세요. 대부분 팀이 과대평가합니다.</p></details>
+      <details><summary>계산기에 배치 가격이 포함되나요?</summary><p>아니요. 배치 API는 보통 절반 가격이지만 결과가 몇 시간 뒤에 오므로 야간 작업에 맞고 실시간 챗에는 맞지 않습니다. 업무량이 배치 가능하다면 고른 모델의 입력·출력 가격을 절반으로 보세요. 여기 제공사 모두 같은 범위의 배치 할인을 공고합니다.</p></details>
+      <details><summary>인기 모델 일부가 빠진 이유는?</summary><p>2026년 12월 9일 제공사 공식 페이지에서 가격을 읽을 수 있었던 모델만 넣었습니다. 로그인이나 견적 뒤에 숨은 가격은 추측하지 않고 제외했습니다. 틀린 행이 빠진 행보다 나쁩니다.</p></details>
+      <details><summary>얼마나 자주 갱신하나요?</summary><p>맨 위 날짜 배지가 마지막 확인일이고, 각 행은 출처 페이지로 연결됩니다. 이 시장은 몇 주마다 가격이 움직이니, 날짜가 한 달을 넘었다면 순위는 방향으로만 보고 실제로 검토하는 두세 모델은 직접 확인하세요.</p></details>
     </div>
   </section>
 
   <footer>
     <div class="wrap" style="padding:0">
       <div class="foot">
-        <div>AI API Cost Calculator · prices verified 9 December 2026 · USD, standard tier, per 1M tokens.</div>
-        <div>Independent comparison. Not affiliated with any provider listed.</div>
+        <div><b style="color:var(--dim)">AI API 비용 계산기</b> · 가격 확인 2026년 12월 9일 · USD, 표준 등급, 100만 토큰당.</div>
+        <div>독립 비교입니다. 나열된 어떤 제공사와도 제휴 관계가 없습니다.</div>
       </div>
     </div>
-  <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">Privacy Policy</a> · Advertising on this site is served by Google AdSense.</p>
+  <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
 </footer>
 </main>
 
@@ -628,20 +607,20 @@ Unnecessary calls   5–20%           Deterministic first</pre>
   {"id":"gpt-5-4-nano","name":"GPT-5.4 Nano","vendor":"OpenAI","tier":"budget","in":0.20,"cached":0.02,"out":1.25,"note":""},
   {"id":"gpt-5-2","name":"GPT-5.2","vendor":"OpenAI","tier":"mid","in":1.75,"cached":0.175,"out":14.0,"note":""},
   {"id":"gpt-5-nano","name":"GPT-5 Nano","vendor":"OpenAI","tier":"budget","in":0.05,"cached":0.005,"out":0.40,"note":""},
-  {"id":"claude-fable-5-2","name":"Claude Fable 5.2","vendor":"Anthropic","tier":"frontier","in":8.0,"cached":0.20,"out":40.0,"note":"Cache hits at 0.025x input"},
-  {"id":"claude-opus-5-5","name":"Claude Opus 5.5","vendor":"Anthropic","tier":"frontier","in":4.0,"cached":0.20,"out":20.0,"note":"Cache hits at 0.05x input"},
-  {"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","vendor":"Anthropic","tier":"mid","in":2.0,"cached":0.10,"out":10.0,"note":"Cache hits at 0.05x input"},
-  {"id":"claude-sonnet-5","name":"Claude Sonnet 5","vendor":"Anthropic","tier":"mid","in":2.0,"cached":0.20,"out":10.0,"note":"$2/$10 is now the standard price"},
-  {"id":"claude-haiku-5-5","name":"Claude Haiku 5.5","vendor":"Anthropic","tier":"budget","in":0.10,"cached":0.01,"out":0.50,"note":"Prompts up to 100k tokens; $0.50/$2.50 above"},
-  {"id":"gemini-4-carbon","name":"Gemini 4 Carbon","vendor":"Google","tier":"frontier","in":4.0,"cached":0.20,"out":20.0,"note":"Implicit caching only"},
-  {"id":"gemini-4-neon","name":"Gemini 4 Neon","vendor":"Google","tier":"frontier","in":3.0,"cached":0.15,"out":15.0,"note":"Implicit caching only"},
-  {"id":"gemini-4-hydrogen","name":"Gemini 4 Hydrogen","vendor":"Google","tier":"mid","in":1.50,"cached":0.075,"out":7.50,"note":"Implicit caching only"},
-  {"id":"gemini-3-8-flash","name":"Gemini 3.8 Flash","vendor":"Google","tier":"mid","in":0.75,"cached":0.075,"out":3.75,"note":"Intro price to 31 Dec 2026, then $1.50/$7.50"},
+  {"id":"claude-fable-5-2","name":"Claude Fable 5.2","vendor":"Anthropic","tier":"frontier","in":8.0,"cached":0.20,"out":40.0,"note":"캐시 적중 시 입력의 0.025배"},
+  {"id":"claude-opus-5-5","name":"Claude Opus 5.5","vendor":"Anthropic","tier":"frontier","in":4.0,"cached":0.20,"out":20.0,"note":"캐시 적중 시 입력의 0.05배"},
+  {"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","vendor":"Anthropic","tier":"mid","in":2.0,"cached":0.10,"out":10.0,"note":"캐시 적중 시 입력의 0.05배"},
+  {"id":"claude-sonnet-5","name":"Claude Sonnet 5","vendor":"Anthropic","tier":"mid","in":2.0,"cached":0.20,"out":10.0,"note":"$2/$10이 이제 표준 가격"},
+  {"id":"claude-haiku-5-5","name":"Claude Haiku 5.5","vendor":"Anthropic","tier":"budget","in":0.10,"cached":0.01,"out":0.50,"note":"프롬프트 100k 토큰까지; 초과 시 $0.50/$2.50"},
+  {"id":"gemini-4-carbon","name":"Gemini 4 Carbon","vendor":"Google","tier":"frontier","in":4.0,"cached":0.20,"out":20.0,"note":"암묵 캐싱만 지원"},
+  {"id":"gemini-4-neon","name":"Gemini 4 Neon","vendor":"Google","tier":"frontier","in":3.0,"cached":0.15,"out":15.0,"note":"암묵 캐싱만 지원"},
+  {"id":"gemini-4-hydrogen","name":"Gemini 4 Hydrogen","vendor":"Google","tier":"mid","in":1.50,"cached":0.075,"out":7.50,"note":"암묵 캐싱만 지원"},
+  {"id":"gemini-3-8-flash","name":"Gemini 3.8 Flash","vendor":"Google","tier":"mid","in":0.75,"cached":0.075,"out":3.75,"note":"2026년 12월 31일까지 도입 가격, 이후 $1.50/$7.50"},
   {"id":"gemini-3-5-flash-lite","name":"Gemini 3.5 Flash-Lite","vendor":"Google","tier":"budget","in":0.30,"cached":0.03,"out":2.50,"note":""},
-  {"id":"deepseek-v4-1-flash","name":"DeepSeek V4.1 Flash","vendor":"DeepSeek","tier":"budget","in":0.30,"cached":0.006,"out":1.20,"note":"Peak rate; off-peak $0.15/$0.60"},
-  {"id":"deepseek-v4-pro","name":"DeepSeek V4 Pro","vendor":"DeepSeek","tier":"frontier","in":1.32,"cached":0.044,"out":3.96,"note":"Peak rate; off-peak $0.66/$1.98"},
-  {"id":"grok-4-7","name":"Grok 4.7","vendor":"xAI","tier":"frontier","in":2.0,"cached":0.50,"out":6.0,"note":"Up to 200k prompt; 2x above"},
-  {"id":"grok-4-3","name":"Grok 4.3","vendor":"xAI","tier":"mid","in":1.25,"cached":0.20,"out":2.50,"note":"Up to 200k prompt; 2x above"}
+  {"id":"deepseek-v4-1-flash","name":"DeepSeek V4.1 Flash","vendor":"DeepSeek","tier":"budget","in":0.30,"cached":0.006,"out":1.20,"note":"혼잡 요율; 비혼잡 $0.15/$0.60"},
+  {"id":"deepseek-v4-pro","name":"DeepSeek V4 Pro","vendor":"DeepSeek","tier":"frontier","in":1.32,"cached":0.044,"out":3.96,"note":"혼잡 요율; 비혼잡 $0.66/$1.98"},
+  {"id":"grok-4-7","name":"Grok 4.7","vendor":"xAI","tier":"frontier","in":2.0,"cached":0.50,"out":6.0,"note":"프롬프트 200k까지; 초과 시 2배"},
+  {"id":"grok-4-3","name":"Grok 4.3","vendor":"xAI","tier":"mid","in":1.25,"cached":0.20,"out":2.50,"note":"프롬프트 200k까지; 초과 시 2배"}
 ]
 </script>
 
@@ -709,7 +688,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
   function currentModel(){
     if (state.cur === "custom") {
       var ci = num(state.custom.in);
-      return { name:"Your custom stack", vendor:"Custom", tier:"mid",
+      return { name:"내 커스텀 스택", vendor:"Custom", tier:"mid",
                in:ci, cached:(state.custom.cached != null ? num(state.custom.cached) : ci),
                out:num(state.custom.out), note:"", id:"custom" };
     }
@@ -758,7 +737,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
       cur.appendChild(o);
     });
     var oc = document.createElement("option");
-    oc.value = "custom"; oc.textContent = "Custom / another provider (enter prices)";
+    oc.value = "custom"; oc.textContent = "커스텀 / 다른 제공사 (가격 직접 입력)";
     cur.appendChild(oc);
 
     ["cheapSel","flagSel"].forEach(function(id, i){
@@ -810,14 +789,14 @@ Unnecessary calls   5–20%           Deterministic first</pre>
       : "<b>" + pct(Math.max(0, -savePct)) + "</b> more than the cheapest";
     $("kSaveYr").textContent = (saveMo >= 0 ? "" : "−") + fmt(Math.abs(saveMo*12));
     var perK = state.req > 0 ? curMo / (state.req/1000) : 0;
-    $("kPerReq").innerHTML = "your cost per 1,000 requests · <b>" + fmtReq(perK) + "</b>";
+    $("kPerReq").innerHTML = "1,000 요청당 비용 · <b>" + fmtReq(perK) + "</b>";
 
     renderRank(ranked, cur, curMo);
     renderHybrid(cur, curMo);
     renderSim(cur, curMo, cheapest);
     renderMatrix(cur);
     writeURL();
-    var share = "On " + state.inM + "M in / " + state.outM + "M out tokens a month, " + cur.name + " costs " + fmt(curMo) + "/mo. Cheapest: " + cheapest.name + " at " + fmt(cheapest.monthly) + "/mo. Check your own stack:";
+    var share = "On " + state.inM + "M in / " + state.outM + "M 출력 토큰/월, " + cur.name + " 비용 " + fmt(curMo) + "/mo. Cheapest: " + cheapest.name + " at " + fmt(cheapest.monthly) + "/mo. Check your own stack:";
     $("shareX").href = "https://x.com/intent/post?text=" + encodeURIComponent(share) + "&url=" + encodeURIComponent(location.origin + location.pathname);
   }
 
@@ -837,8 +816,8 @@ Unnecessary calls   5–20%           Deterministic first</pre>
       var tier = m.tier === "frontier" ? '<span class="tag fr">frontier</span>'
                : m.tier === "mid" ? '<span class="tag mid">mid</span>'
                : '<span class="tag bud">budget</span>';
-      var extra = i === 0 ? ' <span class="tag best">cheapest</span>' : "";
-      var you = isCur ? ' <span class="tag you">your model</span>' : "";
+      var extra = i === 0 ? ' <span class="tag best">최저가</span>' : "";
+      var you = isCur ? ' <span class="tag you">내 모델</span>' : "";
       var w = Math.max(2, Math.sqrt(Math.max(m.monthly,0)) / max * 100);
       html += '<tr class="' + (isCur ? "cur" : "") + '">'
         + '<td class="l"><span class="rk ' + rk + '">' + (i+1) + '</span></td>'
@@ -885,11 +864,11 @@ Unnecessary calls   5–20%           Deterministic first</pre>
     var baseH = curMo > 0 ? curMo : 1;
     $("hybCmp").innerHTML = d <= 0
       ? (curMo > 0
-          ? 'Saves <b style="color:var(--acc)">' + fmt(Math.abs(d)) + '/mo</b> (' + pct(Math.abs(d)/baseH) + ') vs ' + esc(cur.name)
-          : 'No spend recorded for ' + esc(cur.name) + ' yet — add tokens or prices above.')
-      : 'Costs <b style="color:var(--red)">' + fmt(d) + '/mo</b> more than ' + esc(cur.name);
-    $("hybYear").innerHTML = 'Annual: <b>' + fmt(blend*12) + '</b> · per 1,000 requests ' + fmtReq(state.req > 0 ? blend/(state.req/1000) : 0);
-    $("hybHint").innerHTML = 'Tip: keep the flagship share as low as your quality checks allow. At ' + state.share + '% cheap / ' + (100-state.share) + "% flagship the blend is " + fmt(blend) + "/mo, and the cheap leg alone is " + fmt(mc) + "/mo.";
+          ? '절감 <b style="color:var(--acc)">' + fmt(Math.abs(d)) + '/mo</b> (' + pct(Math.abs(d)/baseH) + ') vs ' + esc(cur.name)
+          : '아직 지출이 없습니다: ' + esc(cur.name) + ' — 위에 토큰이나 가격을 넣으세요.')
+      : '비용 <b style="color:var(--red)">' + fmt(d) + '/mo</b> more than ' + esc(cur.name);
+    $("hybYear").innerHTML = '연간: <b>' + fmt(blend*12) + '</b> · per 1,000 requests ' + fmtReq(state.req > 0 ? blend/(state.req/1000) : 0);
+    $("hybHint").innerHTML = '팁: 품질 점검이 허용하는 만큼 플래그십 비중을 낮게 유지하세요. ' + state.share + '% 저가 / ' + (100-state.share) + "% 플래그십이면 혼합 비용은 " + fmt(blend) + "/mo, and the cheap leg alone is " + fmt(mc) + "/mo.";
     window.__hybrid = blend;
   }
   function s2(v){ return Math.round(v*100)/100; }
@@ -898,10 +877,10 @@ Unnecessary calls   5–20%           Deterministic first</pre>
   function renderSim(cur, curMo, cheapest){
     var mult = {"day":1/30, "week":7/30, "month":1, "year":12}[state.period];
     var hyb = window.__hybrid || curMo;
-    var label = {"day":"per day","week":"per 7 days","month":"per 30 days","year":"per year"}[state.period];
+    var label = {"day":" /일","week":" /7일","month":" /30일","year":" /년"}[state.period];
     $("sCur").textContent = fmt(curMo*mult); $("sCurM").textContent = esc(cur.name);
     $("sCheap").textContent = fmt(cheapest.monthly*mult); $("sCheapM").textContent = esc(cheapest.name);
-    $("sHyb").textContent = fmt(hyb*mult); $("sHybM").textContent = "blend " + state.share + "/" + (100-state.share);
+    $("sHyb").textContent = fmt(hyb*mult); $("sHybM").textContent = "혼합 " + state.share + "/" + (100-state.share);
     var sd = curMo - hyb;
     $("sSave").textContent = (sd >= 0 ? "" : "−") + fmt(Math.abs(sd*mult));
     $("sSaveM").textContent = (sd >= 0 && curMo > 0 ? pct(sd/curMo) + " cut " : "") + label;
@@ -923,7 +902,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
       if (vf && m.vendor !== vf) return;
       var isCur = m.id === cur.id;
       html += '<tr class="' + (isCur ? "cur" : "") + '">'
-        + '<td class="l"><div class="mdl">' + esc(m.name) + (isCur ? ' <span class="tag you">your model</span>' : '') + '</div>'
+        + '<td class="l"><div class="mdl">' + esc(m.name) + (isCur ? ' <span class="tag you">내 모델</span>' : '') + '</div>'
         + (m.note ? '<div class="ven">' + esc(m.note) + '</div>' : '') + '</td>'
         + '<td class="l" style="font-family:var(--sans)">' + esc(m.vendor) + '</td>'
         + '<td>' + (m.tier === "frontier" ? '<span class="tag fr">frontier</span>' : m.tier === "mid" ? '<span class="tag mid">mid</span>' : '<span class="tag bud">budget</span>') + '</td>'
@@ -931,7 +910,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
         + '<td>' + money2(m.cached) + '</td>'
         + '<td>' + money2(m.out) + '</td>'
         + '<td><b>' + fmt(m.monthly) + '</b></td>'
-        + '<td class="l" style="font-family:var(--sans)"><a href="' + SRC[m.vendor] + '" rel="nofollow noopener" target="_blank">official page</a></td>'
+        + '<td class="l" style="font-family:var(--sans)"><a href="' + SRC[m.vendor] + '" rel="nofollow noopener" target="_blank">공식 페이지</a></td>'
         + '</tr>';
     });
     $("matrixBody").innerHTML = html || '<tr><td colspan="8" class="l" style="padding:18px;color:var(--tx3);font-family:var(--sans)">No model matches that filter.</td></tr>';
@@ -945,7 +924,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
       ta.value = txt; ta.setAttribute("readonly", "");
       ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch(e){ toast("Press Ctrl/Cmd+C to copy"); }
+      try { document.execCommand("copy"); done(); } catch(e){ toast("Ctrl/Cmd+C로 복사하세요"); }
       document.body.removeChild(ta);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -959,11 +938,11 @@ Unnecessary calls   5–20%           Deterministic first</pre>
     var best = ranked[0];
     var hyb = window.__hybrid || curMo;
     return [
-      "AI API cost estimate — " + state.inM + "M input / " + state.outM + "M output tokens a month, " + state.cache + "% cache hit rate, " + Number(state.req).toLocaleString("en-US") + " requests.",
+      "AI API 비용 견적 — " + state.inM + "M 입력 / " + state.outM + "M 출력 토큰/월, " + state.cache + "% 캐시 적중률, " + Number(state.req).toLocaleString("en-US") + " requests.",
       "Today: " + cur.name + " → " + fmt(curMo) + "/mo (" + fmt(curMo*12) + "/yr)",
       "Cheapest: " + best.m.name + " → " + fmt(best.c) + "/mo, saving " + fmt(Math.max(0, curMo - best.c)*12) + "/yr",
-      "Hybrid " + state.share + "/" + (100-state.share) + " (" + byId[state.cheap].name + " + " + byId[state.flag].name + ") → " + fmt(hyb) + "/mo",
-      "Official prices verified 9 Dec 2026 · " + writeURL()
+      "하이브리드 " + state.share + "/" + (100-state.share) + " (" + byId[state.cheap].name + " + " + byId[state.flag].name + ") → " + fmt(hyb) + "/mo",
+      "공식 가격 확인 2026년 12월 9일 · " + writeURL()
     ].join("\n");
   }
 
@@ -994,8 +973,8 @@ Unnecessary calls   5–20%           Deterministic first</pre>
     $("offpeak").addEventListener("change", function(e){ state.offpeak = e.target.checked; render(); });
     $("q").addEventListener("input", function(){ renderMatrix(currentModel()); });
     $("venFilter").addEventListener("change", function(){ renderMatrix(currentModel()); });
-    $("copyLink").addEventListener("click", function(){ copyText(writeURL(), "Share link copied"); });
-    $("copySum").addEventListener("click", function(){ copyText(summaryText(), "Summary copied to clipboard"); });
+    $("copyLink").addEventListener("click", function(){ copyText(writeURL(), "공유 링크를 복사했습니다"); });
+    $("copySum").addEventListener("click", function(){ copyText(summaryText(), "요약을 클립보드에 복사했습니다"); });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
       b.addEventListener("click", function(){
@@ -1016,7 +995,7 @@ Unnecessary calls   5–20%           Deterministic first</pre>
       state.custom.cached = r4(c.cached*s + f.cached*(1-s));
       state.custom.out = r4(c.out*s + f.out*(1-s));
       syncInputs(); render();
-      toast("Baseline set to the " + state.share + "/" + (100-state.share) + " blend");
+      toast("기준값을 다음으로 설정: " + state.share + "/" + (100-state.share) + " blend");
     });
 
     $("buyBtn").addEventListener("click", function(){
