@@ -35,6 +35,12 @@ h1{font-family:"Black Han Sans","Pretendard",sans-serif;font-size:22px;line-heig
 .meta b{color:var(--teal)}
 .rate{flex:0 0 auto;font-family:var(--mono);font-size:11px;color:var(--sub);border:1px solid var(--line);
   border-radius:999px;padding:5px 9px;background:var(--card);white-space:nowrap}
+@media (max-width:520px){
+  .top{flex-wrap:wrap}
+  .top>div:first-child{flex:1 1 100%;min-width:0}
+  h1{font-size:20px}
+  .rate{order:3;margin-top:1px}
+}
 .chrome{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);
   color:var(--teal);font-size:12.5px;font-weight:600;border-radius:11px;padding:9px 11px;margin:0 0 10px}
 .chrome b{font-weight:800}
