@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 09:13:29 +0400</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:24:04 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>아부다비·두바이 5성급 데이패스 12곳 — 전액 식음 환급·평일 무료 비치클럽 (2026년 12월)</title>
+      <link>https://uae-desk.com/day-pass/</link>
+      <guid isPermaLink="true">https://uae-desk.com/day-pass/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;아부다비 6곳·두바이 6곳의 5성급 호텔 데이패스와 비치클럽 입장료를 공식 페이지·예약창으로 대조했습니다. Bab Al Qasr 평일 99·주말 149 전액 환급, 플라야 파차 평일 무료, 더 305 선베드 무료, 태고마고 주말 환급 없음까지 — 평일·주말 요금, 아이·여성 무료, 예약 필수 여부, 운영시간을 한 표에.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>두바이·아부다비 택시비 계산기 2026 — 기본료·km·야간·살릭·공항 요금</title>
@@ -90,7 +100,7 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;관광지 34곳(두바이 19·아부다비 15) 중에서 고르고 출발 숙소(두바이 8곳·아부다비 6곳) 또는 내 GPS·구글지도 좌표를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산합니다. 원클릭 추천 코스와 구글지도 경유지 링크, 관광지 실사 사진 34장 포함. 2026년 12월 14일 공식 사이트 확인.&lt;/p&gt;</description>
+      <description>&lt;p&gt;출발 숙소(두바이 8곳·아부다비 6곳) 또는 내 GPS·구글지도 좌표를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산합니다. 원클릭 추천 코스와 구글지도 경유지 링크, 관광지 실사 사진 포함. 2026년 12월 14일 공식 사이트 확인.&lt;/p&gt;</description>
     </item>
 
     <item>
