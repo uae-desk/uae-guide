@@ -12,14 +12,14 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>두바이·아부다비 여행 루트 플래너 — 숙소 14곳·GPS 출발, 동선·택시비·입장료 자동 계산 (2026년 12월)</title>
-<meta name="description" content="출발 숙소(두바이 8곳·아부다비 6곳) 또는 내 GPS·구글지도 좌표를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산합니다. 원클릭 추천 코스와 구글지도 경유지 링크, 관광지 실사 사진 포함. 2026년 12월 14일 공식 사이트 확인.">
+<title>두바이·아부다비 여행 코스 플래너 — 숙소 14곳·GPS 출발, 동선·택시비·입장료 자동 계산 (2026년 12월)</title>
+<meta name="description" content="두바이·아부다비 여행 코스를 자동으로 짜 주는 플래너입니다. 관광지 34곳(두바이 19·아부다비 15) 중에서 고르고 출발 숙소(두바이 8곳·아부다비 6곳) 또는 내 GPS·구글지도 좌표를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산합니다. 원클릭 추천 코스와 구글지도 경유지 링크, 관광지 실사 사진 34장 포함. 2026년 12월 14일 공식 사이트 확인.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://uae-desk.com/travel/planner.html">
 <link rel="alternate" type="application/rss+xml" title="UAE 데스크 — 전체 가이드와 계산기" href="../feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="UAE 데스크">
-<meta property="og:title" content="두바이·아부다비 여행 루트 플래너 — 숙소·GPS 기준 동선·택시비·입장료">
+<meta property="og:title" content="두바이·아부다비 여행 코스 플래너 — 숙소·GPS 기준 동선·택시비·입장료">
 <meta property="og:description" content="숙소 권역이나 현재 위치를 고르면 동선·이동시간·택시비·입장료와 휴관 함정을 계산하고, 구글지도 경유지로 한 번에 엽니다.">
 <meta property="og:url" content="https://uae-desk.com/travel/planner.html">
 <meta property="og:image" content="https://uae-desk.com/travel/img/burj.jpg">
@@ -44,6 +44,14 @@ select,input[type=date],input[type=time],input[type=number],input[type=text]{wid
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #cfd8de;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;color:#33454f;cursor:pointer}
 .chip b{font-weight:600}
 .chip i{font-style:normal;font-size:11px;color:#7c8b94}
+.chip img{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#eef1f3;margin-right:1px}
+@media (max-width:620px){
+ #chips{display:block}
+ #chips .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #chips .chip{width:100%;min-width:0;padding:5px 9px;font-size:12px;gap:6px}
+ #chips .chip b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #chips .chip i{display:none}
+}
 .chip[aria-pressed=true]{background:#f2f9f7;border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
 .chip[aria-pressed=true] i{color:var(--teal)}
 .bar button.chip{background:#fff;color:#33454f;border:1px solid #cfd8de;padding:6px 11px;font-size:12.5px;font-weight:600}
@@ -90,7 +98,7 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
 .sc .scx{font-size:11.5px;color:var(--teal);font-weight:700;white-space:nowrap}
 .scb{padding:0 12px 14px;border-top:1px dashed #e9eef1}
 .scb figure{margin:10px 0 0}
-.scb figure img{width:100%;max-height:280px;object-fit:cover;border-radius:10px}
+.scb figure img{display:block;width:100%;max-width:560px;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:50% 50%;border-radius:10px;margin:0 auto}
 .scb figcaption{font-size:10.5px;color:#8a98a1;margin-top:4px}
 .scb h5{margin:12px 0 4px;font-size:12px;color:#31424c}
 .scb ul{margin:0;padding-left:16px;font-size:12.5px;color:#4f616b;line-height:1.6}
@@ -121,7 +129,7 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
 @media print{.bar,.recs,.copyrow,#kt{display:none}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"두바이·아부다비 여행 루트 플래너","url":"https://uae-desk.com/travel/planner.html","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Web","description":"숙소 권역이나 현재 위치를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산하고 구글지도 경유지 링크를 만듭니다.","datePublished":"2026-12-14","dateModified":"2026-12-14","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"두바이·아부다비 여행 코스 플래너","url":"https://uae-desk.com/travel/planner.html","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Web","description":"관광지 34곳(두바이 19·아부다비 15) 중에서 고르고 숙소 권역이나 현재 위치를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산하고 구글지도 경유지 링크를 만듭니다.","datePublished":"2026-12-14","dateModified":"2026-12-14","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -131,6 +139,7 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
 {"@type":"Question","name":"사진은 어디서 가져왔나요?","acceptedAnswer":{"@type":"Answer","text":"위키미디어 공용의 CC0·퍼블릭도메인·CC BY·CC BY-SA 사진과 직접 보유한 사진만 사용했고, 출처와 라이선스를 페이지 하단에 적었습니다. 외부 사이트 이미지를 직접 걸지 않습니다."}}]}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../assets/share.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -155,12 +164,12 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
 <main id="main">
   <div class="wrap pl">
     <nav class="crumbs" aria-label="현재 위치">
-      <a href="../">UAE 정착 가이드</a><span>›</span><a href="./">여행</a><span>›</span>루트 플래너
+      <a href="../">UAE 정착 가이드</a><span>›</span><a href="./">여행</a><span>›</span>여행 코스 플래너
     </nav>
 
-    <h1 style="font-size:clamp(24px,3.4vw,32px);margin:6px 0 8px">두바이·아부다비 여행 루트 플래너</h1>
+    <h1 style="font-size:clamp(24px,3.4vw,32px);margin:6px 0 8px">두바이·아부다비 여행 코스 플래너</h1>
     <p style="font-size:15px;color:#4f616b;margin:0 0 4px">숙소(또는 내 위치)와 관광지를 고르면 <b>동선·이동시간·택시비·입장료</b>와 <b>휴관 함정</b>을 계산해 <b>구글지도 경유지</b>와 <b>카톡 일정</b>으로 넘겨 줍니다. 입장료·운영시간은 2026년 12월 14일 공식 사이트 확인, 이동·택시는 추정치입니다.</p>
-    <p style="font-size:12px;color:#7c8b94;margin:0">두바이 10곳 · 아부다비 9곳 · 숙소 권역 14곳 · 사진 출처 표시 · 회원가입 없음</p>
+    <p style="font-size:12px;color:#7c8b94;margin:0">두바이 19곳 · 아부다비 15곳(합계 34곳) · 숙소 권역 14곳 · 사진 출처 표시 · 회원가입 없음</p>
 
     <section class="bar" aria-label="조건">
       <div class="bg1">
@@ -210,7 +219,7 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
         <div><label class="lb" for="kidage">아동 나이</label><input type="number" id="kidage" value="6" min="1" max="17"></div>
       </div>
       <div class="chips" id="chips"></div>
-      <p class="hint">관광지를 누르면 바로 계산됩니다. 숫자는 입장료(성인), <b>휴관</b>은 선택할 수 없습니다 — 미래박물관(2027년 1분기 재개), 아인 두바이(재개 미정).</p>
+      <p class="hint">관광지를 누르면 바로 계산됩니다. 숫자는 입장료(성인)입니다. 지금은 방문할 수 없어 목록에서 뺀 곳 — 미래박물관(2027년 1분기 재개), 아인 두바이(재개 미정), 인사이드 버즈 알 아랍(호텔 보수, 2027년 3분기 재개 예정).</p>
     </section>
 
     <div class="recs" id="recs" aria-label="원클릭 추천 코스"></div>
@@ -222,7 +231,7 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
 
     <h2 class="sec" style="margin-top:30px">자세히 — 함정·요금표·사진 출처</h2>
     <details class="fold">
-      <summary>요일·시간대 함정 7가지 (꼭 확인)</summary>
+      <summary>요일·시간대 함정 10가지 (꼭 확인)</summary>
       <div class="in">
         <ol>
           <li><b>글로벌 빌리지 주중권(25디르함)은 12월 11일~1월 11일에 쓸 수 없습니다.</b> 이 기간에는 Any Day(30디르함)만 유효합니다(공식 티켓 페이지).</li>
@@ -232,6 +241,9 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
           <li><b>카스르 알 와탄은 17:00 폐장.</b> 오후 늦게 도착하면 내부를 못 봅니다.</li>
           <li><b>미래박물관·아인 두바이는 휴관 중.</b> 미래박물관은 2026년 9월부터, 2027년 1분기 재개 예정. 아인 두바이는 2026년 3월부터, 재개 일정 미공지.</li>
           <li><b>두바이 분수는 시간을 맞춰야 합니다.</b> 오후 토~목 13:00·13:30, 금 14:00·14:30 / 저녁 매일 18:00~23:00 30분 간격.</li>
+          <li><b>팔콘 병원은 토요일·공휴일에 투어가 없습니다.</b> 금요일·일요일은 10:00 한 타임뿐이라 주중 오전이 가장 안전합니다. 사전 예약이 필수이고 결제 후 환불이 안 됩니다.</li>
+          <li><b>헤리티지 빌리지는 금요일 12:00~15:00에 문을 닫습니다.</b> 공개된 시간표가 여러 개라 09:00~19:00 안에 가는 것이 안전하고, 2026년 9월 보수 후 10월 26일 재개했습니다.</li>
+          <li><b>인사이드 버즈 알 아랍은 지금 살 수 없습니다.</b> 호텔이 2026년 4월 15일부터 보수 공사 중이고 재개는 2027년 3분기 예정입니다. '버즈 알 아랍 투어'라는 상품은 대부분 앞에서 사진만 찍는 시내 투어입니다.</li>
         </ol>
       </div>
     </details>
@@ -260,9 +272,24 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
             <tr><td><b>워너브라더스 월드</b></td><td>AED 345</td><td>키 1.1m 미만 295</td><td>12월 매일 11:00~20:00</td><td>재입장 불가</td></tr>
             <tr><td><b>페라리 월드</b></td><td>AED 345</td><td>키 1.1m 미만 295</td><td>12월 10:00~20:00</td><td>포뮬러 로사 운휴</td></tr>
             <tr><td><b>씨월드 아부다비</b></td><td>AED 375</td><td>별도 아동가 없음</td><td>12월 10:00~19:00(18일 이후 20:00)</td><td>실내</td></tr>
+            <tr><td><b>두바이 아쿠아리움</b></td><td>AED 199</td><td>2세 이상 동일</td><td>월~목 11:00~21:00 · 금~일 10:00~21:00</td><td>거주자 15% 할인(169), 마지막 입장 20:15</td></tr>
+            <tr><td><b>아틀란티스 아쿠아벤처</b></td><td>AED 310</td><td>키 1.2m 미만 260</td><td>10:00~18:00(계절별)</td><td>아쿠아리움 콤보 380</td></tr>
+            <tr><td><b>모션게이트 두바이</b></td><td>AED 295</td><td>3세 이상 동일</td><td>일~목 11:00~20:00 · 금·토 11:00~21:00</td><td>당일 게이트 330</td></tr>
+            <tr><td><b>레고랜드 두바이</b></td><td>AED 295</td><td>3세 이상 동일</td><td>11:00~20:00(12월 7~11일 19:00)</td><td>워터파크 콤보 355, 수요일 워터파크 휴무</td></tr>
+            <tr><td><b>골드 수크·스파이스 수크</b></td><td>무료</td><td>무료</td><td>토~목 10:00~22:00 · 금 16:00~22:00</td><td>점포별 재량, 금요일 오전 휴무 많음</td></tr>
+            <tr><td><b>알 시프</b></td><td>무료</td><td>무료</td><td>일~목 10:00~22:00 · 금~일 10:00~23:00</td><td>주차 무료 3,000면</td></tr>
+            <tr><td><b>카이트 비치</b></td><td>무료</td><td>무료</td><td>06:00~22:00(수영은 구명요원 근무 시간)</td><td>일몰 후 수영 금지, 주차 유료</td></tr>
+            <tr><td><b>두바이 가든 글로우</b></td><td>AED 73.5</td><td>3세 이상 동일</td><td>15:00~21:00</td><td>화요일 휴무 폐지, 게이트 3</td></tr>
+            <tr><td><b>그린 플래닛</b></td><td>AED 155(주말 175)</td><td>3~10세 135(주말 150)</td><td>10:00~18:00</td><td>온라인 판매 15:30 마감</td></tr>
+            <tr><td><b>야스 워터월드</b></td><td>AED 295(온라인)</td><td>키 1.1m 미만 별도</td><td>12월 10:00~18:00</td><td>게이트 305~325, 재입장 불가</td></tr>
+            <tr><td><b>에티하드 타워 전망대(300)</b></td><td>AED 95</td><td>6~11세 25</td><td>12:00~20:00</td><td>50디르함 F&amp;B 크레딧 포함, 6세 미만 무료</td></tr>
+            <tr><td><b>주바일 맹그로브 공원</b></td><td>AED 20</td><td>3~11세 10</td><td>07:00~21:00(보드워크 입장 20:00까지)</td><td>카약 투어에 보드워크 포함</td></tr>
+            <tr><td><b>헤리티지 빌리지</b></td><td>무료</td><td>무료</td><td>09:00~19:00 · 금 07:30~12:00, 15:00~21:00</td><td>금요일 낮 휴무, 2026-10-26 재개</td></tr>
+            <tr><td><b>아부다비 팔콘 병원</b></td><td>AED 170+부가세(178.5)</td><td>5~9세 60+부가세(63)</td><td>투어 10:00·14:00(토·공휴일 없음)</td><td>사전 예약 필수, 환불 불가</td></tr>
+            <tr><td><b>야스 마리나 서킷</b></td><td>AED 159</td><td>4~11세 80</td><td>투어 10:00~16:00 편성</td><td>야스 센트럴 집합, 15분 전 도착</td></tr>
           </tbody>
         </table>
-        <p class="hint">출처: 각 시설 공식 사이트(부르즈 할리파 ticket.atthetop.ae, 두바이 프레임 dubaiframe.ae, 더 뷰 theviewpalm.ae, 글로벌 빌리지 globalvillage.ae, 미라클 가든 dubaimiragarden.com, 스키 두바이 skidxb.com, 모스크 szgmc.gov.ae, 루브르 louvreabudhabi.ae, 카스르 알 와탄 qasralwatan.ae, 카스르 알 호슨 visitabudhabi.ae, 야스 파크 3곳) — 2026년 12월 14일 확인.</p>
+        <p class="hint">출처: 각 시설 공식 사이트(부르즈 할리파 ticket.atthetop.ae, 두바이 프레임 dubaiframe.ae, 더 뷰 theviewpalm.ae, 글로벌 빌리지 globalvillage.ae, 미라클 가든 dubaimiragarden.com, 스키 두바이 skidxb.com, 모스크 szgmc.gov.ae, 루브르 louvreabudhabi.ae, 카스르 알 와탄 qasralwatan.ae, 카스르 알 호슨 visitabudhabi.ae, 야스 파크 3곳, 두바이 아쿠아리움 thedubaiaquarium.com, 아쿠아벤처 aquaventureworld.com, 두바이 파크스 dubaiparksandresorts.com·legoland.com, 가든 글로우 dubaigardenglow.com, 그린 플래닛 thegreenplanetdubai.com, 야스 워터월드 yaswaterworld.com, 에티하드 타워 전망대 hilton.com, 주바일 맹그로브 jubailmangrovepark.ae, 헤리티지 빌리지 abudhabiculture.ae, 팔콘 병원 falconhospital.com, 야스 마리나 서킷 yasmarinacircuit.com) — 2026년 12월 14일 확인. 무료 공공 장소(골드·스파이스 수크, 알 시프, 카이트 비치)는 통합 운영표를 공개하지 않아 방문 안내와 점포 안내를 기준으로 적었습니다.</p>
       </div>
     </details>
 
@@ -293,7 +320,7 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
     <details class="fold">
       <summary>사진 출처와 라이선스</summary>
       <div class="in">
-        <p class="hint">외부 사이트 이미지를 직접 걸지 않고, 위키미디어 공용의 자유 라이선스 사진과 직접 보유한 사진만 내려받아 이 사이트에서 제공합니다. 얼굴이 식별되거나 차량 번호판이 읽히는 사진은 쓰지 않았습니다.</p>
+        <p class="hint">외부 사이트 이미지를 직접 걸지 않고, 위키미디어 공용의 자유 라이선스(CC0·퍼블릭도메인·CC BY·CC BY-SA) 사진과 직접 보유한 사진만 820px로 내려받아 이 사이트에서 제공합니다. 얼굴이 식별되거나 차량 번호판이 읽히는 사진은 쓰지 않았습니다. 사진 34장의 출처는 아래와 같습니다.</p>
         <ul class="credits">
           <li><b>burj.jpg</b> — File:Burj Khalifa Image.jpg · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Image.jpg" target="_blank" rel="noopener">출처</a> · Meandmybrix</li>
           <li><b>corniche.jpg</b> — File:Abu Dhabi Corniche Beach at Sunset, Facing Water.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Abu_Dhabi_Corniche_Beach_at_Sunset,_Facing_Water.jpg" target="_blank" rel="noopener">출처</a> · Ramsey Mikati</li>
@@ -314,9 +341,30 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
           <li><b>view.jpg</b> — File:Palm Jumeirah,Dubai (15048707596).jpg · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Palm_Jumeirah,Dubai_(15048707596).jpg" target="_blank" rel="noopener">출처</a> · Alec Wilson from Khon Kaen, Thailand</li>
           <li><b>warner.jpg</b> — File:Warner Bros. World Abu Dhabi 03.jpg · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Warner_Bros._World_Abu_Dhabi_03.jpg" target="_blank" rel="noopener">출처</a> · Dasomm</li>
           <li><b>watan.jpg</b> — File:Qasr Al Watan in March 2022 09.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Qasr_Al_Watan_in_March_2022_09.jpg" target="_blank" rel="noopener">출처</a> · Renek78</li>
+          <li><b>aquarium.jpg</b> — File:Acrylic walkthrough tunnel in Dubai Aquarium and Underwater Zoo (27596151963).jpg · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Acrylic_walkthrough_tunnel_in_Dubai_Aquarium_and_Underwater_Zoo_(27596151963).jpg" target="_blank" rel="noopener">출처</a> · lensnmatter</li>
+          <li><b>aquaventure.jpg</b> — File:Aquaventure Waterpark-Dubai UAE-Andres Larin.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Aquaventure_Waterpark-Dubai_UAE-Andres_Larin.jpg" target="_blank" rel="noopener">출처</a> · Saaremees</li>
+          <li><b>motiongate.jpg</b> — File:Entrance of motiongate Dubai .jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Entrance_of_motiongate_Dubai_.jpg" target="_blank" rel="noopener">출처</a> · DPR 2016</li>
+          <li><b>legoland.jpg</b> — File:Legoland Dubai, Entrance.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Legoland_Dubai,_Entrance.jpg" target="_blank" rel="noopener">출처</a> · Sarion</li>
+          <li><b>goldsouk.jpg</b> — File:Dubai Gold Souk (8668422526).jpg · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Dubai_Gold_Souk_(8668422526).jpg" target="_blank" rel="noopener">출처</a> · Rob Young from United Kingdom</li>
+          <li><b>alseef.jpg</b> — File:Al Seef.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Al_Seef.jpg" target="_blank" rel="noopener">출처</a> · Clémence Jacqueri</li>
+          <li><b>kite.jpg</b> — File:A flurry of surf kites at Kite Beach, Jumeirah.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:A_flurry_of_surf_kites_at_Kite_Beach,_Jumeirah.jpg" target="_blank" rel="noopener">출처</a> · MaryJaneB</li>
+          <li><b>glowgarden.jpg</b> — File:Dinosaur Park at Dubai Garden Glow.jpg · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Dinosaur_Park_at_Dubai_Garden_Glow.jpg" target="_blank" rel="noopener">출처</a> · Ankur Panchbudhe</li>
+          <li><b>greenplanet.jpg</b> — File:Green Planet Tree & Bridge.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Green_Planet_Tree_%26_Bridge.jpg" target="_blank" rel="noopener">출처</a> · WikiSilky</li>
+          <li><b>yaswater.jpg</b> — File:Yas Waterworld Abu Dhabi 2.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Yas_Waterworld_Abu_Dhabi_2.jpg" target="_blank" rel="noopener">출처</a> · LittleOneM</li>
+          <li><b>obs300.jpg</b> — File:Skyline Abu Dhabi.jpg · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Skyline_Abu_Dhabi.jpg" target="_blank" rel="noopener">출처</a> · Kimmyuandooo</li>
+          <li><b>jubail.jpg</b> — File:Jubail Mangrove Park 14 January.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Jubail_Mangrove_Park_14_January.jpg" target="_blank" rel="noopener">출처</a> · IndonesianMom</li>
+          <li><b>heritage.jpg</b> — File:Abu Dhabi Heritage Village 4.jpg · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Abu_Dhabi_Heritage_Village_4.jpg" target="_blank" rel="noopener">출처</a> · EditQ</li>
+          <li><b>falcon.jpg</b> — File:ADFH-Front2.jpg · Attribution(저작자 표시 조건 무료 이용) · <a href="https://commons.wikimedia.org/wiki/File:ADFH-Front2.jpg" target="_blank" rel="noopener">출처</a> · Abu Dhabi Falcon Hospital / Kishore Kumar</li>
+          <li><b>yasmarina.jpg</b> — File:North Grandstand at the Yas Marina circuit in Abu Dhabi.jpg · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:North_Grandstand_at_the_Yas_Marina_circuit_in_Abu_Dhabi.jpg" target="_blank" rel="noopener">출처</a> · TravelPhotosNL</li>
         </ul>
       </div>
     </details>
+
+    <h2 class="sec" style="margin-top:30px">자주 묻는 질문</h2>
+    <details class="faq"><summary>출발지가 호텔인데 어떻게 입력하나요?</summary><div class="body"><p>두바이 8곳·아부다비 6곳의 숙소 권역 중 가까운 곳을 고르면 됩니다. 정확한 위치를 쓰려면 '내 현재 위치' 버튼을 누르거나, 구글지도에서 주소를 열어 '@위도,경도' 부분을 복사해 붙여넣으세요. 단축 링크(maps.app.goo.gl)는 브라우저에서 풀리지 않아 좌표가 필요합니다.</p></div></details>
+    <details class="faq"><summary>택시비와 이동시간은 실제와 같은가요?</summary><div class="body"><p>두 지점 좌표 사이 거리에 도로 보정계수(도심 1.30·간선 1.12)를 곱하고 공개 미터기 요금표로 계산한 추정치입니다. 실제와 20% 안팎 차이가 날 수 있어 구간마다 구글 지도 링크를 붙였습니다.</p></div></details>
+    <details class="faq"><summary>관광지를 많이 고르면 어떻게 되나요?</summary><div class="body"><p>이동 시간과 권장 관람 시간을 합산해 9시간을 넘거나 하루 5곳을 넘으면 상단에 경고가 뜹니다. 테마파크와 사막 사파리는 반나절에서 종일 걸리므로 2일로 나누는 편이 좋습니다.</p></div></details>
+    <details class="faq"><summary>사진은 어디서 가져왔나요?</summary><div class="body"><p>위키미디어 공용의 CC0·퍼블릭도메인·CC BY·CC BY-SA 사진과 직접 보유한 사진만 사용했고, 출처와 라이선스를 페이지 하단에 적었습니다. 외부 사이트 이미지를 직접 걸지 않습니다.</p></div></details>
 
     <div class="related">
       <h2>같이 보면 좋은 페이지</h2>
@@ -328,6 +376,19 @@ table.tl a{color:var(--teal);text-decoration:none;font-size:11.5px}
       </ul>
     </div>
   </div>
+
+<div class="uds-share" data-uds-share>
+  <div class="uds-share-inner">
+    <div class="uds-share-txt">
+      <b>이 페이지가 도움이 됐다면</b>
+      <span>제목과 주소를 한 번에 보내거나 복사할 수 있어요.</span>
+    </div>
+    <div class="uds-share-btns">
+      <button type="button" class="uds-share-btn" data-uds-act="share"><span class="ic" aria-hidden="true">🔗</span><span class="tx"><span class="tx-l">단톡방·지인에게 공유</span><span class="tx-s">단톡방 공유</span></span></button>
+      <button type="button" class="uds-share-btn uds-share-btn--copy" data-uds-act="copy"><span class="ic" aria-hidden="true">📋</span><span class="tx">링크 복사</span></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer class="site">
@@ -399,6 +460,9 @@ var RECIPES=[
  {id:'auh-core',region:'auh',label:'🏛️ 아부다비 핵심 1일',desc:'그랜드 모스크 → 카스르 알 와탄 → 루브르',places:['mosque','watan','louvre'],days:1},
  {id:'auh-family',region:'auh',label:'👨‍👩‍👧 가족 야스 코스',desc:'워너브라더스 → 그랜드 모스크 → 야스몰(한식)',places:['warner','mosque'],days:1},
  {id:'auh-night',region:'auh',label:'🌙 코르니시·야경 반나절',desc:'에미레이트 팰리스 → 카스르 알 호슨 → 모스크 일몰',places:['palace','hosn','mosque'],days:1},
+ {id:'dxb-oldsouk',region:'dubai',label:'🏺 올드 두바이 반나절',desc:'골드 수크 → 알 시프 → 알 파히디',places:['goldsouk','alseef','fahidi'],days:1},
+ {id:'dxb-parks',region:'dubai',label:'🎢 두바이 파크스',desc:'모션게이트 → 레고랜드(차로 5분)',places:['motiongate','legoland'],days:1},
+ {id:'auh-yasisland',region:'auh',label:'🏎️ 야스 아일랜드 하루',desc:'야스 워터월드 → 야스 마리나 → 미스터 김(야스몰)',places:['yaswater','yasmarina'],days:1},
  {id:'both2',region:'all',label:'🗺️ 두 도시 2일',desc:'1일 두바이(프레임·부르즈) → 2일 아부다비(모스크·루브르·와탄)',places:['frame','burj','mall','mosque','watan','louvre'],days:2}
 ];
 
@@ -571,11 +635,11 @@ var PLACES=[
  dress:'스마트 캐주얼. 반바지·민소매·슬리퍼는 입구에서 제지됩니다.',
  alerts:['로비는 무료지만 행사가 있으면 출입이 제한됩니다.','비치·수영장은 데이패스(성인 400~500디르함)가 있어야 합니다.']},
 
-{id:'corniche',city:'auh',name:'코니시·헤리티지 빌리지',sub:'해변 산책로',lat:24.4770,lng:54.3330,visit:60,
+{id:'corniche',city:'auh',name:'코르니시 비치',sub:'해변 산책로·스카이라인',lat:24.4770,lng:54.3330,visit:60,
  h:{def:[[m('08:00'),m('22:00')]]},
  price:{a:0,c:0,cu:0,rule:'none',src:'—'},
  link:'https://www.visitabudhabi.ae/',
- must:['헤리티지 빌리지 전통 시장 재현','코니시 산책로','해변에서 스카이라인'],
+ must:['코르니시 산책로','해변에서 스카이라인','해변 자전거·킥보드 대여'],
  buy:['헤리티지 빌리지 공예품'],
  photo:['해변에서 스카이라인','일몰 17:30경'],
  eat:['코니시 카페','한국관 — 알 나얀'],
@@ -613,7 +677,171 @@ var PLACES=[
  photo:['수족관 터널','극지 렐름'],
  eat:['파크 내','누리 — 야스 베이'],
  dress:'실내라 편한 복장이면 됩니다.',
- alerts:['12월 운영은 10:00~19:00, 18일 이후 20:00까지입니다.','공식 아동 요금이 따로 공지되지 않아 성인가로 계산했습니다.']}
+ alerts:['12월 운영은 10:00~19:00, 18일 이후 20:00까지입니다.','공식 아동 요금이 따로 공지되지 않아 성인가로 계산했습니다.']},
+{id:'aquarium',city:'dubai',name:'두바이 아쿠아리움',sub:'두바이몰 수족관·펭귄 코브',lat:25.1977,lng:55.2788,visit:90,
+ h:{def:[[m('11:00'),m('21:00')]],0:[[m('10:00'),m('21:00')]],5:[[m('10:00'),m('21:00')]],6:[[m('10:00'),m('21:00')]]},
+ price:{a:199,c:199,cu:0,rule:'none',src:'thedubaiaquarium.com'},
+ link:'https://www.thedubaiaquarium.com/tickets/book-tickets/',
+ must:['48m 수족관 터널','펭귄 코브','2층 언더워터 주(열대우림·록키쇼어·리빙오션)'],
+ buy:['실버 패스에 20디르함 상점 바우처가 붙습니다','두바이몰 주차는 시간당 과금 — 영화관·식당 이용 시 할인'],
+ photo:['터널 중앙에서 위를 올려다보는 각도','펭귄 코브 유리 앞(플래시 금지)'],
+ eat:['두바이몰 푸드코트(레벨 2)','소반 — Al Safa 1','코리아나 — Al Barsha 1'],
+ dress:'몰 냉방이 강합니다. 얇은 겉옷을 챙기세요.',
+ alerts:['마지막 입장 20:15입니다.','UAE 거주자는 에미레이트 ID로 실버 패스 15% 할인(169디르함)입니다.','2세 미만은 무료입니다.','실버 199 · 골드 269 · 플래티넘 399디르함이고, 골드부터 보트 투어·먹이 주기가 붙습니다.']},
+
+{id:'aquaventure',city:'dubai',name:'아틀란티스 아쿠아벤처',sub:'팜 주메이라 워터파크',lat:25.1304,lng:55.1171,visit:300,
+ h:{def:[[m('10:00'),m('18:00')]]},
+ price:{a:310,c:260,cu:0,rule:'height',src:'aquaventureworld.com'},
+ link:'https://www.aquaventureworld.com/aquaventure-waterpark',
+ must:['105개 슬라이드·어트랙션','프라이빗 비치와 서프스 업','로스트 월드 아쿠아리움(콤보 별도)'],
+ buy:['타월·라커는 예약할 때 함께 추가','아쿠아슈즈 — 바닥이 뜨겁습니다'],
+ photo:['팜 모노레일에서 워터파크 전경','슬라이드 타워 위에서 팜 방향'],
+ eat:['파크 내 다이닝','하누 — 팜 주메이라 스타 리지스 가든','스모키 모토 — 팜 웨스트 비치'],
+ dress:'수영복. 자외선 차단과 모자필수, 락커에 갈아입을 옷을 두세요.',
+ alerts:['요금이 나이가 아니라 키 1.2m 기준입니다. 넘으면 6세도 성인 요금입니다.','2세 이하 무료.','폐장 시간은 계절(일몰)에 따라 18:00~18:30 사이에서 달라집니다.','아쿠아리움 콤보는 성인 380·주니어 330디르함입니다.','UAE 거주자는 에미레이트 ID로 평일 245디르함부터입니다.']},
+
+{id:'motiongate',city:'dubai',name:'모션게이트 두바이',sub:'두바이 파크스 할리우드 테마파크',lat:24.9217,lng:55.0029,visit:300,
+ h:{def:[[m('11:00'),m('20:00')]],5:[[m('11:00'),m('21:00')]],6:[[m('11:00'),m('21:00')]]},
+ price:{a:295,c:295,cu:0,rule:'none',src:'dubaiparksandresorts.com'},
+ link:'https://www.dubaiparksandresorts.com/en/motiongatetm-dubai',
+ must:['드림웍스·컬럼비아·라이온스게이트 존','실내 드림웍스 존(한낮 더위 대피)','저녁 라이브 쇼'],
+ buy:['파크 내 굿즈숍','리버랜드 식당가에서 저녁'],
+ photo:['입구 대형 간판 야경','나이트 조명 켜진 광장'],
+ eat:['파크 내 다이닝','리버랜드 레스토랑'],
+ dress:'야외 위주라 모자·선크림이 필요합니다. 실내 존은 냉방이 강합니다.',
+ alerts:['3세 이상은 나이와 상관없이 같은 요금, 3세 미만 무료입니다.','온라인(하루 전 예약) 295, 당일 게이트 330디르함입니다.','어트랙션은 폐장 30분 전에 닫습니다.','2026년 3월부터 휴장했다가 10월 7일 재개했고, 운영일은 달력으로만 공지합니다.']},
+
+{id:'legoland',city:'dubai',name:'레고랜드 두바이',sub:'두바이 파크스 키즈 테마파크',lat:24.9188,lng:55.0122,visit:240,
+ h:{def:[[m('11:00'),m('20:00')]]},
+ price:{a:295,c:295,cu:0,rule:'none',src:'legoland.com/dubai'},
+ link:'https://www.legoland.com/dubai/tickets-passes/day-tickets/legoland-dubai-theme-park/',
+ must:['미니랜드(랜드마크 레고 모형)','드래곤 코스터','여름엔 레고랜드 워터파크(콤보 355)'],
+ buy:['레고 굿즈 — 공식 숍이 입구에 있습니다','수영복(워터파크 콤보일 때)'],
+ photo:['LEGOLAND 입구 간판','미니랜드의 부르즈 할리파 모형'],
+ eat:['파크 내 다이닝','리버랜드 레스토랑'],
+ dress:'야외 위주입니다. 모자·선크림, 아이 여벌옷을 챙기세요.',
+ alerts:['3세 미만 무료(ID 필요)입니다.','온라인 295, 게이트 330디르함입니다(하루 전 예약 조건).','놀이기구는 폐장 15분 전에 닫습니다.','워터파크는 12월 9·16·23·30일 수요일에 문을 닫습니다.','12월 7~11일은 19:00 폐장이었습니다 — 방문일 달력을 확인하세요.']},
+
+{id:'goldsouk',city:'dubai',name:'골드 수크·스파이스 수크',sub:'데이라 전통 시장',lat:25.2701,lng:55.2981,visit:90,
+ h:{def:[[m('10:00'),m('22:00')]],5:[[m('16:00'),m('22:00')]]},
+ price:{a:0,c:0,cu:0,rule:'none',src:'visitdubai.com'},
+ link:'https://www.visitdubai.com/',
+ must:['골드 수크 진열장 구경','스파이스 수크에서 사프란·향신료','알 라스 메트로에서 걸어 들어가기'],
+ buy:['사프란·향신료는 그램 단위와 등급을 확인하고 결제','금은 무게(그램)·순도 표시를 확인 — 흥정이 기본입니다'],
+ photo:['수크 아케이드 중앙에서 원근으로','금 진열장 앞(상점 촬영은 양해를 구하세요)'],
+ eat:['데이라 카페','소나무 — 데이라 아시아나 호텔','로맨틱 바카 — 알 구라이르 센터'],
+ dress:'사원 인근이 아니지만 어깨를 가리는 옷이 무난합니다.',
+ alerts:['금요일은 16:00 이후에 대부분 엽니다(오전에는 닫힌 가게가 많습니다).','점포별 재량이라 정오~16시에 문을 닫는 가게가 있습니다.','공식 통합 운영시간표가 없습니다 — 저녁이 가장 활기찹니다.']},
+
+{id:'alseef',city:'dubai',name:'알 시프',sub:'크릭변 헤리티지 거리',lat:25.2607,lng:55.3091,visit:90,
+ h:{def:[[m('10:00'),m('22:00')]],0:[[m('10:00'),m('23:00')]],5:[[m('10:00'),m('23:00')]],6:[[m('10:00'),m('23:00')]]},
+ price:{a:0,c:0,cu:0,rule:'none',src:'soukalseef.ae'},
+ link:'https://soukalseef.ae/en/plan-your-visit',
+ must:['헤리티지 골목과 바람탑','크릭 산책로','알 시프에서 아브라 타기(CR6 2디르함)'],
+ buy:['향수·텍스타일·기념품','카락이나 아이스크림 한 잔'],
+ photo:['바람탑과 크릭 반영','해질 무렵 조명 들어온 골목'],
+ eat:['크릭변 식당','로맨틱 바카 — 알 구라이르','소나무 — 데이라'],
+ dress:'걷는 구간이 길어 편한 신발이 좋습니다.',
+ alerts:['입장 무료, 주차 3,000면 무료입니다.','매장·식당 영업시간이 각각 다릅니다(식당은 더 늦게까지).','알 파히디 지구와 걸어서 이어집니다.']},
+
+{id:'kite',city:'dubai',name:'카이트 비치',sub:'주메이라 공공 해변·버즈 알 아랍 뷰',lat:25.1630,lng:55.2067,visit:120,
+ h:{def:[[m('6:00'),m('22:00')]]},
+ price:{a:0,c:0,cu:0,rule:'none',src:'visitdubai.com'},
+ link:'https://www.visitdubai.com/en/places-to-visit/kite-beach',
+ must:['해변에서 버즈 알 아랍 배경 사진','러닝·사이클 트랙','카이트서핑 구경(11~4월이 성수기)'],
+ buy:['선라운저 대여','푸드트럭 간식'],
+ photo:['해변에서 버즈 알 아랍 방향','일몰(12월 17:30경)'],
+ eat:['해변 카페·푸드트럭','소반 — Al Safa 1','하누 — 팜 주메이라'],
+ dress:'모래에서는 수영복, 도로·상점에서는 겉옷을 걸치세요.',
+ alerts:['입장 무료이고 샤워실·탈의실·화장실·구명요원이 있습니다.','일몰 뒤에는 주요 구역 수영이 금지됩니다(야간 수영 해변은 주메이라 2·3, 움 수켐 1).','주차는 유료(일요일·공휴일 무료)이고 붐비는 시간엔 만차입니다.','공공 해변은 음주 금지입니다.','인사이드 버즈 알 아랍(호텔 내부 투어)은 호텔 보수로 중단됐고 2027년 3분기 재개 예정입니다.']},
+
+{id:'glowgarden',city:'dubai',name:'두바이 가든 글로우',sub:'다이너소어 파크·판타지 파크',lat:25.2340,lng:55.3005,visit:120,
+ h:{def:[[m('15:00'),m('21:00')]]},
+ price:{a:73.5,c:73.5,cu:0,rule:'none',src:'dubaigardenglow.com'},
+ link:'https://dubaigardenglow.com/',
+ must:['100여 점 공룡 조형(다이너소어 파크)','꽃 장식 동물(판타지 파크)','조명 켜진 야경'],
+ buy:['입구 스낵','두바이 프레임과 함께 볼 계획이면 프레임 입구는 게이트 4입니다'],
+ photo:['해질 무렵~조명 켜질 때','공룡 조형 앞에서 아이와'],
+ eat:['자벨 공원 주변 카페','서울가든 — Al Karama'],
+ dress:'야외라 저녁에 바람이 붑니다. 얇은 겉옷을 챙기세요.',
+ alerts:['3세 이상은 나이와 상관없이 73.5디르함, 3세 미만 무료입니다.','자벨 공원 게이트 3(두바이 프레임 옆)에 있습니다.','화요일 휴무는 폐지됐지만 예전 안내가 아직 돌아다닙니다.','두 파크 관람에 약 2시간 걸립니다.']},
+
+{id:'greenplanet',city:'dubai',name:'그린 플래닛',sub:'시티워크 실내 열대우림',lat:25.2061,lng:55.2604,visit:90,
+ h:{def:[[m('10:00'),m('18:00')]]},
+ price:{a:155,c:135,cu:0,rule:'3-10',src:'thegreenplanetdubai.com'},
+ link:'https://www.thegreenplanetdubai.com/en/day-pass',
+ must:['4층 바이오돔 중앙 나무와 폭포','나무 위 로프 브리지','슬로스·앵무새·파충류 관찰'],
+ buy:['시티워크 카페·디저트','아이 기념품은 입구 숍'],
+ photo:['중앙 나무 아래에서 올려다보기','브리지 위에서 폭포 방향'],
+ eat:['시티워크 레스토랑','소반 — Al Safa 1'],
+ dress:'실내 습도가 높습니다. 얇은 옷이 편합니다.',
+ alerts:['평일 성인 155·3~10세 135, 주말 성인 175·150디르함입니다.','3세 미만 무료입니다.','온라인 판매는 15:30, 현장 판매는 17:00에 마감합니다.','날짜 지정권이라 날짜 변경·환불이 안 됩니다.','시티워크 지하주차 3시간이 무료입니다.']},
+
+{id:'yaswater',city:'auh',name:'야스 워터월드',sub:'야스 아일랜드 워터파크',lat:24.4879,lng:54.5995,visit:300,
+ h:{def:[[m('10:00'),m('18:00')]]},
+ price:{a:295,c:295,cu:0,rule:'none',src:'yaswaterworld.com'},
+ link:'https://www.yaswaterworld.com/en/tickets/single-day-ticket',
+ must:['60여 기구·슬라이드','자이언트 웨이브풀','키즈 아쿠아파크'],
+ buy:['수영복·아쿠아슈즈','라커(현장 결제)'],
+ photo:['슬라이드 타워 올라가는 길','웨이브풀 가장자리'],
+ eat:['파크 내 다이닝','미스터 김 — 야스몰','누리 — 야스 베이'],
+ dress:'수영복. 자외선 차단과 모자를 챙기세요.',
+ alerts:['온라인 295디르함 고정, 게이트는 시즌별 305~325디르함입니다.','3세 이하 무료(ID 확인).','키 1.1m 기준으로 요금과 기구 이용이 갈립니다.','재입장이 안 됩니다.','일부 기구가 운휴합니다(야디 야스는 2027년 1월 12일까지).','12월 31일은 09:00~17:00입니다.']},
+
+{id:'obs300',city:'auh',name:'에티하드 타워 전망대(300)',sub:'74층 360도 전망',lat:24.4586,lng:54.3218,visit:75,
+ h:{def:[[m('12:00'),m('20:00')]]},
+ price:{a:95,c:25,cu:0,rule:'6-11',src:'hilton.com'},
+ link:'https://www.hilton.com/en/hotels/auhetci-conrad-abu-dhabi-etihad-towers/dining/observation-deck-at-300/',
+ must:['74층 360도 전망','코르니시·대통령궁·루브르 방향 조망','입장료에 포함된 50디르함 F&B 크레딧으로 카페 이용'],
+ buy:['전망대 카페(크레딧 사용)','애프터눈티는 275디르함(14:00~18:00, 예약 필요)'],
+ photo:['일몰 30분 전 서쪽 창가','코르니시 방향 파노라마'],
+ eat:['전망대 카페','카사빌·하루 — 알 다나'],
+ dress:'스마트 캐주얼. 호텔 로비를 지나므로 슬리퍼는 피하세요.',
+ alerts:['성인 95디르함(50디르함 F&B 크레딧 포함), 6~11세 25디르함(크레딧 없음), 6세 미만 무료입니다.','예약 없이 콘래드 호텔 로비에서 표를 삽니다.','행사·호텔 일정으로 운영일이 바뀔 수 있어 방문 전에 확인하세요.']},
+
+{id:'jubail',city:'auh',name:'주바일 맹그로브 공원',sub:'맹그로브 보드워크·카약',lat:24.5460,lng:54.4867,visit:90,
+ h:{def:[[m('7:00'),m('21:00')]]},
+ price:{a:20,c:10,cu:0,rule:'3-11',src:'jubailmangrovepark.ae'},
+ link:'https://www.jubailmangrovepark.ae/',
+ must:['약 2km 보드워크(3개 코스)','카약·선셋 카약·나이트 글로우 카약(별도 예약)','조류·맹그로브 관찰'],
+ buy:['카약 투어는 별도(성인 130디르함부터) — 보드워크 입장 포함','모기 기피제'],
+ photo:['보드워크 곡선 구간','일몰 무렵 수면 반영'],
+ eat:['사디야트·야스 식당','누리 — 야스 베이'],
+ dress:'모자·선크림. 해질 무렵엔 벌레가 있어 긴 소매가 좋습니다.',
+ alerts:['보드워크는 성인 20·3~11세 10디르함이고 공원 공공구역은 무료입니다.','마지막 보드워크 입장은 20:00입니다.','카약·드래곤보트 투어 요금에는 보드워크가 포함됩니다.','라마단·공휴일에는 시간이 달라집니다.']},
+
+{id:'heritage',city:'auh',name:'헤리티지 빌리지',sub:'코르니시 방파제 전통마을',lat:24.4764,lng:54.3314,visit:60,
+ h:{def:[[m('9:00'),m('19:00')]],5:[[m('7:30'),m('12:00')],[m('15:00'),m('21:00')]]},
+ price:{a:0,c:0,cu:0,rule:'none',src:'abudhabiculture.ae'},
+ link:'https://abudhabiculture.ae/en/cultural-sites/culture-centers/heritage-village',
+ must:['야자잎 집·베두인 텐트','진주 잠수 박물관','사두 직조·유리 공예 시연'],
+ buy:['전통 수크 공예품·향신료','헤나(있는 날)'],
+ photo:['마을에서 도심 스카이라인 방향','해질 무렵 외벽과 조명'],
+ eat:['알 아살라(마을 안)','카사빌·한국관 — 알 나얀'],
+ dress:'야외 위주라 모자·선크림이 필요합니다.',
+ alerts:['입장 무료이고 예약도 필요 없습니다.','2026년 9월 보수 후 10월 26일 재개했고 일부 구역은 단계적으로 엽니다.','금요일은 12:00~15:00에 문을 닫습니다(예배).','공개된 시간표가 여러 개라 09:00~19:00 안에 가는 것이 안전합니다.','마리나몰에서 걸어서 5분입니다.']},
+
+{id:'falcon',city:'auh',name:'아부다비 팔콘 병원',sub:'맹금류 진료 견학 투어',lat:24.4083,lng:54.6987,visit:120,
+ h:{def:[[m('10:00'),m('16:00')]],0:[[m('10:00'),m('12:00')]],5:[[m('10:00'),m('12:00')]],6:[]},
+ price:{a:178.5,c:63,cu:0,rule:'5-9',src:'falconhospital.com'},
+ link:'https://www.falconhospital.com/services/adfh-tourism/online-tour-booking',
+ must:['진료실에서 매 치료 관찰','비행장(아비어리) 산책','매를 팔에 앉히는 포토'],
+ buy:['병원 숍 기념품','매 사진은 투어에 포함'],
+ photo:['팔에 앉힌 매와 함께','병원 간판 앞(입구 매 조형)'],
+ eat:['알 샴카 인근 카페','야스몰 — 미스터 김'],
+ dress:'편한 복장. 진료실은 냄새와 소리가 있을 수 있습니다.',
+ alerts:['사전 예약이 필수이고 현장 구매가 안 됩니다.','토요일과 공휴일에는 투어가 없습니다. 금요일·일요일은 10:00 한 타임뿐입니다.','성인 170+부가세(178.5), 5~9세 60+부가세(63), 5세 미만 무료입니다.','결제 후에는 환불이 안 됩니다(노쇼 포함).','공항에서 차로 6km지만 대중교통이 불편해 택시가 현실적입니다.']},
+
+{id:'yasmarina',city:'auh',name:'야스 마리나 서킷',sub:'F1 서킷 견학 투어',lat:24.4723,lng:54.6059,visit:120,
+ h:{def:[[m('10:00'),m('16:00')]]},
+ price:{a:159,c:80,cu:0,rule:'4-11',src:'yasmarinacircuit.com'},
+ link:'https://www.yasmarinacircuit.com/en/tours',
+ must:['노스 그랜드스탠드(턴5)','레이스 컨트롤·팀 빌라','포디움·파르크 페르메와 서킷 한 바퀴'],
+ buy:['야스 센트럴 굿즈숍','VIP 투어는 1,000디르함(4인까지)'],
+ photo:['그랜드스탠드에서 트랙 방향','포디움 트로피 앞'],
+ eat:['야스 마리나·야스 베이','미스터 김 — 야스몰'],
+ dress:'편한 복장과 운동화. 서킷 안을 차로 이동합니다.',
+ alerts:['약 2시간 가이드 투어이고 야스 센트럴에서 15분 전에 모입니다.','성인 159·4~11세 80디르함, 4세 미만 무료입니다.','투어는 주간 10:00~16:00 사이에 편성되고 운영일은 예약 달력에서 확인해야 합니다.','F1 그랑프리 전후에는 일반 투어 대신 빌드업 투어로 운영됩니다.']}
 ];
 
 /* ---------- geo ---------- */
@@ -627,10 +855,10 @@ function taxi(city,km,airport,hour){var night=(hour>=22||hour<6);var base=airpor
 function gmap(a,b){return 'https://www.google.com/maps/dir/?api=1&origin='+a.lat+','+a.lng+'&destination='+b.lat+','+b.lng+'&travelmode=driving';}
 function dowOf(ds){var p=ds.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getDay();}
 function dname(d){return '일월화수목금토'[d]+'요일';}
-function windows(p,dow){var h=p.h;return (h[dow]||h['def']).slice();}
+function windows(p,dow){var h=p.h;return (h[dow]!==undefined?h[dow]:h['def']).slice();}
 function inSeason(p,ds){return !p.season||(ds>=p.season.from&&ds<=p.season.to);}
 function priceFor(p,age,isAdult){var pr=p.price;if(pr.a===null)return null;if(isAdult)return pr.a;if(age<3)return pr.cu;
- switch(pr.rule){case '3-7':return age<=7?pr.c:pr.a;case '3-12':return age<=12?pr.c:pr.a;case '4-17':return age<=17?pr.c:pr.a;case 'under18':return 0;case 'height':return age<=5?pr.c:pr.a;default:return pr.a;}}
+ switch(pr.rule){case '3-7':return age<=7?pr.c:pr.a;case '3-10':return age<=10?pr.c:pr.a;case '3-11':return age<=11?pr.c:pr.a;case '3-12':return age<=12?pr.c:pr.a;case '4-11':return age<=11?pr.c:pr.a;case '4-17':return age<=17?pr.c:pr.a;case '5-9':return age<=4?pr.cu:(age<=9?pr.c:pr.a);case '6-11':return age<=5?pr.cu:(age<=11?pr.c:pr.a);case 'under18':return 0;case 'height':return age<=5?pr.c:pr.a;default:return pr.a;}}
 
 /* ---------- state ---------- */
 var S={origin:'downtown',mode:'family',date:'',start:'09:00',days:2,adults:2,kids:2,kidage:6,picked:['burj','mall'],custom:null};
@@ -643,7 +871,7 @@ function region(){return originObj().city;}
 
 /* ---------- ordering ---------- */
 function nearest(list,from){var rest=list.slice(),out=[],cur=from;while(rest.length){var bi=0,bd=1e9;for(var i=0;i<rest.length;i++){var d=hav(cur,rest[i]);if(d<bd){bd=d;bi=i;}}out.push(rest[bi]);cur=rest[bi];rest.splice(bi,1);}return out;}
-function firstOpen(p,dow){return windows(p,dow)[0][0];}
+function firstOpen(p,dow){var w=windows(p,dow);return w.length?w[0][0]:1440;}
 function orderStops(list,from,ds,startMin){
  var dow=dowOf(ds),st=startMin||m('09:00');
  var o=nearest(list,from);
@@ -674,10 +902,10 @@ function simulate(order,startAt,ds,from){
   var km=cur?roadKm(cur,p):0,mins=cur?driveMin(km):0;
   var st={p:p,from:cur,km:km,mins:mins,dep:clock,arr:clock+mins,wait:0,alerts:[],bad:false,warn:false};
   if(cur){sumKm+=km;st.fare=km<0.4?0:taxi(cur.city,km,!!cur.airport,clock);sumFare+=st.fare;}
-  if(!inSeason(p,ds)){st.bad=true;st.alerts.push({hard:true,text:'이 날짜는 운영 시즌이 아닙니다('+p.season.from+'~'+p.season.to+').'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;return;}
+  if(!inSeason(p,ds)){st.bad=true;st.alerts.push({hard:true,text:'이 날짜는 운영 시즌이 아닙니다('+p.season.from+'~'+p.season.to+').'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;busy+=40+(mins||0);return;}
   var ws=windows(p,dow),pick=null;
   for(var i=0;i<ws.length;i++){if(st.arr<ws[i][1]){pick={s:ws[i][0],e:ws[i][1]};break;}}
-  if(!pick){st.bad=true;st.alerts.push({hard:true,text:'이 요일·시간에는 이미 닫혀 있습니다(운영 '+ws.map(function(w){return tm(w[0])+'~'+tm(w[1]);}).join(', ')+'). 순서를 바꾸거나 다음 날로 옮기세요.'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;return;}
+  if(!pick){st.bad=true;st.alerts.push({hard:true,text:(ws.length?'이 요일·시간에는 이미 닫혀 있습니다(운영 '+ws.map(function(w){return tm(w[0])+'~'+tm(w[1]);}).join(', ')+').':'이 요일은 정기 휴무입니다.')+' 순서를 바꾸거나 다음 날로 옮기세요.'});st.start=st.arr;st.end=st.arr+40;stops.push(st);cur=p;clock=st.end;busy+=40+(mins||0);return;}
   st.start=Math.max(st.arr,pick.s);st.wait=st.start-st.arr;st.galClose=p.gal?(p.gal[dow]||p.gal['def']):null;
   var end=st.start+p.visit;
   if(st.wait>=15)st.alerts.push({hard:false,text:'개장 전 도착 — '+st.wait+'분 대기(운영 시작 '+tm(pick.s)+').'});
@@ -725,6 +953,10 @@ function buildPlan(){
 /* ---------- warnings ---------- */
 function warnings(plan){
  var w=[],ids=S.picked;
+ plan.days.forEach(function(d){d.res.stops.forEach(function(st){
+  if(st.bad){var first=st.alerts&&st.alerts[0]?st.alerts[0].text:'선택한 날짜·시간에는 운영하지 않습니다.';
+   w.unshift({big:true,kind:'bad',text:'⚠️ '+st.p.name+' — '+first});}
+ });});
  plan.days.forEach(function(d,i){
   var dur=d.res.busy, n=d.res.stops.length;
   if(dur>540||n>=5){
@@ -767,11 +999,12 @@ var LAST=null;
 
 function renderChips(){
  var box=document.getElementById('chips'),h='';
- [['dubai','두바이 10곳'],['auh','아부다비 9곳']].forEach(function(c){
-  h+='<span class="citylab">'+c[1]+'</span><div class="chips" style="margin:4px 0 8px;padding:0">';
+ [['dubai','두바이'],['auh','아부다비']].forEach(function(c){
+  var n=PLACES.filter(function(p){return p.city===c[0];}).length;
+  h+='<span class="citylab">'+c[1]+' '+n+'곳</span><div class="chips" style="margin:4px 0 8px;padding:0">';
   PLACES.filter(function(p){return p.city===c[0];}).forEach(function(p){
    var lb=p.price.a===null?'업체별':(p.price.a===0?'무료':'AED '+fmt(p.price.a));
-   h+='<button type="button" class="chip" data-id="'+p.id+'" aria-pressed="'+(S.picked.indexOf(p.id)>=0)+'"><b>'+esc(p.name)+'</b><i>'+lb+'</i></button>';
+   h+='<button type="button" class="chip" data-id="'+p.id+'" aria-pressed="'+(S.picked.indexOf(p.id)>=0)+'"><img src="img/'+p.id+'.jpg" alt="" width="20" height="20" loading="lazy" decoding="async"><b>'+esc(p.name)+'</b><i>'+lb+'</i></button>';
   });
   h+='</div>';
  });
@@ -887,7 +1120,7 @@ function kakao(plan,short){
  });
  L.push('');
  L.push('입장료 합계 AED '+(plan.totA+plan.totC)+' · 택시 약 AED '+plan.fare+' · 이동 '+plan.km+'km');
- var w=warnings(plan).filter(function(x){return x.big;});
+ var w=warnings(plan).filter(function(x){return x.big&&x.kind!=='bad';});
  if(w.length)L.push('⚠ 하루에 빡빡합니다 — 2일로 나누거나 1~2곳 줄이기 권장');
  L.push('출처: uae-desk.com/travel/planner.html (2026-12-14 확인, 이동·택시는 추정)');
  return L.join('\n');
@@ -983,5 +1216,6 @@ window.UAED={PLACES:PLACES,ORIGINS:ORIGINS,RECIPES:RECIPES,route:routeUrl,priceF
 })();
 </script>
 
+<script src="../assets/share.js" defer></script>
 </body>
 </html>
