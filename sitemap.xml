@@ -438,4 +438,11 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/abu-dhabi-traffic-fines/og.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://uae-desk.com/mawaqif-parking/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://uae-desk.com/mawaqif-parking/og.png</image:loc></image:image>
+  </url>
 </urlset>
