@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 14:23:38 +0400</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 14:40:23 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>아부다비 마와키프 주차 요금 2026 — 2디르함·일요일 무료·벌금 25% 할인</title>
+      <link>https://uae-desk.com/mawaqif-parking/</link>
+      <guid isPermaLink="true">https://uae-desk.com/mawaqif-parking/</guid>
+      <pubDate>Mon, 14 Dec 2026 14:45:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;아부다비 마와키프 주차 요금은 표준 시간당 2디르함(하루 15디르함), 프리미엄 3디르함에 최대 4시간입니다. 월~토 08:00~24:00 유료, 일요일·공휴일 무료. 3009 문자·Darb·TAMM 결제법과 거주자 허가 800디르함, 주차벌금 25% 할인까지 2026년 12월 14일 확인.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>아부다비·두바이 5성급 데이패스 12곳 — 전액 식음 환급·평일 무료 비치클럽 (2026년 12월)</title>
