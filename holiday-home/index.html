@@ -258,6 +258,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/share.css">
 </head>
 <body>
 <a class="skip" href="#calc">계산기로 바로 가기</a>
@@ -329,10 +330,19 @@
             <span class="inp"><input id="peakOcc" type="number" inputmode="numeric" min="0" max="100" step="1" value="82"><i>%</i></span>
           </label>
         </div>
-        <div class="two">여름 1박 요금 <span class="hint">5~9월</span> / 여름 점유율 %</div>
+        <div class="two">
+          <label class="field"><span>여름 1박 요금 <em>5~9월</em></span>
+            <span class="inp"><i>AED</i><input id="lowRate" type="number" inputmode="numeric" min="0" max="20000" step="25" value="550"></span>
+          </label>
+          <label class="field"><span>여름 점유율 <em id="lowOut">55%</em></span>
+            <span class="inp"><input id="lowOcc" type="number" inputmode="numeric" min="0" max="100" step="1" value="55"><i>%</i></span>
+          </label>
+        </div>
 
         <div class="sub-h">누가 운영하나</div>
-        <label class="field">관리 수수료 <span class="hint">플랫폼 수수료를 뺀 매출의 18%</span></label>
+        <label class="field"><span>관리 수수료 <em id="mgmtOut">플랫폼 수수료를 뺀 매출의 18%</em></span>
+          <span class="inp"><input id="mgmt" type="number" inputmode="numeric" min="0" max="40" step="1" value="18"><i>%</i></span>
+        </label>
         <div class="chips" role="group" aria-label="Management presets">
           <button type="button" class="chip" data-set="mgmt:0">내가 직접 운영</button>
           <button type="button" class="chip" data-set="mgmt:10">파트타임 도움 10%</button>
@@ -368,9 +378,30 @@
         <details class="adv">
           <summary>고급 가정</summary>
           <div class="adv-body">
-            <div class="two">턴오버당 청소비 <span class="inp"><i>AED</i></span> 평균 숙박 5박</div>
-            <div class="two">1박당 소모품·린넨 <span class="inp"><i>AED</i></span> 예약 대비 수리·유지 %</div>
-            <div class="two">건물보험 <span class="inp"><i>AED</i></span> 임대 중개료(사용 시) %</div>
+            <div class="two">
+              <label class="field"><span>턴오버당 청소비</span>
+                <span class="inp"><i>AED</i><input id="cleaning" type="number" inputmode="numeric" min="0" max="3000" step="10" value="170"></span>
+              </label>
+              <label class="field"><span>평균 숙박 <em id="stayOut">5박</em></span>
+                <span class="inp"><input id="stay" type="number" inputmode="numeric" min="1" max="90" step="1" value="5"><i>박</i></span>
+              </label>
+            </div>
+            <div class="two">
+              <label class="field"><span>1박당 소모품·린넨</span>
+                <span class="inp"><i>AED</i><input id="supplies" type="number" inputmode="numeric" min="0" max="300" step="1" value="8"></span>
+              </label>
+              <label class="field"><span>예약 대비 수리·유지</span>
+                <span class="inp"><input id="maintPct" type="number" inputmode="numeric" min="0" max="15" step="0.5" value="2"><i>%</i></span>
+              </label>
+            </div>
+            <div class="two">
+              <label class="field"><span>건물보험</span>
+                <span class="inp"><i>AED</i><input id="insurance" type="number" inputmode="numeric" min="0" max="50000" step="100" value="1500"></span>
+              </label>
+              <label class="field"><span>임대 중개료 <em>사용 시</em></span>
+                <span class="inp"><input id="ltMgmt" type="number" inputmode="numeric" min="0" max="15" step="0.5" value="5"><i>%</i></span>
+              </label>
+            </div>
             <div class="sub-h" style="margin-top:10px">DET 등급</div>
             <div class="seg" id="dirhamSeg" role="group" aria-label="Tourism Dirham class">
               <button type="button" data-dirham="10" aria-pressed="true">
@@ -631,6 +662,19 @@ Deluxe<small>침실·1박당 AED 15</small>
   </div>
 </section>
 
+
+<div class="uds-share" data-uds-share>
+  <div class="uds-share-inner">
+    <div class="uds-share-txt">
+      <b>이 페이지가 도움이 됐다면</b>
+      <span>제목과 주소를 한 번에 보내거나 복사할 수 있어요.</span>
+    </div>
+    <div class="uds-share-btns">
+      <button type="button" class="uds-share-btn" data-uds-act="share"><span class="ic" aria-hidden="true">🔗</span><span class="tx"><span class="tx-l">단톡방·지인에게 공유</span><span class="tx-s">단톡방 공유</span></span></button>
+      <button type="button" class="uds-share-btn uds-share-btn--copy" data-uds-act="copy"><span class="ic" aria-hidden="true">📋</span><span class="tx">링크 복사</span></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer>
@@ -640,7 +684,7 @@ Deluxe<small>침실·1박당 AED 15</small>
       <div><a href="../">홈</a><a href="../tools/">전체 계산기</a><a href="../roi/">수익률</a><a href="../rent-vs-buy/">전세 vs 매수</a><a href="../freezone/">프리존</a><a href="../store/">패키지</a></div>
     </div>
     <p class="legal">수수료·면제·플랫폼 요율은 예고 없이 바뀝니다. 여기 숫자는 2026년 12월 9일에 읽은 공표 요율표이고 예산 참고용이며 견적이 아닙니다. 1박 요금·점유율·가구비·수리비·관리 수수료는 여러분이 정한 가정이지 예측이 아닙니다. 어떤 허가·점유·수입 결과도 보장하지 않습니다. 결정 전에 본인 DET·TAMM 계정에서 허가비와 면제 여부를, 호스트 대시보드에서 현행 플랫폼 수수료를 확인하세요. 금융·법률·세무 자문이 아닙니다.</p>
-    <p class="legal">© 2026 UAE 데스크 · DET, DCT 아부다비, TAMM, 에어비앤비, 부킹닷컴, FTA, 언급된 운영사와도 제휴 관계가 없습니다.</p>
+    <p class="legal">© <span id="year">2026</span> UAE 데스크 · DET, DCT 아부다비, TAMM, 에어비앤비, 부킹닷컴, FTA, 언급된 운영사와도 제휴 관계가 없습니다.</p>
   </div>
 <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
 </footer>
@@ -1062,5 +1106,6 @@ Deluxe<small>침실·1박당 AED 15</small>
   $("year").textContent = String(new Date().getFullYear());
 })();
 </script>
+<script src="../assets/share.js" defer></script>
 </body>
 </html>

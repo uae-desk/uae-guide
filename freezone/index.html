@@ -45,13 +45,14 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/share.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
 
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="../"><span class="brand-mark">UT</span><span>UAE 계산기 데스크<small>세금·비자·차량 계산기</small></span></a>
+    <a class="brand" href="/"><span class="brand-mark">UT</span><span>UAE 계산기 데스크<small>세금·비자·차량 계산기</small></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기"><span></span></button>
     <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
       <a href="index.html" aria-current="page">프리존</a>
@@ -65,7 +66,7 @@
 
 <main id="main">
 
-<div class="wrap crumbs"><a href="index.html">홈</a><span>/</span>UAE 계산기<span>/</span>프리존 비용 계산기</div>
+<div class="wrap crumbs"><a href="/">홈</a><span>/</span><a href="/tools/">UAE 계산기</a><span>/</span>프리존 비용 계산기</div>
 
 <section class="hero fz-hero">
   <div class="wrap">
@@ -90,7 +91,7 @@
         <h3>내 회사</h3>
 
         <div class="field">
-          <label for="visas">초청할 비자 수 1</label>
+          <label for="visas">초청할 비자 수 <span class="field-out" id="visaOut">1</span></label>
           <div class="stepper">
             <button type="button" class="step" data-target="visas" data-step="-1" aria-label="비자 하나 줄이기">−</button>
             <input type="number" id="visas" min="0" max="6" step="1" value="1" inputmode="numeric">
@@ -100,7 +101,7 @@
         </div>
 
         <div class="field">
-          <label for="shareholders">주주 수 1</label>
+          <label for="shareholders">주주 수 <span class="field-out" id="shareOut">1</span></label>
           <div class="stepper">
             <button type="button" class="step" data-target="shareholders" data-step="-1" aria-label="One fewer shareholder">−</button>
             <input type="number" id="shareholders" min="1" max="4" step="1" value="1" inputmode="numeric">
@@ -122,19 +123,28 @@
 
         <div class="field">
           <label>업무 공간</label>
-          <div class="radios">플렉시 데스크 (포함) 전용 데스크 / 사무실</div>
+          <div class="radios">
+            <label><input type="radio" name="office" value="flexi" checked> 플렉시 데스크 (포함)</label>
+            <label><input type="radio" name="office" value="desk"> 전용 데스크 / 사무실</label>
+          </div>
           <span class="hint">플렉시 데스크는 공유 주소와 주 몇 시간 사용입니다. 전용 데스크는 가격이 크게 다릅니다. 메이단 월 AED 3,500, DMCC 연 AED 6,161부터 추가, SHAMS·RAKEZ는 면적 기준 견적(est.).</span>
         </div>
 
         <div class="field">
           <label>어디서 신청하나요?</label>
-          <div class="radios">UAE 밖 UAE 안</div>
+          <div class="radios">
+            <label><input type="radio" name="residency" value="outside" checked> UAE 밖</label>
+            <label><input type="radio" name="residency" value="inside"> UAE 안</label>
+          </div>
           <span class="hint">국내에 있으면 출입국에서 신분 변경 절차가 붙습니다. IFZA 1인당 AED 1,600, 메이단 AED 1,500, DMCC AED 435. RAKEZ는 포함입니다.</span>
         </div>
 
         <div class="field">
           <label>통화</label>
-          <div class="radios">AED USD</div>
+          <div class="radios">
+            <label><input type="radio" name="currency" value="AED" checked> AED</label>
+            <label><input type="radio" name="currency" value="USD"> USD</label>
+          </div>
           <span class="hint">USD는 고정환율 AED 3.6725 = USD 1.</span>
         </div>
       </div>
@@ -142,10 +152,26 @@
       <div class="calc-panel results-panel" aria-live="polite">
         <h3>비용</h3>
         <div class="kpis">
-          <div class="kpi">1년차 최저 — —</div>
-          <div class="kpi acc">3년 합계 최저 — —</div>
-          <div class="kpi">3년 최고 — —</div>
-          <div class="kpi amber">차이 — —</div>
+          <div class="kpi">
+            <span class="kpi-k">1년차 최저</span>
+            <span class="kpi-v" id="kpiYear">—</span>
+            <span class="kpi-m" id="kpiYearZone">—</span>
+          </div>
+          <div class="kpi acc">
+            <span class="kpi-k">3년 합계 최저</span>
+            <span class="kpi-v" id="kpiBest">—</span>
+            <span class="kpi-m" id="kpiBestZone">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-k">3년 최고</span>
+            <span class="kpi-v" id="kpiWorst">—</span>
+            <span class="kpi-m" id="kpiWorstZone">—</span>
+          </div>
+          <div class="kpi amber">
+            <span class="kpi-k">차이</span>
+            <span class="kpi-v" id="kpiSpread">—</span>
+            <span class="kpi-m" id="kpiSpreadNote">—</span>
+          </div>
         </div>
 
         <p class="result-foot">모든 숫자는 프리존이 공개한 패키지와 요율표로 계산합니다. 아래 영수증을 열면 항목별로 볼 수 있고, 합계에서 빠진 항목은 계산 근거에 적었습니다.</p>
@@ -161,7 +187,7 @@
       <h2>같은 조건, 아주 다른 다섯 개의 청구서</h2>
       <p>첫 차트는 1년차를 항목별로 나눕니다. 둘째는 회사를 유지하는 3년의 실제 비용입니다.</p>
     </div>
-    <p class="table-caption">프리존별 3년 비용, 합계 순. 모두 AED. 1년차는 설립, 2년차는 면허 갱신, 3년차는 갱신에 비자가 2년 단위인 경우 거주비자 갱신을 더한 값입니다.</p>
+    <p class="table-caption">프리존별 3년 비용, 합계 순. 모두 <span id="tableCurrency">AED</span>. 1년차는 설립, 2년차는 면허 갱신, 3년차는 갱신에 비자가 2년 단위인 경우 거주비자 갱신을 더한 값입니다.</p>
     <div class="table-wrap compare-costs">
       <table>
         <caption class="sr-only">선택한 통화 기준, 프리존별 3년 비용 합계 순</caption>
@@ -416,6 +442,19 @@
   </div>
 </section>
 
+
+<div class="uds-share" data-uds-share>
+  <div class="uds-share-inner">
+    <div class="uds-share-txt">
+      <b>이 페이지가 도움이 됐다면</b>
+      <span>제목과 주소를 한 번에 보내거나 복사할 수 있어요.</span>
+    </div>
+    <div class="uds-share-btns">
+      <button type="button" class="uds-share-btn" data-uds-act="share"><span class="ic" aria-hidden="true">🔗</span><span class="tx"><span class="tx-l">단톡방·지인에게 공유</span><span class="tx-s">단톡방 공유</span></span></button>
+      <button type="button" class="uds-share-btn uds-share-btn--copy" data-uds-act="copy"><span class="ic" aria-hidden="true">📋</span><span class="tx">링크 복사</span></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer class="site-footer">
@@ -457,5 +496,6 @@
 
 <script src="../tools/assets/site.js"></script>
 <script src="app.js"></script>
+<script src="../assets/share.js" defer></script>
 </body>
 </html>

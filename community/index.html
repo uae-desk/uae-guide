@@ -168,6 +168,8 @@
     body{padding-bottom:70px}
   }
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../assets/share.css">
 </head>
 <body>
 <header class="site">
@@ -264,6 +266,19 @@
       </div>
     </section>
   </div>
+
+<div class="uds-share" data-uds-share>
+  <div class="uds-share-inner">
+    <div class="uds-share-txt">
+      <b>이 페이지가 도움이 됐다면</b>
+      <span>제목과 주소를 한 번에 보내거나 복사할 수 있어요.</span>
+    </div>
+    <div class="uds-share-btns">
+      <button type="button" class="uds-share-btn" data-uds-act="share"><span class="ic" aria-hidden="true">🔗</span><span class="tx"><span class="tx-l">단톡방·지인에게 공유</span><span class="tx-s">단톡방 공유</span></span></button>
+      <button type="button" class="uds-share-btn uds-share-btn--copy" data-uds-act="copy"><span class="ic" aria-hidden="true">📋</span><span class="tx">링크 복사</span></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer class="site">
@@ -296,7 +311,7 @@
       <p style="margin-top:10px">© 2026 UAE 정착 가이드</p>
     </div>
   </div>
-  <p style="margin:12px 0 0;text-align:center;font-size:12px"><a href="../privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a></p>
+  <p style="margin:12px 0 0;text-align:center;font-size:12px"><a href="../about/" style="color:inherit;text-decoration:underline">사이트 소개</a> · <a href="../privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a> · <a href="../terms/" style="color:inherit;text-decoration:underline">이용약관</a> · <a href="../contact/" style="color:inherit;text-decoration:underline">문의</a></p>
 </footer>
 
 <button class="fab" type="button" data-open-write aria-label="글쓰기">✏️</button>
@@ -470,7 +485,7 @@
   }
 
   function loadPosts(reset){
-    if (state.busy) return;
+    if (state.busy) return Promise.resolve();
     state.busy = true; failEl.hidden = true;
     if (reset){ state.offset = 0; state.rows = []; skeleton(); }
     more.disabled = true;
@@ -486,7 +501,7 @@
     if (state.sort === "likes") qy = qy.order("created_at", { ascending: false });
     qy = qy.range(state.offset, state.offset + PAGE - 1);
 
-    qy.then(function(res){
+    return qy.then(function(res){
       state.busy = false; more.disabled = false;
       if (res.error){ console.warn(res.error); failEl.hidden = false; more.hidden = true; list.innerHTML = ""; countEl.textContent = "—"; return; }
       state.total = res.count == null ? (res.data||[]).length : res.count;
@@ -543,8 +558,13 @@
     document.body.style.overflow = "hidden";
   }
   function closeSheets(){
+    var postOpen = $("ov-post") && $("ov-post").classList.contains("open");
     document.querySelectorAll(".ov").forEach(function(o){ o.classList.remove("open"); });
     document.body.style.overflow = "";
+    if (postOpen && currentId){
+      currentId = null;
+      writeHash(null);
+    }
   }
   document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeSheets); });
   document.querySelectorAll(".ov").forEach(function(o){
@@ -609,24 +629,62 @@
 
   /* detail */
   var current = null;
-  function openPost(id){
-    var p = state.rows.filter(function(r){ return r.id === id; })[0];
-    if (!p) return;
-    if (!p.body){
-      sb.from("community_posts_public")
-        .select("id,category,title,body,nickname,region,likes,created_at,comment_count")
-        .eq("id", id).single()
-        .then(function(res){
-          if (res.error || !res.data){ toast("글을 불러오지 못했습니다"); return; }
-          for (var k in res.data){ p[k] = res.data[k]; }
-          renderDetail(p); openSheet("ov-post");
-        });
-      return;
-    }
-    renderDetail(p); openSheet("ov-post");
+  var currentId = null;
+  var suppressHash = false;
+
+  /* #p-<id> keeps a link to a post: the hash opens it on load and on hashchange */
+  function hashId(){
+    var m = /^#p-([0-9a-fA-F-]{8,})$/.exec(location.hash || "");
+    return m ? m[1] : null;
   }
+  function writeHash(id){
+    var want = id ? "#p-" + id : "";
+    if ((location.hash || "") === want) return;
+    if (id){
+      suppressHash = true;
+      location.hash = "p-" + id;
+      setTimeout(function(){ suppressHash = false; }, 0);
+    } else if (location.hash){
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+  function openById(id){
+    var p = state.rows.filter(function(r){ return r.id === id; })[0];
+    if (p && p.body){ renderDetail(p); openSheet("ov-post"); return; }
+    sb.from("community_posts_public")
+      .select("id,category,title,body,nickname,region,likes,created_at,comment_count")
+      .eq("id", id).single()
+      .then(function(res){
+        if (res.error || !res.data){
+          toast("글을 찾지 못했습니다");
+          writeHash(null);
+          return;
+        }
+        var row = res.data;
+        if (!p){ p = row; state.rows.push(p); }
+        else { for (var k in row){ p[k] = row[k]; } }
+        renderDetail(p); openSheet("ov-post");
+      });
+  }
+  function openPost(id){
+    openById(id);
+    writeHash(id);
+  }
+  function openFromHash(){
+    var id = hashId();
+    if (!id) return false;
+    if (id === currentId) return true;
+    openById(id);
+    return true;
+  }
+  window.addEventListener("hashchange", function(){
+    if (suppressHash) return;
+    if (!hashId()){ closeSheets(); currentId = null; return; }
+    openFromHash();
+  });
 
   function renderDetail(p){
+    currentId = p.id;
     var c = $("d-content"); c.innerHTML = "";
     var head = el("div","d-head");
     var top = el("div","post-top");
@@ -765,8 +823,11 @@
     });
   }
 
-  loadPosts(true);
+  /* a shared link can point at any post, including ones outside the current page */
+  var pendingHash = hashId();
+  loadPosts(true).then(function(){ if (pendingHash) openById(pendingHash); });
 })();
 </script>
+<script src="../assets/share.js" defer></script>
 </body>
 </html>

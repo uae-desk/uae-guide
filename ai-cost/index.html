@@ -256,6 +256,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/share.css">
 </head>
 <body>
 
@@ -263,10 +264,10 @@
   <div class="wrap">
     <div class="brand"><span class="brand-mark">AI</span> AI API 비용 계산기</div>
     <nav>
+      <a href="/">UAE 데스크</a>
       <a href="#calc">계산기</a>
       <a href="#routing">라우팅</a>
       <a href="#matrix">가격표</a>
-      <a href="#playbook">플레이북</a>
       <a href="../tools/">다른 도구</a>
     </nav>
   </div>
@@ -289,18 +290,36 @@
       <h2>1 · 내 업무량</h2>
       <p class="sub">모든 토큰 수치는 월 백만(M) 단위입니다. 캐시 적중률은 입력 토큰 중 캐시된 접두사(시스템 프롬프트나 검색된 컨텍스트 등)가 반복되는 비율입니다.</p>
       <div class="grid">
-        <div class="field">입력 토큰 M / 월</div>
-        <div class="field">출력 토큰 M / 월</div>
-        <div class="field">캐시 적중률 % (입력 대비)</div>
-        <div class="field">월 요청 수</div>
+        <div class="field">
+          <label for="inM">입력 토큰 <span>M / 월</span></label>
+          <input id="inM" type="number" min="0" step="1" value="50" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="outM">출력 토큰 <span>M / 월</span></label>
+          <input id="outM" type="number" min="0" step="1" value="10" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="cache">캐시 적중률 <span>% (입력 대비)</span></label>
+          <input id="cache" type="number" min="0" max="100" step="5" value="30" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="req">월 요청 수</label>
+          <input id="req" type="number" min="1" step="10000" value="1000000" inputmode="numeric">
+        </div>
       </div>
       <div class="grid grid3">
         <div class="field">
           <label for="cur">지금 쓰는 모델</label>
           <select id="cur"></select>
         </div>
-        <div class="field">또는 직접 입력 $/M (선택)</div>
-        <div class="field">직접 입력 출력 $/M (선택)</div>
+        <div class="field">
+          <label for="curIn">직접 입력 $/M <span>선택</span></label>
+          <input id="curIn" type="number" min="0" step="0.01" placeholder="예: 3.00" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="curOut">직접 입력 출력 $/M <span>선택</span></label>
+          <input id="curOut" type="number" min="0" step="0.01" placeholder="예: 15.00" inputmode="decimal">
+        </div>
       </div>
       <div class="presets">
         <button class="chip" type="button" data-preset="20,8,40,300000">챗봇 · 20M / 8M</button>
@@ -308,7 +327,9 @@
         <button class="chip" type="button" data-preset="500,50,10,120000">배치 요약기 · 500M / 50M</button>
         <button class="chip" type="button" data-preset="1000,120,70,2000000">대규모 에이전트/음성 · 1B / 120M</button>
       </div>
-      <div class="toggles">DeepSeek 비혼잡 요금 적용 (−50%, 주말 포함)</div>
+      <div class="toggles">
+        <label class="switch" for="offpeak"><input type="checkbox" id="offpeak" aria-label="DeepSeek 비혼잡 요금 적용, 50% 할인"> DeepSeek 비혼잡 요금 적용 (−50%, 주말 포함)</label>
+      </div>
       <p class="hint" id="inputHint">가격은 공식 정가, 표준 등급, 종량제, 100만 토큰당 USD입니다. 배치(−50%)와 장문맥 할증은 적용하지 않았습니다.</p>
     </div>
   </section>
@@ -382,7 +403,7 @@
         <div>
           <div class="route">
             <div class="field">
-              <label for="cheapSel">저가 모델 (호출의 80%)</label>
+              <label for="cheapSel">저가 모델 <span id="shareLbl">호출의 80%</span></label>
               <select id="cheapSel"></select>
             </div>
             <div class="field">
@@ -390,9 +411,12 @@
               <select id="flagSel"></select>
             </div>
           </div>
-          <div style="margin-top:14px">저가 모델로 가는 토큰 비중: 80%</div>
+          <div style="margin-top:14px">
+            <label for="share" style="font-size:12.5px;color:var(--tx2);font-weight:600;display:block;margin-bottom:6px">저가 모델로 가는 토큰 비중: <b id="shareVal" style="font-family:var(--mono);color:var(--acc)">80%</b></label>
+            <input type="range" id="share" min="0" max="100" step="5" value="80" style="width:100%;accent-color:var(--acc)">
+          </div>
           <div class="splitbar"><i id="sbCheap" style="width:80%"></i><i id="sbFlag" style="width:20%"></i></div>
-          <div class="splitlbl">저가/플래그십</div>
+          <div class="splitlbl"><span id="lblCheap">저가</span><span id="lblFlag">플래그십</span></div>
           <p class="hint" id="hybHint"></p>
         </div>
         <div class="out">
@@ -569,6 +593,19 @@ Unnecessary calls   5–20%           Deterministic first</pre>
     </div>
   <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
 </footer>
+
+<div class="uds-share" data-uds-share>
+  <div class="uds-share-inner">
+    <div class="uds-share-txt">
+      <b>이 페이지가 도움이 됐다면</b>
+      <span>제목과 주소를 한 번에 보내거나 복사할 수 있어요.</span>
+    </div>
+    <div class="uds-share-btns">
+      <button type="button" class="uds-share-btn" data-uds-act="share"><span class="ic" aria-hidden="true">🔗</span><span class="tx"><span class="tx-l">단톡방·지인에게 공유</span><span class="tx-s">단톡방 공유</span></span></button>
+      <button type="button" class="uds-share-btn uds-share-btn--copy" data-uds-act="copy"><span class="ic" aria-hidden="true">📋</span><span class="tx">링크 복사</span></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -1026,5 +1063,6 @@ Unnecessary calls   5–20%           Deterministic first</pre>
 }
 </script>
 <p style="max-width:1080px;margin:18px auto 0;padding:0 20px;font-size:12px;line-height:1.7;color:#6b7a83">본 정보는 참고용이며 공식 법률·세무·비자 자문이 아닙니다. 최신 규정은 UAE 공식 기관(ICP·GDRFA·FTA·KHDA 등) 안내를 확인하세요.</p>
+<script src="../assets/share.js" defer></script>
 </body>
 </html>

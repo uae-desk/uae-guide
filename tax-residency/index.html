@@ -51,13 +51,14 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/share.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
 
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="../"><span class="brand-mark">UT</span><span>UAE 계산기 데스크<small>세금·비자·차량 계산기</small></span></a>
+    <a class="brand" href="/"><span class="brand-mark">UT</span><span>UAE 계산기 데스크<small>세금·비자·차량 계산기</small></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기"><span></span></button>
     <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
       <a href="index.html" aria-current="page">세무상 거주</a>
@@ -71,7 +72,7 @@
 
 <main id="main">
 
-<div class="wrap crumbs"><a href="index.html">홈</a><span>/</span>UAE 계산기<span>/</span>세무상 거주(TRC) 계산기</div>
+<div class="wrap crumbs"><a href="/">홈</a><span>/</span><a href="/tools/">UAE 계산기</a><span>/</span>세무상 거주(TRC) 계산기</div>
 
 <section class="hero tr-hero">
   <div class="wrap">
@@ -101,7 +102,10 @@
           <option value="custom">직접 지정한 12개월</option>
         </select>
       </div>
-      <div class="field" id="periodStartWrap" hidden>12개월 기간 시작일</div>
+      <div class="field" id="periodStartWrap" hidden>
+        <label for="periodStart">12개월 기간 시작일</label>
+        <input type="date" id="periodStart" min="1990-01-01" max="2035-12-31">
+      </div>
       <p class="period-label" id="periodLabel">—</p>
     </div>
 
@@ -167,11 +171,11 @@
           <div class="meter-caption"><span id="meterLeft">0일 계산됨</span><span id="meterRight">183일 필요</span></div>
 
           <div class="detail-list">
-            <div>이 기간 UAE 체류일수 0</div>
-            <div>기간 말까지 계속 있으면 —</div>
-            <div>183일 판정 미충족</div>
-            <div>90일 판정 미충족</div>
-            <div>기간에 남은 일수 —</div>
+            <div><span>이 기간 UAE 체류일수</span><span id="dDays">0</span></div>
+            <div><span>기간 말까지 계속 있으면</span><span id="dProj">—</span></div>
+            <div><span>183일 판정</span><span id="d183">미충족</span></div>
+            <div><span>90일 판정</span><span id="d90">미충족</span></div>
+            <div><span>기간에 남은 일수</span><span id="dLeft">—</span></div>
           </div>
           <p class="result-note" id="resultNote"></p>
         </div>
@@ -194,14 +198,12 @@
             <li>
 <span>접수 (환불 불가)</span><span>AED 50</span>
 </li>
-            <li>
-<span>심사 및 발급</span><span>AED 1,000</span>
-</li>
+            <li><span>심사 및 발급</span><span id="feeReview">AED 1,000</span></li>
             <li id="feeHardLine" hidden>
 <span>인쇄본</span><span>AED 250</span>
 </li>
           </ul>
-          <div class="fee-total">예산 합계 AED 1,050</div>
+          <div class="fee-total"><span>예산 합계</span><strong id="feeTotal">AED 1,050</strong></div>
           <p class="fee-note">2020년 각의결정 제65호(개정 포함) 기준. AED 250 인쇄료는 승인 후에만 부과되고, 인쇄본은 UAE 국내로만 발송됩니다.</p>
         </div>
 
@@ -227,9 +229,20 @@
 
     <div class="calc-panel">
       <div class="trip-form">
-        <div class="field">UAE 체류 시작일 <span class="hint">이 기간의 체류가 시작된 날. 이미 있던 상태라면 기간 시작일.</span></div>
-        <div class="field">출국일</div>
-        <div class="field">귀국일 <span class="hint">아직 해외에 있으면 비워 두세요.</span></div>
+        <div class="field">
+          <label for="anchorDate">UAE 체류 시작일</label>
+          <input type="date" id="anchorDate" min="1990-01-01" max="2035-12-31">
+          <span class="hint">이 기간의 체류가 시작된 날. 이미 있던 상태라면 기간 시작일.</span>
+        </div>
+        <div class="field">
+          <label for="tripExit">출국일</label>
+          <input type="date" id="tripExit" min="1990-01-01" max="2035-12-31">
+        </div>
+        <div class="field">
+          <label for="tripReturn">귀국일</label>
+          <input type="date" id="tripReturn" min="1990-01-01" max="2035-12-31">
+          <span class="hint">아직 해외에 있으면 비워 두세요.</span>
+        </div>
         <button class="btn btn-primary" type="button" id="btnAddTrip">해외 체류 추가</button>
       </div>
       <p class="trip-msg" id="tripMsg" role="status" aria-live="polite"></p>
@@ -245,9 +258,9 @@
       </div>
 
       <div class="trip-totals">
-        <div class="trip-total">UAE 체류일수 0 <span class="hint">/ 12개월 기간</span></div>
-        <div class="trip-total">해외 일수 0 <span class="hint">출국과 귀국 사이 온전한 날</span></div>
-        <div class="trip-total">기간 길이 365일</div>
+        <div class="trip-total"><span>UAE 체류일수</span><strong id="tIn">0</strong><small id="tInNote">/ 12개월 기간</small></div>
+        <div class="trip-total"><span>해외 일수</span><strong id="tOut">0</strong><small>출국과 귀국 사이 온전한 날</small></div>
+        <div class="trip-total"><span>기간 길이</span><strong id="tWin">365</strong><small id="tWinNote">일</small></div>
       </div>
 
       <div class="ics-bar">
@@ -423,6 +436,19 @@ FTA 서비스 수수료에 관한 2020년 각의결정 제65호(개정 포함) �
 
 <div class="wrap"><div class="ad-slot ad-slot-bottom" data-ad-slot="trc-bottom" aria-hidden="true">광고</div></div>
 
+
+<div class="uds-share" data-uds-share>
+  <div class="uds-share-inner">
+    <div class="uds-share-txt">
+      <b>이 페이지가 도움이 됐다면</b>
+      <span>제목과 주소를 한 번에 보내거나 복사할 수 있어요.</span>
+    </div>
+    <div class="uds-share-btns">
+      <button type="button" class="uds-share-btn" data-uds-act="share"><span class="ic" aria-hidden="true">🔗</span><span class="tx"><span class="tx-l">단톡방·지인에게 공유</span><span class="tx-s">단톡방 공유</span></span></button>
+      <button type="button" class="uds-share-btn uds-share-btn--copy" data-uds-act="copy"><span class="ic" aria-hidden="true">📋</span><span class="tx">링크 복사</span></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer class="site-footer">
@@ -462,5 +488,6 @@ FTA 서비스 수수료에 관한 2020년 각의결정 제65호(개정 포함) �
 
 <script src="../tools/assets/site.js"></script>
 <script src="app.js"></script>
+<script src="../assets/share.js" defer></script>
 </body>
 </html>

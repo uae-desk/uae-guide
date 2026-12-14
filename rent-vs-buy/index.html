@@ -248,6 +248,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/share.css">
 </head>
 <body>
 <a class="skip" href="#calc">계산기로 바로 가기</a>
@@ -312,7 +313,9 @@
           <span class="inp"><i>AED</i><input id="rent" type="number" inputmode="numeric" min="0" step="1000" value="135000"></span>
         </label>
 
-        <label class="field">보유 기간 <span class="note">5년</span></label>
+        <label class="field"><span>보유 기간 <em id="yearsOut">5년</em></span>
+          <span class="inp"><input id="hold" type="range" min="1" max="15" step="1" value="5" aria-label="보유 기간(년)"></span>
+        </label>
 
         <div class="sub-h">대출</div>
         <div class="two">
@@ -333,19 +336,43 @@
         </div>
 
         <div class="sub-h">운영 비용</div>
-        <div class="two">서비스차지 <span class="inp"><i>AED</i></span> <span class="hint">AED/sqft, 면적 sqft</span></div>
+        <div class="two">
+          <label class="field"><span>서비스차지 <em id="svcNote">AED 21,600/년</em></span>
+            <span class="inp"><input id="svc" type="number" min="0" max="200" step="0.5" value="18"><i>AED/sqft</i></span>
+          </label>
+          <label class="field"><span>면적</span>
+            <span class="inp"><input id="area" type="number" min="0" max="30000" step="50" value="1200"><i>sqft</i></span>
+          </label>
+        </div>
 
         <div class="sub-h">시장</div>
-        <div class="two">가격 상승 %/년 / 임대료 상승 %/년</div>
-        <label class="field">쓰지 않은 돈의 수익률 <span class="hint">UAE 예금, 비과세</span> %/년</label>
+        <div class="two">
+          <label class="field"><span>가격 상승</span>
+            <span class="inp"><input id="growth" type="number" min="-20" max="30" step="0.1" value="4"><i>%/년</i></span>
+          </label>
+          <label class="field"><span>임대료 상승</span>
+            <span class="inp"><input id="rentGrowth" type="number" min="-20" max="30" step="0.1" value="5"><i>%/년</i></span>
+          </label>
+        </div>
+        <label class="field"><span>쓰지 않은 돈의 수익률 <em>UAE 예금, 비과세</em></span>
+          <span class="inp"><input id="invest" type="number" min="0" max="30" step="0.05" value="5.25"><i>%/년</i></span>
+        </label>
 
         <details class="adv">
           <summary>고급 가정</summary>
           <div class="adv-body">
-            <label class="field">유지비·건물보험 <span class="hint">연 가격 대비 %</span></label>
-            <label class="field">매도 비용 <span class="hint">매도 시 가치 대비 %</span></label>
-            <label class="field">은행 취급·감정 <span class="hint">대출액 대비 %</span></label>
-            <label class="field">부동산 감정료 <span class="hint">AED</span></label>
+            <label class="field"><span>유지비·건물보험 <em>연 가격 대비 %</em></span>
+              <span class="inp"><input id="maint" type="number" min="0" max="5" step="0.05" value="0.5"><i>%/년</i></span>
+            </label>
+            <label class="field"><span>매도 비용 <em>매도 시 가치 대비 %</em></span>
+              <span class="inp"><input id="sell" type="number" min="0" max="10" step="0.1" value="2.1"><i>% 가치</i></span>
+            </label>
+            <label class="field"><span>은행 취급·감정 <em>대출액 대비 %</em></span>
+              <span class="inp"><input id="bankPct" type="number" min="0" max="5" step="0.05" value="1"><i>% 대출</i></span>
+            </label>
+            <label class="field"><span>부동산 감정료</span>
+              <span class="inp"><i>AED</i><input id="valFee" type="number" min="0" max="20000" step="100" value="3000"></span>
+            </label>
             <div class="switch">
               <span>임대료의 5% 시 수수료 <span class="hint">세입자 DEWA·ADDC 계정에 붙는 주거세</span></span>
               <button type="button" class="tog" id="muniTog" role="switch" aria-checked="true" aria-label="Include the 5% municipality fee on rent"></button>
@@ -628,6 +655,19 @@
   </div>
 </section>
 
+
+<div class="uds-share" data-uds-share>
+  <div class="uds-share-inner">
+    <div class="uds-share-txt">
+      <b>이 페이지가 도움이 됐다면</b>
+      <span>제목과 주소를 한 번에 보내거나 복사할 수 있어요.</span>
+    </div>
+    <div class="uds-share-btns">
+      <button type="button" class="uds-share-btn" data-uds-act="share"><span class="ic" aria-hidden="true">🔗</span><span class="tx"><span class="tx-l">단톡방·지인에게 공유</span><span class="tx-s">단톡방 공유</span></span></button>
+      <button type="button" class="uds-share-btn uds-share-btn--copy" data-uds-act="copy"><span class="ic" aria-hidden="true">📋</span><span class="tx">링크 복사</span></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer>
@@ -637,7 +677,7 @@
       <div><a href="../">홈</a><a href="../tools/">전체 계산기</a><a href="../roi/">수익률</a><a href="../freezone/">프리존</a><a href="../store/">패키지</a></div>
     </div>
     <p class="legal">수수료·금리·서비스차지는 예고 없이 바뀝니다. 여기 숫자는 2026년 12월 9일에 읽은 공표 요율표이고 예산 참고용이며 견적이 아닙니다. 가격 상승, 임대 상승, 잔존가치, 투자 수익률은 여러분이 정한 가정이지 예측이 아닙니다. 어떤 대출·감정·월세·비자 결과도 보장하지 않습니다. 결정 전에 DLD, DARI, TAMM, 은행, ICP에서 모든 수치를 확인하세요. 금융·법률·가치평가 자문이 아닙니다.</p>
-    <p class="legal">© 2026 UAE 데스크 · DLD, DARI, ADREC, TAMM, RERA, ICP, 언급된 은행·개발사와도 제휴 관계가 없습니다.</p>
+    <p class="legal">© <span id="year">2026</span> UAE 데스크 · DLD, DARI, ADREC, TAMM, RERA, ICP, 언급된 은행·개발사와도 제휴 관계가 없습니다.</p>
   </div>
 <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
 </footer>
@@ -858,14 +898,14 @@
     var s = read(), r = compute(s), last = r.rows[r.rows.length-1];
     var emName = s.emirate === "dubai" ? "Dubai" : "Abu Dhabi";
 
-    $("modeNote").textContent = emName + " · " + s.years + (s.years === 1 ? " year" : " years");
-    $("yearsOut").textContent = s.years + (s.years === 1 ? " year" : " years");
+    $("modeNote").textContent = emName + " · " + s.years + "년";
+    $("yearsOut").textContent = s.years + "년";
     $("downNote").textContent = money(r.down);
-    $("svcNote").textContent = money(s.svc*s.area) + "/yr";
+    $("svcNote").textContent = money(s.svc*s.area) + "/년";
     $("payNote").textContent = money(r.pay) + "/mo";
     $("payDisp").value = nf.format(Math.round(r.pay));
-    $("ltvNote").textContent = Math.round(100 - s.down) + "% mortgage";
-    $("yieldNote").textContent = s.price > 0 ? (s.rent/s.price*100).toFixed(2) + "% of price" : "—";
+    $("ltvNote").textContent = Math.round(100 - s.down) + "% 대출";
+    $("yieldNote").textContent = s.price > 0 ? (s.rent/s.price*100).toFixed(2) + "% (가격 대비)" : "—";
 
     if (r.be === 1){
       $("beYear").textContent = "1년차";
@@ -1045,5 +1085,6 @@
   $("year").textContent = new Date().getFullYear();
 })();
 </script>
+<script src="../assets/share.js" defer></script>
 </body>
 </html>

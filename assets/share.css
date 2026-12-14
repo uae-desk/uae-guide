@@ -1,0 +1,56 @@
+/* UAE 데스크 — 페이지 하단 원클릭 공유 바 (단톡방 공유 / 링크 복사) */
+.uds-share{
+  --uds-navy:#0d2b3e;--uds-teal:#0f6e66;--uds-ink:#16242c;--uds-line:#e4e8eb;--uds-sand:#f7f4ee;--uds-muted:#5d6d76;
+  max-width:760px;margin:44px auto 0;padding:0 20px;box-sizing:border-box;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:14px;line-height:1.6;letter-spacing:-.01em;color:var(--uds-ink);text-align:left;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.uds-share *{box-sizing:border-box}
+.uds-share-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;
+  background:var(--uds-sand);border:1px solid var(--uds-line);border-radius:16px;
+  padding:18px 20px;box-shadow:0 2px 10px rgba(13,43,62,.05);
+}
+.uds-share-txt{min-width:0;flex:1 1 240px}
+.uds-share-txt b{display:block;font-size:15px;font-weight:700;color:var(--uds-navy);letter-spacing:-.02em}
+.uds-share-txt span{display:block;margin-top:3px;font-size:12.5px;color:var(--uds-muted)}
+.uds-share-btns{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto;min-width:0}
+.uds-share-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex:0 0 auto;min-width:0;
+  font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+  padding:11px 16px;border-radius:11px;cursor:pointer;white-space:nowrap;
+  border:1px solid var(--uds-navy);background:var(--uds-navy);color:#fff;
+  -webkit-tap-highlight-color:transparent;transition:transform .06s ease,opacity .15s ease,background .15s ease;
+  touch-action:manipulation;
+}
+.uds-share-btn .ic{font-size:14px;line-height:1}
+.uds-share-btn .tx-s{display:none}
+.uds-share-btn:hover{opacity:.92}
+.uds-share-btn:active{transform:translateY(1px)}
+.uds-share-btn:focus-visible{outline:3px solid #7fb6ae;outline-offset:2px}
+.uds-share-btn[hidden]{display:none!important}
+.uds-share-btn--copy{background:#fff;color:var(--uds-navy);border-color:#c9d3d8}
+.uds-share-btn--copy:hover{background:#fff;border-color:var(--uds-teal);color:var(--uds-teal)}
+.uds-toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+  width:max-content;max-width:calc(100vw - 32px);z-index:2147483000;
+  background:#fff;color:#0d2b3e;font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+  padding:12px 20px;border-radius:999px;border:1px solid #cfdae0;
+  box-shadow:0 10px 30px rgba(13,43,62,.28);text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+.uds-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){
+  .uds-share{margin-top:36px;padding:0 16px}
+  .uds-share-inner{padding:16px 16px;gap:12px}
+  .uds-share-txt{flex:1 1 100%}
+  .uds-share-btns{flex:1 1 100%}
+  .uds-share-btn{flex:1 1 auto;min-height:46px;padding:12px 14px;font-size:13.5px}
+  .uds-share-btn .tx-l{display:none}
+  .uds-share-btn .tx-s{display:inline}
+  .uds-share-btn[hidden]{flex:0 0 0}
+}
+@media print{.uds-share,.uds-toast{display:none!important}}

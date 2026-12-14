@@ -304,6 +304,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3224091012927799" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/share.css">
 </head>
 <body>
 <a class="skip" href="#calc">계산기로 바로 가기</a>
@@ -320,7 +321,6 @@
       <a href="#visa">골든비자</a>
       <a href="#fees">수수료</a>
       <a href="#method">계산 근거</a>
-      <a class="cta" href="#pack">수익률 워크북</a>
     </nav>
   </div>
 </header>
@@ -359,9 +359,15 @@
           <button class="chip" type="button" data-preset="saadiyat">사디야트 2베드</button>
         </div>
 
-        <div class="two">매입가 <span class="inp"><i>AED</i></span> 면적 sqft</div>
+        <div class="two">
+          <label class="field"><span>매입가</span><span class="inp"><i>AED</i><input id="price" type="number" inputmode="decimal" min="50000" step="10000" value="1500000"></span></label>
+          <label class="field"><span>면적</span><span class="inp"><input id="size" type="number" inputmode="decimal" min="100" step="10" value="1000"><i>sqft</i></span></label>
+        </div>
 
-        <div class="two">연 임대료 <span class="inp"><i>AED</i></span> 서비스차지 /sqft</div>
+        <div class="two">
+          <label class="field"><span>연 임대료</span><span class="inp"><i>AED</i><input id="rent" type="number" inputmode="decimal" min="0" step="1000" value="90000"></span></label>
+          <label class="field"><span>서비스차지</span><span class="inp"><input id="sc" type="number" inputmode="decimal" min="0" step="0.5" value="16"><i>/sqft</i></span></label>
+        </div>
 
         <div class="switch">
           <span>대출<span class="note">끄면 현금 구매</span></span>
@@ -369,20 +375,32 @@
         </div>
 
         <div class="mort-fields" id="mortFields">
-          <div class="two">LTV % / 이자율 % / 연</div>
+          <div class="two">
+            <label class="field"><span>LTV</span><span class="inp"><input id="ltv" type="number" inputmode="decimal" min="0" max="85" step="1" value="60"><i>%</i></span></label>
+            <label class="field"><span>이자율</span><span class="inp"><input id="rate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="4.5"><i>% / 년</i></span></label>
+          </div>
           <div class="chips" aria-label="Loan-to-value presets">
             <button class="chip" type="button" data-ltv="80">거주자 첫 주택 80%</button>
             <button class="chip" type="button" data-ltv="60">거주자 투자 60%</button>
             <button class="chip" type="button" data-ltv="50">비거주자 50%</button>
           </div>
-          <div class="two">기간 년 / 취급수수료 대출액 대비 %</div>
-          <label class="field">감정·처리비 <span class="inp"><i>AED</i></span></label>
+          <div class="two">
+            <label class="field"><span>기간</span><span class="inp"><input id="term" type="number" inputmode="numeric" min="1" max="30" step="1" value="25"><i>년</i></span></label>
+            <label class="field"><span>취급수수료</span><span class="inp"><input id="arr" type="number" inputmode="decimal" min="0" max="3" step="0.05" value="1"><i>% 대출</i></span></label>
+          </div>
+          <label class="field"><span>감정·처리비</span><span class="inp"><i>AED</i><input id="valfee" type="number" inputmode="decimal" min="0" step="250" value="3000"></span></label>
         </div>
 
         <div class="divider"></div>
 
-        <div class="two">공실 일/년 / 관리 임대료 대비 %</div>
-        <div class="two">유지·보험 임대료 대비 % / 기타 소유주 비용 <span class="inp"><i>AED</i></span></div>
+        <div class="two">
+          <label class="field"><span>공실</span><span class="inp"><input id="vac" type="number" inputmode="numeric" min="0" max="180" step="1" value="21"><i>일/년</i></span></label>
+          <label class="field"><span>관리</span><span class="inp"><input id="mgmt" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="5"><i>% 임대료</i></span></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>유지·보험</span><span class="inp"><input id="maint" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="3"><i>% 임대료</i></span></label>
+          <label class="field"><span>기타 소유주 비용</span><span class="inp"><i>AED</i><input id="other" type="number" inputmode="decimal" min="0" step="250" value="0"></span></label>
+        </div>
 
         <details class="adv">
           <summary>고급: 수수료·지분·성장</summary>
@@ -394,10 +412,16 @@
                   <option value="50">절반 (법정 기본 분담)</option>
                 </select>
               </label>
-              <label class="field">중개수수료 % + 부가세 5%</label>
+              <label class="field"><span>중개수수료 <em>% + 부가세 5%</em></span><span class="inp"><input id="agency" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="2"><i>%</i></span></label>
             </div>
-            <div class="two">내 지분 % / 임대료 상승 % / 년</div>
-            <div class="two">가격 상승 % / 년</div>
+            <div class="two">
+              <label class="field"><span>내 지분</span><span class="inp"><input id="own" type="number" inputmode="decimal" min="1" max="100" step="1" value="100"><i>%</i></span></label>
+              <label class="field"><span>임대료 상승</span><span class="inp"><input id="rentg" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="2"><i>% / 년</i></span></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>가격 상승</span><span class="inp"><input id="priceg" type="number" inputmode="decimal" min="-5" max="15" step="0.5" value="3"><i>% / 년</i></span></label>
+              <span></span>
+            </div>
             <p class="note" style="margin:2px 0 0">수수료와 공실이 브로슈어 6%를 실수령 4%로 만드는 흔한 이유입니다. 받은 계약서에 맞춰 각 항목을 바꿔 보세요.</p>
           </div>
         </details>
@@ -416,7 +440,7 @@
           <div class="tile hero-tile" id="netTile">
             <div class="k">아래 모든 비용을 뺀 순수익률</div>
             <div class="v" id="outNet">—</div>
-            <div class="m">그로스 — · 비용으로 사라진 부분</div>
+            <div class="m">그로스 <b id="outGross" style="color:var(--ink)">—</b> · <span id="outDrag">—</span> 비용으로 사라진 부분</div>
           </div>
           <div class="tile">
             <div class="k">투입현금 대비 수익률</div>
@@ -475,11 +499,11 @@
     </div>
     <div class="gv">
       <div class="gv-badge" id="gvCard">
-        <div class="status">확인 중</div>
+        <div class="status"><i></i><span id="gvStatus">확인 중</span></div>
         <h3 id="gvHeadline">—</h3>
         <p id="gvBody">—</p>
         <div class="gv-meter"><i id="gvBar"></i></div>
-        <div class="gv-legend">인정 가액: — 목표 AED 2,000,000</div>
+        <div class="gv-legend"><span>인정 가액: <b id="gvValue">—</b></span><span>목표 AED 2,000,000</span></div>
         <p class="note" style="margin-top:10px" id="gvFine">참고용입니다 — 접수 당국이 등기부, 감정서, 은행 확인서를 확인합니다.</p>
         <p class="note" style="margin-top:8px">배우자·자녀·부모를 10년 허가로 초청할 수 있습니다. 기간 내내 종합 의료보험이 필요합니다.</p>
       </div>
@@ -709,6 +733,19 @@ Shortfall to AED 2m AED 850,000</pre>
   </div>
 </section>
 
+
+<div class="uds-share" data-uds-share>
+  <div class="uds-share-inner">
+    <div class="uds-share-txt">
+      <b>이 페이지가 도움이 됐다면</b>
+      <span>제목과 주소를 한 번에 보내거나 복사할 수 있어요.</span>
+    </div>
+    <div class="uds-share-btns">
+      <button type="button" class="uds-share-btn" data-uds-act="share"><span class="ic" aria-hidden="true">🔗</span><span class="tx"><span class="tx-l">단톡방·지인에게 공유</span><span class="tx-s">단톡방 공유</span></span></button>
+      <button type="button" class="uds-share-btn uds-share-btn--copy" data-uds-act="copy"><span class="ic" aria-hidden="true">📋</span><span class="tx">링크 복사</span></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer>
@@ -718,7 +755,7 @@ Shortfall to AED 2m AED 850,000</pre>
       <div><a href="../">홈</a><a href="../tools/golden-visa-checker.html">골든비자 확인</a><a href="../sim/">자산 시뮬레이터</a></div>
     </div>
     <p class="legal">수수료·기준·금리는 예고 없이 바뀝니다. 여기 숫자는 2026년 12월 9일에 읽은 공표 요율표이고 예산 참고용이며 견적이 아닙니다. 이 계산기는 투자·세무·법률·가치평가 자문이 아니고 어떤 수익도 보장하지 않습니다. 대출 계산은 기간 내내 고정금리를 가정하고 중도상환 수수료를 무시합니다. 결정 전에 두바이 토지국, 아부다비 DARI/ADREC, 은행, 허가받은 자문가와 모든 수치를 확인하세요.</p>
-    <p class="legal">© 2026 UAE 데스크 · DLD, ADREC, ICP 또는 언급된 어느 은행·중개사와도 제휴 관계가 없습니다.</p>
+    <p class="legal">© <span id="year">2026</span> UAE 데스크 · DLD, ADREC, ICP 또는 언급된 어느 은행·중개사와도 제휴 관계가 없습니다.</p>
   </div>
 <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
 </footer>
@@ -1177,5 +1214,6 @@ Shortfall to AED 2m AED 850,000</pre>
   else init();
 })();
 </script>
+<script src="../assets/share.js" defer></script>
 </body>
 </html>

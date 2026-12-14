@@ -793,7 +793,8 @@
     });
 
     /* toolkit checkout link (live: Gumroad) */
-    $('btnToolkit').addEventListener('click', function () {
+    var tkBtn = $('btnToolkit');
+    if (tkBtn) tkBtn.addEventListener('click', function () {
       var url = this.getAttribute('data-checkout');
       if (url) { window.open(url, '_blank', 'noopener'); return; }
       var note = document.getElementById('toolkitNote');
