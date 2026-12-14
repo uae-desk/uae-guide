@@ -115,8 +115,8 @@
     var eidDetails = document.getElementById('eid-details');
     var eidNote = document.getElementById('eid-note');
     var eidFlag = document.getElementById('eid-flag');
-    var expiryLabel = document.querySelector('에미리트 ID 만료일');
-    var renewalLabel = document.querySelector('갱신일');
+    var expiryLabel = document.querySelector('label[for="eid-expiry"]');
+    var renewalLabel = document.querySelector('label[for="eid-renewal"]');
 
     if (!eidRenewal.value) { eidRenewal.value = today(); }
 

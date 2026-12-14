@@ -403,14 +403,17 @@
             <label class="field">
 <span>그 밖의 첫해 비용</span><span class="inp"><i>AED</i><input id="oOther" type="number" inputmode="numeric" min="0" step="100" value="0"></span>
 </label>
-            <div class="two">등록금·보증금 <span class="hint">학비 대비 %, 학비에서 차감</span> / 학비 인상 % / 년</div>
+            <div class="two">
+              <label class="field"><span>등록금·보증금 <em>학비 대비 %, 학비에서 차감</em></span><span class="inp"><input id="depPct" type="number" inputmode="numeric" min="0" max="15" step="1" value="5"><i>%</i></span></label>
+              <label class="field"><span>학비 인상</span><span class="inp"><input id="esc" type="number" inputmode="decimal" min="0" max="10" step="0.05" value="2"><i>% / 년</i></span></label>
+            </div>
             <div class="chips" id="escChips" aria-label="Fee-rise presets">
               <button class="chip" type="button" data-esc="0">2026-27 동결 · 0%</button>
               <button class="chip" type="button" data-esc="2.35">KHDA 지수 · 2.35%</button>
               <button class="chip" type="button" data-esc="3.94">ADEK 최고 상한 · 3.94%</button>
             </div>
             <p class="note" id="depNote" style="margin:-4px 0 10px">—</p>
-            <label class="field">월급 <span class="hint">공제 후, 청구서를 월급 몇 달치로 보기</span> <span class="inp"><i>AED</i></span></label>
+            <label class="field"><span>월급 <em>공제 후, 청구서를 월급 몇 달치로 보기</em></span><span class="inp"><i>AED</i><input id="salary" type="number" inputmode="numeric" min="0" step="1000" value="35000"></span></label>
           </div>
         </details>
       </div>
@@ -772,7 +775,7 @@
       <div><a href="../">홈</a><a href="../tools/">전체 계산기</a><a href="../freezone/">프리존 비용</a><a href="../bank-yield/">예금 수익</a><a href="../store/">스토어</a></div>
     </div>
     <p class="legal">학비·수당·버스 요금은 예고 없이 바뀝니다. 여기 숫자는 2026년 12월 9일에 읽은 2026-27 공표 학비표와 관행이고 예산 참고용이며 학교 견적이 아닙니다. 세 학비 구간은 시장 기준값이지 특정 학교 가격이 아닙니다. 결정 전에 KHDA, ADEK, 학교의 직인 찍힌 학비표로 모든 수치를 확인하세요. 금융·법률·출입국 자문이 아닙니다.</p>
-    <p class="legal">© 2026 UAE 데스크 · KHDA, ADEK, TAMM, 또는 언급된 학교·고용주·교육수당 제공자와도 제휴 관계가 없습니다.</p>
+    <p class="legal">© <span id="year">2026</span> UAE 데스크 · KHDA, ADEK, TAMM, 또는 언급된 학교·고용주·교육수당 제공자와도 제휴 관계가 없습니다.</p>
   </div>
 <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
 </footer>

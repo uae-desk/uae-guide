@@ -381,9 +381,7 @@ Ejari / Tawtheeq<small>등록된 임대차</small>
 부모 2명
 </button>
         </div>
-        <label class="chk">
-<span>가사도우미·보모도 초청 <em>가사근로자는 Tadbeer 패키지로 별도 계산합니다.</em></span>
-</label>
+        <label class="chk"><input type="checkbox" id="worker"><span>가사도우미·보모도 초청 <em>가사근로자는 Tadbeer 패키지로 별도 계산합니다.</em></span></label>
 
         <div class="sub-h">
 지금 있는 곳
@@ -417,10 +415,8 @@ UAE 밖<small>입국허가 후 입국</small>
               <option value="fast">Fast · 6시간</option>
               <option value="vip">VIP · 2시간</option>
             </select></span></label>
-            <label class="chk">
-<span>부양가족별 의료보험 <em>거주허가 필수, 고용주가 이미 보장할 수도 있습니다.</em></span>
-</label>
-            <label class="field">1인당 보험료, 연 <span class="hint">기본 패키지</span> <span class="inp"><i>AED</i></span></label>
+            <label class="chk"><input type="checkbox" id="ins" checked><span>부양가족별 의료보험 <em>거주허가 필수, 고용주가 이미 보장할 수도 있습니다.</em></span></label>
+            <label class="field"><span>1인당 보험료, 연 <em>기본 패키지</em></span><span class="inp"><i>AED</i><input id="insYr" type="number" inputmode="numeric" min="0" step="50" value="650"></span></label>
             <div class="two">
               <label class="field"><span>타이핑 / Amer / Tasheel 수수료 <em>1인당, 파일당</em></span><span class="inp"><i>AED</i><input id="typing" type="number" inputmode="numeric" min="0" step="50" value="250"></span></label>
               <label class="field"><span>MoFA 인증이 필요한 서류</span><span class="inp"><input id="docs" type="number" inputmode="numeric" min="0" max="20" step="1" readonly><i>자동</i></span></label>
@@ -429,9 +425,7 @@ UAE 밖<small>입국허가 후 입국</small>
               <label class="field"><span>현지 UAE 대사관 스탬프 <em>서류당</em></span><span class="inp"><i>AED</i><input id="embassy" type="number" inputmode="numeric" min="0" step="25" value="150"></span></label>
               <label class="field"><span>공증 번역 <em>서류당</em></span><span class="inp"><i>AED</i><input id="trans" type="number" inputmode="numeric" min="0" step="25" value="100"></span></label>
             </div>
-            <label class="chk">
-<span>가족이 지금 다른 사람 비자에 있음 <em>새 파일 접수 전에 기존 거주허가를 각각 취소해야 합니다.</em></span>
-</label>
+            <label class="chk"><input type="checkbox" id="cancel"><span>가족이 지금 다른 사람 비자에 있음 <em>새 파일 접수 전에 기존 거주허가를 각각 취소해야 합니다.</em></span></label>
             <div id="workerBox" hidden>
               <div class="sub-h">가사도우미·보모</div>
               <label class="field">
@@ -754,7 +748,7 @@ UAE 밖<small>입국허가 후 입국</small>
       <div><a href="../">홈</a><a href="../tools/">전체 계산기</a><a href="../freezone/">프리존</a><a href="../school-cost/">학비</a><a href="../tax-residency/">세무상 거주</a><a href="../store/">스토어</a></div>
     </div>
     <p class="legal">수수료·월급 기준·서류 목록은 GDRFA 두바이, ICP, MoFA, 보건당국이 정하고 예고 없이 바뀝니다. 여기 숫자는 2026년 12월 9일에 읽은 공표 서비스 카드와 요율표이고, 보험·타이핑센터·번역·Tadbeer 금액은 시장 추정치이지 요율이 아닙니다. 창구 결제 화면의 금액이 적용 금액입니다. 개인을 위한 예산·순서 안내이고 법률·출입국 자문이 아니며 고객 관계를 만들지 않습니다.</p>
-    <p class="legal">© 2026 UAE 데스크 · GDRFA, ICP, TAMM, MoFA, Tadbeer, 언급된 고용주·학교·보험사와도 제휴 관계가 없습니다.</p>
+    <p class="legal">© <span id="year">2026</span> UAE 데스크 · GDRFA, ICP, TAMM, MoFA, Tadbeer, 언급된 고용주·학교·보험사와도 제휴 관계가 없습니다.</p>
   </div>
 <p style="margin:14px 0 0;text-align:center;font-size:12px"><a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a> · 이 사이트의 광고는 Google AdSense가 게재합니다.</p>
 </footer>
@@ -1143,7 +1137,7 @@ UAE 밖<small>입국허가 후 입국</small>
     var sel = $("kids18"); sel.innerHTML = "";
     for (var i = 0; i <= S.kids; i++){
       var o = document.createElement("option");
-      o.value = i; o.textContent = i + (i === 1 ? " child" : " children") + " 18 or over";
+      o.value = i; o.textContent = i + "명 (18세 이상)";
       if (i === Math.min(S.kids18, S.kids)) o.selected = true;
       sel.appendChild(o);
     }

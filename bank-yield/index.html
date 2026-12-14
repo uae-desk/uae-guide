@@ -55,7 +55,7 @@
 
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="../"><span class="brand-mark">UT</span><span>UAE 계산기 데스크<small>세금·비자·차량 계산기</small></span></a>
+    <a class="brand" href="/"><span class="brand-mark">UT</span><span>UAE 계산기 데스크<small>세금·비자·차량 계산기</small></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기"><span></span></button>
     <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
       <a href="index.html" aria-current="page">예금 수익</a>
@@ -69,7 +69,7 @@
 
 <main id="main">
 
-<div class="wrap crumbs"><a href="index.html">홈</a><span>/</span>UAE 계산기<span>/</span>예금 수익 계산기</div>
+<div class="wrap crumbs"><a href="/">홈</a><span>/</span><a href="/tools/">UAE 계산기</a><span>/</span>예금 수익 계산기</div>
 
 <section class="hero by-hero">
   <div class="wrap">
@@ -94,9 +94,21 @@
     <form class="calc" id="calcForm" autocomplete="off" onsubmit="return false">
       <div class="calc-panel">
         <h2>세 가지 입력으로 보는 내 1년</h2>
-        <div class="field">월급 (AED) <span class="hint">고용주가 입금하는 금액. 여러 은행이 이 금액으로 요건을 정합니다. Wio Salary는 AED 15,000, Mashreq NEO PLUS와 RAKBANK는 AED 10,000.</span></div>
-        <div class="field">계좌에 둘 수 있는 현금 (AED) <span class="hint">1년 동안 손대지 않고 둘 수 있는 돈. 수수료 기준의 월평균잔액으로 봅니다.</span></div>
-        <div class="field">월 카드 사용액 (AED) <span class="hint">체크·신용카드 사용액. Wio는 매달 최소 AED 5,000을 써야 6%이고, 아니면 같은 공간이 5%입니다.</span></div>
+        <div class="field">
+          <label for="salary">월급 (AED)</label>
+          <input type="number" id="salary" inputmode="numeric" min="0" max="10000000" step="500" value="20000">
+          <span class="hint">고용주가 입금하는 금액. 여러 은행이 이 금액으로 요건을 정합니다. Wio Salary는 AED 15,000, Mashreq NEO PLUS와 RAKBANK는 AED 10,000.</span>
+        </div>
+        <div class="field">
+          <label for="deposit">계좌에 둘 수 있는 현금 (AED)</label>
+          <input type="number" id="deposit" inputmode="numeric" min="0" max="1000000000" step="1000" value="50000">
+          <span class="hint">1년 동안 손대지 않고 둘 수 있는 돈. 수수료 기준의 월평균잔액으로 봅니다.</span>
+        </div>
+        <div class="field">
+          <label for="spend">월 카드 사용액 (AED)</label>
+          <input type="number" id="spend" inputmode="numeric" min="0" max="1000000" step="500" value="6000">
+          <span class="hint">체크·신용카드 사용액. Wio는 매달 최소 AED 5,000을 써야 6%이고, 아니면 같은 공간이 5%입니다.</span>
+        </div>
         <div class="field">
           <label for="transfer">이 은행으로 월급을 옮길 수 있나요?</label>
           <select id="transfer">
@@ -121,18 +133,18 @@
           <div class="result-amount" id="bestAmount">AED 0</div>
           <div class="result-sub" id="bestName">—</div>
           <div class="detail-list">
-            <div>이자 수익 AED 0</div>
-            <div>급여 캐시백 AED 0</div>
-            <div>지불 수수료 AED 0</div>
-            <div class="strong">현금 대비 이자수익률 0.00%</div>
+            <div><span>이자 수익</span><span id="bestInterest">AED 0</span></div>
+            <div><span>급여 캐시백</span><span id="bestBonus">AED 0</span></div>
+            <div><span>지불 수수료</span><span id="bestFee">AED 0</span></div>
+            <div class="strong"><span>현금 대비 이자수익률</span><span id="bestRate">0.00%</span></div>
           </div>
           <p class="result-note" id="bestNote">—</p>
         </div>
         <div class="verdict-strip" id="verdictStrip" hidden></div>
         <div class="mini-summary">
-          <div>내 현금 AED 50,000</div>
-          <div>급여 경로 예</div>
-          <div>요건 충족 최저 순이익 AED 0</div>
+          <div><span>내 현금</span><strong id="msDeposit">AED 50,000</strong></div>
+          <div><span>급여 경로</span><strong id="msTransfer">예</strong></div>
+          <div><span>요건 충족 최저 순이익</span><strong id="msWorst">AED 0</strong></div>
         </div>
       </div>
     </form>

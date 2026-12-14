@@ -1007,14 +1007,18 @@
       flash("Downloaded all three");
     });
 
-    /* offer */
-    $("btnBuy").addEventListener("click", function () {
-      var target = $("btnBuy").getAttribute("data-checkout");
+    /* offer (not present on every build) */
+    var buyBtn = $("btnBuy");
+    if (buyBtn) buyBtn.addEventListener("click", function () {
+      var target = buyBtn.getAttribute("data-checkout");
       if (!target || target === PLACEHOLDER) {
-        $("buyFlag").textContent = "Checkout isn't connected on this page yet. Until it is, use the contact form and you'll get the same $29 quote by reply.";
-        var a = document.createElement("a");
-        a.href = "../global/contact.html"; a.textContent = " Open the contact form";
-        $("buyFlag").appendChild(a);
+        var flag = $("buyFlag");
+        if (flag) {
+          flag.textContent = "Checkout isn't connected on this page yet. Until it is, use the contact form and you'll get the same $29 quote by reply.";
+          var a = document.createElement("a");
+          a.href = "../global/contact.html"; a.textContent = " Open the contact form";
+          flag.appendChild(a);
+        }
         return;
       }
       window.open(target, "_blank", "noopener");

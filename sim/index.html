@@ -97,7 +97,10 @@
     <div class="sim-grid">
       <div class="sim-card">
         <div class="ctrl">
-          <div class="ctrl-head">총연봉 $120,000</div>
+          <div class="ctrl-head">
+            <label for="salaryRange">총연봉</label>
+            <span class="val" id="salaryEcho">$120,000</span>
+          </div>
           <div class="money-in">
             <input type="number" id="salaryInput" inputmode="numeric" min="0" step="1000" value="120000" aria-label="Gross annual salary">
             <select id="currencySelect" aria-label="Currency">
@@ -134,9 +137,16 @@
         </div>
 
         <div class="ctrl">
-          <div class="ctrl-head">두바이에서 한 달 지출 <span class="ctrl-sub">— 슬라이더를 움직여 보세요</span></div>
+          <div class="ctrl-head">
+            <label for="spendRange">두바이에서 한 달 지출</label>
+            <span class="val" id="spendEcho">—</span>
+            <span class="ctrl-sub">— 슬라이더를 움직여 보세요</span>
+          </div>
           <input type="range" class="sim-range" id="spendRange" min="0" max="30000" step="250" value="9000" aria-label="Monthly spending in Dubai">
-          <div class="money-in" style="margin-top:8px"><span class="money-in">한 달</span></div>
+          <div class="money-in" style="margin-top:8px">
+            <input type="number" id="spendInput" inputmode="numeric" min="0" step="100" value="0" aria-label="두바이 월 지출, 정확한 금액">
+            <span style="align-self:center;font-size:.85rem;color:var(--muted);white-space:nowrap">한 달</span>
+          </div>
           <p class="hint" style="font-size:.8rem;color:var(--muted);margin-top:6px">월세·학비·차·식비 — 브로슈어가 아니라 실제 숫자. 남는 돈이 아래 진열장을 사는 돈입니다.</p>
         </div>
       </div>
@@ -180,13 +190,19 @@
     <div class="sim-card">
       <div class="bars-live" id="barsLive" aria-live="polite"></div>
       <div class="taxday" style="margin-top:22px">
-        <div class="td-head">세무서를 위해 일하는 1년의 비율</div>
+        <div class="td-head">
+          <strong id="taxDayTitle">세무서를 위해 일하는 1년의 비율</strong>
+          <span class="hint" id="taxDayRate" style="font-size:.85rem;color:var(--muted)"></span>
+        </div>
         <div class="td-track" role="img" aria-labelledby="taxDayTitle">
           <div class="td-tax" id="tdTax"></div>
           <div class="td-you" id="tdYou"></div>
           <div class="td-mark" id="tdMark" style="left:0"></div>
         </div>
-        <div class="td-legend">세금·사회보험 내 몫</div>
+        <div class="td-legend">
+          <span><i style="background:#e19b8f"></i><span id="tdLegendTax">세금·사회보험</span></span>
+          <span><i style="background:#2ca895"></i><span id="tdLegendYou">내 몫</span></span>
+        </div>
         <p class="src" id="taxDayNote" style="margin-top:10px"></p>
       </div>
     </div>
