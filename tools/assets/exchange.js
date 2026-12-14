@@ -280,10 +280,43 @@
     });
   }
 
+  // 상황별 프리셋 — 한 번 누르면 통화·금액이 같이 바뀌고 바로 계산된다
+  var SCENES = [
+    { t: '여행자 100만원', u: 'KRW', a: 1000000 },
+    { t: '4인 가족 300만원', u: 'KRW', a: 3000000 },
+    { t: '월급 송금 AED 5,000', u: 'AED', a: 5000 }
+  ];
+  function scenes() {
+    var box = $('scenes');
+    if (!box) { return; }
+    box.innerHTML = '';
+    var lbl = document.createElement('span');
+    lbl.className = 'chips-lbl';
+    lbl.textContent = '상황별';
+    box.appendChild(lbl);
+    SCENES.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip chip-scene';
+      b.textContent = s.t;
+      b.addEventListener('click', function () {
+        var r = form.querySelector('input[name="unit"][value=' + s.u + ']');
+        if (r) { r.checked = true; }
+        state.unit = s.u;
+        state.amount = s.a;
+        $('amount').value = s.a;
+        chips(state.unit);
+        render();
+      });
+      box.appendChild(b);
+    });
+  }
+
   // initial paint, then live rate
   state.unit = unit();
   state.amount = number($('amount'));
   chips(state.unit);
+  scenes();
   render();
   fetchRate();
 })();

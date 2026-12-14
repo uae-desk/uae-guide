@@ -44,6 +44,9 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
   .chip{border:1px solid var(--line-2);background:#fff;color:var(--ink-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
   .chip:hover{border-color:var(--teal);color:var(--teal)}
+  .chip-scene{border-color:var(--teal);color:var(--teal)}
+  .chip-scene::before{content:"⚡ ";opacity:.8}
+  .chips-lbl{font-size:.78rem;font-weight:600;color:var(--muted);align-self:center;margin-right:2px}
   .verdictline{margin-top:12px}
   .assume{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   .assume .field{margin:0}
@@ -92,6 +95,7 @@
 <div class="page-head">
   <div class="wrap">
     <h1>UAE 택스리펀 계산기</h1>
+    <p class="aeo-def" style="margin:12px 0 0;padding:9px 12px;border-left:3px solid #0f766e;background:rgba(15,118,110,.08);border-radius:6px;font-size:13.5px;line-height:1.6"><b>한 줄 정의</b> — 결제액에서 실제로 돌려받는 택스리펀 금액(VAT의 87% 마이너스 태그당 3.60디르함)을 계산합니다. <b>기준일: 2026-12-14</b></p>
     <p>UAE에서 물건을 사면 가격에 <strong>5% VAT</strong>가 들어 있습니다. 관광객은 출국할 때 이걸 돌려받는데, 전액이 아닙니다. <strong>2026년 7월 12일부터</strong>는 VAT의 <strong>87%</strong>에서 태그당 <strong>3.60디르함</strong>을 뺀 금액입니다. 아래에 금액을 넣으면 실제 입금액이 나옵니다.</p>
     <div class="updated"><span>기준 확인: 2026년 12월 14일</span><span>연방세무청(FTA) · Planet</span><span>계산은 브라우저에서만</span></div>
   </div>
@@ -116,6 +120,7 @@
         </div>
 
         <div class="chips" id="chips" aria-label="빠른 금액"></div>
+        <div class="chips" id="scenes" aria-label="상황별 프리셋"></div>
 
         <details style="margin-top:16px">
           <summary style="cursor:pointer;font-size:.88rem;font-weight:600;color:var(--teal)">환급률·수수료 직접 바꾸기</summary>
@@ -434,6 +439,34 @@
 
   f.addEventListener('input', calc);
   f.addEventListener('change', calc);
+
+  /* 상황별 프리셋 — 금액과 택스프리 태그 수를 같이 채워 바로 계산한다 */
+  var SCENES = [
+    { t: '향수 1건 AED 525', a: 525, tags: 1 },
+    { t: '의류·잡화 3장 AED 2,100', a: 2100, tags: 3 },
+    { t: '전자기기 AED 5,250', a: 5250, tags: 1 },
+    { t: '시계 AED 21,000', a: 21000, tags: 1 }
+  ];
+  var sceneBox = $('scenes');
+  if (sceneBox) {
+    var lbl = document.createElement('span');
+    lbl.className = 'chips-lbl';
+    lbl.textContent = '상황별';
+    sceneBox.appendChild(lbl);
+    SCENES.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip chip-scene';
+      b.textContent = s.t;
+      b.addEventListener('click', function () {
+        $('amount').value = s.a;
+        $('tags').value = s.tags;
+        calc();
+      });
+      sceneBox.appendChild(b);
+    });
+  }
+
   calc();
 })();
 </script>
