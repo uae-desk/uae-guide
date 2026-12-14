@@ -573,6 +573,7 @@
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheets(); });
 
   function openWrite(cat){
+    if (currentId){ currentId = null; writeHash(null); }
     clearErr($("w-err"));
     newMath();
     $("w-nick").value = localStorage.getItem("uae_c_nick") || "";
