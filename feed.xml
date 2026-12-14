@@ -6,7 +6,7 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 01:18:11 +0400</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:13:29 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
@@ -90,7 +90,7 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;출발 숙소(두바이 8곳·아부다비 6곳) 또는 내 GPS·구글지도 좌표를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산합니다. 원클릭 추천 코스와 구글지도 경유지 링크, 관광지 실사 사진 포함. 2026년 12월 14일 공식 사이트 확인.&lt;/p&gt;</description>
+      <description>&lt;p&gt;관광지 34곳(두바이 19·아부다비 15) 중에서 고르고 출발 숙소(두바이 8곳·아부다비 6곳) 또는 내 GPS·구글지도 좌표를 넣으면 최적 동선, 구간별 이동시간과 예상 택시비, 성인·아동 입장료, 요일별 휴관 함정을 계산합니다. 원클릭 추천 코스와 구글지도 경유지 링크, 관광지 실사 사진 34장 포함. 2026년 12월 14일 공식 사이트 확인.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -141,6 +141,16 @@
       <category>한국어</category>
       <category>가이드</category>
       <description>&lt;p&gt;2026년 12월 기준으로 실제 운영·가격을 확인한 UAE 거주자 꿀팁 5가지. 5성급 호텔 수영장·비치 데이패스 전액 식음 환급(아부다비 AED 60부터), 공항 면세보다 싼 시내 대추야자·낙타 초콜릿 가격, My Emirates Pass·Etihad·Smiles·엔터테이너 유효 조건, 무료 셔틀과 1디르함 아브라, AED 30 안팎 로컬 맛집.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE 건강보험 의무가입 2026 — 두바이 643·아부다비 998디르함, 미가입 벌금 월 500·300디르함</title>
+      <link>https://uae-desk.com/health-insurance/</link>
+      <guid isPermaLink="true">https://uae-desk.com/health-insurance/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE는 아부다비(2005년 23호법)·두바이(2013년 11호법) 모두 거주비자 조건으로 건강보험을 요구합니다. 두바이 EBP는 연 550~750디르함+부가세(보험사 실제 청구 643~826), 아부다비 기본형은 2026년 저소득 직원 18~40세 997.5디르함부터. 미가입 벌금은 두바이 월 500·아부다비 월 300디르함(1인당)이고, 보험 없이는 비자가 나오지 않습니다.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -342,16 +352,6 @@
     </item>
 
     <item>
-      <title>UAE Desk Brief — the Gulf in numbers | Podcast</title>
-      <link>https://uae-desk.com/podcast/</link>
-      <guid isPermaLink="true">https://uae-desk.com/podcast/</guid>
-      <pubDate>Wed, 09 Dec 2026 05:08:52 +0400</pubDate>
-      <category>Podcast</category>
-      <category>UAE</category>
-      <description>&lt;p&gt;Three-minute audio briefings on the money and paperwork of living in the UAE: 0% income tax, the 2026 Golden Visa, e-invoicing deadlines, AI API bills, rent versus buy in Dubai and Abu Dhabi, and where bank interest leaks.&lt;/p&gt;</description>
-    </item>
-
-    <item>
       <title>두바이·아부다비 부동산 순수익률·골든비자 계산기 2026</title>
       <link>https://uae-desk.com/roi/</link>
       <guid isPermaLink="true">https://uae-desk.com/roi/</guid>
@@ -379,16 +379,6 @@
       <category>한국어</category>
       <category>가이드</category>
       <description>&lt;p&gt;UAE 이주·비용 계산기와 가이드를 모두 무료로 제공합니다. 판매·구독·결제 없이 브라우저에서 바로 쓰는 도구 모음.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>AI Search Visibility Checker — Is ChatGPT Quoting You?</title>
-      <link>https://uae-desk.com/geo/</link>
-      <guid isPermaLink="true">https://uae-desk.com/geo/</guid>
-      <pubDate>Wed, 09 Dec 2026 04:06:19 +0400</pubDate>
-      <category>SEO</category>
-      <category>UAE</category>
-      <description>&lt;p&gt;Free GEO/AEO checker: score a page on the 12 signals ChatGPT, Perplexity and Claude read, then generate llms.txt, robots.txt and JSON-LD. No sign-up.&lt;/p&gt;</description>
     </item>
 
     <item>

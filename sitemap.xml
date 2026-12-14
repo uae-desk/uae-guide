@@ -121,18 +121,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://uae-desk.com/global/fire-calculator.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/global/freelancer-rate-calculator.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://uae-desk.com/global/about.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
@@ -181,28 +169,10 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://uae-desk.com/geo/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://uae-desk.com/store/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/store/embed/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/podcast/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/freezone/</loc>
@@ -388,6 +358,12 @@
     <loc>https://uae-desk.com/secret-tips/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://uae-desk.com/health-insurance/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>
