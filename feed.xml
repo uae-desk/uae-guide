@@ -6,7 +6,7 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 14:40:23 +0400</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 14:47:45 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
@@ -14,7 +14,17 @@
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
 
     <item>
-      <title>아부다비 마와키프 주차 요금 2026 — 2디르함·일요일 무료·벌금 25% 할인</title>
+      <title>두바이→아부다비 이사 비용·절차 2026 — DEWA 정산·Ejari 해지부터 Tawtheeq까지</title>
+      <link>https://uae-desk.com/dubai-to-abudhabi-moving/</link>
+      <guid isPermaLink="true">https://uae-desk.com/dubai-to-abudhabi-moving/</guid>
+      <pubDate>Mon, 14 Dec 2026 14:47:23 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이에서 아부다비로 이사하면 1베드룸 2,700~3,900디르함이 듭니다. DEWA 해지 145디르함·보증금 8분 환불, Ejari 해지 무료, Tawtheeq 등록 후 TAQA 계정 자동 개설, 이사 트럭 1,600~2,800디르함, 살릭·다르브까지 2026년 12월 14일 확인.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>아부다비 마와키프 주차 요금 2026 — 2디르함·일요일 공휴일 무료·벌금 25% 할인·3009 문자</title>
       <link>https://uae-desk.com/mawaqif-parking/</link>
       <guid isPermaLink="true">https://uae-desk.com/mawaqif-parking/</guid>
       <pubDate>Mon, 14 Dec 2026 14:45:00 +0400</pubDate>
