@@ -1,0 +1,27 @@
+/* UAE 데스크 — 페이지 하단 "함께 많이 쓰는 계산기·가이드 3종" 박스 */
+.udr{
+  --udr-navy:#0d2b3e;--udr-teal:#0f6e66;--udr-ink:#16242c;--udr-line:#e4e8eb;--udr-sand:#f7f4ee;--udr-muted:#5d6d76;
+  max-width:760px;margin:36px auto 0;padding:0 20px;box-sizing:border-box;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:14px;line-height:1.55;letter-spacing:-.01em;color:var(--udr-ink);text-align:left;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.udr *{box-sizing:border-box}
+.udr-box{background:var(--udr-sand);border:1px solid var(--udr-line);border-radius:16px;padding:16px 18px 14px;box-shadow:0 2px 10px rgba(13,43,62,.05)}
+.udr-t{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--udr-teal)}
+.udr-grid{display:flex;flex-wrap:wrap;gap:8px}
+.udr-a{
+  flex:1 1 200px;min-width:0;display:block;text-decoration:none;
+  background:#fff;border:1px solid var(--udr-line);border-radius:12px;padding:11px 13px;
+  color:var(--udr-navy);transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.udr-a:hover{border-color:#cfe0dc;transform:translateY(-2px);box-shadow:0 8px 18px rgba(13,43,62,.08)}
+.udr-a:focus-visible{outline:3px solid #7fb6ae;outline-offset:2px}
+.udr-a b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.udr-a span{display:block;margin-top:3px;font-size:12px;color:var(--udr-muted);line-height:1.45}
+@media (max-width:560px){
+  .udr{margin-top:30px;padding:0 16px}
+  .udr-box{padding:14px 14px 12px}
+  .udr-a{flex:1 1 100%}
+}
+@media print{.udr{display:none!important}}

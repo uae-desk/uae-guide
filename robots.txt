@@ -2,4 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /preview/
 
+User-agent: Yeti
+Allow: /
+Disallow: /preview/
+
 Sitemap: https://uae-desk.com/sitemap.xml

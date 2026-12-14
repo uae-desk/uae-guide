@@ -1,0 +1,26 @@
+{
+  "name": "UAE 데스크 — 한국 물품 최저가·UAE 한국어 계산기·정착 가이드",
+  "short_name": "UAE 데스크",
+  "description": "아부다비·두바이에서 사는 한국인을 위한 한국 물품 최저가 비교, 한국어 계산기, 커뮤니티, 정착 가이드.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d2b3e",
+  "icons": [
+    {
+      "src": "/assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
