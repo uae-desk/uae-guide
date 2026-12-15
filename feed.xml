@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 14:47:45 +0400</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:14:42 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>UAE 골든비자 조건 2026 — 부동산 200만·기본급 3만 디르함·가족 10년</title>
+      <link>https://uae-desk.com/golden-visa/</link>
+      <guid isPermaLink="true">https://uae-desk.com/golden-visa/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 골든비자 조건을 2026년 12월 기준으로 정리했습니다. 부동산 200만 디르함(담보·분양권 포함), 기본급 월 3만 디르함과 2년 이력, 정기예금 200만 디르함 경로, 가족 10년 초청과 정부 수수료 9,884.75디르함까지 표로 확인하세요.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>두바이→아부다비 이사 비용·절차 2026 — DEWA 정산·Ejari 해지부터 Tawtheeq까지</title>
@@ -20,7 +30,7 @@
       <pubDate>Mon, 14 Dec 2026 14:47:23 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;두바이에서 아부다비로 이사하면 1베드룸 2,700~3,900디르함이 듭니다. DEWA 해지 145디르함·보증금 8분 환불, Ejari 해지 무료, Tawtheeq 등록 후 TAQA 계정 자동 개설, 이사 트럭 1,600~2,800디르함, 살릭·다르브까지 2026년 12월 14일 확인.&lt;/p&gt;</description>
+      <description>&lt;p&gt;두바이에서 아부다비로 이사하면 1베드룸 2,700~3,900디르함. DEWA 해지 145디르함·보증금 8분 환불, Ejari 해지 무료, Tawtheeq 뒤 TAQA 계정 자동 개설, 이사 트럭 1,600~2,800디르함, 살릭·다르브까지 2026년 12월 14일 확인.&lt;/p&gt;</description>
     </item>
 
     <item>
