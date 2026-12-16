@@ -6,12 +6,32 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Tue, 15 Dec 2026 09:14:42 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 09:11:44 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>UAE 은행 계좌 개설 2026 — 최소 잔액 3,000디르함, 모자라면 매달 26.25디르함</title>
+      <link>https://uae-desk.com/bank-account/</link>
+      <guid isPermaLink="true">https://uae-desk.com/bank-account/</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 은행 계좌 개설에 필요한 서류와 은행 5곳의 최소 잔액·월 수수료를 2026년 12월 기준으로 정리했습니다. 잔액 3,000디르함이 모자라면 월 26.25디르함(부가세 포함), 개설은 신청 후 2영업일 규정, 급여 이체로 면제되는 조건까지 표로 확인하세요.&lt;/p&gt;</description>
+    </item>
+
+    <item>
+      <title>UAE 주차비 완전정리 2026 · 두바이 공영 무료 시간 vs JBR 사설 야간 52.50디르함, 주차 위반 과태료 150디르함</title>
+      <link>https://uae-desk.com/parking/</link>
+      <guid isPermaLink="true">https://uae-desk.com/parking/</guid>
+      <pubDate>Tue, 15 Dec 2026 16:30:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이 공영주차(Parkin) 무료 시간(밤 10시~아침 8시·일요일·공휴일)과 구역별 요금, JBR 사설주차(Parkonic) 야간 정액 50디르함+VAT, 8시간 100디르함, 아부다비 Mawaqif 시간당 2·3디르함과 자정까지 과금, 주차 과태료 150·100디르함까지 2026년 12월 공식 자료로 정리하고 계산기로 비교합니다.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>UAE 골든비자 조건 2026 — 부동산 200만·기본급 3만 디르함·가족 10년</title>

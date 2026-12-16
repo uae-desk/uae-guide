@@ -465,4 +465,11 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/mawaqif-parking/og.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://uae-desk.com/bank-account/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://uae-desk.com/bank-account/og.png</image:loc></image:image>
+  </url>
 </urlset>
