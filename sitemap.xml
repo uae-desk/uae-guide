@@ -472,4 +472,11 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/bank-account/og.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://uae-desk.com/car-insurance/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://uae-desk.com/car-insurance/og.png</image:loc></image:image>
+  </url>
 </urlset>
