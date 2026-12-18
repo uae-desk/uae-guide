@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Thu, 17 Dec 2026 09:13:48 +0400</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:09:53 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>두바이 에자리(Ejari) 등록 비용 177.75디르함·갱신 서류 2026</title>
+      <link>https://uae-desk.com/ejari/</link>
+      <guid isPermaLink="true">https://uae-desk.com/ejari/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이 에자리(Ejari) 등록·갱신 비용을 DLD 공식 수수료표로 정리했습니다. 두바이 REST 앱 177.75디르함, 트러스티 센터 220디르함, 서류·임대인 5일 승인·미등록 벌금 사실·임대료 인상 90일 규칙·아부다비 타우띠크 비교까지 2026년 12월 기준.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>UAE 자동차보험료 2026 — 3자 750·종합 1,300디르함부터, 자기부담금 350~1,400디르함</title>
