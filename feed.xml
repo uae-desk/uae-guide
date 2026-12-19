@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 09:09:23 +0400</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 09:13:36 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>UAE 이사화물 관세·면세 조건 2026 — 중고 가정용품 0%, 새 물건 5%+VAT</title>
+      <link>https://uae-desk.com/moving-customs/</link>
+      <guid isPermaLink="true">https://uae-desk.com/moving-customs/</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 이사화물 관세는 중고 가정용품이면 0%입니다. 외국인 첫 거주·거주비자·본인 명의·가정 규모·포장 목록이 조건이고, 새 물건은 관세 5%에 부가세 5%까지 붙습니다. 두바이·아부다비 통관 서류와 도착 휴대품 3,000디르함 면세를 2026년 12월 기준으로 정리했습니다.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>두바이 에자리(Ejari) 등록 비용 177.75디르함·갱신 서류 2026</title>
