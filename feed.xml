@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 09:13:13 +0400</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:13:05 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>UAE 은퇴비자 조건 2026 — 만 55세·100만 디르함·연 24만 디르함, 신청 서류와 수수료</title>
+      <link>https://uae-desk.com/retirement-visa/</link>
+      <guid isPermaLink="true">https://uae-desk.com/retirement-visa/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 은퇴비자는 만 55세·15년 경력과 100만 디르함 부동산·예금 또는 연 240,000디르함 소득이 조건인 5년 거주비자입니다. GDRFA 두바이·ICP·DLD 기준, 수수료 6,984.75디르함, 가족 초청을 2026년 12월 22일 공식 페이지로 정리.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>아부다비 다르브 통행료 무료 시간·주말·상한 2026 — 게이트 6곳, 4디르함</title>
