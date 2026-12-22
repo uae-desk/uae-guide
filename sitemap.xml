@@ -507,4 +507,11 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/darb-toll/og.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://uae-desk.com/retirement-visa/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://uae-desk.com/retirement-visa/og.png</image:loc></image:image>
+  </url>
 </urlset>
