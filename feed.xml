@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 09:12:43 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:12:01 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>UAE 주택담보대출 외국인 조건 2026 — 두바이 LTV 80%·연소득 7배·EIBOR 4.42%</title>
+      <link>https://uae-desk.com/mortgage/</link>
+      <guid isPermaLink="true">https://uae-desk.com/mortgage/</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 주택담보대출 외국인 조건을 2026년 12월 중앙은행 규정·두바이 토지국(DLD) 요금표로 정리했습니다. 외국인 첫 집 LTV는 80%(500만 디르함 이하), 한도는 연소득 7배, 기간 25년, DBR 50%. 금리(EIBOR)와 등록 수수료·필요 서류까지.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>UAE 은퇴비자 조건 2026 — 만 55세·100만 디르함·연 24만 디르함, 신청 서류와 수수료</title>
