@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 09:13:20 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:15:01 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>Fazaa 가족 무료 멤버십 2026 — 12월 31일 마감, 자녀 1명 이상 신청 방법</title>
+      <link>https://uae-desk.com/fazaa-family/</link>
+      <guid isPermaLink="true">https://uae-desk.com/fazaa-family/</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;Fazaa(파자) 가족 무료 멤버십은 자녀가 1명 이상 있는 UAE 거주 가족이면 누구나 0디르함으로 신청합니다. 2026년 12월 31일 만료, 신청 링크·준비 서류·72근무시간 승인·혜택(34,000개 매장·호텔 50만 곳)까지 정리했습니다.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>UAE 주택담보대출 외국인 조건 2026 — 두바이 LTV 80%·연소득 7배·EIBOR 4.42%</title>
