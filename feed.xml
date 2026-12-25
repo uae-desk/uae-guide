@@ -6,12 +6,22 @@
     <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 09:15:01 +0400</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:17:34 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>UAE 원격근무 비자(디지털 노마드) 조건 2026 — 월 3,500달러·1년·수수료 300디르함</title>
+      <link>https://uae-desk.com/remote-work-visa/</link>
+      <guid isPermaLink="true">https://uae-desk.com/remote-work-visa/</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;UAE 원격근무 비자(버추얼 워크)는 UAE 밖 회사에서 월 3,500달러 이상 버는 사람이 스폰서 없이 1년 사는 거주허가입니다. GDRFA 두바이·ICP 수수료, 신청 서류, 60일 유예, 180일 규칙, 가족 초대까지 2026년 12월 25일 공식 페이지로 정리했습니다.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>Fazaa 가족 무료 멤버십 2026 — 12월 31일 마감, 자녀 1명 이상 신청 방법</title>
