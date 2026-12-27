@@ -6,12 +6,22 @@
     <description>UAE에서 살고 일하는 데 필요한 돈·서류 질문에 날짜를 붙여 답하는 한국어 가이드와 무료 계산기: 법인세, 과태료, 퇴직금, 골든비자, 가족비자, 은행 계좌, 건강보험, 통행료, 세무상 거주, 예금 이자, 차량, 전세 vs 매수, 학비, 생활비, 여행과 인포그래픽.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Sun, 27 Dec 2026 05:21:35 +0400</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:15:26 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>두바이 새 임대차법 2027 — 퇴거 통지 3개월·DLD 등록·RDC 판사 재판</title>
+      <link>https://uae-desk.com/dubai-rental-law-2027/</link>
+      <guid isPermaLink="true">https://uae-desk.com/dubai-rental-law-2027/</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;두바이 새 임대차법(법 31/2026·25/2026) 정리. 퇴거 통지 12개월→최소 3개월, 임대차 계약·부속서 DLD 등록 의무, 미등록 계약은 청구 불가, 3개월 유예, 2027년 1월 1일부터 RDC는 판사가 재판. 기준일 2026-12-27.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>UAE 실업보험(ILOE) 가입·청구 조건 2026 — 월 5디르함, 실직 시 최대 3개월</title>
