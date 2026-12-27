@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>World Pay Desk — pay, tax and wealth calculators</title>
+    <title>UAE 데스크 — 7개국 실수령액 비교</title>
     <link>https://uae-desk.com/global/</link>
-    <description>Free calculators for what a salary is worth in seven countries, what monthly investing becomes over decades, and what an hourly rate really earns once the unbillable hours are counted. 2026 rate tables, sources named, everything runs in your browser.</description>
+    <description>같은 총연봉이 미국·영국·캐나다·호주·싱가포르·독일·UAE에서 실제로 얼마가 되는지 2026년 요율표로 비교하는 무료 계산기. 모든 요율에 출처를 밝히고 계산은 브라우저에서만 돌아갑니다.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 09:09:41 +0400</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 05:21:35 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
@@ -14,13 +14,13 @@
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
 
     <item>
-      <title>월드 페이 데스크 — 실수령액·복리·프리랜서 단가 계산기 2026</title>
+      <title>UAE 세후 실수령액 계산기 — 7개국 월급 비교 2026 | UAE 데스크</title>
       <link>https://uae-desk.com/global/</link>
       <guid isPermaLink="true">https://uae-desk.com/global/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;2026년 무료 계산기: 7개국 월급의 실수령액, 월 적립 투자의 수십 년 후 가치, 시급이 실제로 벌어 주는 금액.&lt;/p&gt;</description>
+      <description>&lt;p&gt;총연봉 하나로 미국·영국·캐나다·호주·싱가포르·독일·UAE 7개국의 2026년 실수령액을 비교합니다. 각국의 세율·공제·사회보험료를 반영하고, 가입 없이 브라우저에서만 계산합니다.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -32,26 +32,6 @@
       <category>Tax</category>
       <category>Relocation</category>
       <description>&lt;p&gt;One gross salary, seven take-home figures on 2026 rate tables: the UAE $100,000, the US $79,180, Singapore $77,923, Australia $73,465, the UK $71,719, Canada $69,604 and Germany $59,629. Every band, allowance and contribution is shown country by country, with the source named.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>Compound Interest and FIRE Calculator: What Monthly Investing Becomes</title>
-      <link>https://uae-desk.com/global/fire-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.com/global/fire-calculator.html</guid>
-      <pubDate>Wed, 09 Dec 2026 01:55:00 +0400</pubDate>
-      <category>Investing</category>
-      <category>FIRE</category>
-      <description>&lt;p&gt;Project a portfolio year by year with reinvested S&amp;amp;P 500 dividends, inflation-adjusted value, and the FIRE number and age your savings rate actually reaches. Assumptions and historical return series are printed beside the result.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>Freelance Hourly Rate Calculator: Rate to Salary and Back</title>
-      <link>https://uae-desk.com/global/freelancer-rate-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.com/global/freelancer-rate-calculator.html</guid>
-      <pubDate>Wed, 09 Dec 2026 01:50:00 +0400</pubDate>
-      <category>Freelancing</category>
-      <category>Pay</category>
-      <description>&lt;p&gt;Turn an hourly or day rate into a real annual income, or work out what you must charge to take home a target salary once unbillable hours, expenses and leave are counted. Both directions, with the working shown.&lt;/p&gt;</description>
     </item>
 
   </channel>

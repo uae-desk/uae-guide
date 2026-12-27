@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>UAE Tools Desk — UAE tax, fines, visa and pay calculators</title>
+    <title>UAE 데스크 — UAE 계산기</title>
     <link>https://uae-desk.com/tools/</link>
-    <description>Free English calculators for the UAE, each with the law or tariff behind it and the date it was checked: 9% corporate tax and Small Business Relief, overstay and Emirates ID fines, end-of-service gratuity, Golden Visa eligibility and fees, Salik and Darb tolls, and — newest — tax residency, bank yield, three-year car cost, rent vs buy, school fees, family visas, holiday homes and household budgets.</description>
+    <description>UAE 데스크의 무료 UAE 계산기. 법조문·요금표와 확인 날짜를 함께 적습니다: 법인세 9%와 소규모기업 감면, 초과체류·에미리트 ID 과태료, 퇴직금, 골든비자 자격과 수수료, 살릭·다르브 통행료, 세무상 거주, 예금 이자, 차량 3년 비용, 전세 vs 매수, 학비, 가족비자, 홀리데이홈, 생활비.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 09:09:41 +0400</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 05:21:35 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>

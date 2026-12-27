@@ -15,6 +15,7 @@
 <title>두바이 월급 시뮬레이터 2026 — 소득세 0, 같은 월급으로 남는 돈</title>
 <meta name="description" content="월급을 넣으면 두바이 실수령액과 고국 6개국 실수령액, 그 차이가 G63·팜 빌라·전용기까지 걸리는 해, 두바이 자산 점수를 계산합니다. 2026년 세율, 가입 없음.">
 <link rel="canonical" href="https://uae-desk.com/sim/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -37,9 +38,7 @@
 <link rel="stylesheet" href="../global/assets/style.css">
 <link rel="stylesheet" href="../assets/sample-preview.css">
 <link rel="stylesheet" href="sim.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Dubai Wealth Simulator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://uae-desk.com/sim/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"An interactive simulator that converts one salary into tax-free take-home pay in Dubai and compares it with six other countries, then prices the cars, apartments and aircraft that difference buys.","inLanguage": "ko"}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dubai Wealth Simulator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "url": "https://uae-desk.com/sim/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "An interactive simulator that converts one salary into tax-free take-home pay in Dubai and compares it with six other countries, then prices the cars, apartments and aircraft that difference buys.", "inLanguage": "ko", "author": {"@type": "Organization", "@id": "https://uae-desk.com/about/#editorial-team", "name": "UAE 데스크 편집팀", "url": "https://uae-desk.com/about/"}, "datePublished": "2026-12-09", "dateModified": "2026-12-27"}</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "두바이 수치가 정말 월급의 100%인가요?", "acceptedAnswer": {"@type": "Answer", "text": "외국인 근로자라면 그렇습니다. UAE는 개인소득세를 매기지 않고 외국인은 사회보험도 내지 않습니다. UAE 국민은 첫 AED 600,000에 GPSSA 5%를 내지만 이 페이지는 적용하지 않습니다. 법인세 9%는 사업 이익에 대한 것이지 월급이 아닙니다."}}, {"@type": "Question", "name": "왜 같은 총연봉으로 비교하나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분이 실제로 하는 결정이 그것이기 때문입니다. 같은 직무, 계약서의 같은 숫자, 다른 장소. 한 날짜의 한 환율로 환산하면 비교가 정직해집니다. 반대 질문(같은 돈을 받으려면 고국에서 얼마를 벌어야 하는지)은 전체 계산기가 양방향으로 풉니다."}}, {"@type": "Question", "name": "세율은 어디서 가져왔나요?", "acceptedAnswer": {"@type": "Answer", "text": "미국: IRS Rev. Proc. 2025-32와 Publication 15(2026, 연방만 — 주세 별도). 영국: GOV.UK 2026-27 요율·기준. 캐나다: CRA·온타리오 2026(T4032-ON). 호주: ATO 2026-27 거주자 세율과 메디케어 부담금. 싱가포르: IRAS 거주자 세율 YA 2026. 독일: §32a EStG 2026과 2026년 사회보험 규정. UAE: 개인소득세 없음, 퇴직금은 연방법령 33/2021."}}, {"@type": "Question", "name": "입력한 내용이 어디로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 서버가 없고 입력값은 어디로도 가지 않습니다. 그림은 브라우저에서 계산·생성되고 탭을 닫으면 사라집니다. 공유 버튼은 고른 서비스만 열고, 올리기 전에 읽을 수 있는 문구를 넣습니다."}}, {"@type": "Question", "name": "점수는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "두바이 실수령액 중 지출 후 남기는 비율에 55점, 실수령액 자체의 도달 거리에 45점입니다. 저축률 55%와 연 $200,000이면 만점. 실제 계산이 들어간 장난이고 재무 계획이 아닙니다."}}]}
 </script>
@@ -305,6 +304,8 @@
     <p>연금이 없습니다. 대신 근로 종료 퇴직금이 쌓입니다. 첫 5년은 1년당 기본급 21일분, 그 뒤 30일분, 상한은 2년치 임금이며 퇴사할 때 지급됩니다. 매달 남는 돈은 노후 적립의 대체이지 순수 잉여가 아닙니다.</p>
     <p>비자가 일자리에 묶여 있습니다. 직장을 잃으면 새 스폰서를 찾거나 신분을 바꿀 짧은 유예가 주어집니다. 체류 권리가 고용주에 달리지 않는 나라와는 위험 구조가 다릅니다.</p>
     <p>계산기는 급여 쪽을 정직하게 다룹니다. 공표된 2026년 요율, 이름 붙은 출처, 하나의 기준환율로 환산한 같은 월급. 결정의 틀을 잡는 데 쓰고, 비용 쪽은 본인 숫자로 확인하세요. 추정치이며 세무·법률·투자 자문이 아닙니다.</p>
+
+    <p style="font-size:.86rem;color:var(--muted);margin-top:18px">세율 출처: <a href="https://www.irs.gov/" target="_blank" rel="noopener">미국 IRS</a> · <a href="https://www.gov.uk/government/organisations/hm-revenue-customs" target="_blank" rel="noopener">영국 HMRC</a> · <a href="https://www.iras.gov.sg/" target="_blank" rel="noopener">싱가포르 IRAS</a>. UAE는 개인소득세가 없고, 외국인 근로자는 사회보험 대신 퇴직금이 쌓입니다.</p>
 
     <h2 style="margin-top:34px">질문</h2>
     <div class="faq">
