@@ -3,8 +3,8 @@
 
 Writes:
   feed.xml          (whole site: English calculators + Korean settlement guides)
-  tools/feed.xml    (UAE Tools Desk: English calculators)
-  global/feed.xml   (World Pay Desk: English global calculators)
+  tools/feed.xml    (UAE 데스크: calculators)
+  global/feed.xml   (UAE 데스크: global take-home pay calculator)
   feed-items.json   (pubDate memory: path -> first publication date)
 
 Run with no arguments from anywhere; feeds are written next to this file.
@@ -161,53 +161,9 @@ GLOBAL_ITEMS = [
         ["Pay", "Tax", "Relocation"],
         datetime(2026, 12, 9, 2, 0, tzinfo=DUBAI),
     ),
-    item(
-        "Compound Interest and FIRE Calculator: What Monthly Investing Becomes",
-        "global/fire-calculator.html",
-        "<p>Project a portfolio year by year with reinvested S&amp;P 500 dividends, inflation-adjusted value, and the FIRE number and age your savings rate actually reaches. Assumptions and historical return series are printed beside the result.</p>",
-        ["Investing", "FIRE"],
-        datetime(2026, 12, 9, 1, 55, tzinfo=DUBAI),
-    ),
-    item(
-        "Freelance Hourly Rate Calculator: Rate to Salary and Back",
-        "global/freelancer-rate-calculator.html",
-        "<p>Turn an hourly or day rate into a real annual income, or work out what you must charge to take home a target salary once unbillable hours, expenses and leave are counted. Both directions, with the working shown.</p>",
-        ["Freelancing", "Pay"],
-        datetime(2026, 12, 9, 1, 50, tzinfo=DUBAI),
-    ),
 ]
 
-GUIDE_ITEMS = [
-    item(
-        "아부다비 가족비자 2026: 한국 서류 MOFA 인증과 체류자격 변경",
-        "guide-visa.html",
-        "<p>AED 4,000 기본급 요건(주거 제공 시 3,000), 외교부 영사확인 → 주한 UAE 대사관 → MOFA로 이어지는 4단계 인증과 수수료, 실제로 반려되는 지점 6가지, 관광·방문비자에서 체류자격 변경이 되는 경우와 안 되는 경우를 2026년 12월 기준으로 정리했습니다.</p>",
-        ["비자", "가족", "한국어"],
-        datetime(2026, 12, 9, 1, 25, tzinfo=DUBAI),
-    ),
-    item(
-        "두바이 프리존 법인설립 2026: 실제 비용과 법인세 0%의 조건",
-        "guide-business.html",
-        "<p>\"AED 12,500부터\"에 비자가 포함되지 않는 이유, Meydan·IFZA·DMCC·ADGM의 공개 가격, 라이선스 뒤에 붙는 이민·사무실 비용, 그리고 0%가 성립하는 QFZP 요건과 제외 활동, 계좌 개설에서 걸리는 지점까지.</p>",
-        ["법인설립", "프리존", "한국어"],
-        datetime(2026, 12, 9, 1, 22, tzinfo=DUBAI),
-    ),
-    item(
-        "아부다비 가족 정착 첫 90일: 빌라 렌트·국제학교·운전기사",
-        "guide-living.html",
-        "<p>Tawtheeq, 수표, 관리비, chiller, AMC까지 임대차 계약 전 체크리스트, 국제학교 입학 준비 순서, Tadbeer를 통한 운전기사·가사도우미 채용 구조와 비용, 방문 튜터 구인 시 확인할 것.</p>",
-        ["생활", "주거", "한국어"],
-        datetime(2026, 12, 9, 1, 18, tzinfo=DUBAI),
-    ),
-    item(
-        "UAE 중고차 침수·사고차 피하는 법: 사고이력 조회와 검수",
-        "guide-car.html",
-        "<p>RTA 기술 상태 리포트, MOI·경찰 사고 조회, EVG 조회의 범위, 3자 검수(PPI), 그리고 한국어 검수 리포트 900 AED와 구매 대행 3,000 AED의 진행 방식.</p>",
-        ["차량", "구매", "한국어"],
-        datetime(2026, 12, 9, 1, 15, tzinfo=DUBAI),
-    ),
-]
-
+GUIDE_ITEMS = []
 
 def render(channel):
     out = ['<?xml version="1.0" encoding="UTF-8"?>']
@@ -361,25 +317,25 @@ CHANNEL_DEFS = [
     {
         "file": "feed.xml",
         "self": BASE + "feed.xml",
-        "title": "UAE Desk — UAE guides and calculators",
+        "title": "UAE 데스크 — UAE 가이드와 계산기",
         "link": BASE,
-        "description": "Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.",
+        "description": "UAE에서 살고 일하는 데 필요한 돈·서류 질문에 날짜를 붙여 답하는 한국어 가이드와 무료 계산기: 법인세, 과태료, 퇴직금, 골든비자, 가족비자, 은행 계좌, 건강보험, 통행료, 세무상 거주, 예금 이자, 차량, 전세 vs 매수, 학비, 생활비, 여행과 인포그래픽.",
         "language": "en",
     },
     {
         "file": "tools/feed.xml",
         "self": BASE + "tools/feed.xml",
-        "title": "UAE Tools Desk — UAE tax, fines, visa and pay calculators",
+        "title": "UAE 데스크 — UAE 계산기",
         "link": BASE + "tools/",
-        "description": "Free English calculators for the UAE, each with the law or tariff behind it and the date it was checked: 9% corporate tax and Small Business Relief, overstay and Emirates ID fines, end-of-service gratuity, Golden Visa eligibility and fees, Salik and Darb tolls, and — newest — tax residency, bank yield, three-year car cost, rent vs buy, school fees, family visas, holiday homes and household budgets.",
+        "description": "UAE 데스크의 무료 UAE 계산기. 법조문·요금표와 확인 날짜를 함께 적습니다: 법인세 9%와 소규모기업 감면, 초과체류·에미리트 ID 과태료, 퇴직금, 골든비자 자격과 수수료, 살릭·다르브 통행료, 세무상 거주, 예금 이자, 차량 3년 비용, 전세 vs 매수, 학비, 가족비자, 홀리데이홈, 생활비.",
         "language": "en",
     },
     {
         "file": "global/feed.xml",
         "self": BASE + "global/feed.xml",
-        "title": "World Pay Desk — pay, tax and wealth calculators",
+        "title": "UAE 데스크 — 7개국 실수령액 비교",
         "link": BASE + "global/",
-        "description": "Free calculators for what a salary is worth in seven countries, what monthly investing becomes over decades, and what an hourly rate really earns once the unbillable hours are counted. 2026 rate tables, sources named, everything runs in your browser.",
+        "description": "같은 총연봉이 미국·영국·캐나다·호주·싱가포르·독일·UAE에서 실제로 얼마가 되는지 2026년 요율표로 비교하는 무료 계산기. 모든 요율에 출처를 밝히고 계산은 브라우저에서만 돌아갑니다.",
         "language": "en",
     },
 ]

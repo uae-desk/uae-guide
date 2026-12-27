@@ -2,238 +2,160 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://uae-desk.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://uae-desk.com/guide-visa.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/guide-business.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/guide-car.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/guide-living.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://uae-desk.com/tools/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/tools/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/tools/exchange-calculator.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/tools/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/tools/gratuity-calculator.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/tools/golden-visa-checker.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/tools/toll-calculator.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/tools/corporate-tax-uae.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/tools/uae-fines-calculator.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://uae-desk.com/tools/about.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/tools/privacy.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/tools/terms.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/tools/contact.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://uae-desk.com/global/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/global/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/global/salary-calculator.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://uae-desk.com/global/about.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/global/contact.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/global/privacy.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/global/terms.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://uae-desk.com/sim/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/sim/og.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/roi/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/roi/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/e-invoice/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/e-invoice/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/ai-cost/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/store/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/freezone/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/freezone/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/tax-residency/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/tax-residency/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/bank-yield/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/bank-yield/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/car-cost/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/car-cost/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/rent-vs-buy/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/rent-vs-buy/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/school-cost/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/school-cost/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/family-visa/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/family-visa/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/holiday-home/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/holiday-home/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/living-cost/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/living-cost/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/infographics/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/infographics/kr-01-freezone-3yr-cost.jpg</image:loc></image:image>
@@ -247,7 +169,7 @@
   </url>
   <url>
     <loc>https://uae-desk.com/abu-dhabi-night/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/abu-dhabi-night/qasr-al-hosn-night.jpg</image:loc></image:image>
@@ -255,7 +177,7 @@
   </url>
   <url>
     <loc>https://uae-desk.com/abu-dhabi-kids/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/abu-dhabi-kids/wb-world-acme-street.jpg</image:loc></image:image>
@@ -265,111 +187,105 @@
   </url>
   <url>
     <loc>https://uae-desk.com/day-pass/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/abu-dhabi-utilities/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/abu-dhabi-utilities/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/dubai-to-abudhabi-moving/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/dubai-to-abudhabi-moving/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/dewa-bill/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/dewa-bill/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/driving-licence/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/driving-licence/og.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://uae-desk.com/privacy/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://uae-desk.com/kr-price/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/community/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/tools/taxi-calculator.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/tools/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/tools/tax-refund.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/tools/og.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://uae-desk.com/parking/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://uae-desk.com/sim-voip/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/sim-voip/og.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://uae-desk.com/parking/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://uae-desk.com/travel-checklist/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/travel-checklist/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/korean-restaurants/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/delivery-apps/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/travel/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/travel/planner.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/travel/img/alseef.jpg</image:loc></image:image>
@@ -409,135 +325,123 @@
   </url>
   <url>
     <loc>https://uae-desk.com/about/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://uae-desk.com/terms/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://uae-desk.com/contact/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
     <loc>https://uae-desk.com/local-deals/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/secret-tips/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uae-desk.com/golden-visa/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://uae-desk.com/golden-visa/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/health-insurance/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/health-insurance/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/abu-dhabi-traffic-fines/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/abu-dhabi-traffic-fines/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/mawaqif-parking/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/mawaqif-parking/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/bank-account/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/bank-account/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/car-insurance/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/car-insurance/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/ejari/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/ejari/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/moving-customs/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/moving-customs/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/school-admission/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/school-admission/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/darb-toll/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/darb-toll/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/retirement-visa/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/retirement-visa/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/mortgage/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/mortgage/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/fazaa-family/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/fazaa-family/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/remote-work-visa/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/remote-work-visa/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/iloe-insurance/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/iloe-insurance/og.png</image:loc></image:image>

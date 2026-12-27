@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>UAE Desk — UAE guides and calculators</title>
+    <title>UAE 데스크 — UAE 가이드와 계산기</title>
     <link>https://uae-desk.com/</link>
-    <description>Free, dated answers to the money and paperwork questions of living in the UAE: corporate tax and Small Business Relief, overstay and Emirates ID fines, gratuity, the Golden Visa, Salik and Darb tolls, take-home pay across seven countries, tax residency, bank yield, car cost, rent vs buy, school fees, family visas, holiday homes and household budgets — plus Korean-language settlement and due-diligence guides for Abu Dhabi and Dubai, and the infographics gallery.</description>
+    <description>UAE에서 살고 일하는 데 필요한 돈·서류 질문에 날짜를 붙여 답하는 한국어 가이드와 무료 계산기: 법인세, 과태료, 퇴직금, 골든비자, 가족비자, 은행 계좌, 건강보험, 통행료, 세무상 거주, 예금 이자, 차량, 전세 vs 매수, 학비, 생활비, 여행과 인포그래픽.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 09:09:42 +0400</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 05:21:35 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
@@ -254,33 +254,13 @@
     </item>
 
     <item>
-      <title>사이트 소개 — UAE 데스크는 무엇을 만들고 무엇을 하지 않는가</title>
+      <title>사이트 소개 — UAE 데스크 편집팀, 출처 기준과 편집 원칙</title>
       <link>https://uae-desk.com/about/</link>
       <guid isPermaLink="true">https://uae-desk.com/about/</guid>
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;UAE 데스크(uae-desk.com) 소개. 아부다비·두바이에 사는 한국인을 위한 한국어 계산기, 최저가 비교, 커뮤니티, 여행·정착 가이드를 운영하는 개인 발행 사이트의 원칙과 숫자를 만드는 방법.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>이용약관 — UAE 데스크 (uae-desk.com)</title>
-      <link>https://uae-desk.com/terms/</link>
-      <guid isPermaLink="true">https://uae-desk.com/terms/</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
-      <category>한국어</category>
-      <category>가이드</category>
-      <description>&lt;p&gt;uae-desk.com 이용약관. 정보 제공의 성격, 계산기 이용 범위, 커뮤니티 게시물 규칙, 지식재산, 외부 링크와 광고, 보증 부인과 책임 제한, 준거법을 안내합니다.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>문의 — UAE 데스크 (uae-desk.com)</title>
-      <link>https://uae-desk.com/contact/</link>
-      <guid isPermaLink="true">https://uae-desk.com/contact/</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0400</pubDate>
-      <category>한국어</category>
-      <category>가이드</category>
-      <description>&lt;p&gt;UAE 데스크 문의 창구. 요금·규정 변경 제보, 계산 오류, 깨진 링크, 도구 제안, 광고·제휴 문의, 개인정보 요청을 support@uae-desk.com으로 받습니다. 대행·예약 서비스는 하지 않습니다.&lt;/p&gt;</description>
+      <description>&lt;p&gt;UAE 데스크(uae-desk.com) 소개. 아부다비·두바이에 사는 한국인을 위한 한국어 계산기와 정착 가이드를 쓰는 UAE 데스크 편집팀, 정보 출처 기준, 업데이트 주기, 정정 정책.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -391,16 +371,6 @@
       <category>한국어</category>
       <category>가이드</category>
       <description>&lt;p&gt;한국은 교환 대상국이라 시험 없이 교환됩니다. 두바이는 교통파일 포함 1,050디르함, 아부다비는 TAMM 600+시력 100+아랍어 번역 150. 거주비자 후 한국 면허로 운전하면 법 제9조 예외 밖, 벌칙 2,000~10,000디르함.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>개인정보처리방침 · 광고 및 쿠키 안내 | UAE Desk</title>
-      <link>https://uae-desk.com/privacy/</link>
-      <guid isPermaLink="true">https://uae-desk.com/privacy/</guid>
-      <pubDate>Fri, 11 Dec 2026 01:41:43 +0400</pubDate>
-      <category>한국어</category>
-      <category>가이드</category>
-      <description>&lt;p&gt;uae-desk.com의 개인정보처리방침입니다. 계산기 입력값 처리, 문의 폼, 호스팅 로그, 방문 통계(Google Analytics 4), Google AdSense 쿠키와 맞춤 광고 거부 방법을 안내합니다.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -542,16 +512,6 @@
     </item>
 
     <item>
-      <title>무료 도구 모음 — UAE 데스크</title>
-      <link>https://uae-desk.com/store/</link>
-      <guid isPermaLink="true">https://uae-desk.com/store/</guid>
-      <pubDate>Wed, 09 Dec 2026 04:26:03 +0400</pubDate>
-      <category>한국어</category>
-      <category>가이드</category>
-      <description>&lt;p&gt;UAE 이주·비용 계산기와 가이드를 모두 무료로 제공합니다. 판매·구독·결제 없이 브라우저에서 바로 쓰는 도구 모음.&lt;/p&gt;</description>
-    </item>
-
-    <item>
       <title>AI API 비용 계산기 2026 — 모델별 가격표·절감액</title>
       <link>https://uae-desk.com/ai-cost/</link>
       <guid isPermaLink="true">https://uae-desk.com/ai-cost/</guid>
@@ -572,7 +532,7 @@
     </item>
 
     <item>
-      <title>UAE 계산기 2026 — 택시비·택스리펀·세금·비자·환전 무료 계산기 | UAE 계산기 데스크</title>
+      <title>UAE 계산기 2026 — 택시비·택스리펀·세금·비자·환전 무료 계산기 | UAE 데스크</title>
       <link>https://uae-desk.com/tools/</link>
       <guid isPermaLink="true">https://uae-desk.com/tools/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
@@ -582,13 +542,13 @@
     </item>
 
     <item>
-      <title>월드 페이 데스크 — 실수령액·복리·프리랜서 단가 계산기 2026</title>
+      <title>UAE 세후 실수령액 계산기 — 7개국 월급 비교 2026 | UAE 데스크</title>
       <link>https://uae-desk.com/global/</link>
       <guid isPermaLink="true">https://uae-desk.com/global/</guid>
       <pubDate>Wed, 09 Dec 2026 03:18:00 +0400</pubDate>
       <category>한국어</category>
       <category>가이드</category>
-      <description>&lt;p&gt;2026년 무료 계산기: 7개국 월급의 실수령액, 월 적립 투자의 수십 년 후 가치, 시급이 실제로 벌어 주는 금액.&lt;/p&gt;</description>
+      <description>&lt;p&gt;총연봉 하나로 미국·영국·캐나다·호주·싱가포르·독일·UAE 7개국의 2026년 실수령액을 비교합니다. 각국의 세율·공제·사회보험료를 반영하고, 가입 없이 브라우저에서만 계산합니다.&lt;/p&gt;</description>
     </item>
 
     <item>
@@ -625,26 +585,6 @@
     </item>
 
     <item>
-      <title>Compound Interest and FIRE Calculator: What Monthly Investing Becomes</title>
-      <link>https://uae-desk.com/global/fire-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.com/global/fire-calculator.html</guid>
-      <pubDate>Wed, 09 Dec 2026 01:55:00 +0400</pubDate>
-      <category>Investing</category>
-      <category>FIRE</category>
-      <description>&lt;p&gt;Project a portfolio year by year with reinvested S&amp;amp;P 500 dividends, inflation-adjusted value, and the FIRE number and age your savings rate actually reaches. Assumptions and historical return series are printed beside the result.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>Freelance Hourly Rate Calculator: Rate to Salary and Back</title>
-      <link>https://uae-desk.com/global/freelancer-rate-calculator.html</link>
-      <guid isPermaLink="true">https://uae-desk.com/global/freelancer-rate-calculator.html</guid>
-      <pubDate>Wed, 09 Dec 2026 01:50:00 +0400</pubDate>
-      <category>Freelancing</category>
-      <category>Pay</category>
-      <description>&lt;p&gt;Turn an hourly or day rate into a real annual income, or work out what you must charge to take home a target salary once unbillable hours, expenses and leave are counted. Both directions, with the working shown.&lt;/p&gt;</description>
-    </item>
-
-    <item>
       <title>UAE Gratuity Calculator: 21 Days, Then 30, Capped at Two Years</title>
       <link>https://uae-desk.com/tools/gratuity-calculator.html</link>
       <guid isPermaLink="true">https://uae-desk.com/tools/gratuity-calculator.html</guid>
@@ -672,50 +612,6 @@
       <category>Motoring</category>
       <category>Cost of living</category>
       <description>&lt;p&gt;Dubai's Salik charges AED 6 at peak and AED 4 off-peak per gate, with a daily cap; Abu Dhabi's Darb charges AED 4 per crossing in the 07:00-09:00 and 15:00-19:00 windows and nothing outside them. Enter your gates and days for the monthly and yearly number.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>아부다비 가족비자 2026: 한국 서류 MOFA 인증과 체류자격 변경</title>
-      <link>https://uae-desk.com/guide-visa.html</link>
-      <guid isPermaLink="true">https://uae-desk.com/guide-visa.html</guid>
-      <pubDate>Wed, 09 Dec 2026 01:25:00 +0400</pubDate>
-      <category>비자</category>
-      <category>가족</category>
-      <category>한국어</category>
-      <description>&lt;p&gt;AED 4,000 기본급 요건(주거 제공 시 3,000), 외교부 영사확인 → 주한 UAE 대사관 → MOFA로 이어지는 4단계 인증과 수수료, 실제로 반려되는 지점 6가지, 관광·방문비자에서 체류자격 변경이 되는 경우와 안 되는 경우를 2026년 12월 기준으로 정리했습니다.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>두바이 프리존 법인설립 2026: 실제 비용과 법인세 0%의 조건</title>
-      <link>https://uae-desk.com/guide-business.html</link>
-      <guid isPermaLink="true">https://uae-desk.com/guide-business.html</guid>
-      <pubDate>Wed, 09 Dec 2026 01:22:00 +0400</pubDate>
-      <category>법인설립</category>
-      <category>프리존</category>
-      <category>한국어</category>
-      <description>&lt;p&gt;"AED 12,500부터"에 비자가 포함되지 않는 이유, Meydan·IFZA·DMCC·ADGM의 공개 가격, 라이선스 뒤에 붙는 이민·사무실 비용, 그리고 0%가 성립하는 QFZP 요건과 제외 활동, 계좌 개설에서 걸리는 지점까지.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>아부다비 가족 정착 첫 90일: 빌라 렌트·국제학교·운전기사</title>
-      <link>https://uae-desk.com/guide-living.html</link>
-      <guid isPermaLink="true">https://uae-desk.com/guide-living.html</guid>
-      <pubDate>Wed, 09 Dec 2026 01:18:00 +0400</pubDate>
-      <category>생활</category>
-      <category>주거</category>
-      <category>한국어</category>
-      <description>&lt;p&gt;Tawtheeq, 수표, 관리비, chiller, AMC까지 임대차 계약 전 체크리스트, 국제학교 입학 준비 순서, Tadbeer를 통한 운전기사·가사도우미 채용 구조와 비용, 방문 튜터 구인 시 확인할 것.&lt;/p&gt;</description>
-    </item>
-
-    <item>
-      <title>UAE 중고차 침수·사고차 피하는 법: 사고이력 조회와 검수</title>
-      <link>https://uae-desk.com/guide-car.html</link>
-      <guid isPermaLink="true">https://uae-desk.com/guide-car.html</guid>
-      <pubDate>Wed, 09 Dec 2026 01:15:00 +0400</pubDate>
-      <category>차량</category>
-      <category>구매</category>
-      <category>한국어</category>
-      <description>&lt;p&gt;RTA 기술 상태 리포트, MOI·경찰 사고 조회, EVG 조회의 범위, 3자 검수(PPI), 그리고 한국어 검수 리포트 900 AED와 구매 대행 3,000 AED의 진행 방식.&lt;/p&gt;</description>
     </item>
 
   </channel>
