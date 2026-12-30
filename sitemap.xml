@@ -462,9 +462,16 @@
   </url>
   <url>
     <loc>https://uae-desk.com/nye-2027/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://uae-desk.com/nye-2027/og.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://uae-desk.com/traffic-law-2027/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://uae-desk.com/traffic-law-2027/og.png</image:loc></image:image>
   </url>
 </urlset>
