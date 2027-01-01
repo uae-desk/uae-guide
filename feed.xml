@@ -6,12 +6,22 @@
     <description>UAE에서 살고 일하는 데 필요한 돈·서류 질문에 날짜를 붙여 답하는 한국어 가이드와 무료 계산기: 법인세, 과태료, 퇴직금, 골든비자, 가족비자, 은행 계좌, 건강보험, 통행료, 세무상 거주, 예금 이자, 차량, 전세 vs 매수, 학비, 생활비, 여행과 인포그래픽.</description>
     <language>en</language>
     <copyright>Copyright 2026 UAE Desk</copyright>
-    <lastBuildDate>Thu, 31 Dec 2026 09:13:11 +0400</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:11:12 +0400</lastBuildDate>
     <generator>uae-desk static feed builder</generator>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>720</ttl>
     <atom:link href="https://uae-desk.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+
+    <item>
+      <title>UAE 아동 필수 예방접종 의무 2026 — 거부·방치 과태료 5,000~20,000디르함</title>
+      <link>https://uae-desk.com/child-vaccination-law-2026/</link>
+      <guid isPermaLink="true">https://uae-desk.com/child-vaccination-law-2026/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0400</pubDate>
+      <category>한국어</category>
+      <category>가이드</category>
+      <description>&lt;p&gt;2026년 12월 13일 시행된 연방법 5/2026은 부모·후견인·보호자가 아동의 국가 예방접종을 거부하거나 방치하면 5,000~20,000디르함 과태료를 부과합니다. 무료 접종 일정표, 학교 기록, 의학적 예외, 집행규정 시한을 2027년 1월 1일 기준으로 정리했습니다.&lt;/p&gt;</description>
+    </item>
 
     <item>
       <title>아부다비 임대료 인상 상한 2027 — 1월 1일부터 0~20% 5단계·60일 통지·ADREC 계산기</title>
