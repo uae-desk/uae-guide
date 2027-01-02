@@ -250,6 +250,7 @@
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://uae-desk.com/parking/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://uae-desk.com/sim-voip/</loc>
@@ -288,6 +289,7 @@
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://uae-desk.com/travel/planner-og.png</image:loc></image:image>
     <image:image><image:loc>https://uae-desk.com/travel/img/alseef.jpg</image:loc></image:image>
     <image:image><image:loc>https://uae-desk.com/travel/img/aquarium.jpg</image:loc></image:image>
     <image:image><image:loc>https://uae-desk.com/travel/img/aquaventure.jpg</image:loc></image:image>
